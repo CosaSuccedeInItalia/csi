@@ -77,9 +77,9 @@ export async function listRegioni(): Promise<ApiResult<Regione[]>> {
   return parsed;
 }
 
-export async function listProvince(regione: string): Promise<ApiResult<Provincia[]>> {
-  const params = new URLSearchParams({ regione });
-  const result = await getJson(`/api/v1/province?${params.toString()}`);
+export async function listProvince(regione?: string): Promise<ApiResult<Provincia[]>> {
+  const params = regione ? `?${new URLSearchParams({ regione })}` : '';
+  const result = await getJson(`/api/v1/province${params}`);
   if (!result.ok) {
     return result;
   }

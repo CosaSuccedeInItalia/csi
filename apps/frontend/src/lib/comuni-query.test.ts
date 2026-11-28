@@ -30,6 +30,13 @@ describe('parseComuniQuery', () => {
       pageSize: 100,
     });
   });
+
+  it.each(['9007199254740993', '9007199254740991'])(
+    'torna alla prima pagina per un valore od offset non rappresentabile (%s)',
+    (page) => {
+      expect(parseComuniQuery({ page }).page).toBe(1);
+    },
+  );
 });
 
 describe('comuniHref', () => {
@@ -38,6 +45,12 @@ describe('comuniHref', () => {
     expect(apiComuniQuery({ q: 'r', regione: '03', provincia: '', page: 2, pageSize: 20 }).q).toBe(
       '',
     );
+  });
+
+  it('non inoltra una ricerca oltre il limite', () => {
+    const raw = parseComuniQuery({ q: 'c'.repeat(101), regione: '12' });
+    expect(comuniHref(raw)).toBe('/?regione=12');
+    expect(apiComuniQuery(raw).q).toBe('');
   });
 
   it('costruisce un indirizzo condivisibile', () => {

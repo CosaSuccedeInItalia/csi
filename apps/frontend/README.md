@@ -14,8 +14,8 @@ Su un PC Windows, con [Docker Desktop](https://www.docker.com/products/docker-de
 
 Cosa fare:
 
-- Nella casella **Cerca un comune** scrivi almeno due lettere, per esempio `Roma`, e premi **Cerca**. L’indirizzo della pagina cambia e si può copiare.
-- Scegli una **Regione**, poi una **Provincia**. La provincia si sceglie solo dopo la regione.
+- Nella casella **Cerca un comune** scrivi da 2 a 100 caratteri, per esempio `Roma`. Puoi lasciare vuota la casella per cercare solo per regione o provincia.
+- Se vuoi restringere la ricerca, scegli una **Regione**, poi una **Provincia**. Premi **Cerca** per applicare insieme il nome e i filtri scelti. L’indirizzo della pagina cambia e si può copiare.
 - Apri un comune nell’elenco. Si apre la scheda con codice ISTAT, codice catastale, regione e provincia.
 - In fondo alla pagina c’è la scritta **Fonte: ISTAT**, con il link alla fonte e alla licenza.
 

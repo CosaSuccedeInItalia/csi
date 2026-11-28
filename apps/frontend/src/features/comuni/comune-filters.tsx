@@ -1,27 +1,24 @@
-'use client';
-
-import { useRouter } from 'next/navigation';
+import type { Provincia, Regione } from '@csi/shared';
 import { useId } from 'react';
 
-import { comuniHref, type ComuniQuery } from '@/lib/comuni-query';
-import type { Provincia, Regione } from '@csi/shared';
-
 export function ComuneFilters({
-  query,
+  regione,
+  provincia,
   regioni,
   province,
+  onRegioneChange,
+  onProvinciaChange,
 }: {
-  query: ComuniQuery;
+  regione: string;
+  provincia: string;
   regioni: Regione[];
   province: Provincia[];
+  onRegioneChange: (regione: string) => void;
+  onProvinciaChange: (provincia: string) => void;
 }) {
-  const router = useRouter();
   const regioneId = useId();
   const provinciaId = useId();
-
-  function go(next: Partial<ComuniQuery>) {
-    router.push(comuniHref({ ...query, ...next, page: 1 }));
-  }
+  const provinceDellaRegione = province.filter((item) => item.regioneCodice === regione);
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
@@ -32,9 +29,9 @@ export function ComuneFilters({
         <select
           id={regioneId}
           name="regione"
-          value={query.regione}
-          onChange={(event) => go({ regione: event.target.value, provincia: '' })}
-          className="min-h-12 rounded-lg border border-border bg-card px-3 text-base"
+          value={regione}
+          onChange={(event) => onRegioneChange(event.target.value)}
+          className="min-h-12 rounded-lg border border-input bg-card px-3 text-base"
         >
           <option value="">Tutte le regioni</option>
           {regioni.map((regione) => (
@@ -51,15 +48,15 @@ export function ComuneFilters({
         <select
           id={provinciaId}
           name="provincia"
-          value={query.provincia}
-          disabled={query.regione === ''}
-          onChange={(event) => go({ provincia: event.target.value })}
-          className="min-h-12 rounded-lg border border-border bg-card px-3 text-base disabled:cursor-not-allowed disabled:opacity-60"
+          value={provincia}
+          disabled={regione === ''}
+          onChange={(event) => onProvinciaChange(event.target.value)}
+          className="min-h-12 rounded-lg border border-input bg-card px-3 text-base disabled:cursor-not-allowed disabled:opacity-60"
         >
           <option value="">
-            {query.regione === '' ? 'Scegli prima una regione' : 'Tutte le province'}
+            {regione === '' ? 'Scegli prima una regione' : 'Tutte le province'}
           </option>
-          {province.map((provincia) => (
+          {provinceDellaRegione.map((provincia) => (
             <option key={provincia.codice} value={provincia.codice}>
               {provincia.nome} ({provincia.sigla})
             </option>

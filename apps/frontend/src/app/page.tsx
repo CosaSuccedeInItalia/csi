@@ -1,7 +1,6 @@
 import { Suspense } from 'react';
 
 import { ComuneBrowser } from '@/features/comuni/comune-browser';
-import { ComuneSearch } from '@/features/comuni/comune-search';
 import { parseComuniQuery } from '@/lib/comuni-query';
 
 export const dynamic = 'force-dynamic';
@@ -21,11 +20,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           Comuni d’Italia
         </h1>
         <p className="text-lg leading-relaxed text-muted-foreground">
-          Cerca un comune per nome, oppure scegli la regione e la provincia. I dati arrivano
-          dall’elenco ufficiale ISTAT.
+          Cerca per nome, regione o provincia. I dati arrivano dall’elenco ufficiale ISTAT.
         </p>
       </div>
-      <ComuneSearch query={query} />
       <Suspense fallback={<p role="status">Stiamo caricando i comuni…</p>}>
         <ComuneBrowser query={query} />
       </Suspense>
