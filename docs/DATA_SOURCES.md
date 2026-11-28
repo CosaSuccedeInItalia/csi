@@ -79,6 +79,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Ente responsabile**: Istituto nazionale di statistica.
 - **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
 - **Ultima acquisizione**: mai acquisita.
+- **raw_reproducible**: `false`. Il permalink resta lo stesso e il file viene sovrascritto a ogni aggiornamento: l'acquisizione precedente non è garantita riscaricabile.
 
 ### 2.2 ISTAT — Variazioni amministrative e territoriali dei comuni
 - **File**: `Variazioni-amministrative-e-territoriali-dei-comuni-Anni-1991-2025.xlsx` (https://www.istat.it/wp-content/uploads/2024/09/Variazioni-amministrative-e-territoriali-dei-comuni-Anni-1991-2025.xlsx) **[verificato]** — HTTP 200, 51 KB, `Last-Modified: 2025-01-09`.
@@ -105,6 +106,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
 - **Ultima acquisizione**: mai acquisita.
 - **Decisione PO (#11)**: fonte successiva al pilota ISTAT; solo l'archivio storico pubblico. Nessuna adesione PDND e nessuna registrazione.
+- **raw_reproducible**: `false`. Nessun changelog ufficiale: il CSV è sostituito sul posto e l'acquisizione precedente non è garantita riscaricabile.
 
 ### 2.4 ISTAT — Confini amministrativi
 - Pagina: https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/ **[verificato]** (aggiornata 2 marzo 2026).
@@ -152,6 +154,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
 - **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata; riuso approvato dal PO (#11) per il pilota (Elenco comuni, CC BY 4.0, con attribuzione e versione di licenza letta). Il dataset resta `enabled=false` finché `license.reuse_status` non è `approved`.
+- **raw_reproducible**: `false` solo per l'Elenco comuni (§2.1). SDMX e confini per anno non sono marcati: il documento non li indica come sovrascritti.
 
 ### 3.2 dati.gov.it
 - **Ente responsabile**: AgID. **URL**: https://www.dati.gov.it/ **[verificato]**.
@@ -300,6 +303,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Frequenza**: mensile/semestrale **[verificato]**. **Copertura geografica**: regionale; luogo dell'evento a livello **provincia** (codice ISTAT) **[ipotesi]**; **non comunale** **[ipotesi]**. **Temporale**: finestre mobili recenti (es. 2025-2026) **[verificato]**.
 - **Limitazioni**: dati per regione (file separati); granularità sub-regionale limitata.
 - **Criticità**: nomi file con pattern per regione/periodicità; nessuna versione storica esplicita (finestra mobile) → il nostro storico dovrà conservare snapshot.
+- **raw_reproducible**: `false`. Finestre mobili, senza versione storica esplicita: l'acquisizione precedente non è garantita riscaricabile.
 - **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
 - **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
@@ -473,6 +477,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Frequenza**: collezioni aggiornate giornalmente [ipotesi: `dataCreazione` odierna]. **Copertura**: legislazione statale. **Temporale**: dal Regno d'Italia (atti pubblicati su Normattiva).
 - **Limitazioni**: richieste on-demand asincrone con conferma via email (non automatizzabili) **[verificato-indiretto]**; usare collezioni preconfezionate.
 - **Criticità**: licenza storicamente cambiata (NC fino al 31/12/2025) → conservare data di acquisizione e licenza vigente alla data; carattere non ufficiale dei testi da riportare nel portale.
+- **raw_reproducible**: `false`. La licenza è cambiata nel tempo e le collezioni possono essere sostituite: va conservata la coppia data di acquisizione e licenza vigente. L'acquisizione precedente non è garantita riscaricabile.
 - **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
 - **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
@@ -588,12 +593,14 @@ Codice: **AGPL-3.0**. Documentazione e dati elaborati dal progetto: **CC BY 4.0*
 
 ## Politica di conservazione dei file grezzi (scelta operativa rivedibile)
 
-Decisa da CSI - PM il 28/11/2026 per la fase di sviluppo, da rivedere dopo i primi dataset reali. Il 28/11/2026 la frase «sono riscaricabili dalla fonte ufficiale» è stata corretta: non vale per tutte le fonti (review della PR #10). L'estensione della retention per le fonti senza storico va confermata da CSI - PM.
+Scelta rivedibile, confermata da CSI - PM il 28/11/2026. Vale per la fase di sviluppo e si rivede dopo i primi dataset reali.
 
 - I file grezzi si conservano solo quando servono alla riproducibilità di un'acquisizione.
-- La retention è configurabile tramite variabile d'ambiente; il valore predefinito è di conservare le ultime 2 acquisizioni valide per ciascun dataset.
-- I grezzi sono riscaricabili dalla fonte ufficiale solo dove la fonte mantiene le versioni. **Non sono garantiti riscaricabili** per le fonti che sovrascrivono il file o non conservano versioni storiche, tra cui: ISTAT elenco comuni (il permalink è sovrascritto a ogni aggiornamento, §2.1), ANPR archivio storico (nessun changelog, §2.3), INAIL (finestre mobili, nessuna versione storica esplicita, §3.13), Normattiva (la licenza è cambiata nel tempo: va conservata la coppia data di acquisizione e licenza vigente, §3.28) e le altre fonti per cui questo documento segnala l'assenza di storico. Per queste la retention dei grezzi va estesa e conservata per dataset, in modo configurabile. Questa estensione è da confermare da CSI - PM (scelta rivedibile). Dove esiste, lo storico normalizzato nel database resta distinto dai file grezzi.
-- Nessun backup separato dei file grezzi oltre la retention configurata.
+- La retention è configurabile. Il valore predefinito è di conservare le ultime 2 acquisizioni valide per ciascun dataset.
+- I dataset con `raw_reproducible=false` non sono garantiti riscaricabili dalla fonte ufficiale (permalink sovrascritto, nessun changelog, finestra mobile, oppure licenza che cambia e va tenuta insieme alla data di acquisizione). Per questi si conservano tutte le acquisizioni valide. Si può fare override per dataset, via configurazione.
+- Già marcati `raw_reproducible=false`: ISTAT Elenco comuni (§2.1 e, solo per quel dataset, §3.1), ANPR archivio storico (§2.3), INAIL (§3.13), Normattiva (§3.28). Il documento non ne indica altre con la stessa certezza. Il Ministero della Salute ha lo storico «non verificato» (§3.15) e non è marcato finché non si accerta se le versioni restano in linea.
+- Per ogni dataset servono una stima delle dimensioni e un controllo dello spazio disco nel worker, prima di conservare le acquisizioni.
+- Backup esterni o storage a pagamento richiedono l'autorizzazione del PO. Sul worker non c'è un backup dei grezzi oltre la retention configurata.
 - **Dati personali.** I grezzi che contengono dati personali non si acquisiscono nel bootstrap né nelle prime release (decisione del PO, #11). Esempio: anagrafe degli amministratori del Ministero dell'Interno (§3.19: cognome, nome, data e luogo di nascita, titolo di studio, professione). In seguito, solo dopo valutazione GDPR, si possono persistere i campi istituzionali minimi (nome e cognome, carica, ente, date di mandato); mai data o luogo di nascita, titolo di studio o professione. Se un'acquisizione fosse autorizzata: retention minima, minimizzazione prima della persistenza, accesso ristretto e cancellazione alla scadenza. Nessun dato personale in log, repository o fixture. La stessa regola vale per Camera e Senato (§3.22, §3.23): l'ingestione esclude i campi non istituzionali e passa dalla stessa valutazione.
 - Il dimensionamento definitivo dello storage sarà stabilito dopo l'acquisizione dei primi dataset reali.
 
