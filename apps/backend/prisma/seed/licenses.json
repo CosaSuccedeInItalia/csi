@@ -1,0 +1,42 @@
+[
+  {
+    "code": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "requiresAttribution": true,
+    "shareAlike": false,
+    "nonCommercial": false,
+    "reuseStatus": "approved",
+    "notes": "Licenza aperta con attribuzione. Uso commerciale e opere derivate consentiti. È la licenza del dataset pilota ISTAT."
+  },
+  {
+    "code": "CC-BY-3.0-IT",
+    "name": "Creative Commons Attribuzione 3.0 Italia",
+    "url": "https://creativecommons.org/licenses/by/3.0/it/legalcode",
+    "requiresAttribution": true,
+    "shareAlike": false,
+    "nonCommercial": false,
+    "reuseStatus": "approved",
+    "notes": "Attribuzione obbligatoria, uso commerciale consentito, senza ShareAlike."
+  },
+  {
+    "code": "CC-BY-SA-4.0",
+    "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "requiresAttribution": true,
+    "shareAlike": true,
+    "nonCommercial": false,
+    "reuseStatus": "pending_po_decision",
+    "notes": "ShareAlike. Il riuso dei derivati resta sospeso finché il PO non decide. Nessun dataset con questa licenza va abilitato."
+  },
+  {
+    "code": "IODL-2.0",
+    "name": "Italian Open Data License 2.0",
+    "url": "https://www.dati.gov.it/content/italian-open-data-license-v20",
+    "requiresAttribution": true,
+    "shareAlike": false,
+    "nonCommercial": false,
+    "reuseStatus": "approved",
+    "notes": "Attribuzione obbligatoria. Uso commerciale e opere derivate consentiti, senza obbligo di ripubblicare i derivati con la stessa licenza."
+  }
+]

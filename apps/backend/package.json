@@ -23,6 +23,9 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy"
   },
+  "prisma": {
+    "seed": "node prisma/seed/seed.mjs"
+  },
   "dependencies": {
     "@csi/shared": "workspace:*",
     "@nestjs/common": "^11.2.12",

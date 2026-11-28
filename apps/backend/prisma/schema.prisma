@@ -1,3 +1,10 @@
+// Modello dati di catalogo, acquisizioni e territorio (issue #6).
+// Decisioni del 28/11/2026 con CSI - Developer Backend: tabelle in public
+// con prefisso, niente multiSchema. Lo schema staging è solo SQL nativo.
+// snake_case nel database (@@map / @map), camelCase in TypeScript.
+// int identity per catalogo e territorio; bigint per run, artefatti,
+// versioni e quarantena. I bigint restano stringhe al confine delle API.
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -7,8 +14,461 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-/// Segnaposto di bootstrap. Non è un modello di dominio:
-/// le entità arriveranno dal lavoro concordato fra Data e Backend.
+// --- Enum PostgreSQL: insiemi chiusi e piccoli. ---
+
+enum CatalogReuseStatus {
+  approved
+  pending_po_decision
+  blocked
+
+  @@map("catalog_reuse_status")
+}
+
+enum CatalogAccessMethod {
+  file_permalink
+  ckan_api
+  sdmx_api
+  rest_api
+  sparql
+  git_repo
+  html_page
+
+  @@map("catalog_access_method")
+}
+
+enum CatalogDataFormat {
+  csv
+  xlsx
+  json
+  xml
+  rdf
+  shp
+  gml
+  zip
+  other
+
+  @@map("catalog_data_format")
+}
+
+enum CatalogUpdateFrequency {
+  daily
+  weekly
+  monthly
+  bimonthly
+  quarterly
+  semiannual
+  annual
+  irregular
+  unknown
+
+  @@map("catalog_update_frequency")
+}
+
+enum CatalogIntegrationStatus {
+  not_started
+  researched
+  connector_in_progress
+  active
+  paused
+  blocked
+
+  @@map("catalog_integration_status")
+}
+
+enum CatalogResourceKind {
+  data_file
+  metadata
+  api_endpoint
+  documentation
+
+  @@map("catalog_resource_kind")
+}
+
+enum CatalogResourceDiscovery {
+  static
+  from_page
+  from_api
+
+  @@map("catalog_resource_discovery")
+}
+
+enum IngestionTrigger {
+  schedule
+  manual
+  retry
+
+  @@map("ingestion_trigger")
+}
+
+enum IngestionRunStatus {
+  running
+  succeeded
+  skipped_unchanged
+  failed_fetch
+  failed_validation
+  failed_load
+  cancelled
+
+  @@map("ingestion_run_status")
+}
+
+enum IngestionValidationStatus {
+  passed
+  failed
+
+  @@map("ingestion_validation_status")
+}
+
+/// Ripartizione geografica ISTAT. Attributo della regione, non una tabella.
+enum TerritoryRipartizione {
+  nord_ovest
+  nord_est
+  centro
+  sud
+  isole
+
+  @@map("territory_ripartizione")
+}
+
+/// Unità territoriale sovracomunale: provincia, città metropolitana, libero consorzio, ex provincia.
+enum TerritoryUtsKind {
+  provincia
+  citta_metropolitana
+  libero_consorzio
+  ex_provincia
+
+  @@map("territory_uts_kind")
+}
+
+enum TerritoryComuneStatus {
+  active
+  ceased
+
+  @@map("territory_comune_status")
+}
+
+/// Schemi di codice non usati come identità del comune.
+enum TerritoryCodeScheme {
+  istat
+  catastale
+  interno
+  sardegna_legacy
+  anpr_istat_legacy
+
+  @@map("territory_code_scheme")
+}
+
+// --- Catalogo ---
+
+/// Licenza normalizzata e riutilizzabile. Il gate su dataset.enabled è un trigger SQL.
+model CatalogLicense {
+  id                  Int                @id @default(autoincrement())
+  code                String             @unique
+  name                String
+  url                 String
+  requiresAttribution Boolean            @map("requires_attribution")
+  shareAlike          Boolean            @map("share_alike")
+  nonCommercial       Boolean            @map("non_commercial")
+  reuseStatus         CatalogReuseStatus @map("reuse_status")
+  notes               String?
+
+  datasets         CatalogDataset[]
+  acquiredVersions IngestionDatasetVersion[]
+
+  @@map("catalog_license")
+}
+
+/// Ente o fornitore. I limiti di richiesta stanno qui, non nel codice dei connettori.
+model CatalogSource {
+  id                     Int     @id @default(autoincrement())
+  slug                   String  @unique
+  name                   String
+  ownerOrg               String  @map("owner_org")
+  ipaCode                String? @map("ipa_code")
+  officialUrl            String  @map("official_url")
+  docsUrl                String? @map("docs_url")
+  termsUrl               String? @map("terms_url")
+  defaultRateLimitPerMin Int?    @map("default_rate_limit_per_min")
+  maxConcurrency         Int     @default(1) @map("max_concurrency") @db.SmallInt
+  contactNote            String? @map("contact_note")
+  notes                  String?
+
+  datasets CatalogDataset[]
+
+  @@map("catalog_source")
+}
+
+/// Unità di acquisizione. enabled nasce false e il trigger rifiuta true se la licenza non è approved.
+model CatalogDataset {
+  id                      Int                       @id @default(autoincrement())
+  sourceId                Int                       @map("source_id")
+  slug                    String                    @unique
+  title                   String
+  description             String?
+  officialUrl             String                    @map("official_url")
+  accessMethod            CatalogAccessMethod       @map("access_method")
+  dataFormat              CatalogDataFormat         @map("data_format")
+  licenseId               Int                       @map("license_id")
+  licenseEvidenceUrl      String?                   @map("license_evidence_url")
+  licenseVerifiedAt       DateTime?                 @map("license_verified_at") @db.Date
+  attributionText         String                    @map("attribution_text")
+  updateFrequencyDeclared CatalogUpdateFrequency    @map("update_frequency_declared")
+  /// Soglia di monitoraggio, distinta dalla frequenza dichiarata. Il client Prisma non la scrive.
+  expectedMaxStaleness    Unsupported("interval")   @map("expected_max_staleness")
+  /// false: il worker conserva ogni acquisizione valida dei grezzi. true: conserva le ultime N.
+  rawReproducible         Boolean                   @default(false) @map("raw_reproducible")
+  /// Override di N. null con raw_reproducible true usa il default di ambiente (2). Ignorato se raw_reproducible è false.
+  rawRetentionCount       Int?                      @map("raw_retention_count")
+  geoScope                String                    @map("geo_scope")
+  /// Copertura osservata [inizio, fine). Il client Prisma non la scrive.
+  temporalCoverage        Unsupported("daterange")? @map("temporal_coverage")
+  limitations             String?
+  knownIssues             String?                   @map("known_issues")
+  integrationStatus       CatalogIntegrationStatus  @map("integration_status")
+  enabled                 Boolean                   @default(false)
+  connectorKey            String?                   @map("connector_key")
+  parserSchemaHash        String?                   @map("parser_schema_hash")
+
+  source    CatalogSource             @relation(fields: [sourceId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  license   CatalogLicense            @relation(fields: [licenseId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  resources CatalogDatasetResource[]
+  runs      IngestionRun[]
+  versions  IngestionDatasetVersion[]
+  jobLock   IngestionJobLock?
+
+  @@index([sourceId])
+  @@index([licenseId])
+  @@map("catalog_dataset")
+}
+
+/// URL o endpoint concreto. Il nome file della fonte può cambiare; lo slug del dataset no.
+model CatalogDatasetResource {
+  id                Int                      @id @default(autoincrement())
+  datasetId         Int                      @map("dataset_id")
+  kind              CatalogResourceKind
+  urlTemplate       String                   @map("url_template")
+  discovery         CatalogResourceDiscovery
+  expectedMediaType String?                  @map("expected_media_type")
+
+  dataset CatalogDataset @relation(fields: [datasetId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([datasetId, urlTemplate])
+  @@map("catalog_dataset_resource")
+}
+
+// --- Acquisizioni ---
+
+/// Un tentativo di acquisizione. Le run si conservano tutte; si purgano solo i grezzi oltre la retention.
+model IngestionRun {
+  id                 BigInt             @id @default(autoincrement())
+  datasetId          Int                @map("dataset_id")
+  trigger            IngestionTrigger
+  connectorVersion   String             @map("connector_version")
+  startedAt          DateTime           @default(now()) @map("started_at") @db.Timestamptz(3)
+  finishedAt         DateTime?          @map("finished_at") @db.Timestamptz(3)
+  status             IngestionRunStatus
+  /// Data di riferimento del dato, diversa dalla data di scarico.
+  referenceDate      DateTime?          @map("reference_date") @db.Date
+  rowsRead           Int                @default(0) @map("rows_read")
+  rowsInserted       Int                @default(0) @map("rows_inserted")
+  rowsUpdated        Int                @default(0) @map("rows_updated")
+  rowsUnchanged      Int                @default(0) @map("rows_unchanged")
+  rowsRejected       Int                @default(0) @map("rows_rejected")
+  errorCode          String?            @map("error_code")
+  errorMessage       String?            @map("error_message")
+  resultingVersionId BigInt?            @map("resulting_version_id")
+  /// Host e pid del worker. Non è un identificativo di persona.
+  workerInstance     String             @map("worker_instance")
+
+  dataset          CatalogDataset           @relation(fields: [datasetId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  resultingVersion IngestionDatasetVersion? @relation("RunResultingVersion", fields: [resultingVersionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  artifacts        IngestionArtifact[]
+  quarantine       IngestionQuarantine[]
+
+  @@index([datasetId])
+  @@index([resultingVersionId])
+  @@map("ingestion_run")
+}
+
+/// File o risposta scaricati. Il contenuto sta sul volume del worker; qui restano uri e checksum.
+model IngestionArtifact {
+  id               BigInt   @id @default(autoincrement())
+  runId            BigInt   @map("run_id")
+  urlRequested     String   @map("url_requested")
+  urlFinal         String   @map("url_final")
+  httpStatus       Int?     @map("http_status")
+  httpEtag         String?  @map("http_etag")
+  httpLastModified String?  @map("http_last_modified")
+  contentLength    BigInt?  @map("content_length")
+  /// Checksum esadecimale minuscolo del grezzo.
+  sha256           String   @db.VarChar(64)
+  /// Percorso sul volume, convenzione /data/raw/<dataset>/<run_id>/.
+  storageUri       String   @map("storage_uri")
+  fetchedAt        DateTime @map("fetched_at") @db.Timestamptz(3)
+
+  run      IngestionRun              @relation(fields: [runId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  versions IngestionDatasetVersion[]
+
+  @@index([runId])
+  @@map("ingestion_artifact")
+}
+
+/// Fotografia validata e immutabile. Una sola is_current per dataset (indice unico parziale in SQL).
+model IngestionDatasetVersion {
+  id                     BigInt                    @id @default(autoincrement())
+  datasetId              Int                       @map("dataset_id")
+  versionNo              Int                       @map("version_no")
+  artifactId             BigInt                    @map("artifact_id")
+  /// Base dell'idempotenza di file: stesso dataset e stesso checksum => skipped_unchanged.
+  contentSha256          String                    @map("content_sha256") @db.VarChar(64)
+  referenceDate          DateTime                  @map("reference_date") @db.Date
+  schemaHash             String                    @map("schema_hash")
+  validationStatus       IngestionValidationStatus @map("validation_status")
+  validationReport       Json?                     @map("validation_report")
+  isCurrent              Boolean                   @default(false) @map("is_current")
+  publishedAt            DateTime?                 @map("published_at") @db.Timestamptz(3)
+  supersedesVersionId    BigInt?                   @map("supersedes_version_id")
+  licenseIdAtAcquisition Int                       @map("license_id_at_acquisition")
+
+  dataset              CatalogDataset             @relation(fields: [datasetId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  artifact             IngestionArtifact          @relation(fields: [artifactId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  licenseAtAcquisition CatalogLicense             @relation(fields: [licenseIdAtAcquisition], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  supersedesVersion    IngestionDatasetVersion?   @relation("DatasetVersionChain", fields: [supersedesVersionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  supersededBy         IngestionDatasetVersion[]  @relation("DatasetVersionChain")
+  confirmedByRuns      IngestionRun[]             @relation("RunResultingVersion")
+  comuniCreated        TerritoryComune[]
+  comuneVersions       TerritoryComuneVersion[]
+  codeAliases          TerritoryComuneCodeAlias[]
+
+  @@unique([datasetId, versionNo])
+  @@unique([datasetId, contentSha256])
+  @@index([artifactId])
+  @@index([licenseIdAtAcquisition])
+  @@index([supersedesVersionId])
+  @@map("ingestion_dataset_version")
+}
+
+/// Righe non pubblicate (sovrapposizioni territoriali, codici non risolti, duplicati). Il payload è jsonb.
+model IngestionQuarantine {
+  id        BigInt   @id @default(autoincrement())
+  runId     BigInt   @map("run_id")
+  reason    String
+  payload   Json
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  run IngestionRun @relation(fields: [runId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([runId])
+  @@map("ingestion_quarantine")
+}
+
+/// Lease per dataset. Acquisizione con UPDATE condizionale su owner / expires_at; niente advisory lock di sessione.
+model IngestionJobLock {
+  datasetId   Int      @id @map("dataset_id")
+  owner       String
+  expiresAt   DateTime @map("expires_at") @db.Timestamptz(3)
+  heartbeatAt DateTime @map("heartbeat_at") @db.Timestamptz(3)
+
+  dataset CatalogDataset @relation(fields: [datasetId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@map("ingestion_job_lock")
+}
+
+// --- Territorio ---
+// Le FK dei moduli tematici puntano a TerritoryComune.id. La versione si risolve per data.
+
+/// Regione. Stabile in v0.1: niente intervallo di validità.
+model TerritoryRegion {
+  id           Int                   @id @default(autoincrement())
+  istatCode    String                @unique @map("istat_code")
+  name         String
+  ripartizione TerritoryRipartizione
+  nuts1        String                @map("nuts_1")
+
+  uts            TerritoryUts[]
+  comuneVersions TerritoryComuneVersion[]
+
+  @@map("territory_region")
+}
+
+/// Provincia, città metropolitana, libero consorzio o ex provincia (UTS ISTAT).
+model TerritoryUts {
+  id        Int                      @id @default(autoincrement())
+  istatCode String                   @map("istat_code")
+  sigla     String
+  kind      TerritoryUtsKind
+  regionId  Int                      @map("region_id")
+  nuts3     String?                  @map("nuts_3")
+  /// Validità [inizio, fine). Exclusion su (istat_code, valid) in SQL.
+  validity  Unsupported("daterange") @map("valid")
+
+  region         TerritoryRegion          @relation(fields: [regionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  comuneVersions TerritoryComuneVersion[]
+
+  @@index([regionId])
+  @@map("territory_uts")
+}
+
+/// Identità interna stabile del comune. Non è il codice ISTAT né il catastale.
+model TerritoryComune {
+  id                   Int    @id @default(autoincrement())
+  createdFromVersionId BigInt @map("created_from_version_id")
+
+  createdFromVersion IngestionDatasetVersion    @relation(fields: [createdFromVersionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  versions           TerritoryComuneVersion[]
+  codeAliases        TerritoryComuneCodeAlias[]
+
+  @@index([createdFromVersionId])
+  @@map("territory_comune")
+}
+
+/// Attributi del comune in un intervallo [inizio, fine). I codici sono testo, con gli zeri iniziali.
+model TerritoryComuneVersion {
+  id                     Int                      @id @default(autoincrement())
+  comuneId               Int                      @map("comune_id")
+  istatCode              String                   @map("istat_code")
+  catastaleCode          String                   @map("catastale_code")
+  nameIt                 String                   @map("name_it")
+  nameOther              String?                  @map("name_other")
+  utsId                  Int                      @map("uts_id")
+  regionId               Int                      @map("region_id")
+  isCapoluogo            Boolean                  @map("is_capoluogo")
+  sigla                  String?
+  /// Validità [inizio, fine). Exclusion su comune, codice ISTAT e catastale in SQL.
+  validity               Unsupported("daterange") @map("valid")
+  sourceDatasetVersionId BigInt                   @map("source_dataset_version_id")
+  status                 TerritoryComuneStatus
+
+  comune               TerritoryComune         @relation(fields: [comuneId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  uts                  TerritoryUts            @relation(fields: [utsId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  region               TerritoryRegion         @relation(fields: [regionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  sourceDatasetVersion IngestionDatasetVersion @relation(fields: [sourceDatasetVersionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([utsId])
+  @@index([regionId])
+  @@index([sourceDatasetVersionId])
+  @@map("territory_comune_version")
+}
+
+/// Codici alternativi (ISTAT storico, catastale, interno, Sardegna, ISTAT ANPR) con validità.
+model TerritoryComuneCodeAlias {
+  id                     Int                      @id @default(autoincrement())
+  comuneId               Int                      @map("comune_id")
+  scheme                 TerritoryCodeScheme
+  code                   String
+  /// Validità [inizio, fine). Exclusion su (scheme, code, valid) in SQL.
+  validity               Unsupported("daterange") @map("valid")
+  sourceDatasetVersionId BigInt                   @map("source_dataset_version_id")
+
+  comune               TerritoryComune         @relation(fields: [comuneId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  sourceDatasetVersion IngestionDatasetVersion @relation(fields: [sourceDatasetVersionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([comuneId])
+  @@index([sourceDatasetVersionId])
+  @@map("territory_comune_code_alias")
+}
+
+/// Segnaposto di bootstrap. Non è un modello di dominio.
 model BootstrapMarker {
   id        Int      @id
   note      String
