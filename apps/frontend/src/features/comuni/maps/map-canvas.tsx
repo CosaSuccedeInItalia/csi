@@ -13,6 +13,8 @@ type CanvasProps = {
   offices: Office[];
   selected?: string | undefined;
   onSelect: (id: string) => void;
+  mode: 'live' | 'zones';
+  districtCount: number;
 };
 
 function getBounds(boundary: CanvasProps['boundary']): LngLatBoundsLike {
@@ -36,11 +38,19 @@ function getBounds(boundary: CanvasProps['boundary']): LngLatBoundsLike {
 
 const fitOptions = {
   padding: { top: 54, right: 35, bottom: 48, left: 35 },
-  maxZoom: 14,
+  maxZoom: 13,
   duration: 0,
 };
 
-export function MapCanvas({ boundary, districts, offices, selected, onSelect }: CanvasProps) {
+export function MapCanvas({
+  boundary,
+  districts,
+  offices,
+  selected,
+  onSelect,
+  mode,
+  districtCount,
+}: CanvasProps) {
   const container = useRef<HTMLDivElement>(null);
   const [engine, setEngine] = useState<{ map: LibreMap; Marker: typeof LibreMarker } | null>(null);
   const [failed, setFailed] = useState(false);
@@ -59,78 +69,134 @@ export function MapCanvas({ boundary, districts, offices, selected, onSelect }: 
       .then(({ Map, Marker, setWorkerUrl }) => {
         if (disposed) return;
         setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
+        const bounds = getBounds(boundary) as [number, number, number, number];
         map = new Map({
           container: element,
-          bounds: getBounds(boundary),
-          fitBoundsOptions: fitOptions,
+          ...(mode === 'zones'
+            ? { bounds, fitBoundsOptions: fitOptions }
+            : {
+                center: [9.19, 45.464],
+                zoom: 14.7,
+                pitch: 64,
+                bearing: -16,
+              }),
           renderWorldCopies: false,
-          maxPitch: 0,
-          dragRotate: false,
-          pitchWithRotate: false,
-          touchPitch: false,
+          maxPitch: 65,
+          pitchWithRotate: true,
+          touchPitch: true,
           scrollZoom: false,
           attributionControl: false,
-          style: {
-            version: 8,
-            sources: {
-              boundary: {
-                type: 'geojson',
-                data: { type: 'Feature', properties: {}, geometry: boundary },
-              },
-              districts: {
-                type: 'geojson',
-                data: {
-                  type: 'FeatureCollection',
-                  features: (districts ?? []).map(({ name, geometry }) => ({
-                    type: 'Feature',
-                    properties: { name },
-                    geometry,
-                  })),
-                },
+          style: 'https://tiles.openfreemap.org/styles/dark',
+        });
+        map
+          .getCanvas()
+          .setAttribute(
+            'aria-label',
+            `Mappa OpenStreetMap di Milano, vista ${mode === 'live' ? '3D obliqua' : 'dall’alto'}`,
+          );
+        const instance = map;
+        map.once('style.load', () => {
+          window.clearTimeout(timer);
+          if (disposed) return;
+
+          instance.addSource('municipal-boundary', {
+            type: 'geojson',
+            data: { type: 'Feature', properties: {}, geometry: boundary },
+          });
+          instance.addSource('municipal-districts', {
+            type: 'geojson',
+            data: {
+              type: 'FeatureCollection',
+              features: (districts ?? []).map(({ name, geometry }, index) => ({
+                type: 'Feature' as const,
+                properties: { name, accent: index % 2 === 0 ? '#37d8c0' : '#f3bc64' },
+                geometry,
+              })),
+            },
+          });
+          const firstSymbol = instance
+            .getStyle()
+            .layers?.find((layer) => layer.type === 'symbol')?.id;
+          instance.addLayer(
+            {
+              id: 'municipal-boundary-fill',
+              type: 'fill',
+              source: 'municipal-boundary',
+              paint: { 'fill-color': '#36d8c0', 'fill-opacity': 0.025 },
+            },
+            firstSymbol,
+          );
+          instance.addLayer(
+            {
+              id: 'municipal-districts-fill',
+              type: 'fill',
+              source: 'municipal-districts',
+              paint: {
+                'fill-color': ['get', 'accent'],
+                'fill-opacity': mode === 'zones' ? 0.12 : 0.055,
               },
             },
-            layers: [
-              {
-                id: 'background',
-                type: 'background',
-                paint: { 'background-color': '#191b21' },
+            firstSymbol,
+          );
+          instance.addLayer(
+            {
+              id: 'municipal-districts-line',
+              type: 'line',
+              source: 'municipal-districts',
+              paint: {
+                'line-color': ['get', 'accent'],
+                'line-width': mode === 'zones' ? 1.15 : 0.85,
+                'line-opacity': 0.82,
+                'line-dasharray': [2, 2],
               },
-              {
-                id: 'boundary-fill',
-                type: 'fill',
-                source: 'boundary',
-                paint: { 'fill-color': '#262a35' },
+            },
+            firstSymbol,
+          );
+          instance.addLayer(
+            {
+              id: 'municipal-boundary-line',
+              type: 'line',
+              source: 'municipal-boundary',
+              paint: {
+                'line-color': '#37d8c0',
+                'line-width': 1.1,
+                'line-opacity': 0.8,
+                'line-dasharray': [2.5, 2],
               },
+            },
+            firstSymbol,
+          );
+          if (mode === 'live') {
+            const buildingLayer = instance
+              .getStyle()
+              .layers?.find(
+                (layer) => (layer as { 'source-layer'?: string })['source-layer'] === 'building',
+              )?.id;
+            instance.addLayer(
               {
-                id: 'districts-fill',
-                type: 'fill',
-                source: 'districts',
-                paint: { 'fill-color': '#8671c3', 'fill-opacity': 0.13 },
+                id: 'building-3d-csi',
+                type: 'fill-extrusion',
+                source: 'openmaptiles',
+                'source-layer': 'building',
+                minzoom: 12,
+                paint: {
+                  'fill-extrusion-color': '#514d5a',
+                  'fill-extrusion-opacity': 0.96,
+                  'fill-extrusion-base': [
+                    'coalesce',
+                    ['to-number', ['get', 'render_min_height']],
+                    0,
+                  ],
+                  'fill-extrusion-height': ['coalesce', ['to-number', ['get', 'render_height']], 9],
+                },
               },
-              {
-                id: 'districts-line',
-                type: 'line',
-                source: 'districts',
-                paint: { 'line-color': '#aa96df', 'line-width': 1.4, 'line-opacity': 0.82 },
-              },
-              {
-                id: 'boundary-line',
-                type: 'line',
-                source: 'boundary',
-                paint: { 'line-color': '#b9a9ea', 'line-width': 2.4 },
-              },
-            ],
-          },
-        });
-        map.getCanvas().setAttribute('aria-label', 'Mappa del confine comunale');
-        const instance = map;
-        map.once('load', () => {
-          window.clearTimeout(timer);
-          if (!disposed) setEngine({ map: instance, Marker });
+              buildingLayer,
+            );
+          }
+          setEngine({ map: instance, Marker });
         });
         map.on('error', fail);
         map.on('webglcontextlost', fail);
-        return;
       })
       .catch(fail);
     return () => {
@@ -138,7 +204,7 @@ export function MapCanvas({ boundary, districts, offices, selected, onSelect }: 
       window.clearTimeout(timer);
       map?.remove();
     };
-  }, [boundary, districts]);
+  }, [boundary, districts, mode]);
 
   useEffect(() => {
     if (!engine || failed) return;
@@ -150,7 +216,9 @@ export function MapCanvas({ boundary, districts, offices, selected, onSelect }: 
       button.setAttribute('aria-label', office.name);
       button.onclick = () => onSelect(office.id);
       button.dataset.officeId = office.id;
-      return new engine.Marker({ element: button })
+      button.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="marker-disc" cx="12" cy="12" r="10.25"/><path class="marker-pin" d="M12 17s-3.6-3.3-3.6-6.6a3.6 3.6 0 1 1 7.2 0C15.6 13.7 12 17 12 17Z"/><circle class="marker-core" cx="12" cy="10.4" r="1.15"/></svg>';
+      return new engine.Marker({ element: button, anchor: 'center' })
         .setLngLat([office.longitude, office.latitude])
         .addTo(engine.map);
     });
@@ -169,7 +237,9 @@ export function MapCanvas({ boundary, districts, offices, selected, onSelect }: 
       button.style.zIndex = active ? '2' : '1';
     }
     const office = offices.find((item) => item.id === selected);
-    if (office) engine.map.easeTo({ center: [office.longitude, office.latitude], duration: 0 });
+    if (office) {
+      engine.map.easeTo({ center: [office.longitude, office.latitude], zoom: 15.2, duration: 500 });
+    }
   }, [engine, failed, offices, selected]);
 
   return (
@@ -184,49 +254,48 @@ export function MapCanvas({ boundary, districts, offices, selected, onSelect }: 
         <p className="map-placeholder absolute inset-0" role="status">
           Mappa interattiva non disponibile. Puoi consultare e filtrare le sedi nell’elenco.
         </p>
-      ) : engine ? (
-        <div className="fleet-map-controls">
-          <button
-            className="map-control"
-            type="button"
-            aria-label="Aumenta zoom"
-            onClick={() => engine.map.zoomIn({ duration: 0 })}
-          >
-            +
-          </button>
-          <button
-            className="map-control"
-            type="button"
-            aria-label="Riduci zoom"
-            onClick={() => engine.map.zoomOut({ duration: 0 })}
-          >
-            −
-          </button>
-          <button
-            className="map-control"
-            type="button"
-            aria-label="Inquadra confine"
-            title="Inquadra confine"
-            onClick={() => engine.map.fitBounds(getBounds(boundary), fitOptions)}
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              aria-hidden="true"
-            >
-              <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
-            </svg>
-          </button>
-        </div>
-      ) : (
+      ) : !engine ? (
         <p className="map-placeholder absolute inset-0" role="status">
           Caricamento della mappa…
         </p>
-      )}
+      ) : null}
+      <div className="fleet-map-footer">
+        <span className="fleet-map-counts">
+          {offices.length} {offices.length === 1 ? 'sede' : 'sedi'}
+          {districtCount > 0 && <> · {districtCount} municipi</>}
+        </span>
+        <div className="fleet-map-attribution" aria-label="Attribuzione cartografica">
+          <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://openmaptiles.org/">© OpenMapTiles</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://openfreemap.org/">OpenFreeMap</a>
+          <span className="fleet-map-attribution-divider" aria-hidden="true">
+            |
+          </span>
+          <a href="#fonti-cartografiche">Fonti Milano</a>
+        </div>
+        {engine && !failed && (
+          <div className="fleet-map-controls">
+            <button
+              className="map-control"
+              type="button"
+              aria-label="Riduci zoom"
+              onClick={() => engine.map.zoomOut({ duration: 0 })}
+            >
+              −
+            </button>
+            <button
+              className="map-control"
+              type="button"
+              aria-label="Aumenta zoom"
+              onClick={() => engine.map.zoomIn({ duration: 0 })}
+            >
+              +
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

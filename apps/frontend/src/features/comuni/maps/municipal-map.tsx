@@ -33,6 +33,10 @@ export async function MunicipalMap({ istatCode, name }: { istatCode: string; nam
               Il confine e l’anagrafica ISTAT possono riferirsi a date diverse. Le date delle sedi
               indicano l’aggiornamento della risorsa. Per orari e aperture consulta il Comune.
             </p>
+            <p className="mt-2 text-muted-foreground">
+              La mappa di contesto usa dati OpenStreetMap. In vista Live gli edifici sono estrusi
+              dalle geometrie disponibili; dove manca un’altezza mappata, la resa è schematica.
+            </p>
             <ul className="mt-3 space-y-2">
               {result.data.sources.map((source) => (
                 <li key={source.id} id={`fonte-mappa-${source.id}`}>

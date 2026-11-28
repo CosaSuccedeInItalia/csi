@@ -12,7 +12,8 @@
 @theme inline {
   --color-map: var(--map);
   --font-heading: var(--font-sans);
-  --font-sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --spacing-page: 1rem;
   --color-status-ok: var(--status-ok);
   --color-status-ok-foreground: var(--status-ok-foreground);
@@ -280,15 +281,19 @@
   min-height: 100svh;
   color: var(--foreground);
   background:
-    radial-gradient(ellipse at 8% 10%, #34253e 0, transparent 45%),
-    radial-gradient(ellipse at 59% 1%, #28382e 0, transparent 47%),
-    radial-gradient(ellipse at 100% 4%, #3b3826 0, transparent 44%), var(--background);
+    radial-gradient(ellipse at 8% 10%, #34253e80 0, transparent 45%),
+    radial-gradient(ellipse at 59% 1%, #28382e5c 0, transparent 47%),
+    radial-gradient(ellipse at 100% 4%, #3b38265c 0, transparent 44%), var(--background);
 }
 
 .fleet-main {
   max-width: 100rem;
   margin-inline: auto;
   padding: 24px 24px 32px 92px;
+}
+
+.fleet-shell .fleet-main:has(.fleet-map-workspace) {
+  padding-right: 0;
 }
 
 .fleet-rail {
@@ -351,7 +356,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(19rem, 30vw, 24rem);
   gap: 24px;
-  height: max(34rem, calc(100svh - 48px));
+  height: max(34rem, calc(100svh - 44px));
 }
 
 .fleet-map-deck {
@@ -367,7 +372,7 @@
   z-index: -1;
   inset: 44px 0 0;
   border-radius: 0 24px 24px 24px;
-  background: #24232a;
+  background: #1a1a1c;
   content: '';
 }
 
@@ -422,7 +427,7 @@
 .fleet-map-frame {
   position: relative;
   min-height: 0;
-  margin: 24px;
+  margin: 24px 24px 20px;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid #3a3843;
@@ -462,6 +467,13 @@
   font-weight: 650;
 }
 
+.fleet-map-top {
+  inset: 6px 6px auto;
+  min-height: 38px;
+  padding-inline: 14px;
+  background: #111216d9;
+}
+
 .fleet-legend {
   display: flex;
   flex-wrap: wrap;
@@ -484,32 +496,81 @@
 .fleet-district-key {
   width: 12px;
   height: 2px;
-  background: #aa96df;
+  background: linear-gradient(90deg, #37d8c0 50%, #f3bc64 50%);
+}
+
+.fleet-map-attribution {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #e5e4e9;
+  font-size: 0.66rem;
+  line-height: 1.2;
+}
+
+.fleet-map-footer {
+  position: absolute;
+  z-index: 11;
+  right: 6px;
+  bottom: 6px;
+  left: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 4px 9px;
+  border: 1px solid #ffffff12;
+  border-radius: 999px;
+  background: #111216d9;
+  backdrop-filter: blur(12px);
+}
+
+.fleet-map-counts {
+  flex: none;
+  color: #e5e4e9;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.fleet-map-attribution a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fleet-map-attribution-divider {
+  margin-inline: 3px;
+  color: #aaa7b1;
 }
 
 .fleet-map-controls {
-  right: 7px;
-  bottom: 7px;
+  position: static;
+  z-index: auto;
   display: flex;
   gap: 3px;
-  padding: 3px;
+  padding: 0;
   border-radius: 999px;
+  background: transparent;
+  backdrop-filter: none;
 }
 
 .fleet-map-controls .map-control {
   display: grid;
-  min-width: 36px;
-  min-height: 36px;
+  min-width: 28px;
+  min-height: 28px;
   place-items: center;
   padding: 0;
   border: 1px solid #ffffff23;
   border-radius: 50%;
-  background: #403c48;
+  background: #111216e8;
   cursor: pointer;
 }
 
 .fleet-map-controls .map-control:hover {
-  background: #5b5168;
+  background: #34333a;
 }
 
 .fleet-map-source {
@@ -522,17 +583,73 @@
   text-decoration: underline;
 }
 
+.fleet-map-workspace .office-marker {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 4px #0009);
+}
+
+.fleet-map-workspace .office-marker::after {
+  display: none;
+  content: none;
+}
+
+.fleet-map-workspace .office-marker svg {
+  width: 28px;
+  height: 28px;
+  overflow: visible;
+}
+
+.fleet-map-workspace .office-marker svg .marker-disc {
+  fill: #f8f8f7;
+  stroke: #26252b;
+  stroke-width: 1.2px;
+}
+
+.fleet-map-workspace .office-marker svg .marker-pin {
+  fill: none;
+  stroke: #267f75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.45px;
+}
+
+.fleet-map-workspace .office-marker svg .marker-core {
+  fill: #27bca8;
+  stroke: none;
+}
+
+.fleet-map-workspace .office-marker[data-category='anagrafe'] svg .marker-core {
+  fill: #e8ae52;
+}
+
+.fleet-map-workspace .office-marker[aria-pressed='true'] svg {
+  transform: scale(1.18);
+  transform-origin: bottom center;
+}
+
+.fleet-map-workspace .office-marker:focus-visible {
+  outline: 2px solid #37d8c0;
+  outline-offset: 3px;
+}
+
 .fleet-office-panel {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   min-width: 0;
   min-height: 0;
-  margin-top: 44px;
-  padding: 5px;
+  margin-top: 48px;
+  padding: 4px;
   overflow: hidden;
   border: 1px solid #ffffff25;
   border-radius: 24px;
-  background: #27252d;
+  background: #171717;
 }
 
 .fleet-office-header {
@@ -543,8 +660,153 @@
   min-height: 36px;
   padding: 3px 6px 3px 11px;
   border-radius: 999px;
-  background: #34303a;
+  background: #242426;
   font-size: 0.875rem;
+}
+
+.fleet-panel-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #ffffff18;
+  border-radius: 999px;
+  background: #19181d;
+}
+
+.fleet-panel-switch button {
+  min-height: 27px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #c0bdc5;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fleet-panel-switch button[aria-pressed='true'] {
+  background: #47444d;
+  color: #fff;
+}
+
+.fleet-panel-switch button span {
+  padding-left: 3px;
+  color: #a8a4ae;
+}
+
+.fleet-beacon-view {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  padding: 20px 16px;
+  transform: translateY(13px);
+}
+
+.fleet-beacon-center {
+  display: flex;
+  width: min(100%, 320px);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.fleet-beacon-mark {
+  display: grid;
+  width: 88px;
+  height: 64px;
+  margin-bottom: 17px;
+  place-items: center;
+  color: #77747e;
+}
+
+.fleet-beacon-mark svg {
+  width: 88px;
+  height: 56px;
+}
+
+.fleet-beacon-mark rect {
+  fill: #29282e;
+  stroke: #34323a;
+}
+
+.fleet-beacon-mark path {
+  stroke: #68656f;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4px;
+}
+
+.fleet-beacon-center h4 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.fleet-beacon-center > p {
+  max-width: 250px;
+  margin: 4px 0 15px;
+  color: #b4b0ba;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.fleet-beacon-primary,
+.fleet-beacon-suggestions button {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #35333b;
+  color: #f3f1f5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    transform 120ms ease;
+}
+
+.fleet-beacon-primary:hover,
+.fleet-beacon-suggestions button:hover {
+  transform: translateY(-1px);
+  background: #46434d;
+}
+
+.fleet-beacon-primary {
+  min-height: 32px;
+  margin-bottom: 8px;
+  padding-inline: 17px;
+}
+
+.fleet-beacon-suggestions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.fleet-beacon-suggestions button {
+  min-height: 32px;
+  padding: 5px 12px;
+}
+
+.fleet-beacon-suggestions button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px #37d8c0a8;
+}
+
+.fleet-office-results {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.fleet-office-summary {
+  padding: 10px 14px 0;
+  color: #b4b0ba;
+  font-size: 0.74rem;
 }
 
 .fleet-count {
@@ -598,20 +860,72 @@
 }
 
 .fleet-office-search {
-  padding: 8px;
-  border: 1px solid #ffffff28;
-  border-radius: 19px;
-  background: #201e25;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-height: 84px;
+  padding: 7px 10px 6px;
+  border: 1px solid #ffffff22;
+  border-radius: 21px;
+  background: #171717;
+  box-shadow: 0 5px 20px #0003;
 }
 
 .fleet-office-search input {
   width: 100%;
-  min-height: 42px;
-  padding: 7px 10px;
-  border-radius: 11px;
-  background: #2e2a34;
+  min-height: 32px;
+  padding: 2px 4px;
+  background: transparent;
   color: var(--foreground);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+}
+
+.fleet-office-search-actions {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fleet-office-search-actions button {
+  display: inline-flex;
+  width: 28px;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 999px;
+  background: #ffffff0f;
+  color: #e9e7ec;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fleet-office-search-actions button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}
+
+.fleet-office-search-actions button:hover {
+  background: #ffffff1a;
+}
+
+.fleet-office-search-actions .fleet-search-submit {
+  width: 29px;
+  min-height: 29px;
+  background: #ffffff26;
+}
+
+.fleet-office-search input::-webkit-search-cancel-button {
+  display: none;
 }
 
 .fleet-office-search input::placeholder {
@@ -634,8 +948,8 @@
   }
 
   .fleet-office-panel {
-    min-height: 19rem;
-    max-height: 29rem;
+    min-height: 29rem;
+    max-height: 38rem;
     margin-top: 0;
   }
 }
@@ -643,6 +957,10 @@
 @media (max-width: 600px) {
   .fleet-main {
     padding: 12px 12px 24px;
+  }
+
+  .fleet-shell .fleet-main:has(.fleet-map-workspace) {
+    padding-inline: 12px;
   }
 
   .fleet-rail {
@@ -664,5 +982,28 @@
 
   .fleet-map-deck {
     min-height: 25rem;
+  }
+
+  .fleet-map-attribution {
+    gap: 3px;
+    font-size: 0.58rem;
+  }
+
+  .fleet-map-counts {
+    font-size: 0.58rem;
+  }
+
+  .fleet-map-footer {
+    gap: 5px;
+    padding-inline: 6px;
+  }
+
+  .fleet-map-controls .map-control {
+    min-width: 26px;
+    min-height: 26px;
+  }
+
+  .fleet-beacon-view {
+    min-height: 22rem;
   }
 }

@@ -112,7 +112,8 @@ describe('cartografia comunale', () => {
       'aria-pressed',
       'true',
     );
-    fireEvent.click(screen.getByRole('radio', { name: 'Anagrafi' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Esplora' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Anagrafi' }));
     expect(screen.queryByRole('button', { name: /Centro/ })).toBeNull();
     expect(screen.getByRole('status')).toHaveTextContent('1 sede');
     expect(screen.getByRole('link', { name: 'Scheda ufficiale di Nord' })).toHaveAttribute(
@@ -121,6 +122,18 @@ describe('cartografia comunale', () => {
     );
     expect(screen.getByText(/1 gennaio 2026/)).toBeInTheDocument();
     expect(screen.getByText(/Data non indicata/)).toBeInTheDocument();
+  });
+
+  it('apre con la vista Live e mantiene la lista completa disponibile', async () => {
+    vi.mocked(readFile).mockResolvedValue(JSON.stringify(fixture));
+    render(await MunicipalMap({ istatCode: fixture.istatCode }));
+    expect(screen.getByRole('radio', { name: 'Live' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Zones' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Sedi/ }));
+    expect(screen.getByRole('button', { name: /Centro, Municipio/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Nord, Anagrafe/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: 'Zones' }));
+    expect(screen.getByRole('radio', { name: 'Zones' })).toBeChecked();
   });
 
   it('spiega l’assenza dei dati per i comuni non coperti', async () => {
