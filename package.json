@@ -2,6 +2,7 @@
   "name": "csi",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "description": "CosaSuccedeInItalia.it — monorepo",
   "packageManager": "pnpm@10.33.4",
   "engines": {

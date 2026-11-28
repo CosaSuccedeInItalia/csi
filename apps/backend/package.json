@@ -2,6 +2,7 @@
   "name": "@csi/backend",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "description": "API REST e worker di ingestion di CosaSuccedeInItalia",
   "scripts": {
     "build": "nest build",
