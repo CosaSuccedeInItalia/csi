@@ -9,6 +9,7 @@ import type { MunicipalMapData, Office } from './map-data';
 
 type CanvasProps = {
   boundary: MunicipalMapData['boundary'];
+  districts?: MunicipalMapData['districts'];
   offices: Office[];
   selected?: string | undefined;
   onSelect: (id: string) => void;
@@ -33,9 +34,13 @@ function getBounds(boundary: CanvasProps['boundary']): LngLatBoundsLike {
   return [west, south, east, north];
 }
 
-const fitOptions = { padding: 35, maxZoom: 14, duration: 0 };
+const fitOptions = {
+  padding: { top: 54, right: 35, bottom: 48, left: 35 },
+  maxZoom: 14,
+  duration: 0,
+};
 
-export function MapCanvas({ boundary, offices, selected, onSelect }: CanvasProps) {
+export function MapCanvas({ boundary, districts, offices, selected, onSelect }: CanvasProps) {
   const container = useRef<HTMLDivElement>(null);
   const [engine, setEngine] = useState<{ map: LibreMap; Marker: typeof LibreMarker } | null>(null);
   const [failed, setFailed] = useState(false);
@@ -46,18 +51,6 @@ export function MapCanvas({ boundary, offices, selected, onSelect }: CanvasProps
     if (!element) return;
     let disposed = false;
     let map: LibreMap | undefined;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const colors = () =>
-      media.matches
-        ? { background: '#141e28', fill: '#223f49', line: '#79d6cb' }
-        : { background: '#e5eeec', fill: '#c2dfd9', line: '#075f59' };
-    const repaint = () => {
-      if (!map?.getLayer('boundary-line')) return;
-      const palette = colors();
-      map.setPaintProperty('background', 'background-color', palette.background);
-      map.setPaintProperty('boundary-fill', 'fill-color', palette.fill);
-      map.setPaintProperty('boundary-line', 'line-color', palette.line);
-    };
     const fail = () => {
       if (!disposed) setFailed(true);
     };
@@ -66,7 +59,6 @@ export function MapCanvas({ boundary, offices, selected, onSelect }: CanvasProps
       .then(({ Map, Marker, setWorkerUrl }) => {
         if (disposed) return;
         setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
-        const palette = colors();
         map = new Map({
           container: element,
           bounds: getBounds(boundary),
@@ -85,24 +77,47 @@ export function MapCanvas({ boundary, offices, selected, onSelect }: CanvasProps
                 type: 'geojson',
                 data: { type: 'Feature', properties: {}, geometry: boundary },
               },
+              districts: {
+                type: 'geojson',
+                data: {
+                  type: 'FeatureCollection',
+                  features: (districts ?? []).map(({ name, geometry }) => ({
+                    type: 'Feature',
+                    properties: { name },
+                    geometry,
+                  })),
+                },
+              },
             },
             layers: [
               {
                 id: 'background',
                 type: 'background',
-                paint: { 'background-color': palette.background },
+                paint: { 'background-color': '#191b21' },
               },
               {
                 id: 'boundary-fill',
                 type: 'fill',
                 source: 'boundary',
-                paint: { 'fill-color': palette.fill },
+                paint: { 'fill-color': '#262a35' },
+              },
+              {
+                id: 'districts-fill',
+                type: 'fill',
+                source: 'districts',
+                paint: { 'fill-color': '#8671c3', 'fill-opacity': 0.13 },
+              },
+              {
+                id: 'districts-line',
+                type: 'line',
+                source: 'districts',
+                paint: { 'line-color': '#aa96df', 'line-width': 1.4, 'line-opacity': 0.82 },
               },
               {
                 id: 'boundary-line',
                 type: 'line',
                 source: 'boundary',
-                paint: { 'line-color': palette.line, 'line-width': 2.5 },
+                paint: { 'line-color': '#b9a9ea', 'line-width': 2.4 },
               },
             ],
           },
@@ -111,22 +126,19 @@ export function MapCanvas({ boundary, offices, selected, onSelect }: CanvasProps
         const instance = map;
         map.once('load', () => {
           window.clearTimeout(timer);
-          repaint();
           if (!disposed) setEngine({ map: instance, Marker });
         });
         map.on('error', fail);
         map.on('webglcontextlost', fail);
-        media.addEventListener('change', repaint);
         return;
       })
       .catch(fail);
     return () => {
       disposed = true;
       window.clearTimeout(timer);
-      media.removeEventListener('change', repaint);
       map?.remove();
     };
-  }, [boundary]);
+  }, [boundary, districts]);
 
   useEffect(() => {
     if (!engine || failed) return;
@@ -161,10 +173,10 @@ export function MapCanvas({ boundary, offices, selected, onSelect }: CanvasProps
   }, [engine, failed, offices, selected]);
 
   return (
-    <div className="relative min-w-0 bg-map">
+    <div className="fleet-map-canvas relative min-w-0 bg-map">
       <div
         ref={container}
-        className="h-[22rem] w-full sm:h-[30rem]"
+        className="size-full"
         aria-hidden={failed || !engine}
         inert={failed || !engine}
       />
@@ -173,7 +185,7 @@ export function MapCanvas({ boundary, offices, selected, onSelect }: CanvasProps
           Mappa interattiva non disponibile. Puoi consultare e filtrare le sedi nell’elenco.
         </p>
       ) : engine ? (
-        <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-2">
+        <div className="fleet-map-controls">
           <button
             className="map-control"
             type="button"
@@ -193,9 +205,21 @@ export function MapCanvas({ boundary, offices, selected, onSelect }: CanvasProps
           <button
             className="map-control"
             type="button"
+            aria-label="Inquadra confine"
+            title="Inquadra confine"
             onClick={() => engine.map.fitBounds(getBounds(boundary), fitOptions)}
           >
-            Inquadra confine
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+            >
+              <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+            </svg>
           </button>
         </div>
       ) : (

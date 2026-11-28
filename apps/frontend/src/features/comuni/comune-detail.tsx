@@ -15,8 +15,8 @@ export function ComuneDetail({
   children?: ReactNode;
 }) {
   return (
-    <article className="flex flex-col gap-8">
-      <div className="flex flex-col items-start gap-2 rounded-2xl border bg-accent px-5 py-6 text-accent-foreground sm:px-8">
+    <article className="fleet-comune-detail flex flex-col gap-8">
+      <div className="fleet-comune-heading flex flex-col items-start gap-2 rounded-2xl border bg-accent px-5 py-6 text-accent-foreground sm:px-8">
         <Link
           href="/"
           className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"

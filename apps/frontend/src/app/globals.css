@@ -249,3 +249,420 @@
   outline: 2px solid var(--foreground);
   outline-offset: 2px;
 }
+
+.fleet-shell {
+  --background: #17171b;
+  --foreground: #f1eef3;
+  --card: #232227;
+  --card-foreground: #f1eef3;
+  --primary: #cbb7ff;
+  --primary-foreground: #211730;
+  --secondary: #38323f;
+  --secondary-foreground: #f0e6f5;
+  --muted: #2c2930;
+  --muted-foreground: #b9b1bf;
+  --accent: #332d3c;
+  --accent-foreground: #f1eef3;
+  --destructive: #ffb3c2;
+  --border: #403b44;
+  --input: #787080;
+  --ring: #d0b5ff;
+  --map: #191b21;
+  --office-municipio: #69e2c9;
+  --office-anagrafe: #ffc777;
+  --status-ok: #203b32;
+  --status-ok-foreground: #b9f4d8;
+  --status-error: #492332;
+  --status-error-foreground: #ffd3df;
+  --status-unreachable: #34313b;
+  --status-unreachable-foreground: #f1eef3;
+  color-scheme: dark;
+  min-height: 100svh;
+  color: var(--foreground);
+  background:
+    radial-gradient(ellipse at 8% 10%, #34253e 0, transparent 45%),
+    radial-gradient(ellipse at 59% 1%, #28382e 0, transparent 47%),
+    radial-gradient(ellipse at 100% 4%, #3b3826 0, transparent 44%), var(--background);
+}
+
+.fleet-main {
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: 24px 24px 32px 92px;
+}
+
+.fleet-rail {
+  position: fixed;
+  z-index: 30;
+  inset: 24px auto 24px 24px;
+  width: 44px;
+  pointer-events: none;
+}
+
+.fleet-rail-group {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid #ffffff24;
+  border-radius: 999px;
+  background: #26232bbf;
+  box-shadow: 0 4px 18px #0003;
+  pointer-events: auto;
+}
+
+.fleet-rail-sections {
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+}
+
+.fleet-icon-link {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--muted-foreground);
+}
+
+.fleet-icon-link:hover,
+.fleet-icon-link[aria-current='page'] {
+  color: var(--foreground);
+  background: #f4dfff24;
+}
+
+.fleet-brand {
+  color: var(--foreground);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.fleet-comune-detail:has(.fleet-map-workspace) .fleet-comune-heading {
+  @apply sr-only;
+}
+
+.fleet-comune-detail:has(.fleet-map-workspace) .fleet-comune-heading a {
+  display: none;
+}
+
+.fleet-map-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(19rem, 30vw, 24rem);
+  gap: 24px;
+  height: max(34rem, calc(100svh - 48px));
+}
+
+.fleet-map-deck {
+  position: relative;
+  display: grid;
+  grid-template-rows: 44px minmax(0, 1fr);
+  min-width: 0;
+  isolation: isolate;
+}
+
+.fleet-map-deck::before {
+  position: absolute;
+  z-index: -1;
+  inset: 44px 0 0;
+  border-radius: 0 24px 24px 24px;
+  background: #24232a;
+  content: '';
+}
+
+.fleet-tabs {
+  display: flex;
+  min-width: 0;
+  padding-right: 6%;
+}
+
+.fleet-tab {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  place-items: center;
+  isolation: isolate;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.fleet-tab::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -10px 0 0;
+  transform: skewX(22deg);
+  transform-origin: bottom left;
+  border-radius: 17px 23px 0 0;
+  background: #24232a80;
+  content: '';
+}
+
+.fleet-tab:first-of-type {
+  clip-path: inset(0 -32px 0 0 round 22px 0 0 0);
+}
+
+.fleet-tab:has(:checked) {
+  z-index: 1;
+  color: var(--foreground);
+}
+
+.fleet-tab:has(:checked)::before {
+  background: #24232a;
+}
+
+.fleet-tab:has(:focus-visible) span {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.fleet-map-frame {
+  position: relative;
+  min-height: 0;
+  margin: 24px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #3a3843;
+  border-radius: 22px;
+  background: var(--map);
+}
+
+.fleet-map-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.fleet-map-top,
+.fleet-map-source,
+.fleet-map-controls {
+  position: absolute;
+  z-index: 11;
+  background: #292732e6;
+  backdrop-filter: blur(12px);
+}
+
+.fleet-map-top {
+  inset: 6px 6px auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.fleet-map-title {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.fleet-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.fleet-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fleet-legend .office-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.fleet-district-key {
+  width: 12px;
+  height: 2px;
+  background: #aa96df;
+}
+
+.fleet-map-controls {
+  right: 7px;
+  bottom: 7px;
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+}
+
+.fleet-map-controls .map-control {
+  display: grid;
+  min-width: 36px;
+  min-height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #ffffff23;
+  border-radius: 50%;
+  background: #403c48;
+  cursor: pointer;
+}
+
+.fleet-map-controls .map-control:hover {
+  background: #5b5168;
+}
+
+.fleet-map-source {
+  bottom: 8px;
+  left: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  text-decoration: underline;
+}
+
+.fleet-office-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  margin-top: 44px;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid #ffffff25;
+  border-radius: 24px;
+  background: #27252d;
+}
+
+.fleet-office-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 3px 6px 3px 11px;
+  border-radius: 999px;
+  background: #34303a;
+  font-size: 0.875rem;
+}
+
+.fleet-count {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #45404d;
+  color: var(--foreground);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.fleet-office-list {
+  margin: 8px 1px;
+  padding: 4px;
+  overflow: auto;
+  scrollbar-color: #665b70 transparent;
+}
+
+.fleet-office-list li + li {
+  border-top: 1px solid #ffffff12;
+}
+
+.fleet-office-button {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  padding: 10px 11px;
+  overflow-wrap: anywhere;
+  border-radius: 11px;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fleet-office-button .office-dot {
+  flex: none;
+}
+
+.fleet-office-button:hover,
+.fleet-office-button[aria-pressed='true'] {
+  background: #3e354b;
+}
+
+.fleet-office-button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px #a58cc8;
+}
+
+.fleet-office-empty {
+  padding: 1rem;
+  color: var(--muted-foreground);
+}
+
+.fleet-office-search {
+  padding: 8px;
+  border: 1px solid #ffffff28;
+  border-radius: 19px;
+  background: #201e25;
+}
+
+.fleet-office-search input {
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: #2e2a34;
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.fleet-office-search input::placeholder {
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 900px) {
+  .fleet-map-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    gap: 14px;
+  }
+
+  .fleet-map-deck {
+    min-height: 29rem;
+  }
+
+  .fleet-map-frame {
+    margin: 12px;
+  }
+
+  .fleet-office-panel {
+    min-height: 19rem;
+    max-height: 29rem;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .fleet-main {
+    padding: 12px 12px 24px;
+  }
+
+  .fleet-rail {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    width: auto;
+    padding: 8px 12px 0;
+  }
+
+  .fleet-rail-group {
+    display: flex;
+  }
+
+  .fleet-rail-sections {
+    position: static;
+    transform: none;
+  }
+
+  .fleet-map-deck {
+    min-height: 25rem;
+  }
+}

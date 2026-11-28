@@ -112,7 +112,7 @@ describe('cartografia comunale', () => {
       'aria-pressed',
       'true',
     );
-    fireEvent.change(screen.getByLabelText('Categoria'), { target: { value: 'anagrafe' } });
+    fireEvent.click(screen.getByRole('radio', { name: 'Anagrafi' }));
     expect(screen.queryByRole('button', { name: /Centro/ })).toBeNull();
     expect(screen.getByRole('status')).toHaveTextContent('1 sede');
     expect(screen.getByRole('link', { name: 'Scheda ufficiale di Nord' })).toHaveAttribute(
@@ -127,6 +127,22 @@ describe('cartografia comunale', () => {
     vi.mocked(readFile).mockRejectedValue(Object.assign(new Error(), { code: 'ENOENT' }));
     render(await MunicipalMap({ istatCode: '058091' }));
     expect(screen.getByText(/dati cartografici non sono ancora disponibili/)).toBeInTheDocument();
-    expect(screen.queryByLabelText('Categoria')).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Categoria' })).toBeNull();
+  });
+
+  it('mostra la legenda e la fonte quando sono disponibili i confini dei municipi', async () => {
+    vi.mocked(readFile).mockResolvedValue(
+      JSON.stringify({
+        ...fixture,
+        districts: [{ name: 'Municipio di prova', geometry: fixture.boundary }],
+        sources: [
+          ...fixture.sources,
+          { ...source, id: 'districts', kind: 'districts', name: 'Confini dei municipi di prova' },
+        ],
+      }),
+    );
+    render(await MunicipalMap({ istatCode: fixture.istatCode }));
+    expect(screen.getByText('Confini dei municipi', { exact: true })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Confini dei municipi di prova' })).toBeInTheDocument();
   });
 });

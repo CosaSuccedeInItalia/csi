@@ -36,7 +36,7 @@ export default async function ComunePage({ params }: DetailProps) {
   }
   return (
     <ComuneDetail comune={result.data} provenance={result.provenance}>
-      <MunicipalMap istatCode={result.data.codiceIstat} />
+      <MunicipalMap istatCode={result.data.codiceIstat} name={result.data.nome} />
     </ComuneDetail>
   );
 }

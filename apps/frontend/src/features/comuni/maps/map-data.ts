@@ -10,15 +10,19 @@ const ring = z
     return x === lastX && y === lastY;
   });
 const polygon = z.array(ring).min(1);
+const municipalityGeometry = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('Polygon'), coordinates: polygon }),
+  z.object({ type: z.literal('MultiPolygon'), coordinates: z.array(polygon).min(1) }),
+]);
 const officialUrl = z.url({ protocol: /^https?$/ });
 
 export const municipalMapSchema = z
   .object({
     istatCode: z.string().regex(/^\d{6}$/),
-    boundary: z.discriminatedUnion('type', [
-      z.object({ type: z.literal('Polygon'), coordinates: polygon }),
-      z.object({ type: z.literal('MultiPolygon'), coordinates: z.array(polygon).min(1) }),
-    ]),
+    boundary: municipalityGeometry,
+    districts: z
+      .array(z.object({ name: z.string().min(1), geometry: municipalityGeometry }))
+      .optional(),
     offices: z.array(
       z.object({
         id: z.string().min(1),
@@ -35,7 +39,7 @@ export const municipalMapSchema = z
       .array(
         z.object({
           id: z.string().min(1),
-          kind: z.enum(['boundary', 'offices']),
+          kind: z.enum(['boundary', 'offices', 'districts']),
           name: z.string().min(1),
           url: officialUrl,
           license: z.string().min(1),
