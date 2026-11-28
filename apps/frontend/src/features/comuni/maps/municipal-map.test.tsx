@@ -103,11 +103,11 @@ describe('cartografia comunale', () => {
     vi.mocked(readFile).mockResolvedValue(JSON.stringify(fixture));
     render(await MunicipalMap({ istatCode: fixture.istatCode }));
     fireEvent.click(screen.getByRole('button', { name: 'Mappa: Nord' }));
-    expect(screen.getByRole('button', { name: /Anagrafe Nord/ })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Nord, Anagrafe/ })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    fireEvent.click(screen.getByRole('button', { name: /Municipio Centro/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Centro, Municipio/ }));
     expect(screen.getByRole('button', { name: 'Mappa: Centro' })).toHaveAttribute(
       'aria-pressed',
       'true',

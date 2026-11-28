@@ -63,8 +63,9 @@ export function MapCanvas({ boundary, offices, selected, onSelect }: CanvasProps
     };
     const timer = window.setTimeout(fail, 10_000);
     void import('maplibre-gl')
-      .then(({ Map, Marker }) => {
+      .then(({ Map, Marker, setWorkerUrl }) => {
         if (disposed) return;
+        setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
         const palette = colors();
         map = new Map({
           container: element,
@@ -172,7 +173,7 @@ export function MapCanvas({ boundary, offices, selected, onSelect }: CanvasProps
           Mappa interattiva non disponibile. Puoi consultare e filtrare le sedi nell’elenco.
         </p>
       ) : engine ? (
-        <div className="absolute left-3 top-3 flex flex-wrap gap-2">
+        <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-2">
           <button
             className="map-control"
             type="button"

@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(appDir, '../..'),
   outputFileTracingIncludes: {
     '/comuni/*': ['./src/features/comuni/maps/data/*.json'],
+    '/maplibre/*': ['./node_modules/maplibre-gl/dist/maplibre-gl-{worker,shared}.mjs'],
   },
   transpilePackages: ['@csi/shared'],
   // La homepage legge l'health check a ogni richiesta. Cache Components

@@ -68,6 +68,7 @@ export function MapExplorer({ boundary, offices }: Pick<MunicipalMapData, 'bound
                 <button
                   type="button"
                   aria-pressed={current?.id === office.id}
+                  aria-label={`${office.name}, ${labels[office.category]}, ${office.address}`}
                   className="block w-full rounded-xl p-3 text-left hover:bg-muted aria-pressed:bg-accent aria-pressed:ring-2 aria-pressed:ring-inset aria-pressed:ring-ring"
                   onClick={() => select(office.id)}
                 >
@@ -87,7 +88,7 @@ export function MapExplorer({ boundary, offices }: Pick<MunicipalMapData, 'bound
                     className="mx-3 mb-3 inline-block text-sm underline underline-offset-4"
                     href={office.url}
                   >
-                    Scheda ufficiale<span className="sr-only"> di {office.name}</span>
+                    Scheda ufficiale <span className="sr-only">di {office.name}</span>
                   </a>
                 )}
               </li>
