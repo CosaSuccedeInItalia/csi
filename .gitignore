@@ -6,6 +6,8 @@ node_modules/
 dist/
 build/
 out/
+packages/**/src/**/*.js
+packages/**/src/**/*.js.map
 .next/
 .turbo/
 .nx/

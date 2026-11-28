@@ -2,4 +2,59 @@
 
 Piattaforma nazionale open source per rendere accessibili, comprensibili e interconnesse le informazioni pubbliche sull'Italia.
 
-In fase di bootstrap.
+Monorepo pnpm. Questo bootstrap contiene il backend NestJS (API e worker), PostgreSQL con Prisma e l'ambiente Docker Compose di sviluppo. Il frontend e la CI arrivano con issue separate.
+
+## Stack
+
+- Node.js 22 LTS, pnpm 10, TypeScript strict
+- NestJS, Prisma, PostgreSQL
+- ESLint (flat config) e Prettier alla radice, estendibili dalle app
+
+## Prerequisiti
+
+- Node.js `>=22.13.0 <25`
+- pnpm `10.33.4` (`corepack enable && corepack prepare pnpm@10.33.4 --activate`)
+- Docker con Compose v2, per l'ambiente completo
+
+## Avvio con Docker Compose
+
+```bash
+docker compose up --build
+curl -sS http://localhost:3001/api/v1/health
+```
+
+API su `http://localhost:3001`, OpenAPI su `http://localhost:3001/api/docs`. Il worker non espone porte: è un processo separato, stesso codice e stesso database.
+
+PostgreSQL di sviluppo non ha una password (`trust`, solo sulla rete locale di Compose). Non usare questa configurazione in produzione.
+
+## Sviluppo locale
+
+I comandi, le variabili e i due processi sono in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+```bash
+pnpm install
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+## Health check
+
+`GET /api/v1/health`
+
+```json
+{
+  "status": "ok",
+  "service": "backend",
+  "version": "0.1.0",
+  "timestamp": "2026-11-28T20:00:00.000Z",
+  "checks": { "database": "ok" }
+}
+```
+
+`200` se PostgreSQL risponde. `503` con lo stesso schema e `"status": "error"`, `"checks": { "database": "error" }` se non risponde.
+
+## Contribuire
+
+Un solo branch permanente: `main`. Il lavoro sta su branch `feature|fix|docs|refactor|chore/<issue>-descrizione` e entra tramite pull request. Non fare push su `main`.

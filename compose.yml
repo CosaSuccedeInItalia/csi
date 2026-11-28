@@ -1,0 +1,76 @@
+# Ambiente di sviluppo locale.
+# Il frontend e BACKEND_URL non ci sono: li aggiunge il Frontend nel suo PR.
+# PostgreSQL usa trust authentication, solo per questa rete di sviluppo:
+# nessuna password è salvata nel repository. Non riusare questa configurazione in produzione.
+
+name: csi
+
+x-backend-env: &backend-env
+  NODE_ENV: production
+  PORT: '3001'
+  DATABASE_URL: postgresql://csi@postgres:5432/csi
+  CORS_ORIGIN: http://localhost:3000
+  LOG_LEVEL: log
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: csi
+      POSTGRES_DB: csi
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - '5432:5432'
+    volumes:
+      - csi-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U csi -d csi']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+    restart: unless-stopped
+
+  csi-backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    ports:
+      - '3001:3001'
+    environment:
+      <<: *backend-env
+      RUN_MIGRATIONS: 'true'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3001/api/v1/health').then((r)=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 25s
+    restart: unless-stopped
+
+  csi-worker:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    environment:
+      <<: *backend-env
+      RUN_MIGRATIONS: 'false'
+    command: ['worker']
+    depends_on:
+      postgres:
+        condition: service_healthy
+      csi-backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  csi-postgres-data:
