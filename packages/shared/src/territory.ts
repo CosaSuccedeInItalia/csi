@@ -62,7 +62,12 @@ export interface Regione {
   /** Codice ISTAT della regione, 2 cifre. */
   codice: string;
   nome: string;
-  ripartizione: Ripartizione;
+  /**
+   * Denominazione ufficiale ISTAT: Nord-ovest, Nord-est, Centro, Sud o Isole.
+   * È una stringa, non un enum, così il parser del frontend resta indipendente
+   * dall'insieme chiuso.
+   */
+  ripartizione: string;
 }
 
 export interface Provincia {
