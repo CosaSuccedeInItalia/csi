@@ -24,8 +24,8 @@ jobs:
           fi
           echo "publish=true" >> "$GITHUB_OUTPUT"
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
-          echo "repository=${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+          echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
         if: steps.version.outputs.publish == 'true'
         with:
           persist-credentials: false
@@ -42,11 +42,13 @@ jobs:
           context: .
           file: apps/backend/Dockerfile
           push: true
-          tags: ghcr.io/${{ steps.version.outputs.repository }}/backend:${{ steps.version.outputs.version }}
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          tags: ghcr.io/${{ steps.version.outputs.owner }}/csi-backend:${{ steps.version.outputs.version }}
       - uses: docker/build-push-action@v6
         if: steps.version.outputs.publish == 'true'
         with:
           context: .
           file: apps/frontend/Dockerfile
           push: true
-          tags: ghcr.io/${{ steps.version.outputs.repository }}/frontend:${{ steps.version.outputs.version }}
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          tags: ghcr.io/${{ steps.version.outputs.owner }}/csi-frontend:${{ steps.version.outputs.version }}
