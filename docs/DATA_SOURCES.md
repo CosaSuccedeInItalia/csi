@@ -21,7 +21,7 @@ Metodi: `curl` dal box (stato HTTP, header, intestazioni file, chiamate API di s
 
 **Campi di scheda (sez. 16, criterio #1 di #5)**: ogni scheda di fonte riporta **Ente responsabile** (il nome già letto sulla fonte, nel titolo della scheda o nella tabella §1; se nemmeno quello è certo, **[ipotesi]**), **Trasformazioni** (nessuna: nessun connettore avviato, da definire in #6) e **Ultima acquisizione** (mai acquisita: nessun import eseguito).
 
-**Nota sulle licenze**: "licenza verificata" = testo/campo licenza letto sulla pagina o nei metadati ufficiali, con link. Non è un parere legale; i punti ambigui sono segnalati come criticità e vanno chiariti con il PO prima dell'integrazione (le licenze ShareAlike e NC influenzano la scelta della licenza del repo, decisione del PO — direttive §29).
+**Nota sulle licenze**: "licenza verificata" = testo/campo licenza letto sulla pagina o nei metadati ufficiali, con link. Non è un parere legale. La licenza del progetto è già decisa (#9, §8): codice AGPL-3.0, documentazione e dati elaborati CC BY 4.0. ShareAlike (ANAC, Camera) è rinviata (#11). I punti ancora ambigui restano marcati e non abilitano l'integrazione.
 
 **Attribuzione richiesta**: si riporta la formula solo se letta sulla fonte. Dove non c'è, non se ne inventa una: in integrazione si registra la versione di licenza letta e si attribuisce all'ente responsabile.
 
@@ -175,10 +175,10 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Formato**: ZIP di JSON/CSV/TTL. **Licenza**: **CC BY-SA 4.0** (campo licenza della risorsa, `license type` = `w3id.org/italia/controlled-vocabulary/licences/A31_CCBYSA40`) **[verificato-indiretto]**; il sito istituzionale (https://www.anticorruzione.it/copyright) dichiara CC-BY 4.0 per i contenuti del sito **[verificato]** (pagina letta il 28/11/2026). La licenza **CC BY-SA 4.0 delle risorse CIG** resta **[verificato-indiretto]** (portale dati non rileggibile, 403/WAF) → **incoerenza**: per i dataset prevale la licenza della risorsa.
 - **Frequenza**: mensile (dataset delta), "Ultimo aggiornamento" 2026-04-02 per il dataset delta **[verificato-indiretto]**. **Copertura**: nazionale; **temporale**: dal 2008 per SCP/CIG [ipotesi] — annuale per anno di pubblicazione.
 - **Limitazioni**: file molto grandi (centinaia di MB per mese); schema JSON annidato **[ipotesi]**.
-- **Criticità**: (1) **il WAF di ANAC blocca (HTTP 200 con "Request Rejected") le richieste dal box e anche WebFetch** → accesso programmatico da produzione **non verificato**, possibili blocchi per bot/IP datacenter; (2) **CC BY-SA 4.0 = ShareAlike**: i dataset derivati distribuiti dal portale potrebbero dover essere rilasciati con la stessa licenza → **decisione del PO** (licenza del repo/dei dati derivati, direttive §29).
+- **Criticità**: (1) **il WAF di ANAC blocca (HTTP 200 con "Request Rejected") le richieste dal box e anche WebFetch** → accesso programmatico da produzione **non verificato**, possibili blocchi per bot/IP datacenter; (2) **CC BY-SA 4.0 = ShareAlike**, **rinviata dal PO (#11)**: si rivaluta all'integrazione, idealmente dopo un parere legale minimo. La licenza del progetto è già in #9.
 - **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
 - **Ultima acquisizione**: mai acquisita.
-- **Stato integrazione**: non iniziata.
+- **Stato integrazione**: rinviata: CC BY-SA 4.0 da rivalutare all'integrazione, idealmente dopo un parere legale minimo (#11).
 
 ### 3.4 SIOPE
 - **Ente responsabile**: Banca d'Italia (gestione) / MEF-RGS (titolarità accesso). **URL**: https://www.siope.it/Siope/ **[verificato]**.
@@ -268,7 +268,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Attribuzione richiesta**: «Agenzia delle Entrate – OMI» **[verificato-indiretto]**.
 - **Frequenza**: semestrale. **Copertura**: comuni censiti al catasto; **temporale**: dal 1° sem. 2004 (download) / 2006 (consultazione).
 - **Limitazioni**: serie storiche non confrontabili prima del 2004; quotazioni "di larga massima".
-- **Criticità**: **l'acquisizione automatica richiede autenticazione (SPID/CIE/Entratel)** → non conforme a "niente account"/automazione senza credenziali; non integrabile senza decisione PO.
+- **Criticità**: **l'acquisizione automatica richiede autenticazione (SPID/CIE/Entratel)** → non conforme a "niente account". Il PO (#11) ha deciso di non integrare: accesso riservato escluso e licenza non chiarita dall'ente.
 - **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
 - **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non integrare finché l'ente non chiarisce la licenza; l'accesso riservato è escluso (#11).
