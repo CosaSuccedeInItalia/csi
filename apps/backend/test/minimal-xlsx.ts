@@ -336,6 +336,49 @@ export function fixtureWorkbook(): Buffer {
   ]);
 }
 
+// Preserve the ten named samples and fill the other regions with synthetic rows.
+export function nationalFixtureWorkbook({
+  omitted = 0,
+  regionDrop = 0,
+  recode = false,
+} = {}): Buffer {
+  const rows = FIXTURE_ROWS.map((row) => {
+    if (!recode) return row;
+    const copy = [...row];
+    if (row[4] === '015146') copy[4] = '215146';
+    if (row[4] === '015002') copy[4] = '015146';
+    return copy;
+  });
+  const fixtureRegions = new Set(FIXTURE_ROWS.map((row) => row[0]));
+  const regions = Array.from({ length: 20 }, (_, index) =>
+    String(index + 1).padStart(2, '0'),
+  ).filter((code) => !fixtureRegions.has(code));
+  const syntheticTotal = 7894 - FIXTURE_ROWS.length;
+  for (let index = 0; index < syntheticTotal - omitted; index += 1) {
+    const regionIndex = index % regions.length;
+    if (regionIndex === 0 && index < regionDrop * regions.length) continue;
+
+    const region = regions[regionIndex];
+    const row: MiniSheet['rows'][number] = Array.from({ length: HEADER.length }, () => null);
+    row[0] = region;
+    row[1] = '9' + region;
+    row[4] = String(900_000 + index);
+    row[6] = 'Zeta sintetico ' + index;
+    row[9] = 'Centro';
+    row[10] = 'Regione sintetica ' + region;
+    row[11] = 'Provincia sintetica ' + region;
+    row[12] = 1;
+    row[13] = 0;
+    row[14] = 'ZZ';
+    row[20] =
+      String.fromCharCode(80 + Math.floor(index / 1000)) + String(index % 1000).padStart(3, '0');
+    row[24] = 'ITI';
+    row[26] = 'ITI00';
+    rows.push(row);
+  }
+  return buildXlsx([{ name: 'CODICI al 21_02_2026', rows: [HEADER, ...rows] }]);
+}
+
 export function buildXlsx(sheets: MiniSheet[]): Buffer {
   const worksheetFiles = sheets.map((sheet, index) => ({
     name: `xl/worksheets/sheet${index + 1}.xml`,

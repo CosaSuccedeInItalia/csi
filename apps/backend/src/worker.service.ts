@@ -1,11 +1,15 @@
-import { Injectable, Logger, type OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, type OnModuleDestroy, type OnModuleInit } from '@nestjs/common';
 import { errorMessage } from './common/sanitize';
 import { ImportIstatComuniService } from './ingestion/comuni/import-istat-comuni.service';
 import { PrismaService } from './prisma/prisma.service';
 
+const INITIAL_IMPORT_RETRY_MS = 60_000;
+
 @Injectable()
-export class WorkerService implements OnModuleInit {
+export class WorkerService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(WorkerService.name);
+  private retryTimer: NodeJS.Timeout | undefined;
+  private stopping = false;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -21,32 +25,38 @@ export class WorkerService implements OnModuleInit {
       });
     }
 
-    let count: number;
-    try {
-      count = await this.prisma.territoryComune.count();
-    } catch (error) {
-      this.logger.error(`Impossibile leggere i comuni: ${errorMessage(error)}`);
-      return;
-    }
-    if (count > 0) {
-      this.logger.log(`Elenco comuni presente (${count}). Import automatico non necessario.`);
-      return;
-    }
+    await this.importIfEmpty();
+  }
 
-    this.logger.log('Tabelle territoriali vuote: avvio import ISTAT');
+  onModuleDestroy(): void {
+    this.stopping = true;
+    clearTimeout(this.retryTimer);
+  }
+
+  private async importIfEmpty(): Promise<void> {
     try {
+      const count = await this.prisma.territoryComune.count();
+      if (count > 0) {
+        this.logger.log(`Elenco comuni presente (${count}). Import automatico non necessario.`);
+        return;
+      }
+
+      this.logger.log('Tabelle territoriali vuote: avvio import ISTAT');
       const result = await this.importComuni.importConfigured({ onlyIfEmpty: true });
       if (result.status === 'imported') {
         this.logger.log(`Import ISTAT completato: ${result.rowCount} comuni`);
         return;
       }
-      if (result.status === 'locked') {
-        this.logger.warn('Import ISTAT non avviato: un altro processo lo sta già eseguendo');
+      if (result.status === 'skipped') {
+        this.logger.log('Import ISTAT saltato: i comuni risultano già presenti');
         return;
       }
-      this.logger.log('Import ISTAT saltato: i comuni risultano già presenti');
+      this.logger.warn('Import ISTAT non avviato: un altro processo lo sta già eseguendo');
     } catch (error) {
       this.logger.error(`Import ISTAT non riuscito: ${errorMessage(error)}`);
+    }
+    if (!this.stopping) {
+      this.retryTimer = setTimeout(() => void this.importIfEmpty(), INITIAL_IMPORT_RETRY_MS);
     }
   }
 }

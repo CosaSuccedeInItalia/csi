@@ -1,4 +1,5 @@
 #!/bin/sh
+# Avvia il processo del servizio dopo le eventuali migrazioni.
 set -eu
 
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then

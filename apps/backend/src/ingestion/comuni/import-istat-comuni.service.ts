@@ -12,6 +12,7 @@ import {
 } from './istat-comuni.constants';
 import { loadIstatComuniBytes } from './load-istat-comuni';
 import { parseIstatComuni, type ParsedIstatComuni } from './parse-istat-comuni';
+import { validateIstatCoverage, type RegionCoverage } from './validate-istat-coverage';
 
 export interface IstatImportResult {
   status: 'imported' | 'locked' | 'skipped';
@@ -80,7 +81,11 @@ export class ImportIstatComuniService {
     const started = Date.now();
     const acquiredAt = await this.prisma.$transaction(
       (tx) => writeSnapshot(tx, parsed, contentSha256),
-      { timeout: 60_000, maxWait: 10_000 },
+      {
+        timeout: 60_000,
+        maxWait: 10_000,
+        isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+      },
     );
     this.logger.log(
       `Import ISTAT: ${parsed.comuni.length} comuni, sha256 ${contentSha256}, riferimento ${parsed.referenceDate ?? 'n/d'}, ${Date.now() - started} ms`,
@@ -100,6 +105,14 @@ async function writeSnapshot(
   parsed: ParsedIstatComuni,
   contentSha256: string,
 ): Promise<Date> {
+  const previous = await tx.$queryRaw<RegionCoverage[]>`
+    SELECT region.istat_code AS region_code, COUNT(*)::int AS total
+    FROM territory_comune AS comune
+    JOIN territory_region AS region ON region.id = comune.region_id
+    GROUP BY region.istat_code
+  `;
+  validateIstatCoverage(parsed, previous);
+
   const regionsJson = JSON.stringify(parsed.regions);
   const utsJson = JSON.stringify(parsed.uts);
   const comuniJson = JSON.stringify(parsed.comuni);
@@ -148,6 +161,24 @@ async function writeSnapshot(
     throw new Error(`Unità sovracomunali scritte ${utsWritten}, attese ${parsed.uts.length}`);
   }
 
+  await tx.$executeRaw`
+    DELETE FROM territory_comune AS comune
+    WHERE NOT EXISTS (
+      SELECT 1
+      FROM jsonb_array_elements(${comuniJson}::jsonb) AS item
+      WHERE item->>'catastaleCode' = comune.catastale_code
+    )
+  `;
+  // Move changing codes out of the six-digit ISTAT namespace before upserting.
+  // This also allows two existing comuni to exchange codes without losing their IDs.
+  await tx.$executeRaw`
+    UPDATE territory_comune AS comune
+    SET istat_code = '~' || to_hex(comune.istat_code::integer)
+    FROM jsonb_array_elements(${comuniJson}::jsonb) AS item
+    WHERE item->>'catastaleCode' = comune.catastale_code
+      AND item->>'istatCode' <> comune.istat_code
+  `;
+
   const comuniWritten = await tx.$executeRaw`
     INSERT INTO territory_comune (
       istat_code,
@@ -171,8 +202,8 @@ async function writeSnapshot(
     FROM jsonb_array_elements(${comuniJson}::jsonb) AS item
     JOIN territory_uts AS uts ON uts.istat_code = item->>'utsCode'
     JOIN territory_region AS region ON region.istat_code = item->>'regionCode'
-    ON CONFLICT (istat_code) DO UPDATE
-    SET catastale_code = EXCLUDED.catastale_code,
+    ON CONFLICT (catastale_code) DO UPDATE
+    SET istat_code = EXCLUDED.istat_code,
         name_it = EXCLUDED.name_it,
         name_other = EXCLUDED.name_other,
         name_normalized = EXCLUDED.name_normalized,
@@ -184,14 +215,6 @@ async function writeSnapshot(
     throw new Error(`Comuni scritti ${comuniWritten}, attesi ${parsed.comuni.length}`);
   }
 
-  await tx.$executeRaw`
-    DELETE FROM territory_comune AS comune
-    WHERE NOT EXISTS (
-      SELECT 1
-      FROM jsonb_array_elements(${comuniJson}::jsonb) AS item
-      WHERE item->>'istatCode' = comune.istat_code
-    )
-  `;
   await tx.$executeRaw`
     DELETE FROM territory_uts AS uts
     WHERE NOT EXISTS (

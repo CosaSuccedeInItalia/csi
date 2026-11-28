@@ -79,8 +79,8 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - Altri file: elenchi storici al 1/1/2015 e 30/1/2015 (xls) **[verificato]**; archivio zip dei codici Sardegna (csv/xls) **[verificato]** (link in pagina).
 
 - **Ente responsabile**: Istituto nazionale di statistica.
-- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
-- **Ultima acquisizione**: mai acquisita.
+- **Trasformazioni pubblicate dal pilota #15**: l'XLSX è letto per intestazione. I codici territoriali conservano gli zeri iniziali e la provincia è identificata con il codice dell'unità sovracomunale statistica. Sono conservate la denominazione ufficiale e l'eventuale altra lingua. Per la ricerca viene calcolato un campo in minuscolo senza accenti. Il codice NUTS3 dell'unità sovracomunale resta vuoto quando il file ne associa più di uno. I codici comunali ISTAT e catastali duplicati bloccano l'acquisizione.
+- **Ultima acquisizione**: il backend registra l'istante, la data di riferimento del foglio, il totale e lo SHA-256 dell'XLSX. L'API espone l'attribuzione ISTAT, la licenza CC BY 4.0 e le date dello snapshot pubblicato.
 - **raw_reproducible**: `false`. Il permalink resta lo stesso e il file viene sovrascritto a ogni aggiornamento: l'acquisizione precedente non è garantita riscaricabile.
 
 ### 2.2 ISTAT — Variazioni amministrative e territoriali dei comuni
@@ -160,9 +160,8 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Copertura geografica**: nazionale, livelli variabili per dataflow **[ipotesi]**. **Temporale**: variabile.
 - **Limitazioni**: **5 query al minuto per IP; oltre il limite blocco di 1–2 giorni** (https://www.istat.it/classificazioni-e-strumenti/web-services-sdmx/) **[verificato]**; risposte potenzialmente molto grandi → filtrare sempre.
 - **Criticità**: il blocco 1–2 giorni è un rischio operativo alto per l'IP della VM di produzione: serve throttling a ≤ 4 req/min e cache dei metadati; la documentazione cita sia endpoint legacy sia `rest/v2`/HVD (`/rest/v2` "potrebbe non essere attivo" **[ipotesi]**).
-- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
-- **Ultima acquisizione**: mai acquisita.
-- **Stato integrazione**: non iniziata; riuso approvato dal PO (#11) per il pilota (Elenco comuni, CC BY 4.0, con attribuzione e versione di licenza letta). Il dataset resta `enabled=false` finché `license.reuse_status` non è `approved`.
+- **Trasformazioni e acquisizione**: per l'Elenco comuni si veda §2.1. SDMX e confini sono da integrare.
+- **Stato integrazione**: Elenco comuni implementato nel pilota #15, con riuso approvato dal PO (#11), attribuzione e licenza CC BY 4.0. Il riuso delle altre fonti richiede una decisione per dataset.
 - **raw_reproducible**: `false` solo per l'Elenco comuni (§2.1). SDMX e confini per anno non sono marcati: il documento non li indica come sovrascritti.
 
 ### 3.2 dati.gov.it

@@ -1,4 +1,5 @@
 #!/bin/sh
+# Eseguito da /bin/sh nel container Linux. Il checkout di questo file usa LF.
 # Crea il ruolo applicativo csi_app, senza privilegi di superuser.
 # Lo script gira una sola volta, al primo avvio del volume, come superuser
 # dell'immagine (POSTGRES_USER). L'API e le migrazioni usano csi_app.

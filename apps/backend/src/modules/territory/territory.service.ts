@@ -23,6 +23,8 @@ const RIPARTIZIONE_LABEL: Record<string, string> = {
   isole: 'Isole',
 };
 
+const snapshot = { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead };
+
 const comuneInclude = { region: true, uts: true } satisfies Prisma.TerritoryComuneInclude;
 
 type ComuneRow = Prisma.TerritoryComuneGetPayload<{ include: typeof comuneInclude }>;
@@ -35,17 +37,20 @@ export class TerritoryService {
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? 20;
     const where = this.comuneWhere(query);
-    const [total, rows, provenance] = await Promise.all([
-      this.prisma.territoryComune.count({ where }),
-      this.prisma.territoryComune.findMany({
-        where,
-        include: comuneInclude,
-        orderBy: [{ nameIt: 'asc' }, { istatCode: 'asc' }],
-        skip: (page - 1) * pageSize,
-        take: pageSize,
-      }),
-      this.provenance(),
-    ]);
+    const [total, rows, acquisition] = await this.prisma.$transaction(
+      [
+        this.prisma.territoryComune.count({ where }),
+        this.prisma.territoryComune.findMany({
+          where,
+          include: comuneInclude,
+          orderBy: [{ nameIt: 'asc' }, { istatCode: 'asc' }],
+          skip: (page - 1) * pageSize,
+          take: pageSize,
+        }),
+        this.acquisition(),
+      ],
+      snapshot,
+    );
     return {
       data: rows.map(toComune),
       meta: {
@@ -54,52 +59,64 @@ export class TerritoryService {
         total,
         totalPages: total === 0 ? 0 : Math.ceil(total / pageSize),
       },
-      provenance,
+      provenance: toProvenance(acquisition),
     };
   }
 
   async getComune(codiceIstat: string): Promise<ComuneResponse> {
-    const row = await this.prisma.territoryComune.findUnique({
-      where: { istatCode: codiceIstat },
-      include: comuneInclude,
-    });
+    const [row, acquisition] = await this.prisma.$transaction(
+      [
+        this.prisma.territoryComune.findUnique({
+          where: { istatCode: codiceIstat },
+          include: comuneInclude,
+        }),
+        this.acquisition(),
+      ],
+      snapshot,
+    );
     if (!row) {
       throw new NotFoundException(`Comune ${codiceIstat} non trovato`);
     }
-    return { data: toComune(row), provenance: await this.provenance() };
+    return { data: toComune(row), provenance: toProvenance(acquisition) };
   }
 
   async listRegioni(): Promise<RegioniResponse> {
-    const [rows, provenance] = await Promise.all([
-      this.prisma.territoryRegion.findMany({
-        orderBy: [{ istatCode: 'asc' }],
-      }),
-      this.provenance(),
-    ]);
+    const [rows, acquisition] = await this.prisma.$transaction(
+      [
+        this.prisma.territoryRegion.findMany({
+          orderBy: [{ istatCode: 'asc' }],
+        }),
+        this.acquisition(),
+      ],
+      snapshot,
+    );
     const data: Regione[] = rows.map((row) => ({
       codice: row.istatCode,
       nome: row.name,
       ripartizione: RIPARTIZIONE_LABEL[row.ripartizione] ?? row.ripartizione,
     }));
-    return { data, provenance };
+    return { data, provenance: toProvenance(acquisition) };
   }
 
   async listProvince(query: ListProvinceQueryDto): Promise<ProvinceResponse> {
-    const [rows, provenance] = await Promise.all([
-      this.prisma.territoryUts.findMany({
-        where: query.regione ? { region: { istatCode: query.regione } } : undefined,
-        include: { region: true },
-        orderBy: [{ name: 'asc' }, { istatCode: 'asc' }],
-      }),
-      this.provenance(),
-    ]);
+    const [rows, acquisition] = await this.prisma.$transaction(
+      [
+        this.prisma.territoryUts.findMany({
+          where: query.regione ? { region: { istatCode: query.regione } } : undefined,
+          include: { region: true },
+          orderBy: [{ name: 'asc' }, { istatCode: 'asc' }],
+        }),
+        this.acquisition(),
+      ],
+      snapshot,
+    );
     const data: Provincia[] = rows.map((row) => ({
       codice: row.istatCode,
       nome: row.name,
       sigla: row.sigla,
       regioneCodice: row.region.istatCode,
     }));
-    return { data, provenance };
+    return { data, provenance: toProvenance(acquisition) };
   }
 
   private comuneWhere(query: ListComuniQueryDto): Prisma.TerritoryComuneWhereInput {
@@ -110,14 +127,17 @@ export class TerritoryService {
     };
   }
 
-  private async provenance(): Promise<Provenance> {
-    const row = await this.prisma.territoryIstatAcquisition.findUnique({ where: { id: 1 } });
-    return {
-      ...ISTAT_COMUNI_PROVENANCE,
-      referenceDate: row?.referenceDate ? isoDate(row.referenceDate) : null,
-      lastAcquiredAt: row ? row.acquiredAt.toISOString() : null,
-    };
+  private acquisition() {
+    return this.prisma.territoryIstatAcquisition.findUnique({ where: { id: 1 } });
   }
+}
+
+function toProvenance(row: { referenceDate: Date | null; acquiredAt: Date } | null): Provenance {
+  return {
+    ...ISTAT_COMUNI_PROVENANCE,
+    referenceDate: row?.referenceDate ? isoDate(row.referenceDate) : null,
+    lastAcquiredAt: row ? row.acquiredAt.toISOString() : null,
+  };
 }
 
 function toComune(row: ComuneRow): Comune {

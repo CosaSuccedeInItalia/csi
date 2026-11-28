@@ -83,7 +83,9 @@ In Compose, con le migrazioni già applicate da `csi-backend`:
 docker compose run --rm csi-worker import:comuni
 ```
 
-Se le tabelle sono vuote, `csi-worker` lancia lo stesso import da solo. L'API non scarica nulla: legge solo PostgreSQL.
+Se le tabelle sono vuote, `csi-worker` avvia lo stesso import e ritenta dopo un minuto se fallisce o se il lease è occupato. L'API legge da PostgreSQL righe, totale e provenienza nello stesso snapshot.
+
+Prima di pubblicare, l'import richiede almeno 7.850 comuni e tutte le 20 regioni ISTAT. Rispetto ai dati già pubblicati, rifiuta cali superiori allo 0,5% a livello nazionale o al maggiore fra due comuni e l'1% nella singola regione. Un rifiuto conserva i dati e la provenienza dell'ultima acquisizione valida. L'import conserva l'identificativo interno quando cambia il codice ISTAT e il catastale rimane stabile.
 
 OpenAPI: `http://localhost:3001/api/docs` (JSON su `/api/docs-json`).
 
@@ -109,14 +111,18 @@ curl -sS -o /tmp/health.json -w "%{http_code}\n" http://localhost:3001/api/v1/he
 docker compose start postgres
 ```
 
-Il test di integrazione contro il database vero non è dentro `pnpm test`: lo eseguirà la CI con un Postgres temporaneo. In locale, con Compose acceso e le migrazioni applicate:
+La suite di integrazione usa il database PostgreSQL dedicato `csi_test` perché tronca le sue tabelle. Prima di caricare il setup, Jest richiede `CSI_TEST_DATABASE_URL` e rifiuta ogni altro nome di database.
 
-```bash
-pnpm --filter @csi/backend prisma:migrate:deploy
+Con Compose già avviato, crea il database una volta. Sostituisci `<password-locale>` con la stessa password configurata in `.env`.
+
+```powershell
+docker compose exec -T postgres psql -U csi -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE csi_test OWNER csi_app;'
+docker compose exec -T csi-backend sh -c 'DATABASE_URL="${DATABASE_URL%/*}/csi_test" pnpm prisma:migrate:deploy'
+$env:CSI_TEST_DATABASE_URL = 'postgresql://csi_app:<password-locale>@127.0.0.1:5432/csi_test'
 pnpm --filter @csi/backend test:integration
 ```
 
-`DATABASE_URL` deve puntare a `csi_app` su `127.0.0.1`. Il test del lock lungo dura circa 6 secondi di proposito (`CSI_JOB_LOCK_TASK_MS` la accorcia solo se si accetta di non superare i 5 secondi).
+Il test del lock lungo dura circa 6 secondi di proposito (`CSI_JOB_LOCK_TASK_MS` la accorcia solo se si accetta di non superare i 5 secondi).
 
 ## Layout
 

@@ -45,9 +45,10 @@ describe('WorkerService', () => {
     expect(importComuni.importConfigured).toHaveBeenCalledWith({ onlyIfEmpty: true });
   });
 
-  it('stays up when the automatic import fails', async () => {
+  it('retries a transient initial import failure and stops after success', async () => {
+    jest.useFakeTimers();
     const importComuni = mockImport();
-    importComuni.importConfigured.mockRejectedValue(new Error('ISTAT non raggiungibile'));
+    importComuni.importConfigured.mockRejectedValueOnce(new Error('ISTAT non raggiungibile'));
     const service = new WorkerService(
       {
         $queryRaw: jest.fn().mockResolvedValue([{ '?column?': 1 }]),
@@ -56,7 +57,17 @@ describe('WorkerService', () => {
       importComuni,
     );
 
-    await expect(service.onModuleInit()).resolves.toBeUndefined();
+    try {
+      await expect(service.onModuleInit()).resolves.toBeUndefined();
+      expect(importComuni.importConfigured).toHaveBeenCalledTimes(1);
+      await jest.advanceTimersByTimeAsync(60_000);
+      expect(importComuni.importConfigured).toHaveBeenCalledTimes(2);
+      await jest.advanceTimersByTimeAsync(60_000);
+      expect(importComuni.importConfigured).toHaveBeenCalledTimes(2);
+    } finally {
+      service.onModuleDestroy();
+      jest.useRealTimers();
+    }
   });
 });
 
