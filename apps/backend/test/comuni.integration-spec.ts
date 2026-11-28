@@ -48,6 +48,11 @@ describe('elenco comuni against PostgreSQL', () => {
     await expect(importer.importConfigured()).rejects.toThrow(/richieste tutte le 20 regioni/);
     expect(await prisma.territoryIstatAcquisition.count()).toBe(0);
 
+    await writeFile(fixturePath, nationalFixtureWorkbook({ omitted: 1 }));
+    await expect(importer.importConfigured()).rejects.toThrow(/deve contenere 7894 comuni/);
+    expect(await prisma.territoryComune.count()).toBe(0);
+    expect(await prisma.territoryIstatAcquisition.count()).toBe(0);
+
     await writeFile(fixturePath, nationalFixtureWorkbook());
     const first = await importer.importConfigured();
     expect(first.status).toBe('imported');
@@ -216,6 +221,7 @@ describe('elenco comuni against PostgreSQL', () => {
 
   it.each([
     ['missing regions', () => readFile(miniFixture), /richieste tutte le 20 regioni/],
+    ['one missing comune', () => nationalFixtureWorkbook({ omitted: 1 }), /non riconciliato/],
     ['national decrease', () => nationalFixtureWorkbook({ omitted: 40 }), /totale nazionale/],
     ['regional decrease', () => nationalFixtureWorkbook({ regionDrop: 8 }), /nella regione/],
   ] as const)('keeps the published snapshot after rejecting %s', async (_case, workbook, error) => {
@@ -310,12 +316,15 @@ describe('elenco comuni against PostgreSQL', () => {
     }
   });
 
-  it('preserves IDs when a stable cadastral code receives a different ISTAT code', async () => {
+  it('preserves IDs across changes to either official code', async () => {
     const before = await prisma.territoryComune.findUniqueOrThrow({
       where: { istatCode: '015146' },
     });
     const otherBefore = await prisma.territoryComune.findUniqueOrThrow({
       where: { istatCode: '015002' },
+    });
+    const stableIstat = await prisma.territoryComune.findUniqueOrThrow({
+      where: { istatCode: '001001' },
     });
     await writeFile(fixturePath, nationalFixtureWorkbook({ recode: true }));
     await expect(importer.importConfigured()).resolves.toMatchObject({ status: 'imported' });
@@ -329,5 +338,9 @@ describe('elenco comuni against PostgreSQL', () => {
       istatCode: '015146',
     });
     expect(await prisma.territoryComune.findUnique({ where: { istatCode: '015002' } })).toBeNull();
+    expect(await prisma.territoryComune.findUnique({ where: { istatCode: '001001' } })).toEqual({
+      ...stableIstat,
+      catastaleCode: 'Y074',
+    });
   });
 });

@@ -347,6 +347,7 @@ export function nationalFixtureWorkbook({
     const copy = [...row];
     if (row[4] === '015146') copy[4] = '215146';
     if (row[4] === '015002') copy[4] = '015146';
+    if (row[4] === '001001') copy[20] = 'Y074';
     return copy;
   });
   const fixtureRegions = new Set(FIXTURE_ROWS.map((row) => row[0]));

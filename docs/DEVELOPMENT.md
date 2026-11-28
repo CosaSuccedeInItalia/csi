@@ -85,7 +85,7 @@ docker compose run --rm csi-worker import:comuni
 
 Se le tabelle sono vuote, `csi-worker` avvia lo stesso import e ritenta dopo un minuto se fallisce o se il lease è occupato. L'API legge da PostgreSQL righe, totale e provenienza nello stesso snapshot.
 
-Prima di pubblicare, l'import richiede almeno 7.850 comuni e tutte le 20 regioni ISTAT. Rispetto ai dati già pubblicati, rifiuta cali superiori allo 0,5% a livello nazionale o al maggiore fra due comuni e l'1% nella singola regione. Un rifiuto conserva i dati e la provenienza dell'ultima acquisizione valida. L'import conserva l'identificativo interno quando cambia il codice ISTAT e il catastale rimane stabile.
+Prima di pubblicare, l'import richiede almeno 7.850 comuni e tutte le 20 regioni ISTAT. Per la prima acquisizione con data di riferimento 21 febbraio 2026 richiede esattamente i 7.894 comuni pubblicati da ISTAT. Rispetto ai dati già pubblicati, rifiuta cali superiori allo 0,5% a livello nazionale o al maggiore fra due comuni e l'1% nella singola regione. Ogni comune già pubblicato deve trovare un corrispondente univoco nel nuovo file tramite catastale o codice ISTAT. Una ricodifica conserva l'identificativo interno. Un rifiuto conserva i dati e la provenienza dell'ultima acquisizione valida. Fusioni e soppressioni richiedono la riconciliazione esplicita prevista in #6.
 
 OpenAPI: `http://localhost:3001/api/docs` (JSON su `/api/docs-json`).
 

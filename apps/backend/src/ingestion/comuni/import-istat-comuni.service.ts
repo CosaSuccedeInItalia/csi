@@ -116,6 +116,7 @@ async function writeSnapshot(
   const regionsJson = JSON.stringify(parsed.regions);
   const utsJson = JSON.stringify(parsed.uts);
   const comuniJson = JSON.stringify(parsed.comuni);
+  await reconcileComuni(tx, comuniJson);
   const referenceDate = parsed.referenceDate
     ? Prisma.sql`${parsed.referenceDate}::date`
     : Prisma.sql`NULL::date`;
@@ -161,14 +162,6 @@ async function writeSnapshot(
     throw new Error(`Unità sovracomunali scritte ${utsWritten}, attese ${parsed.uts.length}`);
   }
 
-  await tx.$executeRaw`
-    DELETE FROM territory_comune AS comune
-    WHERE NOT EXISTS (
-      SELECT 1
-      FROM jsonb_array_elements(${comuniJson}::jsonb) AS item
-      WHERE item->>'catastaleCode' = comune.catastale_code
-    )
-  `;
   // Move changing codes out of the six-digit ISTAT namespace before upserting.
   // This also allows two existing comuni to exchange codes without losing their IDs.
   await tx.$executeRaw`
@@ -267,4 +260,36 @@ async function writeSnapshot(
     throw new Error('Acquisizione ISTAT non registrata');
   }
   return acquiredAt;
+}
+
+async function reconcileComuni(tx: Prisma.TransactionClient, comuniJson: string): Promise<void> {
+  // Stable cadastral codes match first. A stable ISTAT code can match only
+  // when the incoming cadastral code is not already owned by another comune.
+  const changed = await tx.$queryRaw<Array<{ istat_code: string; new_catastale: string | null }>>`
+    WITH incoming AS (
+      SELECT item->>'istatCode' AS istat_code, item->>'catastaleCode' AS catastale_code
+      FROM jsonb_array_elements(${comuniJson}::jsonb) AS item
+    )
+    SELECT stored.istat_code,
+           CASE WHEN current_owner.id IS NULL THEN by_istat.catastale_code END AS new_catastale
+    FROM territory_comune AS stored
+    LEFT JOIN incoming AS by_catastale ON by_catastale.catastale_code = stored.catastale_code
+    LEFT JOIN incoming AS by_istat ON by_istat.istat_code = stored.istat_code
+    LEFT JOIN territory_comune AS current_owner
+      ON current_owner.catastale_code = by_istat.catastale_code
+    WHERE by_catastale.catastale_code IS NULL
+    ORDER BY stored.istat_code
+  `;
+  const missing = changed.find((comune) => comune.new_catastale === null);
+  if (missing) {
+    throw new Error(`Comune ISTAT ${missing.istat_code} non riconciliato con il nuovo elenco`);
+  }
+  if (changed.length > 0) {
+    await tx.$executeRaw`
+      UPDATE territory_comune AS comune
+      SET catastale_code = item->>'new_catastale'
+      FROM jsonb_array_elements(${JSON.stringify(changed)}::jsonb) AS item
+      WHERE comune.istat_code = item->>'istat_code'
+    `;
+  }
 }
