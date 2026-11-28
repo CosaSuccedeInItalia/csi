@@ -1,0 +1,49 @@
+name: CI
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: csi
+          POSTGRES_PASSWORD: ci-local-password
+          POSTGRES_DB: csi_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U csi -d csi_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgresql://csi_app:ci-local-password@127.0.0.1:5432/csi_test
+      CSI_TEST_DATABASE_URL: postgresql://csi_app:ci-local-password@127.0.0.1:5432/csi_test
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10.33.4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Initialize application role
+        run: docker exec -i ${{ job.services.postgres.id }} sh -s < docker/postgres/init-app-role.sh
+      - run: pnpm --filter @csi/backend prisma:migrate:deploy
+      - run: pnpm --filter @csi/backend test:integration
+      - run: pnpm build
+      - run: pnpm audit --audit-level high
+      - run: docker build -f apps/backend/Dockerfile -t csi-backend:ci .
+      - run: docker build -f apps/frontend/Dockerfile -t csi-frontend:ci .
