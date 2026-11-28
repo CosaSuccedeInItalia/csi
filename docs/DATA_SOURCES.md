@@ -2,7 +2,7 @@
 
 - **Autore**: CSI - Data (Data Engineer / Researcher)
 - **Data verifiche**: 2026-11-28 (Europe/Rome)
-- **Stato**: bozza di ricerca per l'issue #5 (Censimento fonti). Diventerà `docs/DATA_SOURCES.md` solo per le fonti **verificate** (direttive §28).
+- **Stato**: censimento preliminare per l'issue #5, già pubblicato in `docs/DATA_SOURCES.md`. **Deroga documentata alle direttive §28** (CSI - Data, 28/11/2026): §28 prevede questo file con sole fonti verificate; il censimento include anche fonti `[ipotesi]` e `[non verificata]`, marcate come tali. Nessuna fonte `[ipotesi]` o `[non verificata]` è abilitabile all'integrazione finché non è verificata.
 - **Ambito**: solo ricerca e documentazione. Nessun connettore, nessun import. I file scaricati durante la verifica servivano a ispezionare intestazioni/dimensioni e non sono stati conservati nel repo.
 - **Regola di esclusione**: nessun aggregatore o progetto analogo non istituzionale è stato catalogato né usato come fonte (direttive §2). Le pagine di terzi comparse nei risultati di ricerca sono state scartate; ogni affermazione poggia su pagine/API dell'ente titolare.
 
@@ -22,6 +22,8 @@ Metodi: `curl` dal box (stato HTTP, header, intestazioni file, chiamate API di s
 **Campi di scheda (sez. 16, criterio #1 di #5)**: ogni scheda di fonte riporta **Ente responsabile** (il nome già letto sulla fonte, nel titolo della scheda o nella tabella §1; se nemmeno quello è certo, **[ipotesi]**), **Trasformazioni** (nessuna: nessun connettore avviato, da definire in #6) e **Ultima acquisizione** (mai acquisita: nessun import eseguito).
 
 **Nota sulle licenze**: "licenza verificata" = testo/campo licenza letto sulla pagina o nei metadati ufficiali, con link. Non è un parere legale; i punti ambigui sono segnalati come criticità e vanno chiariti con il PO prima dell'integrazione (le licenze ShareAlike e NC influenzano la scelta della licenza del repo, decisione del PO — direttive §29).
+
+**Attribuzione richiesta**: si riporta la formula solo se letta sulla fonte. Dove non c'è, non se ne inventa una: in integrazione si registra la versione di licenza letta e si attribuisce all'ente responsabile.
 
 ## 1. Tabella riassuntiva
 
@@ -60,7 +62,7 @@ Metodi: `curl` dal box (stato HTTP, header, intestazioni file, chiamate API di s
 | 31 | Portali open data regionali | Regioni | CKAN / Socrata | vari | per-dataset: CC BY/CC0/IODL/qualche NC **[verificato]** | variabile | P2 (selezione) |
 | 32 | Portali open data comunali | Comuni | CKAN | vari | per-dataset: prevalente CC BY **[verificato]** | variabile | P3 |
 
-**Conteggio**: 32 fonti censite (la fonte 1 ISTAT include 4 sotto-risorse). **Licenza verificata direttamente: 24**; verificata in modo indiretto: 4 (ANAC, OMI, Normattiva, MIT); ambigua/parziale: 2 (OpenCivitas, SIOPE); non verificata: 2 (AGENAS, Interno).
+**Conteggio**: 32 fonti censite (la fonte 1 ISTAT include 4 sotto-risorse). **Licenza verificata direttamente: 24**; verificata in modo indiretto: 4 (ANAC, OMI, Normattiva, MIT); ambigua/parziale: 2 (OpenCivitas, SIOPE); non verificata: 2 (AGENAS, Interno). Per ANAC il copyright del sito (CC BY 4.0) è stato riletto ed è verificato; resta indiretta la CC BY-SA 4.0 delle risorse CIG, che è la licenza del dataset, quindi la fonte resta nel gruppo indiretto.
 
 ## 2. Entità territoriali e fonti anagrafiche comunali
 
@@ -93,8 +95,9 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **File**: https://www.anagrafenazionale.interno.it/wp-content/uploads/ANPR_archivio_comuni.csv **[verificato]** — HTTP 200, `text/csv`, UTF-8, `Last-Modified: 2026-06-05`, pagina: "aggiornato al 4 giugno 2026".
 - **Struttura** **[verificato]**: 19.364 righe, colonne `ID, DATAISTITUZIONE, DATACESSAZIONE, CODISTAT, CODCATASTALE, DENOMINAZIONE_IT, DENOMTRASLITTERATA, ALTRADENOMINAZIONE, …, ID_PROVINCIA, IDPROVINCIAISTAT, IDREGIONE, IDPREFETTURA, STATO, SIGLAPROVINCIA, FONTE, DATAULTIMOAGG, COD_DENOM`. `STATO` = `A` (attivo, 7.894) / `C` (cessato, 11.470). Validità temporale per record (`DATAISTITUZIONE` min 1861-03-17; attivi con `DATACESSAZIONE=9999-12-31`). Pagina: variazioni di denominazione, codice catastale, provincia, codice ISTAT con date di inizio/fine validità; "concordato con Istat".
 - **Riconciliazione con elenco ISTAT** **[verificato]**: i 7.894 comuni attivi coincidono per **codice catastale al 100%**; per **codice ISTAT** coincidono 7.517, **differiscono 377 comuni, tutti in Sardegna** (es. catastale A069: ISTAT `113001`, ANPR `090001`) per la riforma delle province sarde. → per i comuni **attivi** la chiave di raccordo robusta è il **codice catastale (Belfiore)**, con tabella di raccordo per i codici ISTAT.
-- **Storia — il codice non è l'identità** **[verificato]** (analisi del file): su 19.364 record ci sono 9.865 codici catastali e 13.674 codici ISTAT distinti; **3.413 codici catastali hanno più di un codice ISTAT nel tempo** (cambi di provincia/riordino), **366 codici ISTAT hanno più di un catastale**, 785 catastali hanno più denominazioni (es. `F378`: Repno → Rupin Grande → Monrupino → Monrupino-Repentabor, con codici ISTAT `801124` e `032002`), e **22 sovrapposizioni temporali** tra record con lo stesso catastale. Il file non indica predecessori/successori (fusioni, scorpori) **[non disponibile]**. → Serve un'**identità interna stabile** del comune e record di versione con validità (vedi `DATA_MODEL_proposal.md`).
-- **Licenza**: note legali https://www.anagrafenazionale.interno.it/note-legali/ — CC-BY 4.0 (open by default, art. 52 CAD) per dati e contenuti del sito, salvo diversa indicazione **[verificato]**.
+- **Storia — il codice non è l'identità** **[verificato]** (analisi del file): su 19.364 record ci sono 9.865 codici catastali e 13.674 codici ISTAT distinti; **3.413 codici catastali hanno più di un codice ISTAT nel tempo** (cambi di provincia/riordino), **366 codici ISTAT hanno più di un catastale**, 785 catastali hanno più denominazioni (es. `F378`: Repno → Rupin Grande → Monrupino → Monrupino-Repentabor, con codici ISTAT `801124` e `032002`), e **22 sovrapposizioni temporali** tra record con lo stesso catastale. Il file non indica predecessori/successori (fusioni, scorpori) **[non disponibile]**. → Serve un'**identità interna stabile** del comune e record di versione con validità (issue #6).
+- **Licenza**: note legali https://www.anagrafenazionale.interno.it/note-legali/ — CC-BY 4.0 (open by default, art. 52 CAD) per dati e contenuti del sito, salvo diversa indicazione e salvo contenuti di terzi **[verificato]** (rilettura 28/11/2026). La stessa pagina porta, come esempio, «attribuzione Ministero dell'Interno» più l'indirizzo di provenienza; i dati della sezione «Numeri» sono in CC0 1.0 **[verificato]**. L'archivio storico resta «concordato con Istat» (pagina dell'archivio).
+- **Attribuzione richiesta**: «Ministero dell'Interno», con indirizzo di provenienza **[verificato]**.
 - **Limiti**: nessun changelog/versione ufficiale; `Last-Modified` come unico indicatore; codifica delle denominazioni in maiuscolo senza accenti ("ABANO") **[verificato]**.
 - **Accesso ai dati anagrafici ANPR veri e propri**: richiede adesione a PDND (solo PA) **[verificato]** → **[non disponibile]** per il progetto; non pianificato.
 
@@ -165,7 +168,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Ente responsabile**: Autorità Nazionale Anticorruzione. **URL**: https://dati.anticorruzione.it/opendata (portale CKAN "Public Procurement – Italy") **[verificato-indiretto]**.
 - **Dataset chiave** **[verificato-indiretto]**: CIG annuali (`cig-2023`, `cig-2025`, …) con file mensili `cig_json_AAAA_MM.zip` / `cig_csv_…` (es. `cig_json_2025_02.zip` 255,7 MB), **CIG aggiornamenti delta** (mensili; ultimo risultato "20260401-cig_json"), Turtle (`cig_ttl_…`). Altri dataset (bandi, aggiudicatari, SA, varianti…) [ipotesi — non enumerati].
 - **Accesso**: download diretto zip da `https://dati.anticorruzione.it/opendata/download/dataset/<dataset>/filesystem/<file>.zip`; CKAN `…/opendata/api/3/…` [ipotesi: stesso schema CKAN, non testato].
-- **Formato**: ZIP di JSON/CSV/TTL. **Licenza**: **CC BY-SA 4.0** (campo licenza della risorsa, `license type` = `w3id.org/italia/controlled-vocabulary/licences/A31_CCBYSA40`) **[verificato-indiretto]**; il sito istituzionale (https://www.anticorruzione.it/copyright) dichiara CC-BY 4.0 per i propri contenuti **[verificato-indiretto]** → **incoerenza**: prevale la licenza della risorsa.
+- **Formato**: ZIP di JSON/CSV/TTL. **Licenza**: **CC BY-SA 4.0** (campo licenza della risorsa, `license type` = `w3id.org/italia/controlled-vocabulary/licences/A31_CCBYSA40`) **[verificato-indiretto]**; il sito istituzionale (https://www.anticorruzione.it/copyright) dichiara CC-BY 4.0 per i contenuti del sito **[verificato]** (pagina letta il 28/11/2026). La licenza **CC BY-SA 4.0 delle risorse CIG** resta **[verificato-indiretto]** (portale dati non rileggibile, 403/WAF) → **incoerenza**: per i dataset prevale la licenza della risorsa.
 - **Frequenza**: mensile (dataset delta), "Ultimo aggiornamento" 2026-04-02 per il dataset delta **[verificato-indiretto]**. **Copertura**: nazionale; **temporale**: dal 2008 per SCP/CIG [ipotesi] — annuale per anno di pubblicazione.
 - **Limitazioni**: file molto grandi (centinaia di MB per mese); schema JSON annidato **[ipotesi]**.
 - **Criticità**: (1) **il WAF di ANAC blocca (HTTP 200 con "Request Rejected") le richieste dal box e anche WebFetch** → accesso programmatico da produzione **non verificato**, possibili blocchi per bot/IP datacenter; (2) **CC BY-SA 4.0 = ShareAlike**: i dataset derivati distribuiti dal portale potrebbero dover essere rilasciati con la stessa licenza → **decisione del PO** (licenza del repo/dei dati derivati, direttive §29).
@@ -243,7 +246,8 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Ente responsabile**: MEF – Dipartimento delle Finanze. **URL**: https://www.finanze.gov.it/it/statistiche-fiscali/ ; Open data IRPEF comunale: https://www.finanze.gov.it/it/statistiche-fiscali/open-data-comunale-principali-variabili-irpef/ → https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?opendata=yes **[verificato]** (`https://www.finanze.gov.it/opendata` → 403 **[verificato]**).
 - **Dataset chiave** **[verificato]**: "Redditi e principali variabili IRPEF su base comunale" (CSV/RDF zip, anni di dichiarazione **2000–2024**) e "su base **sub**comunale" (CAP/sezioni). Esempio: `v_4_0_0/contenuti/Redditi_e_principali_variabili_IRPEF_su_base_comunale_CSV_2024.zip` (1.028.668 byte, `Last-Modified` 2026-04-23).
 - **Accesso**: download zip statici. **Formato**: CSV, RDF.
-- **Licenza**: **CC BY 3.0 IT** (http://creativecommons.org/licenses/by/3.0/it/, indicata come "Tipo licenza" accanto a ogni file) **[verificato]**.
+- **Licenza**: **CC BY 3.0 IT** **[verificato]**. La pagina indica `http://creativecommons.org/licenses/by/3.0/it/` come tipo licenza; in http quella URL risponde 500, in https risponde 200 (https://creativecommons.org/licenses/by/3.0/it/, 28/11/2026). Usare https.
+- **Attribuzione richiesta**: non estratta come formula distinta; la licenza CC BY 3.0 IT esige l'attribuzione all'ente (MEF – Dipartimento delle Finanze).
 - **Frequenza**: annuale. **Copertura**: ogni comune; **temporale** 2000–2024 (anno dichiarazione).
 - **Limitazioni**: confusione anno dichiarazione/anno d'imposta (l'etichetta "2025 a.i. 2024" nelle aria-label del file vs nome file 2024) **[verificato]** → da chiarire nella documentazione dei campi; comuni con pochi contribuenti oscurati [ipotesi].
 - **Criticità**: nessuna bloccante. Lo stesso dato è replicato in ISTAT SDMX (`30_1008`) → scegliere la fonte primaria (MEF).
@@ -257,6 +261,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Dataset chiave**: quotazioni per zona OMI/comune/tipologia (min/max €/mq, compravendita e locazione), perimetri zone OMI, volumi di compravendita (dettaglio comunale) **[verificato-indiretto]** (https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/forniture-dati-omi).
 - **Accesso**: "Forniture dati OMI" — download gratuito **solo per utenti dell'area riservata** (servizi telematici; autenticazione) **[verificato-indiretto]**; consultazione web libera dal 1° sem. 2006 **[verificato]**.
 - **Formato**: CSV. **Licenza**: servizi/banche dati OMI "con licenza CC-BY 4.0"; obbligo di citare «Agenzia delle Entrate – OMI» **[verificato-indiretto]**; condizioni d'uso (https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari/condizioni-contrattuali-qi) più restrittive su vendita/cessione della banca dati **[verificato-indiretto]** → incoerenza da chiarire.
+- **Attribuzione richiesta**: «Agenzia delle Entrate – OMI» **[verificato-indiretto]**.
 - **Frequenza**: semestrale. **Copertura**: comuni censiti al catasto; **temporale**: dal 1° sem. 2004 (download) / 2006 (consultazione).
 - **Limitazioni**: serie storiche non confrontabili prima del 2004; quotazioni "di larga massima".
 - **Criticità**: **l'acquisizione automatica richiede autenticazione (SPID/CIE/Entratel)** → non conforme a "niente account"/automazione senza credenziali; non integrabile senza decisione PO.
@@ -326,7 +331,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **URL**: https://dati.istruzione.it/opendata/ **[verificato]**.
 - **Dataset** **[verificato]**: ambito Scuola (Scuole = anagrafe scuole statali, Studenti, Personale scuola, Sistema Nazionale di Valutazione, Edilizia scolastica, Adozioni libri di testo), PON, Bilancio integrato delle scuole, ANIST.
 - **Accesso**: download per anno scolastico (es. Scuole: CSV ≈13 MB per a.s., 2015/16–2026/27, dati al 01/09/2026; file `SCUANAAUTPAR<AAAA><AA><data>.csv`) e **endpoint SPARQL** (pagina https://dati.istruzione.it/opendata/opendata/sparql) **[verificato]** (query SPARQL non testata).
-- **Formato**: CSV, JSON, RDF, XML **[verificato]**. **Licenza**: **IODL 2.0** (logo/link http://www.dati.gov.it/iodl/2.0/ nella pagina dataset) **[verificato]**.
+- **Formato**: CSV, JSON, RDF, XML **[verificato]**. **Licenza**: **IODL 2.0** **[verificato]**. La pagina dataset linka `http://www.dati.gov.it/iodl/2.0/`, che in http risponde 500; usare https://www.dati.gov.it/iodl/2.0/ (HTTP 200, 28/11/2026).
 - **Frequenza**: annuale (per a.s.) con aggiornamenti infra-annuali (es. edilizia scolastica) **[verificato]**. **Copertura**: nazionale (scuole statali per il dataset Scuole; paritarie **[ipotesi]** separate). **Temporale**: dal 2015/16.
 - **Limitazioni**: pagine in ISO-8859-1; nomi file con date.
 - **Criticità**: nessuna bloccante; verificare presenza codice ISTAT/catastale comune nel tracciato **[ipotesi]**.
@@ -339,6 +344,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **URL**: https://dati-ustat.mur.gov.it/ **[verificato]**; CKAN `…/api/3/action/package_list` (70 dataset) **[verificato]**; cataloghi DCAT `catalog.jsonld|ttl|n3|xml` linkati **[verificato]**.
 - **Dataset**: iscritti, laureati, personale universitario, AFAM, contribuzione e interventi DSU ecc., serie storiche (es. 1997–2001 personale universitario) **[verificato]**.
 - **Formato**: CSV, XLSX **[verificato]**. **Licenza**: **IODL 2.0** (`license_id: IODL-2.0`; attribuzione «MIUR, Ufficio Statistica e Studi») **[verificato]**.
+- **Attribuzione richiesta**: «MIUR, Ufficio Statistica e Studi» **[verificato]**.
 - **Frequenza**: annuale; ultimo `metadata_modified` 2026-11-19 **[verificato]**. **Copertura**: nazionale/ateneo/(provincia–comune [ipotesi]). **Temporale**: dal 1997.
 - **Criticità**: nessuna rilevata; dataset multipli per periodo.
 - **Ente responsabile**: MUR – Ufficio di Statistica.
@@ -426,6 +432,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 
 ### 3.25 ARPA regionali
 - **Stato**: eterogeneità: ogni ARPA/regione ha il proprio portale. **Verificato**: ARPA Lombardia pubblica su https://www.dati.lombardia.it (Socrata/SODA API): es. "Dati sensori aria" (`nicp-bhqi`, aggiornato 28/11/2026), "Stazioni qualità dell'aria", licenza **CC0 1.0** (`creativecommons.org/publicdomain/zero/1.0/legalcode`), attribution "ARPA LOMBARDIA" **[verificato]** (via API `api/views/…` e `api/catalog/v1`).
+- **Attribuzione richiesta** (solo ARPA Lombardia, dove verificata): «ARPA LOMBARDIA» **[verificato]**.
 - **Altre ARPA** (ARPAE, ARPA Piemonte, …): `dati.arpa.emr.it` non risolve **[verificato]**; non verificate **[ipotesi]**.
 - **Criticità**: nessuno standard nazionale; copertura a macchia di leopardo → progettare adapter per portale, non per ente; verifica per ogni regione.
 - **Ente responsabile**: nessun ente nazionale unico. Per la scheda verificata: ARPA Lombardia. Le altre ARPA non sono verificate **[ipotesi]**.
@@ -434,7 +441,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Stato integrazione**: non iniziata.
 
 ### 3.26 Protezione Civile (DPC)
-- **URL**: organizzazione GitHub ufficiale https://github.com/pcm-dpc (28 repository, verificati via API pubblica) **[verificato]**; `dati.protezionecivile.it` → 403 dal box **[verificato]**.
+- **URL**: organizzazione GitHub ufficiale https://github.com/pcm-dpc (27 repository pubblici, API `users/pcm-dpc` riletta il 28/11/2026; il censimento iniziale ne contava 28) **[verificato]**; `dati.protezionecivile.it` → 403 dal box **[verificato]**.
 - **Dataset** **[verificato]**: Bollettino di criticità idrogeologica/idraulica (`DPC-Bollettini-Criticita-Idrogeologica-Idraulica`, 156 zone di allerta, **ogni giorno entro le 16:00**, push 2026-11-28), Bollettini vigilanza meteo, Rete Accelerometrica Nazionale (RAN), mappe (`DPC-Mappe`), Centri storici/rischio sismico (CC-BY-4.0), COVID-19 (archiviato nei fatti: ultimo push 2025-01-10), IT-alert.
 - **Accesso**: repository GitHub (raw/zip) **[verificato]**; formati SHP, XML, PDF, CSV/JSON (a seconda del repository) **[verificato]** per il bollettino (README).
 - **Licenza**: **CC-BY-4.0** (README dei repository bollettini e file LICENSE) **[verificato]**; nota: l'API GitHub rileva `NOASSERTION` per diversi repo (licenza non autodetected) → leggere README/LICENSE per ciascun repo **[verificato]**.
@@ -449,6 +456,7 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **URL**: https://www.agcom.it/ **[verificato]**; BBMap: termini https://www.agcom.it/index.php/termini-e-condizioni **[verificato]**; Osservatorio sulle comunicazioni n.3/2026 con allegato "OPEN DATA Oss. 3-2026.xlsx" (HTTP 200, 483.738 byte, 16/11/2026) **[verificato]**.
 - **Dataset**: Osservatorio (open data XLSX, cadenza ~trimestrale), mappatura reti di accesso Internet/BBMap (open data hub, JSON-LD) **[verificato]** / [verificato-indiretto] per JSON-LD.
 - **Licenza**: BBMap: **CC BY 4.0** (citare Portale BBMap) **[verificato]**; Osservatorio: **[non disponibile]**. `https://www.agcom.it/dati-aperti` → 404 **[verificato]**.
+- **Attribuzione richiesta**: per BBMap, «Portale BBMap» **[verificato]**; per l'Osservatorio, non estratta.
 - **Copertura**: nazionale; BBMap con dettaglio territoriale fine **[ipotesi]**.
 - **Criticità**: assenza di un catalogo open data unificato; formato XLSX.
 - **Ente responsabile**: AGCOM.
@@ -474,11 +482,11 @@ Esito verifiche API (28/11/2026, `package_search`/catalog di sola lettura) **[ve
 | Regione/Provincia aut. | Portale | Piattaforma | N. dataset | Licenze prevalenti (campo licenza) |
 |---|---|---|---|---|
 | Lombardia | https://www.dati.lombardia.it | Socrata (SODA) | 3.456 | CC0 2.976; CC BY 4.0 261; IODL 2.0 66; CC BY-SA 6; nessuna 146 |
-| Toscana | https://dati.toscana.it | CKAN | 12.512 | CC BY 7.553 + CC BY 4.0 (2.300+1.960); CC BY-SA 476; IODL 32; **NC 17+12** |
+| Toscana | https://dati.toscana.it | CKAN | 12.512 | CC BY 7.553 + CC BY 4.0 (2.300+1.960); CC BY-SA 476; IODL 32; **NC 37** (`cc-nc` 12 + `other-nc` 17 + `cc-by-nc-4.0` 7 + `cc-by-nc-sa-4.0` 1; facet `license_id` riletta il 28/11/2026) |
 | Emilia-Romagna | https://dati.emilia-romagna.it | CKAN | 2.651 | CC BY 4.0 1.623; CC BY 3.0 44; CC0 12; altre |
 | Puglia | https://dati.puglia.it | CKAN | 2.095 | CC BY 4.0 (897+696) ; CC BY 270; IODL 95; CC0 75; CC BY-SA 36; NC presente |
 | Trento (PAT) | https://dati.trentino.it | CKAN | 3.329 | CC BY 3.273; CC0 55 |
-| Lazio | https://dati.lazio.it | CKAN | 406 | CC BY 4.0 350; CC BY 34; IODL 11; CC BY-SA 3 |
+| Lazio | https://dati.lazio.it | CKAN | 406 | CC BY 4.0 350; CC BY 34; IODL 11; CC BY-SA 3; `other-pd` 8 (facet riletta il 28/11/2026) |
 | Veneto, Sardegna, Piemonte | portali raggiungibili (HTTP 200) ma **API CKAN standard non trovata ai percorsi provati** | n/d | n/d | **[non verificato]** |
 | Campania, Sicilia, FVG, Umbria | errori TLS/certificato dal box | n/d | n/d | **[non verificato]** |
 
@@ -543,17 +551,19 @@ Alternativa considerata: **ANPR archivio storico comuni (CSV)** come pilota — 
 10. **Variazioni storiche per comune**: il file ISTAT "variazioni 1991–2025" è aggregato; per-comune serve ANPR (verificato) o SITUAS (da verificare).
 
 ## 7. Prossimi passi proposti (nessuno avviato)
-1. Concordare con Backend il modello (vedi `DATA_MODEL_proposal.md`) prima di scrivere codice.
+1. Concordare con Backend il modello dei metadati (issue #6) prima di scrivere codice.
 2. Su indicazione del PM: aprire issue per il connettore pilota (ISTAT elenco comuni) e per quello ANPR; branch `feature/<n>-…`.
 3. Richiedere al PO decisioni su: licenza ShareAlike, fonti con credenziali (OpenCUP API, OMI), chiarimento OpenCivitas, valutazione GDPR su amministratori locali.
 4. Riverificare le fonti bloccate (ANAC, MIT, regionali con errori TLS) da ambiente di produzione/CI.
 
 ## Politica di conservazione dei file grezzi (scelta operativa rivedibile)
 
-Decisa da CSI - PM il 28/11/2026 per la fase di sviluppo, da rivedere dopo i primi dataset reali.
+Decisa da CSI - PM il 28/11/2026 per la fase di sviluppo, da rivedere dopo i primi dataset reali. Il 28/11/2026 la frase «sono riscaricabili dalla fonte ufficiale» è stata corretta: non vale per tutte le fonti (review della PR #10). L'estensione della retention per le fonti senza storico va confermata da CSI - PM.
 
 - I file grezzi si conservano solo quando servono alla riproducibilità di un'acquisizione.
 - La retention è configurabile tramite variabile d'ambiente; il valore predefinito è di conservare le ultime 2 acquisizioni valide per ciascun dataset.
-- Nessun backup dei file grezzi: sono riscaricabili dalla fonte ufficiale.
+- I grezzi sono riscaricabili dalla fonte ufficiale solo dove la fonte mantiene le versioni. **Non sono garantiti riscaricabili** per le fonti che sovrascrivono il file o non conservano versioni storiche, tra cui: ISTAT elenco comuni (il permalink è sovrascritto a ogni aggiornamento, §2.1), ANPR archivio storico (nessun changelog, §2.3), INAIL (finestre mobili, nessuna versione storica esplicita, §3.13), Normattiva (la licenza è cambiata nel tempo: va conservata la coppia data di acquisizione e licenza vigente, §3.28) e le altre fonti per cui questo documento segnala l'assenza di storico. Per queste la retention dei grezzi va estesa e conservata per dataset, in modo configurabile. Questa estensione è da confermare da CSI - PM (scelta rivedibile). Dove esiste, lo storico normalizzato nel database resta distinto dai file grezzi.
+- Nessun backup separato dei file grezzi oltre la retention configurata.
+- **Dati personali.** I grezzi che contengono dati personali non si acquisiscono nel bootstrap né nelle prime release (decisione del PO, #11). Esempio: anagrafe degli amministratori del Ministero dell'Interno (§3.19: cognome, nome, data e luogo di nascita, titolo di studio, professione). In seguito, solo dopo valutazione GDPR, si possono persistere i campi istituzionali minimi (nome e cognome, carica, ente, date di mandato); mai data o luogo di nascita, titolo di studio o professione. Se un'acquisizione fosse autorizzata: retention minima, minimizzazione prima della persistenza, accesso ristretto e cancellazione alla scadenza. Nessun dato personale in log, repository o fixture. La stessa regola vale per Camera e Senato (§3.22, §3.23): l'ingestione esclude i campi non istituzionali e passa dalla stessa valutazione.
 - Il dimensionamento definitivo dello storage sarà stabilito dopo l'acquisizione dei primi dataset reali.
 
