@@ -9,12 +9,12 @@ const numberFormat = new Intl.NumberFormat('it-IT');
 
 export function ComuneList({ items }: { items: Comune[] }) {
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((comune) => (
         <li key={comune.codiceIstat}>
           <Link
             href={`/comuni/${comune.codiceIstat}`}
-            className="flex flex-col gap-1 rounded-xl bg-card px-4 py-4 ring-1 ring-foreground/10"
+            className="flex h-full flex-col gap-1 rounded-xl border bg-card px-4 py-4 hover:border-input hover:bg-accent"
           >
             <span className="flex flex-wrap items-center gap-2">
               <span className="text-lg font-semibold">{comune.nome}</span>

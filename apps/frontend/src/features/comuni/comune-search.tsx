@@ -50,7 +50,13 @@ export function ComuneSearch({
   }
 
   return (
-    <form action="/" method="get" onSubmit={onSubmit} className="flex flex-col gap-4" role="search">
+    <form
+      action="/"
+      method="get"
+      onSubmit={onSubmit}
+      className="flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-6"
+      role="search"
+    >
       {query.pageSize !== DEFAULT_PAGE_SIZE && (
         <input type="hidden" name="pageSize" value={query.pageSize} />
       )}

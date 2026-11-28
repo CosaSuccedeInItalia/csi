@@ -1,17 +1,29 @@
 import type { Comune, Provenance } from '@csi/shared';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { ProvenanceNote } from '@/features/comuni/provenance-note';
 
-export function ComuneDetail({ comune, provenance }: { comune: Comune; provenance: Provenance }) {
+export function ComuneDetail({
+  comune,
+  provenance,
+  children,
+}: {
+  comune: Comune;
+  provenance: Provenance;
+  children?: ReactNode;
+}) {
   return (
     <article className="flex flex-col gap-8">
-      <div className="flex flex-col gap-3">
-        <Link href="/" className="font-medium underline underline-offset-4">
+      <div className="flex flex-col items-start gap-2 rounded-2xl border bg-accent px-5 py-6 text-accent-foreground sm:px-8">
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+        >
           Torna all’elenco
         </Link>
-        <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl">
           {comune.nome}
         </h1>
         {comune.nomeAltraLingua ? (
@@ -23,6 +35,8 @@ export function ComuneDetail({ comune, provenance }: { comune: Comune; provenanc
           </Badge>
         ) : null}
       </div>
+      {children}
+      <h2 className="text-2xl font-semibold tracking-tight">Anagrafica del comune</h2>
       <dl className="divide-y divide-border rounded-xl bg-card px-4 ring-1 ring-foreground/10">
         <Field label="Codice ISTAT" value={comune.codiceIstat} />
         <Field label="Nome" value={comune.nome} />

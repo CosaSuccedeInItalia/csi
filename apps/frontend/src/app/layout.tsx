@@ -19,16 +19,31 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#contenuto">
           Vai al contenuto
         </a>
-        <header className="border-b border-border bg-card">
-          <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-page py-4 sm:flex-row sm:items-center sm:justify-between">
-            <Link href="/" className="text-lg font-semibold tracking-tight">
+        <header className="border-t-4 border-t-primary border-b border-b-border bg-card">
+          <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-page py-2.5 sm:px-8">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center gap-2 text-lg font-bold tracking-tight"
+            >
+              <span
+                aria-hidden="true"
+                className="grid size-8 place-items-center rounded-lg bg-primary text-xs text-primary-foreground"
+              >
+                CSI
+              </span>
               CosaSuccedeInItalia
             </Link>
-            <nav aria-label="Sezioni" className="flex gap-4 text-sm">
-              <Link href="/" className="font-medium underline-offset-4 hover:underline">
+            <nav aria-label="Sezioni" className="flex flex-wrap gap-1 text-sm">
+              <Link
+                href="/comuni"
+                className="inline-flex min-h-11 items-center rounded-lg px-3 font-semibold hover:bg-accent"
+              >
                 Comuni
               </Link>
-              <Link href="/stato" className="font-medium underline-offset-4 hover:underline">
+              <Link
+                href="/stato"
+                className="inline-flex min-h-11 items-center rounded-lg px-3 font-semibold hover:bg-accent"
+              >
                 Stato dei servizi
               </Link>
             </nav>
@@ -37,12 +52,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main
           id="contenuto"
           tabIndex={-1}
-          className="mx-auto w-full max-w-3xl flex-1 px-page py-8 outline-none sm:py-12"
+          className="mx-auto w-full max-w-7xl flex-1 px-page py-7 outline-none sm:px-8 sm:py-10"
         >
           {children}
         </main>
         <footer className="border-t border-border">
-          <div className="mx-auto w-full max-w-3xl px-page py-6 text-sm text-muted-foreground">
+          <div className="mx-auto w-full max-w-7xl px-page py-5 text-sm text-muted-foreground sm:px-8">
             <p>CosaSuccedeInItalia. La fonte dei dati è indicata nella pagina dei comuni.</p>
           </div>
         </footer>

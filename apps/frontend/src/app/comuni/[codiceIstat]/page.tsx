@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { ComuneDetail } from '@/features/comuni/comune-detail';
 import { LoadError } from '@/features/comuni/comune-list';
+import { MunicipalMap } from '@/features/comuni/maps/municipal-map';
 import { getComune } from '@/lib/territori';
 
 export const dynamic = 'force-dynamic';
@@ -33,5 +34,9 @@ export default async function ComunePage({ params }: DetailProps) {
     }
     return <LoadError href={`/comuni/${codiceIstat}`} />;
   }
-  return <ComuneDetail comune={result.data} provenance={result.provenance} />;
+  return (
+    <ComuneDetail comune={result.data} provenance={result.provenance}>
+      <MunicipalMap istatCode={result.data.codiceIstat} />
+    </ComuneDetail>
+  );
 }

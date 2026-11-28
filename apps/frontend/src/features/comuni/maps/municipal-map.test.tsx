@@ -1,0 +1,132 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { readFile } from 'node:fs/promises';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { loadMunicipalMap } from './load-map-data';
+import type { MunicipalMapData, Office } from './map-data';
+import { MunicipalMap } from './municipal-map';
+
+vi.mock('server-only', () => ({}));
+vi.mock('node:fs/promises', () => ({ readFile: vi.fn() }));
+vi.mock('next/dynamic', () => ({
+  default: () =>
+    function TestCanvas({
+      offices,
+      selected,
+      onSelect,
+    }: {
+      offices: Office[];
+      selected?: string;
+      onSelect: (id: string) => void;
+    }) {
+      return (
+        <div>
+          {offices.map((office) => (
+            <button
+              type="button"
+              key={office.id}
+              aria-pressed={office.id === selected}
+              onClick={() => onSelect(office.id)}
+            >
+              Mappa: {office.name}
+            </button>
+          ))}
+        </div>
+      );
+    },
+}));
+
+const source = {
+  url: 'https://example.org/data',
+  license: 'Licenza di prova',
+  licenseUrl: 'https://example.org/license',
+  referenceDate: '2026-01-01',
+};
+const fixture: MunicipalMapData = {
+  istatCode: '999999',
+  boundary: {
+    type: 'Polygon',
+    coordinates: [
+      [
+        [9, 45],
+        [10, 45],
+        [10, 46],
+        [9, 45],
+      ],
+    ],
+  },
+  offices: [
+    {
+      id: 'a',
+      name: 'Centro',
+      category: 'municipio',
+      address: 'Indirizzo di prova',
+      longitude: 9.5,
+      latitude: 45.2,
+      sourceId: 'offices',
+    },
+    {
+      id: 'b',
+      name: 'Nord',
+      category: 'anagrafe',
+      address: 'Indirizzo di prova',
+      longitude: 9.5,
+      latitude: 45.3,
+      sourceId: 'offices',
+      url: 'https://example.org/office',
+    },
+  ],
+  sources: [
+    { ...source, id: 'boundary', kind: 'boundary', name: 'Confine di prova' },
+    { ...source, id: 'offices', kind: 'offices', name: 'Sedi di prova', referenceDate: null },
+  ],
+};
+
+describe('cartografia comunale', () => {
+  beforeEach(() => {
+    vi.mocked(readFile).mockReset();
+  });
+
+  it('legge solo il file richiesto e rifiuta codici incoerenti', async () => {
+    vi.mocked(readFile).mockResolvedValue(JSON.stringify(fixture));
+    await expect(loadMunicipalMap('999999')).resolves.toMatchObject({ state: 'available' });
+    expect(readFile).toHaveBeenCalledExactlyOnceWith(
+      expect.stringMatching(/[/\\]999999\.json$/),
+      'utf8',
+    );
+    await expect(loadMunicipalMap('015146')).resolves.toEqual({ state: 'unavailable' });
+    await expect(loadMunicipalMap('../015146')).resolves.toEqual({ state: 'missing' });
+    expect(readFile).toHaveBeenCalledTimes(2);
+  });
+
+  it('sincronizza la selezione, filtra le sedi e mostra le fonti', async () => {
+    vi.mocked(readFile).mockResolvedValue(JSON.stringify(fixture));
+    render(await MunicipalMap({ istatCode: fixture.istatCode }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mappa: Nord' }));
+    expect(screen.getByRole('button', { name: /Anagrafe Nord/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Municipio Centro/ }));
+    expect(screen.getByRole('button', { name: 'Mappa: Centro' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    fireEvent.change(screen.getByLabelText('Categoria'), { target: { value: 'anagrafe' } });
+    expect(screen.queryByRole('button', { name: /Centro/ })).toBeNull();
+    expect(screen.getByRole('status')).toHaveTextContent('1 sede');
+    expect(screen.getByRole('link', { name: 'Scheda ufficiale di Nord' })).toHaveAttribute(
+      'href',
+      'https://example.org/office',
+    );
+    expect(screen.getByText(/1 gennaio 2026/)).toBeInTheDocument();
+    expect(screen.getByText(/Data non indicata/)).toBeInTheDocument();
+  });
+
+  it('spiega l’assenza dei dati per i comuni non coperti', async () => {
+    vi.mocked(readFile).mockRejectedValue(Object.assign(new Error(), { code: 'ENOENT' }));
+    render(await MunicipalMap({ istatCode: '058091' }));
+    expect(screen.getByText(/dati cartografici non sono ancora disponibili/)).toBeInTheDocument();
+    expect(screen.queryByLabelText('Categoria')).toBeNull();
+  });
+});

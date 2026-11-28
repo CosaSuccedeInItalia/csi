@@ -10,6 +10,7 @@
   non valori sparsi. I contrasti del testo superano WCAG AA.
 */
 @theme inline {
+  --color-map: var(--map);
   --font-heading: var(--font-sans);
   --font-sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --spacing-page: 1rem;
@@ -61,24 +62,27 @@
 
 :root {
   color-scheme: light;
-  --background: #f3f6f8;
+  --background: #f3f6f3;
   --foreground: #14202b;
   --card: #ffffff;
   --card-foreground: #14202b;
   --popover: #ffffff;
   --popover-foreground: #14202b;
-  --primary: #0c4a6e;
+  --primary: #075f59;
   --primary-foreground: #f8fafc;
   --secondary: #e7eef3;
   --secondary-foreground: #14202b;
   --muted: #e7eef3;
   --muted-foreground: #3a4b5c;
-  --accent: #e7eef3;
+  --accent: #e4efea;
   --accent-foreground: #14202b;
   --destructive: #9f1239;
   --border: #d5e0e8;
   --input: #6b7d8d;
-  --ring: #0c4a6e;
+  --ring: #075f59;
+  --map: #e5eeec;
+  --office-municipio: #075f59;
+  --office-anagrafe: #93461b;
   --chart-1: #0c4a6e;
   --chart-2: #0f766e;
   --chart-3: #b45309;
@@ -110,18 +114,21 @@
     --card-foreground: #f4f7f8;
     --popover: #1a242c;
     --popover-foreground: #f4f7f8;
-    --primary: #7dd3fc;
+    --primary: #79d6cb;
     --primary-foreground: #082f49;
     --secondary: #243038;
     --secondary-foreground: #f4f7f8;
     --muted: #243038;
     --muted-foreground: #c5d0d8;
-    --accent: #243038;
+    --accent: #21383b;
     --accent-foreground: #f4f7f8;
     --destructive: #fecdd3;
     --border: #314049;
     --input: #718393;
-    --ring: #7dd3fc;
+    --ring: #79d6cb;
+    --map: #141e28;
+    --office-municipio: #79d6cb;
+    --office-anagrafe: #f3af7e;
     --chart-1: #7dd3fc;
     --chart-2: #5eead4;
     --chart-3: #fdba74;
@@ -186,4 +193,59 @@
   .skip-link {
     transition: none;
   }
+}
+
+.map-placeholder {
+  display: grid;
+  min-height: 22rem;
+  place-items: center;
+  background: var(--map);
+  padding: 1rem;
+  text-align: center;
+}
+
+.map-control {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding-inline: 0.65rem;
+  font-weight: 600;
+}
+
+.office-dot,
+.office-marker::after {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--office-municipio);
+}
+
+.office-dot[data-category='anagrafe'],
+.office-marker[data-category='anagrafe']::after {
+  border-radius: 2px;
+  background: var(--office-anagrafe);
+}
+
+.office-marker {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  cursor: pointer;
+}
+
+.office-marker::after {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--card);
+  box-shadow: 0 0 0 1px var(--foreground);
+}
+
+.office-marker[aria-pressed='true']::after {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
 }

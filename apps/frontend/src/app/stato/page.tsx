@@ -17,7 +17,7 @@ export default async function StatoPage() {
   const result = await getBackendHealth();
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex max-w-3xl flex-col gap-8">
       <div className="flex max-w-prose flex-col gap-3">
         <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
           Stato del servizio dati
