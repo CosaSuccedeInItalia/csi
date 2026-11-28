@@ -17,6 +17,15 @@ interface ErrorBody {
   path: string;
 }
 
+function requestPath(request: Request): string {
+  if (typeof request.path === 'string' && request.path.length > 0) {
+    return request.path;
+  }
+  const url = request.url ?? '';
+  const query = url.indexOf('?');
+  return query === -1 ? url : url.slice(0, query);
+}
+
 function errorPhrase(status: number): string {
   const name = HttpStatus[status];
   if (typeof name !== 'string') {
@@ -59,7 +68,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const status =
       exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
 
-    const detail = `${request.method} ${request.url} -> ${status}: ${errorMessage(exception)}`;
+    const path = requestPath(request);
+    const detail = `${request.method} ${path} -> ${status}: ${errorMessage(exception)}`;
     if (status >= HttpStatus.INTERNAL_SERVER_ERROR) {
       this.logger.error(detail, exception instanceof Error ? exception.stack : undefined);
     } else {
@@ -71,7 +81,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       error: errorPhrase(status),
       message: exceptionMessage(exception),
       timestamp: new Date().toISOString(),
-      path: request.url,
+      path,
     };
 
     response.status(status).json(body);

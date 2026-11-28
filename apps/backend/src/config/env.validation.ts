@@ -54,20 +54,25 @@ export function validateEnv(config: Record<string, unknown>): AppEnv {
     errors.push(`LOG_LEVEL deve essere uno di: ${LOG_LEVELS.join(', ')}`);
   }
 
+  const corsRaw = read(config, 'CORS_ORIGIN');
+  if (nodeEnvRaw === 'production' && (corsRaw === undefined || corsRaw === '*')) {
+    errors.push('CORS_ORIGIN in production deve elencare origini esplicite e non può essere *');
+  }
+
   if (errors.length > 0 || !databaseUrl) {
     fail(errors);
   }
 
-  const corsRaw = read(config, 'CORS_ORIGIN') ?? 'http://localhost:3000';
+  const corsValue = corsRaw ?? 'http://localhost:3000';
   const corsOrigin =
-    corsRaw === '*'
+    corsValue === '*'
       ? '*'
-      : corsRaw.includes(',')
-        ? corsRaw
+      : corsValue.includes(',')
+        ? corsValue
             .split(',')
             .map((origin) => origin.trim())
             .filter((origin) => origin.length > 0)
-        : corsRaw;
+        : corsValue;
 
   if (Array.isArray(corsOrigin) && corsOrigin.length === 0) {
     fail(['CORS_ORIGIN non contiene origini valide']);

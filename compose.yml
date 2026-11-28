@@ -1,30 +1,36 @@
 # Ambiente di sviluppo locale.
 # Il frontend e BACKEND_URL non ci sono: li aggiunge il Frontend nel suo PR.
-# PostgreSQL usa trust authentication, solo per questa rete di sviluppo:
-# nessuna password è salvata nel repository. Non riusare questa configurazione in produzione.
+# Postgres e l'API pubblicano le porte solo su 127.0.0.1.
+# La password arriva da .env (gitignorato). Non c'è trust authentication.
+# csi è il superuser dell'immagine, solo su localhost; l'applicazione usa csi_app.
 
 name: csi
 
 x-backend-env: &backend-env
   NODE_ENV: production
   PORT: '3001'
-  DATABASE_URL: postgresql://csi@postgres:5432/csi
-  CORS_ORIGIN: http://localhost:3000
+  DATABASE_URL: postgresql://csi_app:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-csi}
+  CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
   LOG_LEVEL: log
 
 services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_USER: csi
-      POSTGRES_DB: csi
-      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_USER: ${POSTGRES_USER:-csi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-csi}
     ports:
-      - '5432:5432'
+      - '127.0.0.1:5432:5432'
     volumes:
       - csi-postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init-app-role.sh:/docker-entrypoint-initdb.d/01-app-role.sh:ro
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U csi -d csi']
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" && psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB" -tAc "SELECT 1 FROM pg_roles WHERE rolname = ''csi_app''" | grep -q 1',
+        ]
       interval: 5s
       timeout: 5s
       retries: 12
@@ -36,7 +42,7 @@ services:
       context: .
       dockerfile: apps/backend/Dockerfile
     ports:
-      - '3001:3001'
+      - '127.0.0.1:3001:3001'
     environment:
       <<: *backend-env
       RUN_MIGRATIONS: 'true'

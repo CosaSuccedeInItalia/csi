@@ -45,6 +45,7 @@ describe('GET /api/v1/health', () => {
       .set('Origin', 'http://localhost:3000');
 
     expect(response.status).toBe(200);
+    expect(response.headers['x-powered-by']).toBeUndefined();
     expect(response.headers['access-control-allow-origin']).toBe('http://localhost:3000');
     expect(response.body).toEqual({
       status: 'ok',

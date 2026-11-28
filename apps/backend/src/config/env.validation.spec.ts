@@ -37,6 +37,21 @@ describe('validateEnv', () => {
     );
   });
 
+  it('rejects a wildcard or missing CORS origin in production', () => {
+    expect(() => validateEnv({ ...valid, NODE_ENV: 'production', CORS_ORIGIN: '*' })).toThrow(
+      /CORS_ORIGIN/,
+    );
+    expect(() => validateEnv({ ...valid, NODE_ENV: 'production', CORS_ORIGIN: '' })).toThrow(
+      /CORS_ORIGIN/,
+    );
+  });
+
+  it('allows a wildcard CORS origin outside production', () => {
+    expect(validateEnv({ ...valid, NODE_ENV: 'development', CORS_ORIGIN: '*' }).corsOrigin).toBe(
+      '*',
+    );
+  });
+
   it('rejects an invalid port', () => {
     expect(() => validateEnv({ ...valid, PORT: '0' })).toThrow(/PORT/);
     expect(() => validateEnv({ ...valid, PORT: 'abc' })).toThrow(/PORT/);

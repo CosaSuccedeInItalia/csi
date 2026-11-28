@@ -14,15 +14,15 @@ Versioni fissate nel lockfile: NestJS 11, Prisma 6, TypeScript 5.9, ESLint 10, P
 cp .env.example .env
 ```
 
-`.env` può stare nella radice del repo oppure in `apps/backend`. Non va committato. L'unica variabile obbligatoria è `DATABASE_URL` (`postgresql://` o `postgres://`).
+`.env` può stare nella radice del repo oppure in `apps/backend`. Non va committato. Obbligatorie: `DATABASE_URL` (`postgresql://` o `postgres://`) e, per Compose, `POSTGRES_PASSWORD`.
 
-Con il Postgres di `compose.yml` (trust authentication, solo sviluppo):
+Compose pubblica Postgres e l'API solo su `127.0.0.1`. Non usa trust authentication. L'immagine crea il superuser `POSTGRES_USER` (default `csi`) e, al primo avvio del volume, lo script `docker/postgres/init-app-role.sh` crea `csi_app` senza privilegi di superuser. API, worker e migrazioni usano `csi_app` con la stessa password locale. Un volume creato prima di questo script va ricreato con `docker compose down -v`.
 
-```bash
-DATABASE_URL=postgresql://csi@localhost:5432/csi
-```
+In produzione la connessione arriva dall'ambiente della VM e non si committano segreti. `CORS_ORIGIN` accetta un'origine o una lista separata da virgole. In `production` è obbligatoria e non può essere `*`; `*` resta ammesso solo in development e test. Senza variabile, fuori da production, il default è `http://localhost:3000`. `PORT` di default è `3001`. `LOG_LEVEL` accetta `verbose`, `debug`, `log`, `warn`, `error`, `fatal`.
 
-In produzione la connessione arriva dall'ambiente della VM, con password, e non si committano segreti. `CORS_ORIGIN` accetta un'origine, una lista separata da virgole, oppure `*` (solo prove locali). `PORT` di default è `3001`. `LOG_LEVEL` accetta `verbose`, `debug`, `log`, `warn`, `error`, `fatal`.
+Sulla `DATABASE_URL` si possono aggiungere `connection_limit` e `pool_timeout` (secondi) come parametri di query, per esempio `?connection_limit=5&pool_timeout=10`. I default di Prisma bastano finché non c'è un carico da misurare.
+
+`/api/docs` resta attivo anche in produzione: il contratto è pubblico. Il rate limiting, se servirà, sta sul proxy (Caddy), non in questa API. La risposta non invia `X-Powered-By`.
 
 ## Comandi
 
@@ -47,7 +47,7 @@ pnpm --filter @csi/backend prisma:migrate
 pnpm --filter @csi/backend prisma:migrate:deploy
 ```
 
-`prisma:migrate` è `prisma migrate dev` (sviluppo, crea migrazioni). `prisma:migrate:deploy` applica le migrazioni già presenti. La prima migrazione, `20261128120000_init`, crea solo `bootstrap_marker`: non è un modello di dominio.
+`prisma:migrate` è `prisma migrate dev` (sviluppo, crea migrazioni). `prisma:migrate:deploy` applica le migrazioni già presenti. `20261128120000_init` crea solo `bootstrap_marker`. `20261128213000_job_lock` crea `job_lock`. Nessuna delle due è un modello di dominio.
 
 ## API e worker
 
@@ -64,7 +64,7 @@ In watch mode: `start:dev:api` e `start:dev:worker`.
 
 All'avvio la configurazione viene validata. Se `DATABASE_URL` manca, il processo termina. Se la variabile c'è ma PostgreSQL non risponde, l'API parte lo stesso e `GET /api/v1/health` risponde `503`. Il worker, invece, termina: non ha richieste da servire senza database.
 
-Lo scheduler del worker non ha job. `withJobLock` usa `pg_try_advisory_xact_lock` dentro una transazione, così due esecuzioni dello stesso job non si sovrappongono. Va usato per la sezione critica, non per un import lungo.
+Lo scheduler del worker non ha job. `withJobLock` scrive un lease su `job_lock` (`job_key`, `owner`, `acquired_at`, `expires_at`): insert, oppure update solo se la riga è scaduta. Durante il job un heartbeat rinnova `expires_at`. A fine job la riga si cancella. Il task non sta in una transazione, quindi può durare più dei 5 secondi del timeout Prisma. Il lease di default è 60 secondi, il heartbeat 20. Si possono passare durate più corte ai test.
 
 OpenAPI: `http://localhost:3001/api/docs` (JSON su `/api/docs-json`).
 
@@ -74,7 +74,7 @@ OpenAPI: `http://localhost:3001/api/docs` (JSON su `/api/docs-json`).
 docker compose up --build
 ```
 
-Servizi: `postgres` (volume `csi-postgres-data` e healthcheck), `csi-backend` (porta `3001`, migrazioni all'avvio, parte solo se Postgres è healthy), `csi-worker` (stessa immagine, comando `worker`, parte dopo che l'health check dell'API è `200`). Non c'è il servizio frontend.
+Servizi: `postgres` (volume `csi-postgres-data`, healthcheck, porta `127.0.0.1:5432`), `csi-backend` (porta `127.0.0.1:3001`, migrazioni all'avvio, parte solo se Postgres è healthy), `csi-worker` (stessa immagine, comando `worker`, parte dopo che l'health check dell'API è `200`). Non c'è il servizio frontend. Serve un `.env` con `POSTGRES_PASSWORD`: Compose la interpola in `DATABASE_URL`.
 
 Verifica:
 
@@ -90,11 +90,14 @@ curl -sS -o /tmp/health.json -w "%{http_code}\n" http://localhost:3001/api/v1/he
 docker compose start postgres
 ```
 
-Il test di integrazione contro il database vero non è dentro `pnpm test`. Con Postgres in ascolto sulla porta 5432 e le migrazioni applicate:
+Il test di integrazione contro il database vero non è dentro `pnpm test`: lo eseguirà la CI con un Postgres temporaneo. In locale, con Compose acceso e le migrazioni applicate:
 
 ```bash
-DATABASE_URL=postgresql://csi@localhost:5432/csi pnpm --filter @csi/backend test:integration
+pnpm --filter @csi/backend prisma:migrate:deploy
+pnpm --filter @csi/backend test:integration
 ```
+
+`DATABASE_URL` deve puntare a `csi_app` su `127.0.0.1`. Il test del lock lungo dura circa 6 secondi di proposito (`CSI_JOB_LOCK_TASK_MS` la accorcia solo se si accetta di non superare i 5 secondi).
 
 ## Layout
 

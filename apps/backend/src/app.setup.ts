@@ -6,6 +6,8 @@ import { AppConfigService } from './config/app-config.service';
 
 export function configureApp(app: INestApplication): void {
   const config = app.get(AppConfigService);
+  const http = app.getHttpAdapter().getInstance() as { disable: (name: string) => void };
+  http.disable('x-powered-by');
 
   app.setGlobalPrefix('api/v1');
   app.enableCors({

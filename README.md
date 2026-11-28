@@ -25,7 +25,7 @@ curl -sS http://localhost:3001/api/v1/health
 
 API su `http://localhost:3001`, OpenAPI su `http://localhost:3001/api/docs`. Il worker non espone porte: è un processo separato, stesso codice e stesso database.
 
-PostgreSQL di sviluppo non ha una password (`trust`, solo sulla rete locale di Compose). Non usare questa configurazione in produzione.
+PostgreSQL di sviluppo ascolta solo su `127.0.0.1`, con password letta da `.env`. L'applicazione usa il ruolo `csi_app`, che non è superuser. La licenza del codice è AGPL-3.0-only; il file `LICENSE` arriva con la issue #8.
 
 ## Sviluppo locale
 
