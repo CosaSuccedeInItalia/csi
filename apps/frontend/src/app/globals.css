@@ -1,0 +1,189 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+/*
+  Tema base di CosaSuccedeInItalia.
+  Colori, tipografia e spaziature stanno qui: i componenti usano i token,
+  non valori sparsi. I contrasti del testo superano WCAG AA.
+*/
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --spacing-page: 1rem;
+  --color-status-ok: var(--status-ok);
+  --color-status-ok-foreground: var(--status-ok-foreground);
+  --color-status-error: var(--status-error);
+  --color-status-error-foreground: var(--status-error-foreground);
+  --color-status-unreachable: var(--status-unreachable);
+  --color-status-unreachable-foreground: var(--status-unreachable-foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --background: #f3f6f8;
+  --foreground: #14202b;
+  --card: #ffffff;
+  --card-foreground: #14202b;
+  --popover: #ffffff;
+  --popover-foreground: #14202b;
+  --primary: #0c4a6e;
+  --primary-foreground: #f8fafc;
+  --secondary: #e7eef3;
+  --secondary-foreground: #14202b;
+  --muted: #e7eef3;
+  --muted-foreground: #3a4b5c;
+  --accent: #e7eef3;
+  --accent-foreground: #14202b;
+  --destructive: #9f1239;
+  --border: #d5e0e8;
+  --input: #d5e0e8;
+  --ring: #0c4a6e;
+  --chart-1: #0c4a6e;
+  --chart-2: #0f766e;
+  --chart-3: #b45309;
+  --chart-4: #9f1239;
+  --chart-5: #3a4b5c;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #14202b;
+  --sidebar-primary: #0c4a6e;
+  --sidebar-primary-foreground: #f8fafc;
+  --sidebar-accent: #e7eef3;
+  --sidebar-accent-foreground: #14202b;
+  --sidebar-border: #d5e0e8;
+  --sidebar-ring: #0c4a6e;
+  --status-ok: #e5f6ec;
+  --status-ok-foreground: #0b5132;
+  --status-error: #fde8ea;
+  --status-error-foreground: #9f1239;
+  --status-unreachable: #e8eef3;
+  --status-unreachable-foreground: #1e293b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #10181e;
+    --foreground: #f4f7f8;
+    --card: #1a242c;
+    --card-foreground: #f4f7f8;
+    --popover: #1a242c;
+    --popover-foreground: #f4f7f8;
+    --primary: #7dd3fc;
+    --primary-foreground: #082f49;
+    --secondary: #243038;
+    --secondary-foreground: #f4f7f8;
+    --muted: #243038;
+    --muted-foreground: #c5d0d8;
+    --accent: #243038;
+    --accent-foreground: #f4f7f8;
+    --destructive: #fecdd3;
+    --border: #314049;
+    --input: #314049;
+    --ring: #7dd3fc;
+    --chart-1: #7dd3fc;
+    --chart-2: #5eead4;
+    --chart-3: #fdba74;
+    --chart-4: #fecdd3;
+    --chart-5: #c5d0d8;
+    --sidebar: #1a242c;
+    --sidebar-foreground: #f4f7f8;
+    --sidebar-primary: #7dd3fc;
+    --sidebar-primary-foreground: #082f49;
+    --sidebar-accent: #243038;
+    --sidebar-accent-foreground: #f4f7f8;
+    --sidebar-border: #314049;
+    --sidebar-ring: #7dd3fc;
+    --status-ok: #123524;
+    --status-ok-foreground: #b7f0cf;
+    --status-error: #4a1520;
+    --status-error-foreground: #fecdd3;
+    --status-unreachable: #243038;
+    --status-unreachable-foreground: #e2e8f0;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--spacing-page);
+  top: 0;
+  z-index: 50;
+  transform: translateY(-120%);
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: translateY(1rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
