@@ -450,3 +450,13 @@ Alternativa considerata: **ANPR archivio storico comuni (CSV)** come pilota — 
 2. Su indicazione del PM: aprire issue per il connettore pilota (ISTAT elenco comuni) e per quello ANPR; branch `feature/<n>-…`.
 3. Richiedere al PO decisioni su: licenza ShareAlike, fonti con credenziali (OpenCUP API, OMI), chiarimento OpenCivitas, valutazione GDPR su amministratori locali.
 4. Riverificare le fonti bloccate (ANAC, MIT, regionali con errori TLS) da ambiente di produzione/CI.
+
+## Politica di conservazione dei file grezzi (scelta operativa rivedibile)
+
+Decisa da CSI - PM il 28/11/2026 per la fase di sviluppo, da rivedere dopo i primi dataset reali.
+
+- I file grezzi si conservano solo quando servono alla riproducibilità di un'acquisizione.
+- La retention è configurabile tramite variabile d'ambiente; il valore predefinito è di conservare le ultime 2 acquisizioni valide per ciascun dataset.
+- Nessun backup dei file grezzi: sono riscaricabili dalla fonte ufficiale.
+- Il dimensionamento definitivo dello storage sarà stabilito dopo l'acquisizione dei primi dataset reali.
+
