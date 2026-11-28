@@ -1,19 +1,4 @@
-/**
- * Contratti dei connettori. Nessuna acquisizione: solo tipi.
- * L'oggetto provenance andrà in @csi/shared quando Backend e Frontend lo concordano.
- */
-
-/** Provenienza esposta su ogni risorsa. Gli id interni non escono dalle API pubbliche. */
-export interface Provenance {
-  source: string;
-  dataset: string;
-  license: string;
-  attribution: string;
-  /** Data di riferimento del dato, YYYY-MM-DD. Non è la data di scarico. */
-  referenceDate: string;
-  /** Istante dell'ultima acquisizione riuscita, ISO 8601. */
-  lastAcquiredAt: string;
-}
+/** Contratti dei connettori. La provenienza dell'API comuni e in @csi/shared. */
 
 export type IngestionLogEvent =
   'fetch_started' | 'fetch_done' | 'parse_done' | 'validation_done' | 'publish_done' | 'run_failed';

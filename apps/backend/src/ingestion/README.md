@@ -1,8 +1,6 @@
 # Convenzioni dei connettori
 
-Queste regole valgono per il worker di ingestion. In questa PR ci sono solo i tipi in `types.ts` e questo testo: nessun connettore, nessuno scarico, nessun dato personale.
-
-Il catalogo vive in `prisma/seed/`. Un dataset con `enabled = false` non si acquisisce. Il database rifiuta `enabled = true` se `catalog_license.reuse_status` non è `approved`.
+Queste convenzioni si applicano ai connettori che usano il catalogo e le tabelle `ingestion_*`. I contratti interni sono in `types.ts`. Il database consente `enabled = true` solo con una licenza approvata. Il seed iscrive il pilota ISTAT nel catalogo con `enabled = false` per la pipeline generica. L'import operativo della #16 continua a usare il proprio avvio e la propria configurazione.
 
 ## Struttura
 
@@ -97,8 +95,10 @@ Prima dello scarico il worker stima la dimensione e controlla lo spazio disco. B
 
 ## Territorio e provenienza
 
-L'identità di un comune è `territory_comune.id`. Le FK dei moduli tematici puntano a quell'id; la versione si risolve per data sulla `daterange` `valid` (`[inizio, fine)`). I codici ISTAT e catastali sono attributi della versione e, quando non sono anagrafici, righe di `territory_comune_code_alias`.
+La migrazione aggiunge il catalogo, i metadati di acquisizione e le tabelle storiche `territory_comune_version` e `territory_comune_code_alias`. Lo storico distingue i codici dall'identità interna, usa intervalli `[inizio, fine)` con vincoli di non sovrapposizione e collega ogni riga alla versione della fonte.
 
-`Provenance` è `{ source, dataset, license, attribution, referenceDate, lastAcquiredAt }`. Il tipo condiviso col frontend andrà in `@csi/shared` quando il contratto è concordato. Qui è solo l'interfaccia dei connettori.
+L'import e l'API della #16 leggono e scrivono l'istantanea corrente in `territory_region`, `territory_uts`, `territory_comune` e `territory_istat_acquisition`. I tipi e l'attribuzione dell'API sono in `@csi/shared`. La migrazione conserva ID e dati correnti e lascia vuoto lo storico. L'istantanea certifica una data di riferimento, mentre le date di validità e gli artefatti storici richiedono evidenze ulteriori.
+
+Prima di popolare lo storico, coordinare la riconciliazione delle identità, lo storico delle UTS e l'aggiornamento dell'import: oggi il refresh della #16 elimina i record usciti dall'istantanea e le FK dello storico ne impedirebbero la cancellazione. Nello stesso intervento si devono collegare run, versioni e artefatti reali e applicare la retention dei grezzi. L'ultima acquisizione della #16 resta in `territory_istat_acquisition`.
 
 PostGIS non è in questo modello. Quando servirà, l'immagine sarà `postgis/postgis` con la stessa major di PostgreSQL.

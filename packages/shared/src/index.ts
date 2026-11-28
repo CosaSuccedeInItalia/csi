@@ -22,3 +22,20 @@ export interface HealthResponse {
   timestamp: string;
   checks: HealthChecks;
 }
+
+export {
+  ISTAT_COMUNI_PROVENANCE,
+  RIPARTIZIONI,
+  type Comune,
+  type ComuneResponse,
+  type ComuniListResponse,
+  type PageMeta,
+  type Provenance,
+  type Provincia,
+  type ProvinciaRef,
+  type ProvinceResponse,
+  type Regione,
+  type RegioniResponse,
+  type Ripartizione,
+  type TerritorioRef,
+} from './territory';

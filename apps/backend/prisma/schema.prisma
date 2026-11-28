@@ -1,10 +1,3 @@
-// Modello dati di catalogo, acquisizioni e territorio (issue #6).
-// Decisioni del 28/11/2026 con CSI - Developer Backend: tabelle in public
-// con prefisso, niente multiSchema. Lo schema staging è solo SQL nativo.
-// snake_case nel database (@@map / @map), camelCase in TypeScript.
-// int identity per catalogo e territorio; bigint per run, artefatti,
-// versioni e quarantena. I bigint restano stringhe al confine delle API.
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -12,6 +5,122 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+/// Segnaposto di bootstrap. Non è un modello di dominio:
+/// le entità arriveranno dal lavoro concordato fra Data e Backend.
+model BootstrapMarker {
+  id        Int      @id
+  note      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("bootstrap_marker")
+}
+
+/// Lease di un job di ingestion. Non è un modello di dominio.
+model JobLock {
+  jobKey     String   @id @map("job_key")
+  owner      String
+  acquiredAt DateTime @map("acquired_at")
+  expiresAt  DateTime @map("expires_at")
+
+  @@map("job_lock")
+}
+
+// Istantanea territoriale ISTAT usata dall'API e dall'import della #16.
+
+enum TerritoryRipartizione {
+  nord_ovest
+  nord_est
+  centro
+  sud
+  isole
+
+  @@map("territory_ripartizione")
+}
+
+/// 1 provincia, 2 provincia autonoma, 3 città metropolitana,
+/// 4 libero consorzio, 5 unità non amministrativa (ex province del FVG).
+enum TerritoryUtsKind {
+  provincia
+  provincia_autonoma
+  citta_metropolitana
+  libero_consorzio
+  ex_provincia
+
+  @@map("territory_uts_kind")
+}
+
+model TerritoryRegion {
+  id           Int                   @id @default(autoincrement())
+  istatCode    String                @unique @map("istat_code") @db.VarChar(2)
+  name         String
+  ripartizione TerritoryRipartizione
+  nuts1        String                @map("nuts_1") @db.VarChar(3)
+
+  uts            TerritoryUts[]
+  comuni         TerritoryComune[]
+  comuneVersions TerritoryComuneVersion[]
+
+  @@index([name])
+  @@map("territory_region")
+}
+
+/// Unità territoriale sovracomunale. istat_code è il codice statistico
+/// corrente (Milano 215), non il prefisso storico del codice comune (015).
+model TerritoryUts {
+  id        Int              @id @default(autoincrement())
+  istatCode String           @unique @map("istat_code") @db.VarChar(3)
+  name      String
+  sigla     String           @db.VarChar(2)
+  kind      TerritoryUtsKind
+  regionId  Int              @map("region_id")
+  /// Null se i comuni della stessa unità non condividono un solo NUTS3 (tre casi in Sardegna).
+  nuts3     String?          @map("nuts_3") @db.VarChar(5)
+
+  region         TerritoryRegion          @relation(fields: [regionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  comuni         TerritoryComune[]
+  comuneVersions TerritoryComuneVersion[]
+
+  @@index([regionId])
+  @@index([name])
+  @@map("territory_uts")
+}
+
+model TerritoryComune {
+  id             Int     @id @default(autoincrement())
+  istatCode      String  @unique @map("istat_code") @db.VarChar(6)
+  catastaleCode  String  @unique @map("catastale_code") @db.VarChar(4)
+  nameIt         String  @map("name_it")
+  nameOther      String? @map("name_other")
+  nameNormalized String  @map("name_normalized")
+  utsId          Int     @map("uts_id")
+  regionId       Int     @map("region_id")
+  isCapoluogo    Boolean @map("is_capoluogo")
+
+  uts    TerritoryUts    @relation(fields: [utsId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  region TerritoryRegion @relation(fields: [regionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  versions    TerritoryComuneVersion[]
+  codeAliases TerritoryComuneCodeAlias[]
+
+  @@index([nameIt])
+  @@index([nameNormalized])
+  @@index([regionId, nameIt])
+  @@index([utsId, nameIt])
+  @@map("territory_comune")
+}
+
+/// Ultima acquisizione dell'elenco. Una sola riga (id = 1).
+model TerritoryIstatAcquisition {
+  id            Int       @id
+  contentSha256 String    @map("content_sha256") @db.VarChar(64)
+  sourceUrl     String    @map("source_url")
+  referenceDate DateTime? @map("reference_date") @db.Date
+  acquiredAt    DateTime  @map("acquired_at") @db.Timestamptz(3)
+  rowCount      Int       @map("row_count")
+
+  @@map("territory_istat_acquisition")
 }
 
 // --- Enum PostgreSQL: insiemi chiusi e piccoli. ---
@@ -117,27 +226,6 @@ enum IngestionValidationStatus {
   failed
 
   @@map("ingestion_validation_status")
-}
-
-/// Ripartizione geografica ISTAT. Attributo della regione, non una tabella.
-enum TerritoryRipartizione {
-  nord_ovest
-  nord_est
-  centro
-  sud
-  isole
-
-  @@map("territory_ripartizione")
-}
-
-/// Unità territoriale sovracomunale: provincia, città metropolitana, libero consorzio, ex provincia.
-enum TerritoryUtsKind {
-  provincia
-  citta_metropolitana
-  libero_consorzio
-  ex_provincia
-
-  @@map("territory_uts_kind")
 }
 
 enum TerritoryComuneStatus {
@@ -335,7 +423,6 @@ model IngestionDatasetVersion {
   supersedesVersion    IngestionDatasetVersion?   @relation("DatasetVersionChain", fields: [supersedesVersionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   supersededBy         IngestionDatasetVersion[]  @relation("DatasetVersionChain")
   confirmedByRuns      IngestionRun[]             @relation("RunResultingVersion")
-  comuniCreated        TerritoryComune[]
   comuneVersions       TerritoryComuneVersion[]
   codeAliases          TerritoryComuneCodeAlias[]
 
@@ -361,53 +448,7 @@ model IngestionQuarantine {
   @@map("ingestion_quarantine")
 }
 
-// --- Territorio ---
-// Le FK dei moduli tematici puntano a TerritoryComune.id. La versione si risolve per data.
-
-/// Regione. Stabile in v0.1: niente intervallo di validità.
-model TerritoryRegion {
-  id           Int                   @id @default(autoincrement())
-  istatCode    String                @unique @map("istat_code")
-  name         String
-  ripartizione TerritoryRipartizione
-  nuts1        String                @map("nuts_1")
-
-  uts            TerritoryUts[]
-  comuneVersions TerritoryComuneVersion[]
-
-  @@map("territory_region")
-}
-
-/// Provincia, città metropolitana, libero consorzio o ex provincia (UTS ISTAT).
-model TerritoryUts {
-  id        Int                      @id @default(autoincrement())
-  istatCode String                   @map("istat_code")
-  sigla     String
-  kind      TerritoryUtsKind
-  regionId  Int                      @map("region_id")
-  nuts3     String?                  @map("nuts_3")
-  /// Validità [inizio, fine). Exclusion su (istat_code, valid) in SQL.
-  validity  Unsupported("daterange") @map("valid")
-
-  region         TerritoryRegion          @relation(fields: [regionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  comuneVersions TerritoryComuneVersion[]
-
-  @@index([regionId])
-  @@map("territory_uts")
-}
-
-/// Identità interna stabile del comune. Non è il codice ISTAT né il catastale.
-model TerritoryComune {
-  id                   Int    @id @default(autoincrement())
-  createdFromVersionId BigInt @map("created_from_version_id")
-
-  createdFromVersion IngestionDatasetVersion    @relation(fields: [createdFromVersionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  versions           TerritoryComuneVersion[]
-  codeAliases        TerritoryComuneCodeAlias[]
-
-  @@index([createdFromVersionId])
-  @@map("territory_comune")
-}
+// Storico territoriale. Si popola con fonti e validita effettive.
 
 /// Attributi del comune in un intervallo [inizio, fine). I codici sono testo, con gli zeri iniziali.
 model TerritoryComuneVersion {
@@ -453,23 +494,4 @@ model TerritoryComuneCodeAlias {
   @@index([comuneId])
   @@index([sourceDatasetVersionId])
   @@map("territory_comune_code_alias")
-}
-
-/// Segnaposto di bootstrap. Non è un modello di dominio.
-model BootstrapMarker {
-  id        Int      @id
-  note      String
-  createdAt DateTime @default(now()) @map("created_at")
-
-  @@map("bootstrap_marker")
-}
-
-/// Lease di un job di ingestion. Non è un modello di dominio.
-model JobLock {
-  jobKey     String   @id @map("job_key")
-  owner      String
-  acquiredAt DateTime @map("acquired_at")
-  expiresAt  DateTime @map("expires_at")
-
-  @@map("job_lock")
 }

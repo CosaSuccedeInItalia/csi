@@ -6,6 +6,8 @@ export interface AppEnv {
   databaseUrl: string;
   corsOrigin: string | string[];
   logLevel: LogLevel;
+  /** Percorso locale dell'XLSX ISTAT. Se assente, l'import lo scarica. */
+  istatComuniFile?: string;
 }
 
 const NODE_ENVS = ['development', 'test', 'production'] as const;
@@ -84,5 +86,6 @@ export function validateEnv(config: Record<string, unknown>): AppEnv {
     databaseUrl,
     corsOrigin,
     logLevel: logLevelRaw as LogLevel,
+    istatComuniFile: read(config, 'ISTAT_COMUNI_FILE'),
   };
 }
