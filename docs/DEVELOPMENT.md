@@ -16,7 +16,18 @@ cp .env.example .env
 
 `.env` può stare nella radice del repo oppure in `apps/backend`. Non va committato. Obbligatorie: `DATABASE_URL` (`postgresql://` o `postgres://`) e, per Compose, `POSTGRES_PASSWORD`.
 
-Compose pubblica Postgres e l'API solo su `127.0.0.1`. Non usa trust authentication. L'immagine crea il superuser `POSTGRES_USER` (default `csi`) e, al primo avvio del volume, lo script `docker/postgres/init-app-role.sh` crea `csi_app` senza privilegi di superuser. API, worker e migrazioni usano `csi_app` con la stessa password locale. Un volume creato prima di questo script va ricreato con `docker compose down -v`.
+Compose pubblica Postgres e l'API solo su `127.0.0.1`. Non usa trust authentication. L'immagine crea il superuser `POSTGRES_USER` (default `csi`) e, al primo avvio del volume, lo script `docker/postgres/init-app-role.sh` crea `csi_app` senza privilegi di superuser e gli assegna lo schema `public`. Lo stesso script installa `btree_gist` in `public` e crea lo schema `staging` con proprietario `csi_app`. API, worker e migrazioni usano `csi_app` con la stessa password locale.
+
+Su un volume PostgreSQL esistente, il proprietario del database applicativo esegue una volta questo SQL prima di lanciare `prisma migrate deploy` con `csi_app`:
+
+```sql
+BEGIN;
+CREATE EXTENSION IF NOT EXISTS btree_gist WITH SCHEMA public;
+CREATE SCHEMA IF NOT EXISTS staging AUTHORIZATION csi_app;
+COMMIT;
+```
+
+Il passaggio conserva il volume e i dati. `csi_app` usa i due oggetti con i privilegi di schema e può continuare a eseguire le normali migrazioni senza `CREATE` sul database.
 
 In produzione la connessione arriva dall'ambiente della VM e non si committano segreti. `CORS_ORIGIN` accetta un'origine o una lista separata da virgole. In `production` è obbligatoria e non può essere `*`; `*` resta ammesso solo in development e test. Senza variabile, fuori da production, il default è `http://localhost:3000`. `PORT` di default è `3001`. `LOG_LEVEL` accetta `verbose`, `debug`, `log`, `warn`, `error`, `fatal`.
 

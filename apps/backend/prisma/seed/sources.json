@@ -1,0 +1,15 @@
+[
+  {
+    "slug": "istat",
+    "name": "Istituto nazionale di statistica",
+    "ownerOrg": "ISTAT",
+    "ipaCode": null,
+    "officialUrl": "https://www.istat.it/",
+    "docsUrl": "https://www.istat.it/classificazioni-e-strumenti/web-services-sdmx/",
+    "termsUrl": "https://www.istat.it/note-legali/",
+    "defaultRateLimitPerMin": 4,
+    "maxConcurrency": 1,
+    "contactNote": "User-Agent del progetto con l'URL del repository pubblico. Non inserire nominativi né indirizzi personali.",
+    "notes": "Limite SDMX ufficiale: 5 richieste al minuto per IP, poi blocco da 1 a 2 giorni. Il catalogo usa 4. L'elenco comuni è un file, non l'endpoint SDMX. Il codice IPA non è nel seed: va aggiunto solo dopo verifica su IndicePA."
+  }
+]

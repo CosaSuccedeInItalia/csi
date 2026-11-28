@@ -19,4 +19,7 @@ SELECT format(
 WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'csi_app')
 \gexec
 ALTER SCHEMA public OWNER TO csi_app;
+-- Prerequisiti del modello dati, predisposti dal proprietario del database.
+CREATE EXTENSION IF NOT EXISTS btree_gist WITH SCHEMA public;
+CREATE SCHEMA IF NOT EXISTS staging AUTHORIZATION csi_app;
 SQL

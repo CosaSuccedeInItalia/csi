@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "istat-elenco-comuni",
+    "sourceSlug": "istat",
+    "title": "Elenco comuni italiani",
+    "description": "Elenco dei comuni italiani con codici statistici, catastali e ripartizione territoriale. File XLSX pubblicato da ISTAT.",
+    "officialUrl": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+    "accessMethod": "file_permalink",
+    "dataFormat": "xlsx",
+    "licenseCode": "CC-BY-4.0",
+    "licenseEvidenceUrl": "https://www.istat.it/note-legali/",
+    "licenseVerifiedAt": "2026-11-28",
+    "attributionText": "Fonte: ISTAT – Elenco dei comuni italiani",
+    "updateFrequencyDeclared": "irregular",
+    "expectedMaxStaleness": "180 days",
+    "rawReproducible": false,
+    "rawRetentionCount": null,
+    "geoScope": "IT",
+    "limitations": "Istantanea amministrativa, senza storico delle fusioni. Il codice ISTAT o catastale non è l'identità del comune nel tempo.",
+    "knownIssues": "Il permalink punta al file corrente e viene sovrascritto: le acquisizioni valide non sono riproducibili dalla sola fonte. raw_reproducible è false, quindi i grezzi validi si conservano tutti.",
+    "integrationStatus": "active",
+    "enabled": false,
+    "connectorKey": null,
+    "parserSchemaHash": null,
+    "resources": [
+      {
+        "kind": "data_file",
+        "urlTemplate": "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx",
+        "discovery": "static",
+        "expectedMediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    ]
+  }
+]
