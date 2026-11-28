@@ -16,8 +16,8 @@ export async function MunicipalMap({ istatCode }: { istatCode: string }) {
           <aside aria-label="Fonti cartografiche" className="rounded-xl border bg-card p-5 text-sm">
             <h3 className="font-semibold">Fonti cartografiche</h3>
             <p className="mt-1 text-muted-foreground">
-              Sono mostrate le sedi pubblicate dalle fonti indicate. La data del confine può
-              differire da quella dell’anagrafica ISTAT.
+              Il confine e l’anagrafica ISTAT possono riferirsi a date diverse. Le date delle sedi
+              indicano l’aggiornamento della risorsa. Per orari e aperture consulta il Comune.
             </p>
             <ul className="mt-3 space-y-2">
               {result.data.sources.map((source) => (
