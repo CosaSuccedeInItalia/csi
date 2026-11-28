@@ -16,7 +16,7 @@ cp .env.example .env
 
 `.env` può stare nella radice del repo oppure in `apps/backend`. Non va committato. Obbligatorie: `DATABASE_URL` (`postgresql://` o `postgres://`) e, per Compose, `POSTGRES_PASSWORD`.
 
-Compose pubblica Postgres e l'API solo su `127.0.0.1`. Non usa trust authentication. L'immagine crea il superuser `POSTGRES_USER` (default `csi`) e, al primo avvio del volume, lo script `docker/postgres/init-app-role.sh` crea `csi_app` senza privilegi di superuser. API, worker e migrazioni usano `csi_app` con la stessa password locale. Un volume creato prima di questo script va ricreato con `docker compose down -v`.
+Compose pubblica Postgres e l'API solo su `127.0.0.1`. Non usa trust authentication. L'immagine crea il superuser `POSTGRES_USER` (default `csi`) e, al primo avvio del volume, lo script `docker/postgres/init-app-role.sh` crea `csi_app` senza privilegi di superuser, gli assegna lo schema `public` e gli concede `CREATE` sul database. Quel privilegio serve alle migrazioni per lo schema `staging` e per l'estensione trusted `btree_gist`. API, worker e migrazioni usano `csi_app` con la stessa password locale. Un volume creato prima di questo script va ricreato con `docker compose down -v`.
 
 In produzione la connessione arriva dall'ambiente della VM e non si committano segreti. `CORS_ORIGIN` accetta un'origine o una lista separata da virgole. In `production` è obbligatoria e non può essere `*`; `*` resta ammesso solo in development e test. Senza variabile, fuori da production, il default è `http://localhost:3000`. `PORT` di default è `3001`. `LOG_LEVEL` accetta `verbose`, `debug`, `log`, `warn`, `error`, `fatal`.
 

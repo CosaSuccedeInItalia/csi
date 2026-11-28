@@ -234,7 +234,6 @@ model CatalogDataset {
   resources CatalogDatasetResource[]
   runs      IngestionRun[]
   versions  IngestionDatasetVersion[]
-  jobLock   IngestionJobLock?
 
   @@index([sourceId])
   @@index([licenseId])
@@ -360,18 +359,6 @@ model IngestionQuarantine {
 
   @@index([runId])
   @@map("ingestion_quarantine")
-}
-
-/// Lease per dataset. Acquisizione con UPDATE condizionale su owner / expires_at; niente advisory lock di sessione.
-model IngestionJobLock {
-  datasetId   Int      @id @map("dataset_id")
-  owner       String
-  expiresAt   DateTime @map("expires_at") @db.Timestamptz(3)
-  heartbeatAt DateTime @map("heartbeat_at") @db.Timestamptz(3)
-
-  dataset CatalogDataset @relation(fields: [datasetId], references: [id], onDelete: Cascade, onUpdate: Cascade)
-
-  @@map("ingestion_job_lock")
 }
 
 // --- Territorio ---

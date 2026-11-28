@@ -84,9 +84,7 @@ Niente dati personali nel catalogo, nei log, nel seed e nei payload conservati (
 
 ## Lock, scheduler, retention
 
-Il lock di un dataset è `ingestion_job_lock`: `owner`, `expires_at`, `heartbeat_at`. Si prende con un `UPDATE` condizionale (lease scaduto, oppure stesso owner) e si rinnova col heartbeat. Niente advisory lock di sessione per i job di ingestion.
-
-`scheduler/scheduler.service.ts` ha ancora il lock advisory del bootstrap, senza job registrati. Non è il meccanismo dei connettori e questa PR non lo sostituisce: manca il ciclo di acquisizione.
+Il lock dei job è la tabella `job_lock` del bootstrap: `job_key`, `owner`, `acquired_at`, `expires_at`. Non se ne dichiara un'altra. `SchedulerService.withJobLock` inserisce il lease, oppure lo aggiorna solo se la riga è scaduta, e il heartbeat rinnova `expires_at`. A fine job la riga si cancella. Il task non sta in una transazione. La chiave è il nome del job (`ingestion.<dataset_slug>`), non l'id interno del dataset.
 
 Lo scheduler del worker sarà `@nestjs/schedule`, senza catch-up. All'avvio esegue una volta i dataset oltre `expected_max_staleness`. Non è implementato qui.
 

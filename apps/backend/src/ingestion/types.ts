@@ -43,15 +43,15 @@ export interface SourceRateLimit {
 }
 
 /**
- * Lease di ingestion_job_lock.
- * L'acquisizione è un UPDATE condizionale su owner e expires_at, con heartbeat.
+ * Lease della tabella `job_lock` del bootstrap.
+ * Il heartbeat rinnova expiresAt: la tabella non ha una colonna heartbeat.
  */
 export interface JobLockLease {
-  datasetId: number;
+  jobKey: string;
   /** Identificativo del processo worker, non di una persona. */
   owner: string;
+  acquiredAt: string;
   expiresAt: string;
-  heartbeatAt: string;
 }
 
 /**
