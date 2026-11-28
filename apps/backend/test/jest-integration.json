@@ -6,7 +6,7 @@
     "^.+\\.ts$": ["ts-jest", { "tsconfig": "<rootDir>/tsconfig.json" }]
   },
   "testEnvironment": "node",
-  "setupFiles": ["<rootDir>/test/setup-env.ts"],
+  "setupFiles": ["<rootDir>/test/setup-integration-env.ts", "<rootDir>/test/setup-env.ts"],
   "moduleNameMapper": {
     "^@csi/shared$": "<rootDir>/../../packages/shared/src/index.ts"
   },

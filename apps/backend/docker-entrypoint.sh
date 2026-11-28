@@ -1,4 +1,5 @@
 #!/bin/sh
+# Avvia il processo del servizio dopo le eventuali migrazioni.
 set -eu
 
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
@@ -9,6 +10,11 @@ fi
 if [ "${1:-api}" = "worker" ]; then
   echo "Starting worker"
   exec node dist/worker.js
+fi
+
+if [ "${1:-api}" = "import:comuni" ]; then
+  echo "Importing ISTAT comuni"
+  exec node dist/import-comuni.js
 fi
 
 echo "Starting API"

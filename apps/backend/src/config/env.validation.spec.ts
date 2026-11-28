@@ -18,6 +18,7 @@ describe('validateEnv', () => {
       databaseUrl: valid.DATABASE_URL,
       corsOrigin: 'http://localhost:3000',
       logLevel: 'log',
+      istatComuniFile: undefined,
     });
   });
 

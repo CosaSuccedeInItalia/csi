@@ -1,6 +1,5 @@
 # Ambiente di sviluppo locale.
-# Il frontend e BACKEND_URL non ci sono: li aggiunge il Frontend nel suo PR.
-# Postgres e l'API pubblicano le porte solo su 127.0.0.1.
+# Postgres, l'API e il frontend pubblicano le porte solo su 127.0.0.1.
 # La password arriva da .env (gitignorato). Non c'è trust authentication.
 # csi è il superuser dell'immagine, solo su localhost; l'applicazione usa csi_app.
 
@@ -74,6 +73,19 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      csi-backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  csi-frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+    ports:
+      - '127.0.0.1:3000:3000'
+    environment:
+      BACKEND_URL: http://csi-backend:3001
+    depends_on:
       csi-backend:
         condition: service_healthy
     restart: unless-stopped

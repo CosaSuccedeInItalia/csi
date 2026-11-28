@@ -26,3 +26,100 @@ model JobLock {
 
   @@map("job_lock")
 }
+
+// Territorio corrente (issue #15). Nomi allineati al modello di #13
+// (territory_region, territory_uts, territory_comune) senza validità
+// temporale: l'elenco ISTAT è un'istantanea. #13 potrà riallinearsi.
+// name_normalized e territory_istat_acquisition non sono in #13:
+// servono alla ricerca senza unaccent e alla provenienza dell'import.
+
+enum TerritoryRipartizione {
+  nord_ovest
+  nord_est
+  centro
+  sud
+  isole
+
+  @@map("territory_ripartizione")
+}
+
+/// 1 provincia, 2 provincia autonoma, 3 città metropolitana,
+/// 4 libero consorzio, 5 unità non amministrativa (ex province del FVG).
+/// provincia_autonoma non è nell'enum di #13: va aggiunto in quel riallineamento.
+enum TerritoryUtsKind {
+  provincia
+  provincia_autonoma
+  citta_metropolitana
+  libero_consorzio
+  ex_provincia
+
+  @@map("territory_uts_kind")
+}
+
+model TerritoryRegion {
+  id           Int                   @id @default(autoincrement())
+  istatCode    String                @unique @map("istat_code") @db.VarChar(2)
+  name         String
+  ripartizione TerritoryRipartizione
+  nuts1        String                @map("nuts_1") @db.VarChar(3)
+
+  uts    TerritoryUts[]
+  comuni TerritoryComune[]
+
+  @@index([name])
+  @@map("territory_region")
+}
+
+/// Unità territoriale sovracomunale. istat_code è il codice statistico
+/// corrente (Milano 215), non il prefisso storico del codice comune (015).
+model TerritoryUts {
+  id        Int              @id @default(autoincrement())
+  istatCode String           @unique @map("istat_code") @db.VarChar(3)
+  name      String
+  sigla     String           @db.VarChar(2)
+  kind      TerritoryUtsKind
+  regionId  Int              @map("region_id")
+  /// Null se i comuni della stessa unità non condividono un solo NUTS3 (tre casi in Sardegna).
+  nuts3     String?          @map("nuts_3") @db.VarChar(5)
+
+  region TerritoryRegion   @relation(fields: [regionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  comuni TerritoryComune[]
+
+  @@index([regionId])
+  @@index([name])
+  @@map("territory_uts")
+}
+
+model TerritoryComune {
+  id             Int     @id @default(autoincrement())
+  istatCode      String  @unique @map("istat_code") @db.VarChar(6)
+  catastaleCode  String  @unique @map("catastale_code") @db.VarChar(4)
+  nameIt         String  @map("name_it")
+  nameOther      String? @map("name_other")
+  nameNormalized String  @map("name_normalized")
+  utsId          Int     @map("uts_id")
+  regionId       Int     @map("region_id")
+  isCapoluogo    Boolean @map("is_capoluogo")
+
+  uts    TerritoryUts    @relation(fields: [utsId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  region TerritoryRegion @relation(fields: [regionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([nameIt])
+  @@index([nameNormalized])
+  @@index([regionId, nameIt])
+  @@index([utsId, nameIt])
+  @@map("territory_comune")
+}
+
+/// Ultima acquisizione dell'elenco. Una sola riga (id = 1).
+/// content_sha256 e reference_date usano gli stessi nomi di #13.
+model TerritoryIstatAcquisition {
+  id            Int       @id
+  contentSha256 String    @map("content_sha256") @db.VarChar(64)
+  sourceUrl     String    @map("source_url")
+  referenceDate DateTime? @map("reference_date") @db.Date
+  acquiredAt    DateTime  @map("acquired_at") @db.Timestamptz(3)
+  rowCount      Int       @map("row_count")
+
+  @@map("territory_istat_acquisition")
+}

@@ -1,0 +1,346 @@
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+import { type INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import { ISTAT_COMUNI_PROVENANCE } from '@csi/shared';
+import request from 'supertest';
+import { AppModule } from '../src/app.module';
+import { configureApp } from '../src/app.setup';
+import type { AppConfigService } from '../src/config/app-config.service';
+import { ImportIstatComuniService } from '../src/ingestion/comuni/import-istat-comuni.service';
+import { SchedulerService } from '../src/ingestion/scheduler/scheduler.service';
+import { PrismaService } from '../src/prisma/prisma.service';
+
+import { nationalFixtureWorkbook } from './minimal-xlsx';
+
+const miniFixture = path.join(__dirname, 'fixtures/elenco-comuni-mini.xlsx');
+const NATIONAL_TOTAL = 7894;
+
+/**
+ * Richiede PostgreSQL e le migrazioni. Non fa parte di `pnpm test`.
+ */
+describe('elenco comuni against PostgreSQL', () => {
+  let app: INestApplication;
+  let prisma: PrismaService;
+  let importer: ImportIstatComuniService;
+  let fixtureDir: string;
+  let fixturePath: string;
+
+  beforeAll(async () => {
+    fixtureDir = await mkdtemp(path.join(tmpdir(), 'csi-istat-test-'));
+    fixturePath = path.join(fixtureDir, 'comuni.xlsx');
+    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
+    app = moduleRef.createNestApplication();
+    configureApp(app);
+    await app.init();
+    prisma = app.get(PrismaService);
+    importer = new ImportIstatComuniService(prisma, new SchedulerService(prisma), {
+      istatComuniFile: fixturePath,
+    } as AppConfigService);
+    await prisma.$executeRaw`
+      TRUNCATE TABLE territory_comune, territory_uts, territory_region, territory_istat_acquisition
+      RESTART IDENTITY CASCADE
+    `;
+    await writeFile(fixturePath, await readFile(miniFixture));
+    await expect(importer.importConfigured()).rejects.toThrow(/richieste tutte le 20 regioni/);
+    expect(await prisma.territoryIstatAcquisition.count()).toBe(0);
+
+    await writeFile(fixturePath, nationalFixtureWorkbook({ omitted: 1 }));
+    await expect(importer.importConfigured()).rejects.toThrow(/deve contenere 7894 comuni/);
+    expect(await prisma.territoryComune.count()).toBe(0);
+    expect(await prisma.territoryIstatAcquisition.count()).toBe(0);
+
+    await writeFile(fixturePath, nationalFixtureWorkbook());
+    const first = await importer.importConfigured();
+    expect(first.status).toBe('imported');
+    expect(first.rowCount).toBe(NATIONAL_TOTAL);
+  });
+
+  afterAll(async () => {
+    await prisma.$executeRaw`
+      TRUNCATE TABLE territory_comune, territory_uts, territory_region, territory_istat_acquisition
+      RESTART IDENTITY CASCADE
+    `;
+    await rm(fixtureDir, { recursive: true, force: true });
+    await prisma.$disconnect();
+    await app.close();
+  });
+
+  it('finds Milano without caring about case or accents', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/api/v1/comuni')
+      .query({ q: 'milano' });
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toEqual([
+      expect.objectContaining({
+        codiceIstat: '015146',
+        nome: 'Milano',
+        nomeAltraLingua: null,
+        codiceCatastale: 'F205',
+        capoluogoProvincia: true,
+        regione: { codice: '03', nome: 'Lombardia' },
+        provincia: { codice: '215', nome: 'Milano', sigla: 'MI' },
+      }),
+    ]);
+    expect(response.body.meta).toEqual({ page: 1, pageSize: 20, total: 1, totalPages: 1 });
+    expect(response.body.provenance).toMatchObject({
+      ...ISTAT_COMUNI_PROVENANCE,
+      referenceDate: '2026-02-21',
+    });
+    expect(response.body.provenance.lastAcquiredAt).toEqual(expect.any(String));
+
+    const accented = await request(app.getHttpServer()).get('/api/v1/comuni').query({ q: 'FORLÌ' });
+    expect(accented.body.data.map((item: { codiceIstat: string }) => item.codiceIstat)).toEqual([
+      '040012',
+    ]);
+    const folded = await request(app.getHttpServer()).get('/api/v1/comuni').query({ q: 'citta' });
+    expect(folded.body.data.map((item: { nome: string }) => item.nome)).toEqual([
+      'Città di Castello',
+    ]);
+  });
+
+  it('filters by region and by the statistical province code', async () => {
+    const region = await request(app.getHttpServer())
+      .get('/api/v1/comuni')
+      .query({ regione: '03' });
+    expect(region.status).toBe(200);
+    expect(
+      region.body.data.map((item: { codiceIstat: string }) => item.codiceIstat).sort(),
+    ).toEqual(['015002', '015146']);
+
+    const province = await request(app.getHttpServer())
+      .get('/api/v1/comuni')
+      .query({ provincia: '215' });
+    expect(province.body.meta.total).toBe(2);
+
+    const empty = await request(app.getHttpServer()).get('/api/v1/comuni').query({ regione: '99' });
+    expect(empty.status).toBe(200);
+    expect(empty.body.data).toEqual([]);
+    expect(empty.body.meta.totalPages).toBe(0);
+  });
+
+  it('paginates in the same order as the full list', async () => {
+    const all = await request(app.getHttpServer()).get('/api/v1/comuni').query({ pageSize: '20' });
+    const page = await request(app.getHttpServer())
+      .get('/api/v1/comuni')
+      .query({ page: '2', pageSize: '2' });
+
+    expect(all.body.meta).toEqual({
+      page: 1,
+      pageSize: 20,
+      total: NATIONAL_TOTAL,
+      totalPages: Math.ceil(NATIONAL_TOTAL / 20),
+    });
+    expect(page.body.meta).toEqual({
+      page: 2,
+      pageSize: 2,
+      total: NATIONAL_TOTAL,
+      totalPages: Math.ceil(NATIONAL_TOTAL / 2),
+    });
+    expect(page.body.data.map((item: { codiceIstat: string }) => item.codiceIstat)).toEqual(
+      all.body.data.slice(2, 4).map((item: { codiceIstat: string }) => item.codiceIstat),
+    );
+    const names = all.body.data.map((item: { nome: string }) => item.nome);
+    expect(names).toEqual(
+      [...names].sort((left, right) => (left < right ? -1 : left > right ? 1 : 0)),
+    );
+  });
+
+  it('returns the detail, 404 and 400', async () => {
+    const found = await request(app.getHttpServer()).get('/api/v1/comuni/015146');
+    expect(found.status).toBe(200);
+    expect(found.body.data.codiceIstat).toBe('015146');
+    expect(found.body.data.nomeAltraLingua).toBeNull();
+
+    const missing = await request(app.getHttpServer()).get('/api/v1/comuni/000000');
+    expect(missing.status).toBe(404);
+    expect(missing.body.statusCode).toBe(404);
+    expect(missing.body.error).toBe('Not Found');
+    expect(missing.body.message).toMatch(/000000/);
+
+    const badCode = await request(app.getHttpServer()).get('/api/v1/comuni/15146');
+    expect(badCode.status).toBe(400);
+
+    const shortQuery = await request(app.getHttpServer()).get('/api/v1/comuni').query({ q: 'm' });
+    expect(shortQuery.status).toBe(400);
+    expect(shortQuery.body.statusCode).toBe(400);
+  });
+
+  it('lists regions and provinces for the filters', async () => {
+    const regioni = await request(app.getHttpServer()).get('/api/v1/regioni');
+    expect(regioni.status).toBe(200);
+    expect(regioni.body.data).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ codice: '03', nome: 'Lombardia', ripartizione: 'Nord-ovest' }),
+      ]),
+    );
+    expect(regioni.body.data.map((item: { codice: string }) => item.codice)).toEqual(
+      [...regioni.body.data.map((item: { codice: string }) => item.codice)].sort(),
+    );
+
+    const province = await request(app.getHttpServer())
+      .get('/api/v1/province')
+      .query({ regione: '03' });
+    expect(province.body.data).toEqual([
+      { codice: '215', nome: 'Milano', sigla: 'MI', regioneCodice: '03' },
+    ]);
+
+    const bad = await request(app.getHttpServer()).get('/api/v1/province').query({ regione: '3' });
+    expect(bad.status).toBe(400);
+  });
+
+  it('imports again without duplicating rows or changing the internal id', async () => {
+    const before = await prisma.territoryComune.findUniqueOrThrow({
+      where: { istatCode: '015146' },
+    });
+    const again = await importer.importConfigured();
+    const after = await prisma.territoryComune.findUniqueOrThrow({
+      where: { istatCode: '015146' },
+    });
+
+    expect(again.status).toBe('imported');
+    expect(after.id).toBe(before.id);
+    expect(await prisma.territoryComune.count()).toBe(NATIONAL_TOTAL);
+    expect(await prisma.territoryRegion.count()).toBe(20);
+    expect(await prisma.territoryUts.count()).toBe(20);
+    const acquisition = await prisma.territoryIstatAcquisition.findUniqueOrThrow({
+      where: { id: 1 },
+    });
+    expect(acquisition.rowCount).toBe(NATIONAL_TOTAL);
+    expect(acquisition.contentSha256).toBe(
+      createHash('sha256')
+        .update(await readFile(fixturePath))
+        .digest('hex'),
+    );
+    expect(await prisma.territoryIstatAcquisition.count()).toBe(1);
+  });
+
+  it.each([
+    ['missing regions', () => readFile(miniFixture), /richieste tutte le 20 regioni/],
+    ['one missing comune', () => nationalFixtureWorkbook({ omitted: 1 }), /non riconciliato/],
+    ['national decrease', () => nationalFixtureWorkbook({ omitted: 40 }), /totale nazionale/],
+    ['regional decrease', () => nationalFixtureWorkbook({ regionDrop: 8 }), /nella regione/],
+  ] as const)('keeps the published snapshot after rejecting %s', async (_case, workbook, error) => {
+    const rowsBefore = await prisma.territoryComune.findMany({ orderBy: { id: 'asc' } });
+    const acquisitionBefore = await prisma.territoryIstatAcquisition.findUniqueOrThrow({
+      where: { id: 1 },
+    });
+    const original = await readFile(fixturePath);
+    try {
+      await writeFile(fixturePath, await workbook());
+      await expect(importer.importConfigured()).rejects.toThrow(error);
+    } finally {
+      await writeFile(fixturePath, original);
+    }
+    const rowsAfter = await prisma.territoryComune.findMany({ orderBy: { id: 'asc' } });
+    expect(rowsAfter).toEqual(rowsBefore);
+    expect(await prisma.territoryIstatAcquisition.findUnique({ where: { id: 1 } })).toEqual(
+      acquisitionBefore,
+    );
+  });
+
+  it('reads rows, count and provenance from the same snapshot during publication', async () => {
+    const comune = await prisma.territoryComune.findUniqueOrThrow({
+      where: { istatCode: '015146' },
+    });
+    const original = await prisma.territoryIstatAcquisition.findUniqueOrThrow({ where: { id: 1 } });
+    const nextDate = new Date('2026-02-22');
+    const newCode = '999999';
+    const { pending } = await prisma.$transaction(async (writer) => {
+      await writer.$executeRaw`LOCK TABLE territory_istat_acquisition IN ACCESS EXCLUSIVE MODE`;
+      const pending = request(app.getHttpServer())
+        .get('/api/v1/comuni')
+        .query({ q: 'milano' })
+        .then((response) => response);
+
+      // Wait until the reader reaches provenance while the old rows remain visible.
+      let waiting = false;
+      for (let attempt = 0; attempt < 50 && !waiting; attempt += 1) {
+        const [state] = await prisma.$queryRaw<Array<{ waiting: boolean }>>`
+          SELECT EXISTS (
+            SELECT 1 FROM pg_stat_activity
+            WHERE datname = current_database()
+              AND wait_event_type = 'Lock'
+              AND query LIKE '%territory_istat_acquisition%'
+          ) AS waiting
+        `;
+        waiting = state.waiting;
+        if (!waiting) await delay(40);
+      }
+      expect(waiting).toBe(true);
+
+      await writer.territoryComune.create({
+        data: {
+          istatCode: newCode,
+          catastaleCode: 'X999',
+          nameIt: 'Milano di prova',
+          nameNormalized: 'milano di prova',
+          utsId: comune.utsId,
+          regionId: comune.regionId,
+          isCapoluogo: false,
+        },
+      });
+      await writer.territoryIstatAcquisition.update({
+        where: { id: 1 },
+        data: { referenceDate: nextDate, rowCount: original.rowCount + 1 },
+      });
+      return { pending };
+    });
+
+    try {
+      const oldResponse = await pending;
+      expect(oldResponse.status).toBe(200);
+      expect(oldResponse.body.meta.total).toBe(1);
+      expect(
+        oldResponse.body.data.map((item: { codiceIstat: string }) => item.codiceIstat),
+      ).toEqual(['015146']);
+      expect(oldResponse.body.provenance.referenceDate).toBe('2026-02-21');
+
+      const newResponse = await request(app.getHttpServer())
+        .get('/api/v1/comuni')
+        .query({ q: 'milano' });
+      expect(newResponse.body.meta.total).toBe(2);
+      expect(newResponse.body.provenance.referenceDate).toBe('2026-02-22');
+    } finally {
+      await prisma.$transaction([
+        prisma.territoryComune.delete({ where: { istatCode: newCode } }),
+        prisma.territoryIstatAcquisition.update({
+          where: { id: 1 },
+          data: { referenceDate: original.referenceDate, rowCount: original.rowCount },
+        }),
+      ]);
+    }
+  });
+
+  it('preserves IDs across changes to either official code', async () => {
+    const before = await prisma.territoryComune.findUniqueOrThrow({
+      where: { istatCode: '015146' },
+    });
+    const otherBefore = await prisma.territoryComune.findUniqueOrThrow({
+      where: { istatCode: '015002' },
+    });
+    const stableIstat = await prisma.territoryComune.findUniqueOrThrow({
+      where: { istatCode: '001001' },
+    });
+    await writeFile(fixturePath, nationalFixtureWorkbook({ recode: true }));
+    await expect(importer.importConfigured()).resolves.toMatchObject({ status: 'imported' });
+
+    expect(await prisma.territoryComune.findUnique({ where: { istatCode: '215146' } })).toEqual({
+      ...before,
+      istatCode: '215146',
+    });
+    expect(await prisma.territoryComune.findUnique({ where: { istatCode: '015146' } })).toEqual({
+      ...otherBefore,
+      istatCode: '015146',
+    });
+    expect(await prisma.territoryComune.findUnique({ where: { istatCode: '015002' } })).toBeNull();
+    expect(await prisma.territoryComune.findUnique({ where: { istatCode: '001001' } })).toEqual({
+      ...stableIstat,
+      catastaleCode: 'Y074',
+    });
+  });
+});
