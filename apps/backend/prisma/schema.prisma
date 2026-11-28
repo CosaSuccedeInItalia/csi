@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Segnaposto di bootstrap. Non è un modello di dominio:
+/// le entità arriveranno dal lavoro concordato fra Data e Backend.
+model BootstrapMarker {
+  id        Int      @id
+  note      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("bootstrap_marker")
+}
+
+/// Lease di un job di ingestion. Non è un modello di dominio.
+model JobLock {
+  jobKey     String   @id @map("job_key")
+  owner      String
+  acquiredAt DateTime @map("acquired_at")
+  expiresAt  DateTime @map("expires_at")
+
+  @@map("job_lock")
+}
