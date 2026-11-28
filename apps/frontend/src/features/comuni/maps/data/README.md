@@ -27,3 +27,7 @@ SHA-256 delle risorse verificate il 28 novembre 2026:
 - `ds1299.json` `c1eb1a2d2ad550acf7a5f5ad1e73d3209d3fb5637c3e0b84f7cac7159bc5aea5`
 
 Gli URL possono essere aggiornati sul posto. Il programma stampa i checksum e valida unicità dei codici, CRS, geometria e inclusione dei punti.
+
+## Municipi DS379
+
+Le nove geometrie originali provengono dal [dataset DS379 del Comune di Milano](https://dati.comune.milano.it/dataset/ds379-infogeo-municipi-superficie), risorsa GeoJSON in EPSG:4326, licenza CC BY 4.0. La risorsa riporta ultima modifica il 25 giugno 2020; la data di riferimento non è dichiarata. Per riprodurre il file scaricare anche l'URL ds379.geojson indicato nello script nella cartella degli input, con questo nome. SHA-256 della risorsa verificata: 913e39d7c5970e9053c68c07c50cbcda3f154f95904f447fe2ef08b115264581. I confini dei municipi e quello ISTAT derivano da fonti e date diverse.

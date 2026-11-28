@@ -20,6 +20,7 @@ args = parser.parse_args()
 sources = {
     "istat.zip": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip",
     "ds549.json": "https://dati.comune.milano.it/dataset/fd54c20c-f677-402e-969d-f71ae189de75/resource/e4c5b3ac-6bf6-4d0d-bca7-87a49f496274/download/sportelli_di_quartiere_edit_layer_0_sedi_servizi_anagrafici_4326_final.geojson",
+    "ds379.geojson": "https://dati.comune.milano.it/dataset/36ba21c2-8b48-43ce-bbe1-e236a8a49ff6/resource/99ecd085-0b04-4fb2-a66e-9795694d4fc4/download/ds379_municipi_label.geojson",
     "ds1299.json": "https://dati.comune.milano.it/dataset/a7f54a9a-8331-4825-bc52-6a69a10b0bd3/resource/6932eba6-77d0-4bc3-9608-9204f5b63576/download/ds1299_municipi_sedi.geojson",
 }
 for filename in sources:
@@ -89,15 +90,30 @@ for filename, source_id, category in [
         offices.append(office)
 if len({item["id"] for item in offices}) != len(offices):
     raise ValueError("Duplicate office identifiers")
+district_data = json.loads((args.source_dir / "ds379.geojson").read_text(encoding="utf-8"))
+if district_data.get("crs", {}).get("properties", {}).get("name") != "EPSG:4326":
+    raise ValueError("Unexpected district CRS")
+districts = []
+for feature in sorted(district_data["features"], key=lambda item: item["properties"]["MUNICIPIO"]):
+    number = feature["properties"]["MUNICIPIO"]
+    district_geometry = feature["geometry"]
+    district_shape = shape(district_geometry)
+    if district_geometry["type"] not in ("Polygon", "MultiPolygon") or not district_shape.is_valid or district_shape.has_z or district_shape.is_empty:
+        raise ValueError("Invalid district geometry")
+    districts.append({"name": f"Municipio {number}", "geometry": district_geometry})
+if [district["name"] for district in districts] != [f"Municipio {i}" for i in range(1, 10)]:
+    raise ValueError("Expected nine municipalities")
 license_url = "https://creativecommons.org/licenses/by/4.0/deed.it"
 result = {
     "istatCode": "015146",
     "boundary": mapping(geometry),
     "offices": offices,
+    "districts": districts,
     "sources": [
         {"id": "istat-confini-2026", "kind": "boundary", "name": "Istat – Confini delle unità amministrative a fini statistici, generalizzati", "url": sources["istat.zip"], "license": "CC BY 4.0", "licenseUrl": license_url, "referenceDate": "2026-01-01"},
         {"id": "milano-ds1299", "kind": "offices", "name": "Comune di Milano – Sedi municipi nel Comune di Milano (DS1299)", "url": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano", "license": "CC BY 4.0", "licenseUrl": license_url, "referenceDate": "2023-03-07"},
         {"id": "milano-ds549", "kind": "offices", "name": "Comune di Milano – Sedi dei servizi anagrafici (DS549)", "url": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici", "license": "CC BY 4.0", "licenseUrl": license_url, "referenceDate": "2026-01-28"},
+        {"id": "milano-ds379", "kind": "districts", "name": "Comune di Milano – Territorio: superficie dei Municipi (DS379)", "url": "https://dati.comune.milano.it/dataset/ds379-infogeo-municipi-superficie", "license": "CC BY 4.0", "licenseUrl": license_url, "referenceDate": None},
     ],
 }
 args.output.parent.mkdir(parents=True, exist_ok=True)
