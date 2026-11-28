@@ -1,0 +1,29 @@
+# Dati cartografici del pilota Milano
+
+Il file `015146.json` contiene il confine statistico generalizzato ISTAT e 22 sedi tratte dalle risorse GeoJSON del Comune di Milano. Sono riportati i 9 record DS1299 come municipi e i 13 record DS549 come sedi anagrafiche. Nomi, indirizzi e coordinate provengono dalle risorse. Per il record DS549 privo di titolo, il nome usa l'indirizzo. Il nome degli altri sportelli anagrafici aggiunge «Servizi anagrafici» al titolo originale. Le coordinate sono riportate senza arrotondamento. L'elenco è una fotografia delle risorse, non una verifica degli orari o dell'apertura corrente.
+
+- [Confini ISTAT generalizzati](https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/), al 1° gennaio 2026, CC BY 4.0 secondo le [note legali ISTAT](https://www.istat.it/note-legali/). La geometria è trasformata da WGS84 UTM 32N (EPSG:32632) a longitudine e latitudine WGS84 (EPSG:4326), con anelli orientati secondo GeoJSON.
+- [DS1299 municipi](https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano), licenza CC BY 4.0 per la risorsa. La risorsa GeoJSON riporta ultima modifica 7 marzo 2023. Il dataset riporta modifica 16 febbraio 2022 e copertura 2020–2022. Nel JSON la data è quella di modifica della risorsa, non una data di validità certificata delle sedi.
+- [DS549 servizi anagrafici](https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici), licenza CC BY 4.0 per la risorsa. La risorsa GeoJSON e il dataset riportano il 28 gennaio 2026. Il record Via Passerini 5 non ha titolo nella fonte.
+
+Le due risorse comunali dichiarano CRS84 e coordinate longitudine, latitudine. Le 22 geometrie sono punti interni o sul confine ISTAT. Alcune sedi si riferiscono allo stesso edificio e restano distinte per categoria. Nessun recapito è riportato.
+
+## Copertura e date
+
+Lo shapefile nazionale contiene 7.896 codici unici al 1° gennaio 2026. Il confronto sulla copia dell'anagrafica ISTAT al 21 febbraio 2026 rileva 7.893 codici comuni a entrambe, 3 presenti solo nei confini (`018082`, `024027`, `024071`) e 1 solo nell'anagrafica (`024129`, Castegnero Nanto). Il confronto per codice evidenzia disallineamenti, da riconciliare prima di estendere la copertura. Le geometrie sono statistiche generalizzate e non sostituiscono un accertamento dei confini amministrativi. Il file pubblicato copre soltanto Milano. Le fonti delle sedi coprono il Comune di Milano.
+
+## Riproduzione
+
+Con Python e le dipendenze `pyshp==3.1.9`, `pyproj==3.8.0`, `shapely==2.2.0`, scaricare nella stessa cartella i tre file dagli URL elencati nello script, rinominandoli `istat.zip`, `ds549.json`, `ds1299.json`. Eseguire dalla radice del repository:
+
+```powershell
+python scripts/build-milano-map.py <cartella-input> apps/frontend/src/features/comuni/maps/data/015146.json
+```
+
+SHA-256 delle risorse verificate il 28 novembre 2026:
+
+- `istat.zip` `b011a590656c3a3ebc297fba80726a376aa843b6f164641cf6a4a990021a81d6`
+- `ds549.json` `757512b2e2f8df2223067b2ddca90bd33a33a2f4459b5027b56d768e7204e0fd`
+- `ds1299.json` `c1eb1a2d2ad550acf7a5f5ad1e73d3209d3fb5637c3e0b84f7cac7159bc5aea5`
+
+Gli URL possono essere aggiornati sul posto. Il programma stampa i checksum e valida unicità dei codici, CRS, geometria e inclusione dei punti.
