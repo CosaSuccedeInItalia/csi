@@ -18,12 +18,14 @@ Monorepo pnpm. Questo bootstrap contiene il backend NestJS (API e worker), Postg
 
 ## Avvio con Docker Compose
 
+Al primo avvio copia `.env.example` in `.env` e sostituisci i segnaposto della password di sviluppo.
+
 ```bash
 docker compose up --build
 curl -sS http://localhost:3001/api/v1/health
 ```
 
-API su `http://localhost:3001`, OpenAPI su `http://localhost:3001/api/docs`. Il worker non espone porte: è un processo separato, stesso codice e stesso database.
+L'API è su `http://localhost:3001` e OpenAPI su `http://localhost:3001/api/docs`. Il worker gira come processo separato, con lo stesso codice e lo stesso database.
 
 PostgreSQL di sviluppo ascolta solo su `127.0.0.1`, con password letta da `.env`. L'applicazione usa il ruolo `csi_app`, che non è superuser.
 
