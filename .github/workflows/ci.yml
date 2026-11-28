@@ -47,4 +47,3 @@ jobs:
       - run: pnpm audit --audit-level high
       - run: docker build -f apps/backend/Dockerfile -t csi-backend:ci .
       - run: docker build -f apps/frontend/Dockerfile -t csi-frontend:ci .
-
