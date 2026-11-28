@@ -55,6 +55,10 @@ pnpm build
 
 `200` se PostgreSQL risponde. `503` con lo stesso schema e `"status": "error"`, `"checks": { "database": "error" }` se non risponde.
 
+## Comuni
+
+`GET /api/v1/comuni`, `GET /api/v1/comuni/{codiceIstat}`, `GET /api/v1/regioni`, `GET /api/v1/province`. L'elenco arriva dall'XLSX ISTAT importato dal worker, con attribuzione CC BY 4.0 in ogni risposta. La pagina è `http://localhost:3000/`, la scheda `http://localhost:3000/comuni/{codiceIstat}`. Il comando e le variabili sono in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
 ## Contribuire
 
 Un solo branch permanente: `main`. Il lavoro sta su branch `feature|fix|docs|refactor|chore/<issue>-descrizione` e entra tramite pull request. Non fare push su `main`.

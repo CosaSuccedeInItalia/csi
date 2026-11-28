@@ -31,4 +31,8 @@ export class AppConfigService {
   get nestLogLevels(): LogLevel[] {
     return logLevels(this.logLevel);
   }
+
+  get istatComuniFile(): string | undefined {
+    return this.config.get('istatComuniFile');
+  }
 }

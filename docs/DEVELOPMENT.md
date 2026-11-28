@@ -47,7 +47,7 @@ pnpm --filter @csi/backend prisma:migrate
 pnpm --filter @csi/backend prisma:migrate:deploy
 ```
 
-`prisma:migrate` è `prisma migrate dev` (sviluppo, crea migrazioni). `prisma:migrate:deploy` applica le migrazioni già presenti. `20261128120000_init` crea solo `bootstrap_marker`. `20261128213000_job_lock` crea `job_lock`. Nessuna delle due è un modello di dominio.
+`prisma:migrate` è `prisma migrate dev` (sviluppo, crea migrazioni). `prisma:migrate:deploy` applica le migrazioni già presenti. `20261128120000_init` crea solo `bootstrap_marker`. `20261128213000_job_lock` crea `job_lock`. `20261128230000_territory_istat` crea regioni, unità sovracomunali, comuni e la riga di acquisizione ISTAT.
 
 ## API e worker
 
@@ -64,7 +64,26 @@ In watch mode: `start:dev:api` e `start:dev:worker`.
 
 All'avvio la configurazione viene validata. Se `DATABASE_URL` manca, il processo termina. Se la variabile c'è ma PostgreSQL non risponde, l'API parte lo stesso e `GET /api/v1/health` risponde `503`. Il worker, invece, termina: non ha richieste da servire senza database.
 
-Lo scheduler del worker non ha job. `withJobLock` scrive un lease su `job_lock` (`job_key`, `owner`, `acquired_at`, `expires_at`): insert, oppure update solo se la riga è scaduta. Durante il job un heartbeat rinnova `expires_at`. A fine job la riga si cancella. Il task non sta in una transazione, quindi può durare più dei 5 secondi del timeout Prisma. Il lease di default è 60 secondi, il heartbeat 20. Si possono passare durate più corte ai test.
+Lo scheduler periodico non ha job ricorrenti. L'import dei comuni parte dal comando e, se le tabelle sono vuote, all'avvio del worker. `withJobLock` scrive un lease su `job_lock` (`job_key`, `owner`, `acquired_at`, `expires_at`): insert, oppure update solo se la riga è scaduta. Durante il job un heartbeat rinnova `expires_at`. A fine job la riga si cancella. Il task non sta in una transazione, quindi può durare più dei 5 secondi del timeout Prisma. Il lease di default è 60 secondi, il heartbeat 20. L'import dei comuni usa 3 minuti e 30 secondi. Si possono passare durate più corte ai test.
+
+## Elenco comuni ISTAT
+
+Il file ufficiale è l'XLSX `Elenco-comuni-italiani.xlsx` (CC BY 4.0). Il CSV omonimo nella stessa cartella è uno snapshot più vecchio (gennaio 2024, Windows-1252, 26 colonne): non si usa. La lettura passa da `read-excel-file` 9.3.20, senza advisory npm al momento dell'integrazione. Il pacchetto `xlsx` non si usa.
+
+```bash
+pnpm --filter @csi/backend build
+pnpm --filter @csi/backend import:comuni
+```
+
+`ISTAT_COMUNI_FILE` punta a un XLSX locale e salta il download. Senza variabile, il worker scarica il permalink con User-Agent esplicito, timeout di 30 secondi e al massimo 3 tentativi. Il comando e l'avvio automatico prendono il lease `import-istat-comuni` su `job_lock`. L'import è un upsert: rilanciarlo non duplica. Checksum SHA-256 e data di acquisizione stanno in `territory_istat_acquisition`.
+
+In Compose, con le migrazioni già applicate da `csi-backend`:
+
+```bash
+docker compose run --rm csi-worker import:comuni
+```
+
+Se le tabelle sono vuote, `csi-worker` lancia lo stesso import da solo. L'API non scarica nulla: legge solo PostgreSQL.
 
 OpenAPI: `http://localhost:3001/api/docs` (JSON su `/api/docs-json`).
 
@@ -74,7 +93,7 @@ OpenAPI: `http://localhost:3001/api/docs` (JSON su `/api/docs-json`).
 docker compose up --build
 ```
 
-Servizi: `postgres` (volume `csi-postgres-data`, healthcheck, porta `127.0.0.1:5432`), `csi-backend` (porta `127.0.0.1:3001`, migrazioni all'avvio, parte solo se Postgres è healthy), `csi-worker` (stessa immagine, comando `worker`, parte dopo che l'health check dell'API è `200`). Non c'è il servizio frontend. Serve un `.env` con `POSTGRES_PASSWORD`: Compose la interpola in `DATABASE_URL`.
+Servizi: `postgres` (volume `csi-postgres-data`, healthcheck, porta `127.0.0.1:5432`), `csi-backend` (porta `127.0.0.1:3001`, migrazioni all'avvio, parte solo se Postgres è healthy), `csi-worker` (stessa immagine, comando `worker`, parte dopo che l'health check dell'API è `200` e importa i comuni se il database è vuoto), `csi-frontend` (immagine da `apps/frontend/Dockerfile`, porta `127.0.0.1:3000`, `BACKEND_URL=http://csi-backend:3001`). Serve un `.env` con `POSTGRES_PASSWORD`: Compose la interpola in `DATABASE_URL`.
 
 Verifica:
 

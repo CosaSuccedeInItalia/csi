@@ -9,8 +9,7 @@ export const ISTAT_COMUNI_PROVENANCE = {
   license: 'CC BY 4.0',
   licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.it',
   attribution: 'Fonte: ISTAT – Elenco dei comuni italiani',
-  sourceUrl:
-    'https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx',
+  sourceUrl: 'https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx',
 } as const;
 
 /** Denominazione ufficiale della ripartizione geografica ISTAT. */
@@ -19,9 +18,11 @@ export const RIPARTIZIONI = ['Nord-ovest', 'Nord-est', 'Centro', 'Sud', 'Isole']
 export type Ripartizione = (typeof RIPARTIZIONI)[number];
 
 export interface Provenance {
-  source: typeof ISTAT_COMUNI_PROVENANCE.source;
-  dataset: typeof ISTAT_COMUNI_PROVENANCE.dataset;
-  license: typeof ISTAT_COMUNI_PROVENANCE.license;
+  source: 'ISTAT';
+  /** Testo del dataset. L'API invia `ISTAT_COMUNI_PROVENANCE.dataset`. */
+  dataset: string;
+  /** Testo della licenza. L'API invia `ISTAT_COMUNI_PROVENANCE.license`. */
+  license: string;
   licenseUrl: string;
   attribution: string;
   sourceUrl: string;
