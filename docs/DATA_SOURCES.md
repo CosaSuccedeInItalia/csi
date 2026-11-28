@@ -19,6 +19,8 @@ Metodi: `curl` dal box (stato HTTP, header, intestazioni file, chiamate API di s
 
 **Stato integrazione**: per tutte le fonti = `non iniziata`.
 
+**Campi di scheda (sez. 16, criterio #1 di #5)**: ogni scheda di fonte riporta **Ente responsabile** (il nome già letto sulla fonte, nel titolo della scheda o nella tabella §1; se nemmeno quello è certo, **[ipotesi]**), **Trasformazioni** (nessuna: nessun connettore avviato, da definire in #6) e **Ultima acquisizione** (mai acquisita: nessun import eseguito).
+
 **Nota sulle licenze**: "licenza verificata" = testo/campo licenza letto sulla pagina o nei metadati ufficiali, con link. Non è un parere legale; i punti ambigui sono segnalati come criticità e vanno chiariti con il PO prima dell'integrazione (le licenze ShareAlike e NC influenzano la scelta della licenza del repo, decisione del PO — direttive §29).
 
 ## 1. Tabella riassuntiva
@@ -72,11 +74,19 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Licenza**: note legali ISTAT https://www.istat.it/note-legali/ — "Creative Commons Attribuzione 4.0" (testo https://creativecommons.org/licenses/by/4.0/deed.it) **[verificato]**; il link nello stesso blocco punta a by/3.0/it e il portale OpenCoesione cita ISTAT come CC BY 3.0 → **ambiguità 3.0 vs 4.0** (entrambe richiedono solo attribuzione) **[verificato]**.
 - Altri file: elenchi storici al 1/1/2015 e 30/1/2015 (xls) **[verificato]**; archivio zip dei codici Sardegna (csv/xls) **[verificato]** (link in pagina).
 
+- **Ente responsabile**: Istituto nazionale di statistica.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
+
 ### 2.2 ISTAT — Variazioni amministrative e territoriali dei comuni
 - **File**: `Variazioni-amministrative-e-territoriali-dei-comuni-Anni-1991-2025.xlsx` (https://www.istat.it/wp-content/uploads/2024/09/Variazioni-amministrative-e-territoriali-dei-comuni-Anni-1991-2025.xlsx) **[verificato]** — HTTP 200, 51 KB, `Last-Modified: 2025-01-09`.
 - **ATTENZIONE** **[verificato]**: contiene solo **tavole aggregate** (Tavole 1–5: variazioni per tipologia, regione, ripartizione, per decennio) — **NON** un elenco di variazioni per singolo comune. Non è utilizzabile per costruire la storia dei comuni.
 - Pagina cita anche "Bilancio annuale demografia comunale 1991-2025" (xlsx, link in pagina) **[verificato]** (contenuto non ispezionato).
 - **Per-comune**: ISTAT rimanda a **SITUAS** (https://situas.istat.it/, report "Variazioni unità territoriali") **[verificato]** che è un'applicazione web (SPA); **API/export automatizzabile non verificato** → **[ipotesi]** che esista un export per report; da indagare prima di contare su SITUAS. Fonte alternativa verificata: 2.3.
+
+- **Ente responsabile**: Istituto nazionale di statistica.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 
 ### 2.3 ANPR — Archivio storico dei comuni (Ministero dell'Interno)
 - **Pagina**: https://www.anagrafenazionale.interno.it/area-tecnica/archivio-storico-dei-comuni/ **[verificato]** (https://www.anpr.interno.it/ reindirizza qui).
@@ -88,14 +98,25 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Limiti**: nessun changelog/versione ufficiale; `Last-Modified` come unico indicatore; codifica delle denominazioni in maiuscolo senza accenti ("ABANO") **[verificato]**.
 - **Accesso ai dati anagrafici ANPR veri e propri**: richiede adesione a PDND (solo PA) **[verificato]** → **[non disponibile]** per il progetto; non pianificato.
 
+- **Ente responsabile**: Ministero dell'Interno.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
+
 ### 2.4 ISTAT — Confini amministrativi
 - Pagina: https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/ **[verificato]** (aggiornata 2 marzo 2026).
 - File zip shapefile per anno: generalizzati `…/generalizzati/2026/Limiti01012026_g.zip` (HTTP 200, 10,4 MB) **[verificato]**; non generalizzati `…/non_generalizzati/2026/Limiti01012026.zip`; serie 1991, 2001, 2011 e 2002–2026 (WGS84 UTM32N) **[verificato]**. Licenza: come ISTAT (CC BY) **[verificato]**.
 - Uso previsto: mappe (MapLibre/PostGIS) in fase successiva; non per la pipeline pilota.
 
+- **Ente responsabile**: Istituto nazionale di statistica.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
+
 ### 2.5 IPA — Indice dei domicili digitali delle PA (codici ente)
 - https://indicepa.gov.it/ipa-dati/ **[verificato]**; CKAN: https://indicepa.gov.it/ipa-dati/api/3/action/package_list e `package_search` **[verificato]** — 27 dataset, licenza `CC-BY-4.0`, formati XLSX/JSON/TXT; aggiornamento giornaliero (pagina: dati aggiornati 28/11/2026) **[verificato]**.
 - Valore: **codice IPA** degli enti (direttive §13) e anagrafica enti; la presenza del codice ISTAT del comune nei tracciati è **[ipotesi]** (non ispezionati i tracciati).
+- **Ente responsabile**: AgID.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 
 ### 2.6 Altre fonti anagrafiche territoriali
 - **Anagrafe Enti OpenBDAP** (RGS): "Anagrafe Enti – Ente / Unità Organizzativa / Classificazione D.lgs. 118/2011" (tra i più scaricati) **[verificato]** — vedi §3.5; utile per codice fiscale/IPA ↔ comune.
@@ -110,11 +131,11 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 
 ## 3. Schede fonte
 
-> Convenzione: "Stato integrazione" = `non iniziata` per tutte. "Copertura temporale" indica quanto osservato; dove non osservato è marcato.
+> Convenzione: "Stato integrazione" = `non iniziata` per tutte. Ogni scheda ha **Ente responsabile**, **Trasformazioni** = nessuna (da definire in #6) e **Ultima acquisizione** = mai acquisita. "Copertura temporale" indica quanto osservato; dove non osservato è marcato.
 
 ### 3.1 ISTAT
 - **Nome**: ISTAT — classificazioni territoriali, IstatData (SDMX), confini.
-- **Ente**: Istituto nazionale di statistica.
+- **Ente responsabile**: Istituto nazionale di statistica.
 - **URL**: https://www.istat.it/ ; https://esploradati.istat.it/ **[verificato]**.
 - **Dataset chiave**: elenco comuni (2.1), variazioni (2.2), confini (2.4); **IstatData**: 5.032 dataflow nel catalogo SDMX (`/SDMXWS/rest/dataflow/IT1?detail=allstubs`, HTTP 200, 2,3 MB) **[verificato]**; tra questi `22_389` "Popolazione residente al 1° gennaio – ultimo anno disponibile", `164_164_DF_DCIS_RICPOPRES2011_2` "Bilancio demografico 2001–2018", `164_305_…` (1991–2001), `30_1008` "Reddito persone fisiche (Irpef) – comuni" **[verificato]** (esistenza; **granularità comunale [ipotesi]** da verificare sulle DSD).
 - **Accesso**: API REST SDMX 2.1 `https://esploradati.istat.it/SDMXWS/rest` (swagger v1/v2 pubblicati; specifica OpenAPI HVD https://esploradati.istat.it/HVD/swagger/v2/sdmx-rest.yaml HTTP 200) **[verificato]**; nessuna autenticazione **[verificato]** (chiamate effettuate anonime).
@@ -124,30 +145,36 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Copertura geografica**: nazionale, livelli variabili per dataflow **[ipotesi]**. **Temporale**: variabile.
 - **Limitazioni**: **5 query al minuto per IP; oltre il limite blocco di 1–2 giorni** (https://www.istat.it/classificazioni-e-strumenti/web-services-sdmx/) **[verificato]**; risposte potenzialmente molto grandi → filtrare sempre.
 - **Criticità**: il blocco 1–2 giorni è un rischio operativo alto per l'IP della VM di produzione: serve throttling a ≤ 4 req/min e cache dei metadati; la documentazione cita sia endpoint legacy sia `rest/v2`/HVD (`/rest/v2` "potrebbe non essere attivo" **[ipotesi]**).
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.2 dati.gov.it
-- **Ente**: AgID. **URL**: https://www.dati.gov.it/ **[verificato]**.
+- **Ente responsabile**: AgID. **URL**: https://www.dati.gov.it/ **[verificato]**.
 - **Dataset chiave**: catalogo nazionale dei metadati: 76.636 id (`package_list`), 76.350 risultati in `package_search` **[verificato]**.
 - **Accesso**: CKAN `https://www.dati.gov.it/opendata/api/3/action/package_list|package_show|package_search` **[verificato]**; SPARQL su metadati `https://lod.dati.gov.it/sparql` (ASK → `true`) **[verificato]**; documentazione https://www.dati.gov.it/api (agg. 21/11/2024) **[verificato]**. (Nota: `/api/3/action/...` senza `/opendata` e `/sparql` sul dominio www danno 404 **[verificato]**.)
 - **Formato**: JSON (CKAN), RDF/SPARQL. **Licenza**: contenuti del sito CC BY 4.0 (https://www.dati.gov.it/note-legali, link https://creativecommons.org/licenses/by/4.0/legalcode.it) **[verificato]**; i **dati** catalogati restano sotto la licenza dichiarata dal publisher.
 - **Frequenza**: continua (harvesting) **[ipotesi]**. **Copertura**: nazionale, centinaia di publisher. **Temporale**: n/d.
 - **Limitazioni**: è un catalogo di metadati, non i dati; qualità dei metadati eterogenea **[ipotesi]**; contiene cataloghi federati di vari soggetti (anche regionali/comunali) → filtrare per publisher istituzionale.
 - **Criticità**: nessun rate limit documentato **[non disponibile]**; usarlo per *discovery* e monitoraggio, non come sorgente primaria (strategia §2: acquisizione diretta dall'ente).
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.3 ANAC
-- **Ente**: Autorità Nazionale Anticorruzione. **URL**: https://dati.anticorruzione.it/opendata (portale CKAN "Public Procurement – Italy") **[verificato-indiretto]**.
+- **Ente responsabile**: Autorità Nazionale Anticorruzione. **URL**: https://dati.anticorruzione.it/opendata (portale CKAN "Public Procurement – Italy") **[verificato-indiretto]**.
 - **Dataset chiave** **[verificato-indiretto]**: CIG annuali (`cig-2023`, `cig-2025`, …) con file mensili `cig_json_AAAA_MM.zip` / `cig_csv_…` (es. `cig_json_2025_02.zip` 255,7 MB), **CIG aggiornamenti delta** (mensili; ultimo risultato "20260401-cig_json"), Turtle (`cig_ttl_…`). Altri dataset (bandi, aggiudicatari, SA, varianti…) [ipotesi — non enumerati].
 - **Accesso**: download diretto zip da `https://dati.anticorruzione.it/opendata/download/dataset/<dataset>/filesystem/<file>.zip`; CKAN `…/opendata/api/3/…` [ipotesi: stesso schema CKAN, non testato].
 - **Formato**: ZIP di JSON/CSV/TTL. **Licenza**: **CC BY-SA 4.0** (campo licenza della risorsa, `license type` = `w3id.org/italia/controlled-vocabulary/licences/A31_CCBYSA40`) **[verificato-indiretto]**; il sito istituzionale (https://www.anticorruzione.it/copyright) dichiara CC-BY 4.0 per i propri contenuti **[verificato-indiretto]** → **incoerenza**: prevale la licenza della risorsa.
 - **Frequenza**: mensile (dataset delta), "Ultimo aggiornamento" 2026-04-02 per il dataset delta **[verificato-indiretto]**. **Copertura**: nazionale; **temporale**: dal 2008 per SCP/CIG [ipotesi] — annuale per anno di pubblicazione.
 - **Limitazioni**: file molto grandi (centinaia di MB per mese); schema JSON annidato **[ipotesi]**.
 - **Criticità**: (1) **il WAF di ANAC blocca (HTTP 200 con "Request Rejected") le richieste dal box e anche WebFetch** → accesso programmatico da produzione **non verificato**, possibili blocchi per bot/IP datacenter; (2) **CC BY-SA 4.0 = ShareAlike**: i dataset derivati distribuiti dal portale potrebbero dover essere rilasciati con la stessa licenza → **decisione del PO** (licenza del repo/dei dati derivati, direttive §29).
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.4 SIOPE
-- **Ente**: Banca d'Italia (gestione) / MEF-RGS (titolarità accesso). **URL**: https://www.siope.it/Siope/ **[verificato]**.
+- **Ente responsabile**: Banca d'Italia (gestione) / MEF-RGS (titolarità accesso). **URL**: https://www.siope.it/Siope/ **[verificato]**.
 - **Base normativa** **[verificato-indiretto]**: DL 66/2014 art. 8 c. 3 e DM MEF n. 47989 del 30/05/2014: dal 16/06/2014 accesso libero senza password (https://www.rgs.mef.gov.it/VERSIONE-I/e_government/amministrazioni_pubbliche/siope/modalita_di_accesso_al_siope/).
 - **Dataset chiave**: incassi/pagamenti codificati per ente (giornalieri/mensili), aggregati nazionali/regionali/provinciali per comparto; pagamenti dello Stato **[verificato-indiretto]**. Il sito offre funzioni Enti/Aggregati/**Download massivo per anno**/Confronti/Serie storiche **[verificato]** (footer "Copyright 2015 – Banca d'Italia, Vers. 3.0.15").
 - **Accesso**: (a) sito web con sessione JSP (download massivo per anno, non API) **[verificato]**; (b) **dataset SIOPE pubblicati su OpenBDAP** ("SIOPE Movimenti cumulati mensili di Spesa/Entrata" per regione/anno, dati osservati al 20/11/2026) con CKAN e CSV dump **[verificato]** → via preferita.
@@ -155,10 +182,12 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Frequenza**: mensile (OpenBDAP). **Copertura**: enti pubblici italiani (comuni, province, regioni, sanità, università…) **[verificato-indiretto]**; **temporale**: serie storiche, estensione esatta **[ipotesi]**.
 - **Limitazioni**: dati di **cassa** (non competenza) — interpretare per codice gestionale.
 - **Criticità**: due canali (siope.it vs OpenBDAP) con possibili differenze; scegliere OpenBDAP. `www.siopeplus.it` non risponde **[verificato]** (non pertinente: SIOPE+ è altro flusso).
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.5 OpenBDAP (Banca Dati Amministrazioni Pubbliche — RGS/MEF)
-- **Ente**: MEF – Ragioneria Generale dello Stato. **URL**: https://bdap-opendata.rgs.mef.gov.it/ (portale open data) ; https://openbdap.rgs.mef.gov.it/ **[verificato]**.
+- **Ente responsabile**: MEF – Ragioneria Generale dello Stato. **URL**: https://bdap-opendata.rgs.mef.gov.it/ (portale open data) ; https://openbdap.rgs.mef.gov.it/ **[verificato]**.
 - **Dataset chiave** **[verificato]**: 3.886 dataset (`package_list`), temi: Anagrafe enti PA, Opere pubbliche (MOP), Bilancio finanziario dello Stato, Gestione delle spese dello Stato, Sanità (CE/SP/LA enti SSN), Bilanci enti PA (Regioni, enti locali), Debito, Cassa (SIOPE), Pubblico impiego, Italia e UE.
 - **Accesso**: sottoinsieme API CKAN v1/v2/v3 `https://bdap-opendata.rgs.mef.gov.it/SpodCkanApi/api/3/action/{package_list,package_show,group_list,license_list…}` **[verificato]** (documentato in https://bdap-opendata.rgs.mef.gov.it/content/api); download CSV via `…/SpodCkanApi/api/3/datastore/dump/<UUID>` **[verificato]** (URL registrati in `http://`, non https).
 - **Formato**: CSV (datastore dump), XML (OData proxy), PDF di descrizione **[verificato]**.
@@ -167,10 +196,12 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Copertura geografica**: nazionale + dettaglio regionale/ente; **temporale**: da serie storiche (es. rendiconti 2016) a 2026 **[verificato]**.
 - **Limitazioni**: metadati di frequenza inaffidabili; nomi dataset e UUID eterogenei; non ho verificato quote/rate limit **[non disponibile]**.
 - **Criticità**: URL dump in http; volumi grandi per i dataset SIOPE/bilanci enti; necessario catalogo locale degli UUID.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.6 OpenCoesione
-- **Ente**: Presidenza del Consiglio – Dipartimento per le politiche di coesione (con MEF-RGS per il monitoraggio). **URL**: https://opencoesione.gov.it/ **[verificato]**.
+- **Ente responsabile**: Presidenza del Consiglio – Dipartimento per le politiche di coesione (con MEF-RGS per il monitoraggio). **URL**: https://opencoesione.gov.it/ **[verificato]**.
 - **Dataset chiave** **[verificato]**: progetti (tracciato esteso) per cicli 2007-13, 2014-20, 2021-27 (es. `progetti_esteso.zip`, 269.572.981 byte, `Last-Modified` 2026-10-31), per regione, tema, fondo; soggetti/beneficiari; aggregati; accordi di coesione; elenchi affidamenti/processi valutativi; metadati xlsx.
 - **Accesso**: download zip CSV (https://opencoesione.gov.it/it/opendata/) e **API REST** radice https://opencoesione.gov.it/it/api/ (JSON con risorse `progetti, soggetti, aggregati, temi, nature, programmi, territori`, `data_aggiornamento: 20260831`) **[verificato]**.
 - **Formato**: CSV compresso (zip); JSON via API **[verificato]**.
@@ -179,10 +210,12 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Copertura geografica**: nazionale con localizzazione territoriale (regione/provincia/comune) **[verificato in pagina; codice di localizzazione nei tracciati [ipotesi]]**; **temporale**: 2007–2027 (cicli) **[verificato]**.
 - **Limitazioni**: ritardo ~3 mesi; progetti con informazioni meno recenti (campo `Data_YYYYMMDD`) **[verificato]**.
 - **Criticità**: nessuna bloccante rilevata; file grandi (ma gestibili: centinaia di MB). Rate limit API non documentato **[non disponibile]**.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.7 OpenCUP
-- **Ente**: MEF-RGS / Sistema CUP (portale Sogei). **URL**: https://www.opencup.gov.it/portale/web/opencup/home **[verificato]**.
+- **Ente responsabile**: MEF-RGS / Sistema CUP (portale Sogei). **URL**: https://www.opencup.gov.it/portale/web/opencup/home **[verificato]**.
 - **Dataset chiave** **[verificato]**: "OpenData Complessivo" (elenco complessivo dei CUP, dati al 2026-11-15, caricato 23/11/2026), per area (Nord-Ovest, Nord-Est, Centro, Sud, Isole), elenco CUP revocati e cancellati.
 - **Accesso**: zip diretto `…/portale/documents/21195/299152/OpendataComplessivo.zip/<uuid>` (**3.430.219.501 byte ≈ 3,4 GB**, HTTP 200) **[verificato]**; **API REST** `https://api.sogei.it/rgs/opencup/o/extServiceApi/v1/opendataes/cup/<CUP>` e `…/soggettotitolare/<P.IVA>` — **richiede registrazione** (chiamata anonima → HTTP 401 "Invalid client id or secret") **[verificato]**.
 - **Formato**: "dato alfanumerico" (zip); struttura interna (CSV?) **[non verificata]**; API JSON/HTML **[verificato]**.
@@ -190,20 +223,24 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Frequenza**: aggiornamenti ravvicinati (dati al 15/11, caricamento 23/11) → [ipotesi] settimanale/mensile. **Copertura**: nazionale, per progetto di investimento pubblico; **temporale**: dalla nascita del CUP (2003) [ipotesi].
 - **Limitazioni**: file monolitico da 3,4 GB; l'API richiede credenziali.
 - **Criticità**: per l'API serve una registrazione (account) → **richiede autorizzazione PO** (regole team: niente account estranei); usare solo gli zip pubblici. Volume rilevante per VM di sviluppo.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.8 OpenCivitas
-- **Ente**: Sogei S.p.A. per MEF (fabbisogni standard). **URL**: https://www.opencivitas.it/portale/ **[verificato]** (`opencivitas.it` senza `www` non risponde; `http://` → HTTP 500) **[verificato]**.
+- **Ente responsabile**: Sogei S.p.A. per MEF (fabbisogni standard). **URL**: https://www.opencivitas.it/portale/ **[verificato]** (`opencivitas.it` senza `www` non risponde; `http://` → HTTP 500) **[verificato]**.
 - **Dataset chiave**: fabbisogni standard dei comuni delle **Regioni a Statuto Ordinario** per annualità 2015–2019, 2021–2023 (dati 2023 pubblicati l'01/10/2026) **[verificato-indiretto]**; CSV/RDF in https://www.opencivitas.it/portale/open-data (esempi: `…/portale/documents/20118/0/2023_Ind_RIFIUTI_01_IT.csv/<uuid>`) **[verificato]**.
 - **Accesso**: download file dal portale; API **[non disponibile]** (non trovata).
 - **Formato**: CSV, RDF. **Licenza**: **AMBIGUA** — le note legali (https://www.opencivitas.it/portale/note-legali) dicono che il sito e i dati "possono essere consultati solo per uso personale … e non possono in nessun caso essere utilizzati a fini commerciali … senza il preventivo consenso di Sogei" **[verificato]**; la pagina open data dichiara i dati "accessibili, fruibili e riutilizzabili" **[verificato]**; il campo licenza delle pagine dataset non è stato recuperabile (404) **[non disponibile]**.
 - **Frequenza**: annuale. **Copertura geografica**: solo RSO (non RSS: Sicilia, Sardegna, FVG, VdA, TAA) **[verificato-indiretto]**. **Temporale**: 2015–2023.
 - **Limitazioni**: solo comuni RSO; i CSV usano chiavi/codici da decodificare con metadati (enti, variabili) **[ipotesi]**.
 - **Criticità**: **conflitto di licenza** → **non integrare finché PO/MEF-Sogei non chiariscono** (contatto indicato: assistenzaentilocali@sogei.it, da usare solo previa autorizzazione). Per la spesa dei comuni sono alternative verificate OpenBDAP/SIOPE.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.9 MEF — Dipartimento delle Finanze (statistiche fiscali)
-- **Ente**: MEF – Dipartimento delle Finanze. **URL**: https://www.finanze.gov.it/it/statistiche-fiscali/ ; Open data IRPEF comunale: https://www.finanze.gov.it/it/statistiche-fiscali/open-data-comunale-principali-variabili-irpef/ → https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?opendata=yes **[verificato]** (`https://www.finanze.gov.it/opendata` → 403 **[verificato]**).
+- **Ente responsabile**: MEF – Dipartimento delle Finanze. **URL**: https://www.finanze.gov.it/it/statistiche-fiscali/ ; Open data IRPEF comunale: https://www.finanze.gov.it/it/statistiche-fiscali/open-data-comunale-principali-variabili-irpef/ → https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?opendata=yes **[verificato]** (`https://www.finanze.gov.it/opendata` → 403 **[verificato]**).
 - **Dataset chiave** **[verificato]**: "Redditi e principali variabili IRPEF su base comunale" (CSV/RDF zip, anni di dichiarazione **2000–2024**) e "su base **sub**comunale" (CAP/sezioni). Esempio: `v_4_0_0/contenuti/Redditi_e_principali_variabili_IRPEF_su_base_comunale_CSV_2024.zip` (1.028.668 byte, `Last-Modified` 2026-04-23).
 - **Accesso**: download zip statici. **Formato**: CSV, RDF.
 - **Licenza**: **CC BY 3.0 IT** (http://creativecommons.org/licenses/by/3.0/it/, indicata come "Tipo licenza" accanto a ogni file) **[verificato]**.
@@ -211,16 +248,20 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Limitazioni**: confusione anno dichiarazione/anno d'imposta (l'etichetta "2025 a.i. 2024" nelle aria-label del file vs nome file 2024) **[verificato]** → da chiarire nella documentazione dei campi; comuni con pochi contribuenti oscurati [ipotesi].
 - **Criticità**: nessuna bloccante. Lo stesso dato è replicato in ISTAT SDMX (`30_1008`) → scegliere la fonte primaria (MEF).
 - **Altro MEF (non esaminato)**: "Capacità fiscale dei Comuni" (RSO) **[ipotesi: dataset aperto, da verificare]**.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.10 Agenzia delle Entrate — OMI (quotazioni immobiliari)
-- **Ente**: Agenzia delle Entrate. **URL**: https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari **[verificato]** (ultimo semestre pubblicato: 1° semestre 2026, pagina aggiornata 15/10/2026).
+- **Ente responsabile**: Agenzia delle Entrate. **URL**: https://www.agenziaentrate.gov.it/portale/web/guest/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari **[verificato]** (ultimo semestre pubblicato: 1° semestre 2026, pagina aggiornata 15/10/2026).
 - **Dataset chiave**: quotazioni per zona OMI/comune/tipologia (min/max €/mq, compravendita e locazione), perimetri zone OMI, volumi di compravendita (dettaglio comunale) **[verificato-indiretto]** (https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/forniture-dati-omi).
 - **Accesso**: "Forniture dati OMI" — download gratuito **solo per utenti dell'area riservata** (servizi telematici; autenticazione) **[verificato-indiretto]**; consultazione web libera dal 1° sem. 2006 **[verificato]**.
 - **Formato**: CSV. **Licenza**: servizi/banche dati OMI "con licenza CC-BY 4.0"; obbligo di citare «Agenzia delle Entrate – OMI» **[verificato-indiretto]**; condizioni d'uso (https://www.agenziaentrate.gov.it/portale/schede/fabbricatiterreni/omi/banche-dati/quotazioni-immobiliari/condizioni-contrattuali-qi) più restrittive su vendita/cessione della banca dati **[verificato-indiretto]** → incoerenza da chiarire.
 - **Frequenza**: semestrale. **Copertura**: comuni censiti al catasto; **temporale**: dal 1° sem. 2004 (download) / 2006 (consultazione).
 - **Limitazioni**: serie storiche non confrontabili prima del 2004; quotazioni "di larga massima".
 - **Criticità**: **l'acquisizione automatica richiede autenticazione (SPID/CIE/Entratel)** → non conforme a "niente account"/automazione senza credenziali; non integrabile senza decisione PO.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.11 Agenzia delle Entrate — Cartografia catastale
@@ -229,34 +270,43 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Licenza**: CC-BY 4.0 per il servizio di download massivo (https://creativecommons.org/licenses/by/4.0/deed.it) **[verificato]**; "direttiva open data" AdE: riuso gratuito CC BY 4.0, API e download in blocco **[verificato]** (https://www.agenziaentrate.gov.it/portale/open-data).
 - **Frequenza**: semestrale **[verificato]**. **Copertura**: nazionale (esclusi territori con catasto tavolare [ipotesi]).
 - **Limitazioni/Criticità**: volumi molto elevati; sistema RDN2008 [ipotesi]; utile solo per fase mappe/immobili.
+- **Ente responsabile**: Agenzia delle Entrate.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.12 INPS
-- **Ente**: INPS. **URL**: https://www.inps.it/it/it/dati-e-bilanci/open-data.html ; **CKAN**: https://opendata.inps.it/opendata/api/3/action/package_list **[verificato]** (documentato in https://www.inps.it/it/it/dati-e-bilanci/open-data/api-inps.html).
+- **Ente responsabile**: INPS. **URL**: https://www.inps.it/it/it/dati-e-bilanci/open-data.html ; **CKAN**: https://opendata.inps.it/opendata/api/3/action/package_list **[verificato]** (documentato in https://www.inps.it/it/it/dati-e-bilanci/open-data/api-inps.html).
 - **Dataset** **[verificato]**: **2.517** dataset; formati CSV 2.514, JSON 2.136, XML 2.130, XLS 1.493, OWL 620, RDF Turtle 128 (es. "Agricoli autonomi – aziende per aliquota contributiva…", "Accertato lordo programmato e consuntivo 2013").
 - **Licenza** **[verificato]** (facet `license_id`): `cc-by` 2.393 dataset; Italian Open Data License v2.0 (`https://www.dati.gov.it/content/italian-open-data-license-v20`) 104. Note legali INPS: [non trovate].
 - **Frequenza**: variabile per dataset **[ipotesi]**; **copertura**: prevalentemente nazionale/regionale/provinciale **[ipotesi]**; **temporale**: serie 2011–… per dataset (es. 2011–2015) **[verificato su nomi]**.
 - **Limitazioni**: molti dataset "a fotografia" per periodo (non serie continue), rischio duplicazione tematica; granularità comunale non verificata.
 - **Criticità**: catalogo ampio → serve selezione tematica (pensioni, NASpI, assegno unico…) **[ipotesi]**.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.13 INAIL
-- **Ente**: INAIL. **URL**: https://dati.inail.it/portale/it.html (`https://dati.inail.it/opendata/` reindirizza qui) **[verificato]**.
+- **Ente responsabile**: INAIL. **URL**: https://dati.inail.it/portale/it.html (`https://dati.inail.it/opendata/` reindirizza qui) **[verificato]**.
 - **Dataset** **[verificato]**: Infortuni sul lavoro e Malattie professionali, "dati con cadenza mensile" e "semestrale", **per regione** (es. Lombardia: pubblicato 03/11/2026, data rilevazione 30/09/2026, copertura 2025-2026); tabelle riepilogative; pagine "Interroga i dati (SPARQL)" e "Open API" esistono **[verificato (esistenza); non testate]**.
 - **Accesso**: zip per regione/formato `https://dati.inail.it/opendata/downloads/daticoncadenzamensileinfortuni/zip/DatiConCadenzaMensileInfortuni<Regione>_{csv,xml,rdf}.zip` (Lombardia CSV ≈ 3,4 MB) **[verificato]**.
 - **Licenza**: "CCBy 4.0" (campo licenza della pagina dataset) **[verificato]**.
 - **Frequenza**: mensile/semestrale **[verificato]**. **Copertura geografica**: regionale; luogo dell'evento a livello **provincia** (codice ISTAT) **[ipotesi]**; **non comunale** **[ipotesi]**. **Temporale**: finestre mobili recenti (es. 2025-2026) **[verificato]**.
 - **Limitazioni**: dati per regione (file separati); granularità sub-regionale limitata.
 - **Criticità**: nomi file con pattern per regione/periodicità; nessuna versione storica esplicita (finestra mobile) → il nostro storico dovrà conservare snapshot.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.14 AGENAS
-- **Ente**: Agenzia nazionale per i servizi sanitari regionali. **URL**: https://www.agenas.gov.it/ ; PNE https://pne.agenas.it/ ; Portale trasparenza servizi sanitari https://www.portaletrasparenzaservizisanitari.it/ **[verificato]** (raggiungibili).
+- **Ente responsabile**: Agenzia nazionale per i servizi sanitari regionali. **URL**: https://www.agenas.gov.it/ ; PNE https://pne.agenas.it/ ; Portale trasparenza servizi sanitari https://www.portaletrasparenzaservizisanitari.it/ **[verificato]** (raggiungibili).
 - **Dataset chiave**: Programma Nazionale Esiti (indicatori di esito/volume ospedalieri; edizione 2025: 218 indicatori) **[verificato-indiretto]** (https://pne.agenas.it/assets/documentation/report/agenas_pne_report_2025.pdf); tempi di attesa (portale trasparenza) **[verificato]** (sola esistenza).
 - **Accesso**: portali web (PNE è una SPA); report PDF; **nessun dataset aperto/API trovato** (`/open-data`, `/opendata` → 404; `dati.agenas.gov.it` non risolve) **[verificato]**. Pagine istituzionali storiche indicano accesso PNE con registrazione per operatori **[verificato-indiretto]**; **stato attuale [ipotesi]**.
 - **Licenza**: **[non disponibile]** (nessuna dicitura trovata nelle pagine accessibili).
 - **Frequenza**: annuale (PNE). **Copertura**: ospedali/ASL nazionali. **Temporale**: 2015–2024 (ed. 2025) **[verificato-indiretto]**.
 - **Limitazioni/Criticità**: assenza di open data strutturati verificati → **non integrabile** allo stato; chiedere ad AGENAS (tramite PM/PO) se esiste export e licenza.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.15 Ministero della Salute
@@ -267,6 +317,9 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Frequenza**: per dataset (Farmacie: **giornaliera**, ultimo aggiornamento 28/11/2026) **[verificato]**. **Copertura**: nazionale; **temporale**: snapshot corrente (+ storico non verificato).
 - **Limitazioni**: nome file variabile (data) → il connettore deve leggere la pagina del dataset per ricavare il link.
 - **Criticità**: nessun catalogo machine-readable (DCAT) verificato → scraping HTML delle pagine ufficiali (consentito dai termini? **verificare**).
+- **Ente responsabile**: Ministero della Salute.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.16 MIM — Ministero dell'Istruzione e del Merito
@@ -277,6 +330,9 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Frequenza**: annuale (per a.s.) con aggiornamenti infra-annuali (es. edilizia scolastica) **[verificato]**. **Copertura**: nazionale (scuole statali per il dataset Scuole; paritarie **[ipotesi]** separate). **Temporale**: dal 2015/16.
 - **Limitazioni**: pagine in ISO-8859-1; nomi file con date.
 - **Criticità**: nessuna bloccante; verificare presenza codice ISTAT/catastale comune nel tracciato **[ipotesi]**.
+- **Ente responsabile**: Ministero dell'Istruzione e del Merito.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.17 MUR — Ufficio di Statistica
@@ -285,6 +341,9 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Formato**: CSV, XLSX **[verificato]**. **Licenza**: **IODL 2.0** (`license_id: IODL-2.0`; attribuzione «MIUR, Ufficio Statistica e Studi») **[verificato]**.
 - **Frequenza**: annuale; ultimo `metadata_modified` 2026-11-19 **[verificato]**. **Copertura**: nazionale/ateneo/(provincia–comune [ipotesi]). **Temporale**: dal 1997.
 - **Criticità**: nessuna rilevata; dataset multipli per periodo.
+- **Ente responsabile**: MUR – Ufficio di Statistica.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.18 Ministero della Giustizia — Dg-Stat
@@ -294,6 +353,9 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Formato**: CSV. **Licenza**: etichetta "**Commons (ODBC_By)**" **[verificato]** — non corrisponde a un nome SPDX noto; probabile *Open Data Commons Attribution (ODC-By)* **[ipotesi]** → **chiarire**.
 - **Frequenza**: annuale/mensile. **Copertura**: per distretto/ufficio giudiziario (non per comune). **Temporale**: dal 2005/2014.
 - **Criticità**: licenza dall'etichetta ambigua; granularità ufficio≠comune (raccordo ufficio→comune necessario).
+- **Ente responsabile**: Ministero della Giustizia – Dg-Stat.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.19 Ministero dell'Interno (Eligendo; amministratori locali)
@@ -303,6 +365,9 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Licenza**: **[non disponibile]** — nessuna dicitura trovata sulle pagine open data esaminate né note legali raggiungibili.
 - **Frequenza**: per tornata elettorale / aggiornamento periodico (amministratori: 24/08/2026) **[verificato]**. **Copertura**: nazionale per comune; **temporale** 1946→oggi (elezioni).
 - **Limitazioni/Criticità**: (1) **dati personali** nell'anagrafe amministratori (cognome, nome, data e luogo di nascita, titolo di studio, professione) **[verificato]** → **valutazione GDPR obbligatoria** (finalità, minimizzazione) prima di qualsiasi uso; (2) codici comune/provincia propri del Ministero (non ISTAT) **[verificato]**; (3) licenza non dichiarata → richiedere chiarimento.
+- **Ente responsabile**: Ministero dell'Interno – DAIT.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.20 Ministero della Cultura
@@ -311,6 +376,9 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Licenza**: **CC BY 4.0** salvo eccezioni: Anagrafe biblioteche **CC0**; immagini ICCD/Catalogo generale esclusi (DM 161/2023) (https://dati.cultura.gov.it/licenze-e-condizioni-duso/) **[verificato]**.
 - **Frequenza/copertura**: variabile **[ipotesi]**; nazionale.
 - **Criticità**: esclusione immagini; API REST dedicata (https://dati.cultura.gov.it/api_/) **non esaminata**.
+- **Ente responsabile**: Ministero della Cultura.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.21 MIT — Ministero delle Infrastrutture e dei Trasporti
@@ -319,6 +387,9 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Accesso**: CKAN `https://dati.mit.gov.it/catalog/api/3/…` e DCAT `catalog.ttl|jsonld|xml` **[ipotesi — non testabili per la manutenzione]**.
 - **Licenza**: filtro `license_id=CC-BY-4.0` sul catalogo **[verificato-indiretto]**; licenza per ciascun dataset **[non verificata]**.
 - **Criticità**: portale non disponibile durante i test; verificare ripetutamente prima di pianificare.
+- **Ente responsabile**: Ministero delle Infrastrutture e dei Trasporti.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.22 Camera dei Deputati
@@ -327,6 +398,9 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Formato**: RDF/XML, Turtle, risultati SPARQL JSON **[verificato]**. **Licenza**: **CC BY-SA 4.0** ("Creative Commons – Attribuzione – Condividi allo stesso modo", dalla documentazione OCD https://dati.camera.it/ocd-rappresentazione-semantica-e-documentazione; link nel footer del portale https://creativecommons.org/licenses/by-sa/4.0/) **[verificato]**.
 - **Frequenza**: endpoint SPARQL aggiornato **ogni giorno** **[verificato-indiretto]**. **Copertura**: legislature 1848→oggi.
 - **Criticità**: **ShareAlike** → vedi ANAC (decisione PO su licenza dei dati derivati); dati personali dei parlamentari (informazioni pubbliche d'ufficio; attenzione a campi non istituzionali) [ipotesi]. Rate limit endpoint non documentato **[non disponibile]**.
+- **Ente responsabile**: Camera dei Deputati.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.23 Senato della Repubblica
@@ -335,6 +409,9 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Licenza**: **CC BY 3.0** (https://dati.senato.it/sito/19?testo_generico=24) **[verificato]**. **Formato**: RDF/linked data, SPARQL.
 - **Frequenza/copertura**: variabile **[ipotesi]**; nazionale.
 - **Criticità**: nessuna bloccante; rate limit non documentato **[non disponibile]**.
+- **Ente responsabile**: Senato della Repubblica.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.24 ISPRA — Linked ISPRA
@@ -342,12 +419,18 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Licenza**: "Il sito ed i dati in esso pubblicati sono rilasciati con **CC BY 4.0**" **[verificato]**; note legali ISPRA https://www.isprambiente.gov.it/it/note-legali: CC-BY 4.0 **[verificato]**.
 - **Formato**: RDF/SPARQL; download CSV [ipotesi]. **Frequenza**: variabile **[ipotesi]**; **copertura**: nazionale (consumo di suolo per comune [ipotesi]).
 - **Limitazioni**: CKAN API → 404 **[verificato]** (solo LOD); molte altre banche dati ISPRA sono web app non open data **[ipotesi]**.
+- **Ente responsabile**: ISPRA.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.25 ARPA regionali
 - **Stato**: eterogeneità: ogni ARPA/regione ha il proprio portale. **Verificato**: ARPA Lombardia pubblica su https://www.dati.lombardia.it (Socrata/SODA API): es. "Dati sensori aria" (`nicp-bhqi`, aggiornato 28/11/2026), "Stazioni qualità dell'aria", licenza **CC0 1.0** (`creativecommons.org/publicdomain/zero/1.0/legalcode`), attribution "ARPA LOMBARDIA" **[verificato]** (via API `api/views/…` e `api/catalog/v1`).
 - **Altre ARPA** (ARPAE, ARPA Piemonte, …): `dati.arpa.emr.it` non risolve **[verificato]**; non verificate **[ipotesi]**.
 - **Criticità**: nessuno standard nazionale; copertura a macchia di leopardo → progettare adapter per portale, non per ente; verifica per ogni regione.
+- **Ente responsabile**: nessun ente nazionale unico. Per la scheda verificata: ARPA Lombardia. Le altre ARPA non sono verificate **[ipotesi]**.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.26 Protezione Civile (DPC)
@@ -357,6 +440,9 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Licenza**: **CC-BY-4.0** (README dei repository bollettini e file LICENSE) **[verificato]**; nota: l'API GitHub rileva `NOASSERTION` per diversi repo (licenza non autodetected) → leggere README/LICENSE per ciascun repo **[verificato]**.
 - **Frequenza**: giornaliera (bollettini). **Copertura**: nazionale per zone di allerta (non comuni; raccordo zona→comuni necessario [ipotesi]).
 - **Limitazioni**: limiti di rate GitHub (60/h anonimo) → usare release/archive o clone.
+- **Ente responsabile**: Dipartimento della Protezione Civile (organizzazione GitHub `pcm-dpc`) **[verificato]**.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.27 AGCOM
@@ -365,16 +451,21 @@ Argomento centrale per le direttive §13 (identificativi istituzionali, niente j
 - **Licenza**: BBMap: **CC BY 4.0** (citare Portale BBMap) **[verificato]**; Osservatorio: **[non disponibile]**. `https://www.agcom.it/dati-aperti` → 404 **[verificato]**.
 - **Copertura**: nazionale; BBMap con dettaglio territoriale fine **[ipotesi]**.
 - **Criticità**: assenza di un catalogo open data unificato; formato XLSX.
+- **Ente responsabile**: AGCOM.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.28 Normattiva (open data)
-- **Ente**: Istituto Poligrafico e Zecca dello Stato per la PCM. **URL**: https://dati.normattiva.it/ **[verificato]**; portale legislazione https://www.normattiva.it/ **[verificato]**.
+- **Ente responsabile**: Istituto Poligrafico e Zecca dello Stato per la PCM. **URL**: https://dati.normattiva.it/ **[verificato]**; portale legislazione https://www.normattiva.it/ **[verificato]**.
 - **Accesso**: **API REST anonima** `https://api.normattiva.it/t/normattiva.api/bff-opendata/v1/api/v1/collections/collection-predefinite` (HTTP 200, JSON; collezioni con `formatoCollezione` O/M/V, `numeroAtti`, `dataCreazione 2026-11-28`) **[verificato]**; specifiche tecniche PDF (82 pagine) https://dati.normattiva.it/assets/come_fare_per/API_Normattiva_OpenData.pdf (HTTP 200) **[verificato]**; export asincroni (richiesta + conferma via token/email) **[verificato-indiretto]**.
 - **Formato**: Akoma Ntoso/LegalDocML, NormeInRete XML, JSON, HTML, PDF, EPUB, RTF, URI ELI **[verificato-indiretto]**.
 - **Licenza**: dal 1° gennaio 2026 **CC BY 4.0** per atti in versione originaria, vigente (point-in-time) e multivigente (https://dati.normattiva.it/Dati-disponibili) **[verificato-indiretto]**; fase sperimentale 2025 con "CC BY 4.0 NC" **[verificato-indiretto]** → verificare che la pagina attuale confermi CC BY 4.0 (la pagina è una SPA, non leggibile con curl). Avviso legale: i testi **non hanno carattere di ufficialità**; fa fede la Gazzetta Ufficiale (https://dati.normattiva.it/note-legali) **[verificato-indiretto]**.
 - **Frequenza**: collezioni aggiornate giornalmente [ipotesi: `dataCreazione` odierna]. **Copertura**: legislazione statale. **Temporale**: dal Regno d'Italia (atti pubblicati su Normattiva).
 - **Limitazioni**: richieste on-demand asincrone con conferma via email (non automatizzabili) **[verificato-indiretto]**; usare collezioni preconfezionate.
 - **Criticità**: licenza storicamente cambiata (NC fino al 31/12/2025) → conservare data di acquisizione e licenza vigente alla data; carattere non ufficiale dei testi da riportare nel portale.
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.29 Portali open data regionali
@@ -393,11 +484,17 @@ Esito verifiche API (28/11/2026, `package_search`/catalog di sola lettura) **[ve
 
 - **Accesso**: CKAN `…/api/3/action/*` (alcuni con prefisso `/ckan` o `/catalog`) o Socrata `…/api/catalog/v1`, `…/api/views/<id>.json` **[verificato]**. **Formato**: variabile (CSV/JSON/…).
 - **Limitazioni/Criticità**: licenza **per singolo dataset** (presenti NC e BY-SA → filtro obbligatorio in ingestione); dataset eterogenei, spesso regionali "ritagli" di dati nazionali; i cataloghi regionali includono dataset di terzi/harvest [ipotesi]; qualità e aggiornamento variabili.
+- **Ente responsabile**: ciascuna Regione o Provincia autonoma titolare del portale in tabella (non un ente unico).
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ### 3.30 Portali open data comunali
 - Verificati via API CKAN **[verificato]**: **Milano** https://dati.comune.milano.it (2.624 dataset: CC BY 2.392, CC0 44, `other-at` 186, NC 2; la home risponde 403 a `curl` ma le API rispondono con User-Agent standard); **Roma Capitale** https://dati.comune.roma.it/catalog/api/3/… (365 dataset: CC BY 340, BY-SA 14, NC 11); **Bologna** https://dati.comune.bologna.it/dati (HTTP 200; API standard non trovata ai percorsi provati) **[non verificato]**.
 - **Criticità**: dataset comunali numerosi e non uniformi; per CosaSuccedeInItalia l'uso sensato è **selettivo** (grandi città, dataset standard) e dopo la fonte nazionale. NC/ShareAlike come sopra.
+- **Ente responsabile**: ciascun Comune titolare del portale citato (Milano, Roma Capitale, Bologna verificati in scheda; non un ente unico).
+- **Trasformazioni**: nessuna (nessun connettore avviato; da definire in #6).
+- **Ultima acquisizione**: mai acquisita.
 - **Stato integrazione**: non iniziata.
 
 ## 4. Priorità proposta
