@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { PortalNavigation } from '@/components/portal-navigation';
+import { FlowlyShell } from '@/components/flowly-shell';
 
 import './globals.css';
 
@@ -15,17 +15,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="it" className="h-full">
+    <html lang="it" className="h-full" data-theme="system">
       <body className="antialiased">
         <a className="skip-link" href="#contenuto">
           Vai al contenuto
         </a>
-        <div className="fleet-shell">
-          <PortalNavigation />
-          <main id="contenuto" tabIndex={-1} className="fleet-main min-w-0 outline-none">
-            {children}
-          </main>
-        </div>
+        <FlowlyShell>{children}</FlowlyShell>
       </body>
     </html>
   );

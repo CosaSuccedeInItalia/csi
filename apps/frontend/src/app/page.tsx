@@ -14,12 +14,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const query = parseComuniQuery(await searchParams);
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="rounded-2xl border bg-accent px-5 py-8 text-accent-foreground sm:px-9 sm:py-11">
-        <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+    <div className="flex flex-col gap-6">
+      <div className="flowly-page-heading">
+        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-[28px]">
           Comuni d’Italia
         </h1>
-        <p className="mt-3 max-w-prose text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
           Cerca per nome, regione o provincia. I dati arrivano dall’elenco ufficiale ISTAT.
         </p>
       </div>

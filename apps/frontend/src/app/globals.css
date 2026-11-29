@@ -190,6 +190,425 @@
   transform: translateY(1rem);
 }
 
+.flowly-shell {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #202020;
+  --card: #ffffff;
+  --card-foreground: #202020;
+  --popover: #ffffff;
+  --popover-foreground: #202020;
+  --primary: #202020;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f3f3;
+  --secondary-foreground: #262626;
+  --muted: #f5f5f5;
+  --muted-foreground: #6e6e6e;
+  --accent: #f2f2f2;
+  --accent-foreground: #202020;
+  --border: #e6e6e6;
+  --input: #d8d8d8;
+  --ring: #555555;
+  --destructive: #a31d35;
+  --status-ok: #e5f6ec;
+  --status-ok-foreground: #0b5132;
+  --status-error: #fde8ea;
+  --status-error-foreground: #9f1239;
+  --status-unreachable: #e8eef3;
+  --status-unreachable-foreground: #1e293b;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #202020;
+  --sidebar-border: #e6e6e6;
+  height: 100dvh;
+  padding: 8px 8px 8px 63px;
+  overflow: hidden;
+  color: var(--foreground);
+  background: #f1f1f1;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme='system'] .flowly-shell {
+    color-scheme: dark;
+    --background: #1b1b1b;
+    --foreground: #f3f3f3;
+    --card: #222222;
+    --card-foreground: #f3f3f3;
+    --popover: #222222;
+    --popover-foreground: #f3f3f3;
+    --primary: #f3f3f3;
+    --primary-foreground: #191919;
+    --secondary: #2b2b2b;
+    --secondary-foreground: #eeeeee;
+    --muted: #252525;
+    --muted-foreground: #a9a9a9;
+    --accent: #2d2d2d;
+    --accent-foreground: #f3f3f3;
+    --border: #343434;
+    --input: #515151;
+    --ring: #c5c5c5;
+    --destructive: #ffb3c2;
+    --status-ok: #203b32;
+    --status-ok-foreground: #b9f4d8;
+    --status-error: #492332;
+    --status-error-foreground: #ffd3df;
+    --status-unreachable: #34313b;
+    --status-unreachable-foreground: #f1eef3;
+    --sidebar: #1b1b1b;
+    --sidebar-foreground: #f3f3f3;
+    --sidebar-border: #343434;
+    background: #171717;
+  }
+}
+
+html[data-theme='dark'] .flowly-shell {
+  color-scheme: dark;
+  --background: #1b1b1b;
+  --foreground: #f3f3f3;
+  --card: #222222;
+  --card-foreground: #f3f3f3;
+  --popover: #222222;
+  --popover-foreground: #f3f3f3;
+  --primary: #f3f3f3;
+  --primary-foreground: #191919;
+  --secondary: #2b2b2b;
+  --secondary-foreground: #eeeeee;
+  --muted: #252525;
+  --muted-foreground: #a9a9a9;
+  --accent: #2d2d2d;
+  --accent-foreground: #f3f3f3;
+  --border: #343434;
+  --input: #515151;
+  --ring: #c5c5c5;
+  --destructive: #ffb3c2;
+  --status-ok: #203b32;
+  --status-ok-foreground: #b9f4d8;
+  --status-error: #492332;
+  --status-error-foreground: #ffd3df;
+  --status-unreachable: #34313b;
+  --status-unreachable-foreground: #f1eef3;
+  --sidebar: #1b1b1b;
+  --sidebar-foreground: #f3f3f3;
+  --sidebar-border: #343434;
+  background: #171717;
+}
+
+html[data-theme='dark'] .flowly-shell .flowly-topbar {
+  background: #191919;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme='system'] .flowly-shell .flowly-topbar {
+    background: #191919;
+  }
+}
+
+.flowly-rail {
+  position: fixed;
+  z-index: 30;
+  inset: 8px auto 8px 8px;
+  display: flex;
+  width: 48px;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 4px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background);
+}
+
+.flowly-brand,
+.flowly-rail-link {
+  position: relative;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+
+.flowly-brand {
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: -0.055em;
+}
+
+.flowly-rail-nav {
+  display: grid;
+  gap: 6px;
+}
+
+.flowly-rail-link:hover,
+.flowly-rail-link[aria-current='page'] {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.flowly-rail-link[aria-current='page']::before {
+  position: absolute;
+  left: -5px;
+  width: 2px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--foreground);
+  content: '';
+}
+
+.flowly-rail-link[data-tooltip]::after {
+  position: absolute;
+  z-index: 60;
+  top: 50%;
+  left: calc(100% + 9px);
+  width: max-content;
+  max-width: 220px;
+  transform: translate(-3px, -50%);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--popover);
+  padding: 5px 8px;
+  color: var(--popover-foreground);
+  content: attr(data-tooltip);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+
+.flowly-rail-link:hover::after,
+.flowly-rail-link:focus-visible::after {
+  transform: translate(0, -50%);
+  opacity: 1;
+}
+
+.flowly-main-surface {
+  display: flex;
+  height: calc(100dvh - 16px);
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background);
+}
+
+.flowly-topbar {
+  display: flex;
+  min-height: 50px;
+  flex: 0 0 50px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding: 0 14px;
+}
+
+.flowly-section-title,
+.flowly-topbar-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+
+.flowly-section-title {
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.flowly-section-mark {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+
+.flowly-global-search {
+  display: flex;
+  width: clamp(170px, 24vw, 280px);
+  height: 32px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--muted);
+  padding: 0 8px;
+  color: var(--muted-foreground);
+}
+
+.flowly-global-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 12px;
+}
+
+.flowly-global-search input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+.flowly-global-search kbd {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 17px;
+}
+
+.flowly-theme-control {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--muted);
+  padding: 2px;
+}
+
+.flowly-theme-button {
+  display: grid;
+  width: 27px;
+  height: 26px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.flowly-theme-button[aria-pressed='true'] {
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 1px 2px #0002;
+}
+
+.flowly-page-tabs {
+  display: flex;
+  height: 42px;
+  flex: 0 0 42px;
+  align-items: stretch;
+  gap: 24px;
+  border-bottom: 1px solid var(--border);
+  padding-inline: 22px;
+}
+
+.flowly-page-tabs a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.flowly-page-tabs a:hover,
+.flowly-page-tabs a[aria-current='page'] {
+  color: var(--foreground);
+}
+
+.flowly-page-tabs a[aria-current='page']::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--foreground);
+  content: '';
+}
+
+.flowly-content {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 24px 28px;
+}
+
+.flowly-shell .flowly-content form:not(.flowly-global-search) {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(20rem, 1.6fr) auto;
+  align-items: end;
+  gap: 12px;
+  border-radius: 10px;
+  background: var(--muted);
+  padding: 12px 14px;
+}
+
+.flowly-shell .flowly-content form:not(.flowly-global-search) > div:first-of-type {
+  gap: 3px;
+}
+
+.flowly-shell .flowly-content form:not(.flowly-global-search) > div:first-of-type label,
+.flowly-shell .flowly-content form:not(.flowly-global-search) > div:nth-of-type(2) label {
+  font-size: 12px;
+}
+
+.flowly-shell .flowly-content form:not(.flowly-global-search) input,
+.flowly-shell .flowly-content form:not(.flowly-global-search) select {
+  min-height: 36px;
+  font-size: 13px;
+}
+
+.flowly-shell .flowly-content form:not(.flowly-global-search) > div:first-of-type p {
+  font-size: 11px;
+}
+
+.flowly-shell .flowly-content form:not(.flowly-global-search) > button[type='submit'] {
+  min-height: 36px;
+  align-self: end;
+  white-space: nowrap;
+}
+
+.flowly-page-heading h1 {
+  color: var(--foreground);
+}
+
+.flowly-page-heading p {
+  color: var(--muted-foreground);
+}
+
+.flowly-shell .comune-feed-card {
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.flowly-shell .comune-feed-card .fleet-feed-detail,
+.flowly-shell .comune-feed-card .fleet-feed-address,
+.flowly-shell .comune-feed-card .comune-feed-meta {
+  color: var(--muted-foreground);
+}
+
+.flowly-shell .comune-feed-card .fleet-feed-name {
+  color: var(--foreground);
+}
+
+.flowly-shell .comune-feed-card .fleet-feed-category--comune {
+  color: var(--muted-foreground);
+}
+
+.flowly-shell .comune-feed-card .comune-feed-open {
+  color: var(--foreground);
+}
+
+.flowly-shell .comune-feed-card .comune-feed-open:hover {
+  background: var(--secondary);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .skip-link {
     transition: none;
@@ -1250,6 +1669,101 @@
 }
 
 @media (max-width: 600px) {
+  .flowly-shell {
+    height: auto;
+    min-height: 100svh;
+    padding: 64px 6px 6px;
+    overflow: visible;
+  }
+
+  .flowly-rail {
+    inset: 6px 6px auto;
+    width: auto;
+    height: 48px;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 6px;
+  }
+
+  .flowly-rail-nav {
+    display: flex;
+    gap: 4px;
+  }
+
+  .flowly-rail-link[data-tooltip]::after {
+    top: calc(100% + 7px);
+    right: 0;
+    left: auto;
+    transform: translateY(-3px);
+  }
+
+  .flowly-rail-link:hover::after,
+  .flowly-rail-link:focus-visible::after {
+    transform: translateY(0);
+  }
+
+  .flowly-main-surface {
+    height: auto;
+    min-height: calc(100svh - 70px);
+    overflow: visible;
+  }
+
+  .flowly-topbar {
+    min-height: 48px;
+    gap: 6px;
+    padding-inline: 9px;
+  }
+
+  .flowly-section-title {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .flowly-global-search {
+    width: 124px;
+    height: 30px;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  .flowly-global-search input {
+    font-size: 11px;
+  }
+
+  .flowly-global-search kbd {
+    display: none;
+  }
+
+  .flowly-theme-control {
+    gap: 0;
+  }
+
+  .flowly-theme-button {
+    width: 24px;
+    height: 24px;
+  }
+
+  .flowly-page-tabs {
+    height: 39px;
+    gap: 21px;
+    padding-inline: 14px;
+  }
+
+  .flowly-content {
+    min-height: calc(100svh - 157px);
+    flex: 0 0 auto;
+    overflow: visible;
+    padding: 17px 14px 24px;
+  }
+
+  .flowly-shell .flowly-content form:not(.flowly-global-search) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
   .fleet-main {
     padding: 12px 12px 24px;
   }
