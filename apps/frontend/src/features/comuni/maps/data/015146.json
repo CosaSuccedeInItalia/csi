@@ -831,7 +831,26 @@
       "address": "Via Passerini 5",
       "longitude": 9.193187430227072,
       "latitude": 45.51542898156959,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun 08:30–12:30 e 14:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche?municipi=33730"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://www.comune.milano.it/it/amministrazione/amministrazione-trasparente/organizzazione/telefono-e-posta-elettronica/il-comune-e...-pronto"
+          }
+        ]
+      }
     }
   ],
   "sources": [
