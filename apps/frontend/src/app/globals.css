@@ -639,6 +639,88 @@
   outline-offset: 3px;
 }
 
+.fleet-map-callout {
+  position: absolute;
+  z-index: 12;
+  bottom: 48px;
+  left: 10px;
+  width: min(256px, calc(100% - 20px));
+  min-height: 137px;
+  padding: 12px 38px 12px 14px;
+  border: 1px solid #ffffff1c;
+  border-radius: 16px;
+  background: #242424ed;
+  box-shadow: 0 10px 30px #0008;
+  backdrop-filter: blur(14px);
+}
+
+.fleet-map-callout-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff12;
+  color: #f3f1f5;
+  cursor: pointer;
+}
+
+.fleet-map-callout-close svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8px;
+}
+
+.fleet-map-callout-close:focus-visible,
+.fleet-feed-card button:focus-visible,
+.fleet-feed-card a:focus-visible,
+.comune-feed-card a:focus-visible {
+  outline: 2px solid #37d8c0;
+  outline-offset: 2px;
+}
+
+.fleet-map-callout-category,
+.fleet-feed-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #bcb9c3;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.fleet-feed-category[data-category='municipio'] {
+  color: #6be0cf;
+}
+
+.fleet-feed-category[data-category='anagrafe'] {
+  color: #f0c275;
+}
+
+.fleet-feed-category--comune {
+  color: #a9c9ff;
+}
+
+.fleet-map-callout h4 {
+  margin-top: 3px;
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.fleet-map-callout p {
+  margin-top: 4px;
+  color: #c1bec6;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
 .fleet-office-panel {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
@@ -650,6 +732,10 @@
   border: 1px solid #ffffff25;
   border-radius: 24px;
   background: #171717;
+}
+
+.fleet-office-panel--feed {
+  grid-template-rows: auto minmax(0, 1fr);
 }
 
 .fleet-office-header {
@@ -675,13 +761,22 @@
 }
 
 .fleet-panel-switch button {
+  display: inline-flex;
   min-height: 27px;
+  align-items: center;
+  gap: 4px;
   padding: 3px 10px;
   border-radius: 999px;
   color: #c0bdc5;
   font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+.fleet-panel-switch button > svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
 }
 
 .fleet-panel-switch button[aria-pressed='true'] {
@@ -798,15 +893,9 @@
 }
 
 .fleet-office-results {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
-  grid-template-rows: auto minmax(0, 1fr);
-}
-
-.fleet-office-summary {
-  padding: 10px 14px 0;
-  color: #b4b0ba;
-  font-size: 0.74rem;
 }
 
 .fleet-count {
@@ -819,14 +908,147 @@
 }
 
 .fleet-office-list {
-  margin: 8px 1px;
-  padding: 4px;
+  margin: 0 1px 2px;
+  padding: 4px 5px 6px;
   overflow: auto;
   scrollbar-color: #665b70 transparent;
 }
 
+.fleet-office-list.fleet-feed-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .fleet-office-list li + li {
-  border-top: 1px solid #ffffff12;
+  border-top: 0;
+}
+
+.fleet-feed-card {
+  min-width: 0;
+  padding: 11px 12px;
+  overflow-wrap: anywhere;
+  border: 1px solid #ffffff0b;
+  border-radius: 16px;
+  background: #242424;
+  color: #f2f0f4;
+}
+
+.fleet-feed-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 16px;
+}
+
+.fleet-feed-card .office-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.fleet-feed-detail {
+  overflow: hidden;
+  color: #89868f;
+  font-size: 0.63rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fleet-feed-name {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 5px;
+  color: #f3f1f5;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.fleet-feed-address {
+  margin-top: 3px;
+  color: #aaa7b0;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.fleet-feed-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.fleet-feed-action,
+.fleet-feed-source {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff0c;
+  color: #e8e5eb;
+  font-size: 0.66rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fleet-feed-action:hover,
+.fleet-feed-source:hover,
+.comune-feed-open:hover {
+  background: #ffffff17;
+}
+
+.fleet-feed-source {
+  color: #bdb9c4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.comune-feed-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 16px;
+  transition: border-color 120ms ease;
+}
+
+.comune-feed-card:hover {
+  border-color: #ffffff28;
+}
+
+.comune-feed-name {
+  margin-top: 8px;
+  font-size: 0.92rem;
+}
+
+.comune-feed-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: #aaa7b0;
+  font-size: 0.7rem;
+}
+
+.comune-feed-meta > a {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #ffffff0c;
+  color: #e8e5eb;
+  font-size: 0.66rem;
+  font-weight: 600;
 }
 
 .fleet-office-button {

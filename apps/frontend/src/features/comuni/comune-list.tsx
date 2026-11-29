@@ -9,28 +9,41 @@ const numberFormat = new Intl.NumberFormat('it-IT');
 
 export function ComuneList({ items }: { items: Comune[] }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="comune-feed-list grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((comune) => (
         <li key={comune.codiceIstat}>
-          <Link
-            href={`/comuni/${comune.codiceIstat}`}
-            className="flex h-full flex-col gap-1 rounded-xl border bg-card px-4 py-4 hover:border-input hover:bg-accent"
-          >
-            <span className="flex flex-wrap items-center gap-2">
-              <span className="text-lg font-semibold">{comune.nome}</span>
+          <article className="fleet-feed-card comune-feed-card h-full">
+            <div className="fleet-feed-card-top">
+              <span className="fleet-feed-category fleet-feed-category--comune">Comune</span>
+              <span className="fleet-feed-detail">{comune.codiceIstat}</span>
+            </div>
+            <Link
+              href={`/comuni/${comune.codiceIstat}`}
+              className="fleet-feed-name comune-feed-name"
+            >
+              {comune.nome}
+            </Link>
+            {comune.nomeAltraLingua ? (
+              <p className="fleet-feed-address">{comune.nomeAltraLingua}</p>
+            ) : null}
+            <div className="comune-feed-meta">
+              <span>
+                {comune.provincia.sigla} · {comune.regione.nome}
+              </span>
               {comune.capoluogoProvincia ? (
-                <Badge variant="secondary" className="h-auto px-2 py-0.5 text-sm">
+                <Badge variant="secondary" className="h-auto px-2 py-0.5 text-xs">
                   Capoluogo
                 </Badge>
               ) : null}
-            </span>
-            {comune.nomeAltraLingua ? (
-              <span className="text-sm text-muted-foreground">{comune.nomeAltraLingua}</span>
-            ) : null}
-            <span className="text-muted-foreground">
-              {comune.provincia.sigla} · {comune.regione.nome}
-            </span>
-          </Link>
+              <Link
+                href={`/comuni/${comune.codiceIstat}`}
+                className="comune-feed-open"
+                aria-label={`Apri la scheda di ${comune.nome}`}
+              >
+                Apri scheda <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </article>
         </li>
       ))}
     </ul>

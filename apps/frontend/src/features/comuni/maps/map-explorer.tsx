@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { MunicipalMapData, OfficeCategory } from './map-data';
 
@@ -31,21 +31,19 @@ export function MapExplorer({
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
   const [mode, setMode] = useState<'live' | 'zones'>('live');
-  const [panelView, setPanelView] = useState<'explore' | 'offices'>('explore');
+  const [panelView, setPanelView] = useState<'explore' | 'feed'>('feed');
   const list = useRef<HTMLUListElement>(null);
+  const dismissSelection = useCallback(() => {
+    if (selected) {
+      Array.from(document.querySelectorAll<HTMLButtonElement>('.office-marker'))
+        .find((marker) => marker.dataset.officeId === selected)
+        ?.focus();
+    }
+    setSelected(null);
+  }, [selected]);
   const selectFromMap = useCallback((id: string) => {
     setSelected(id);
-    setPanelView('offices');
-    const item = Array.from(list.current?.children ?? []).find(
-      (element) => (element as HTMLElement).dataset.officeId === id,
-    );
-    const panel = list.current;
-    if (item && panel && panel.scrollHeight > panel.clientHeight) {
-      const bounds = panel.getBoundingClientRect();
-      const row = item.getBoundingClientRect();
-      panel.scrollTop +=
-        Math.min(0, row.top - bounds.top) + Math.max(0, row.bottom - bounds.bottom);
-    }
+    setPanelView('feed');
   }, []);
   const query = search.trim().toLocaleLowerCase('it');
   const visible = offices.filter(
@@ -54,6 +52,29 @@ export function MapExplorer({
       (office.name + ' ' + office.address).toLocaleLowerCase('it').includes(query),
   );
   const current = visible.find((office) => office.id === selected);
+
+  useEffect(() => {
+    if (!current) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') dismissSelection();
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [current, dismissSelection]);
+
+  useEffect(() => {
+    if (!current || panelView !== 'feed') return;
+    const panel = list.current;
+    const item = Array.from(panel?.children ?? []).find(
+      (element) => (element as HTMLElement).dataset.officeId === current.id,
+    );
+    if (item && panel && panel.scrollHeight > panel.clientHeight) {
+      const bounds = panel.getBoundingClientRect();
+      const row = item.getBoundingClientRect();
+      panel.scrollTop +=
+        Math.min(0, row.top - bounds.top) + Math.max(0, row.bottom - bounds.bottom);
+    }
+  }, [current, panelView]);
 
   return (
     <div className="fleet-map-workspace">
@@ -104,15 +125,19 @@ export function MapExplorer({
             boundary={boundary}
             districts={districts}
             offices={visible}
-            selected={current?.id}
+            selected={current}
             onSelect={selectFromMap}
+            onDismiss={dismissSelection}
             mode={mode}
             districtCount={districts?.length ?? 0}
           />
         </div>
       </div>
 
-      <section aria-labelledby="office-list-heading" className="fleet-office-panel">
+      <section
+        aria-labelledby="office-list-heading"
+        className={`fleet-office-panel ${panelView === 'feed' ? 'fleet-office-panel--feed' : ''}`}
+      >
         <div className="fleet-office-header">
           <h3 id="office-list-heading" className="font-semibold">
             {name ?? 'Milano'}
@@ -127,10 +152,13 @@ export function MapExplorer({
             </button>
             <button
               type="button"
-              aria-pressed={panelView === 'offices'}
-              onClick={() => setPanelView('offices')}
+              aria-pressed={panelView === 'feed'}
+              onClick={() => setPanelView('feed')}
             >
-              Sedi <span>{visible.length}</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2.5 3.5h11v2h-11zm0 3.5h11v2h-11zm0 3.5h7v2h-7z" />
+              </svg>{' '}
+              Feed <span>{visible.length}</span>
             </button>
           </div>
         </div>
@@ -155,7 +183,7 @@ export function MapExplorer({
                 onClick={() => {
                   setCategory('all');
                   setSearch('');
-                  setPanelView('offices');
+                  setPanelView('feed');
                 }}
               >
                 Mostra tutte le sedi <span aria-hidden="true">↗</span>
@@ -169,7 +197,7 @@ export function MapExplorer({
                     onClick={() => {
                       setCategory(suggestion.value);
                       setSelected(null);
-                      setPanelView('offices');
+                      setPanelView('feed');
                     }}
                   >
                     {suggestion.label}
@@ -180,102 +208,111 @@ export function MapExplorer({
             </div>
           </div>
         ) : (
-          <>
-            <div className="fleet-office-results">
-              <div className="fleet-office-summary" role="status">
-                {visible.length === 1 ? '1 sede trovata' : `${visible.length} sedi trovate`}
-                {current && <span className="sr-only"> · Selezionata: {current.name}</span>}
-              </div>
-              {visible.length === 0 ? (
-                <p className="fleet-office-empty">Nessuna sede corrisponde alla ricerca.</p>
-              ) : (
-                <ul ref={list} className="fleet-office-list">
-                  {visible.map((office) => (
-                    <li key={office.id} data-office-id={office.id}>
+          <div className="fleet-office-results">
+            <p className="sr-only" role="status">
+              {visible.length === 1 ? '1 sede trovata' : `${visible.length} sedi trovate`}
+              {current && <span className="sr-only"> · Selezionata: {current.name}</span>}
+            </p>
+            {visible.length === 0 ? (
+              <p className="fleet-office-empty">Nessuna sede corrisponde alla ricerca.</p>
+            ) : (
+              <ul ref={list} className="fleet-office-list fleet-feed-list">
+                {visible.map((office) => (
+                  <li key={office.id} data-office-id={office.id}>
+                    <article className="fleet-feed-card">
+                      <div className="fleet-feed-card-top">
+                        <span className="fleet-feed-category" data-category={office.category}>
+                          <span
+                            className="office-dot"
+                            data-category={office.category}
+                            aria-hidden="true"
+                          />
+                          {labels[office.category]}
+                        </span>
+                        <span className="fleet-feed-detail">{name ?? 'Comune'}</span>
+                      </div>
                       <button
                         type="button"
                         aria-pressed={current?.id === office.id}
-                        aria-label={
-                          office.name + ', ' + labels[office.category] + ', ' + office.address
-                        }
-                        className="fleet-office-button"
+                        aria-label={`${office.name}, ${labels[office.category]}, ${office.address}`}
+                        className="fleet-feed-name"
                         onClick={() => setSelected(office.id)}
                       >
-                        <span
-                          className="office-dot mt-1"
-                          data-category={office.category}
-                          aria-hidden="true"
-                        />
-                        <span className="min-w-0">
-                          <span className="block font-semibold">{office.name}</span>
-                          <span className="block text-xs text-muted-foreground">
-                            {office.address}
-                          </span>
-                        </span>
+                        {office.name}
                       </button>
-                      {office.url && (
-                        <a
-                          className="mx-4 mb-2 inline-block text-xs underline underline-offset-4"
-                          href={office.url}
+                      <p className="fleet-feed-address">{office.address}</p>
+                      <div className="fleet-feed-actions">
+                        <button
+                          type="button"
+                          className="fleet-feed-action"
+                          aria-pressed={current?.id === office.id}
+                          aria-label={`Mostra ${office.name} sulla mappa`}
+                          onClick={() => setSelected(office.id)}
                         >
-                          Scheda ufficiale <span className="sr-only">di {office.name}</span>
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </>
+                          Mostra sulla mappa
+                        </button>
+                        {office.url && (
+                          <a className="fleet-feed-source" href={office.url}>
+                            Scheda ufficiale <span className="sr-only">di {office.name}</span>
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         )}
 
-        <form
-          className="fleet-office-search"
-          onSubmit={(event) => {
-            event.preventDefault();
-            setPanelView('offices');
-          }}
-        >
-          <label htmlFor="office-search" className="sr-only">
-            Cerca una sede
-          </label>
-          <input
-            id="office-search"
-            type="search"
-            placeholder="Cerca tra le sedi comunali"
-            value={search}
-            onFocus={() => setPanelView('offices')}
-            onChange={(event) => {
-              setSearch(event.target.value);
-              setSelected(null);
+        {panelView === 'explore' && (
+          <form
+            className="fleet-office-search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setPanelView('feed');
             }}
-          />
-          <div className="fleet-office-search-actions">
-            <button
-              type="button"
-              className="fleet-search-reset"
-              aria-label="Mostra tutte le sedi"
-              onClick={() => {
-                setCategory('all');
-                setSearch('');
-                setPanelView('offices');
+          >
+            <label htmlFor="office-search" className="sr-only">
+              Cerca una sede
+            </label>
+            <input
+              id="office-search"
+              type="search"
+              placeholder="Cerca tra le sedi comunali"
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setSelected(null);
               }}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </button>
-            <button
-              type="submit"
-              className="fleet-search-submit"
-              aria-label="Mostra risultati della ricerca"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M7 7h10v10" />
-              </svg>
-            </button>
-          </div>
-        </form>
+            />
+            <div className="fleet-office-search-actions">
+              <button
+                type="button"
+                className="fleet-search-reset"
+                aria-label="Azzera ricerca e filtri"
+                onClick={() => {
+                  setCategory('all');
+                  setSearch('');
+                  setPanelView('feed');
+                }}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </button>
+              <button
+                type="submit"
+                className="fleet-search-submit"
+                aria-label="Mostra risultati della ricerca"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        )}
       </section>
     </div>
   );

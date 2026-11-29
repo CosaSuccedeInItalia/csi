@@ -11,8 +11,9 @@ type CanvasProps = {
   boundary: MunicipalMapData['boundary'];
   districts?: MunicipalMapData['districts'];
   offices: Office[];
-  selected?: string | undefined;
+  selected?: Office | undefined;
   onSelect: (id: string) => void;
+  onDismiss: () => void;
   mode: 'live' | 'zones';
   districtCount: number;
 };
@@ -48,6 +49,7 @@ export function MapCanvas({
   offices,
   selected,
   onSelect,
+  onDismiss,
   mode,
   districtCount,
 }: CanvasProps) {
@@ -213,7 +215,10 @@ export function MapCanvas({
       button.type = 'button';
       button.className = 'office-marker';
       button.dataset.category = office.category;
-      button.setAttribute('aria-label', office.name);
+      button.setAttribute(
+        'aria-label',
+        `${office.name}, ${office.category === 'municipio' ? 'Municipio' : 'Anagrafe'}, ${office.address}`,
+      );
       button.onclick = () => onSelect(office.id);
       button.dataset.officeId = office.id;
       button.innerHTML =
@@ -232,11 +237,11 @@ export function MapCanvas({
     if (!engine || failed) return;
     for (const marker of markers.current) {
       const button = marker.getElement();
-      const active = button.dataset.officeId === selected;
+      const active = button.dataset.officeId === selected?.id;
       button.setAttribute('aria-pressed', String(active));
       button.style.zIndex = active ? '2' : '1';
     }
-    const office = offices.find((item) => item.id === selected);
+    const office = selected;
     if (office) {
       engine.map.easeTo({ center: [office.longitude, office.latitude], zoom: 15.2, duration: 500 });
     }
@@ -259,6 +264,25 @@ export function MapCanvas({
           Caricamento della mappa…
         </p>
       ) : null}
+      {selected && !failed && (
+        <aside className="fleet-map-callout" aria-labelledby="fleet-map-callout-title">
+          <button
+            type="button"
+            className="fleet-map-callout-close"
+            aria-label="Chiudi dettagli sede"
+            onClick={onDismiss}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+          <span className="fleet-map-callout-category" data-category={selected.category}>
+            {selected.category === 'municipio' ? 'Municipio' : 'Anagrafe'}
+          </span>
+          <h4 id="fleet-map-callout-title">{selected.name}</h4>
+          <p>{selected.address}</p>
+        </aside>
+      )}
       <div className="fleet-map-footer">
         <span className="fleet-map-counts">
           {offices.length} {offices.length === 1 ? 'sede' : 'sedi'}

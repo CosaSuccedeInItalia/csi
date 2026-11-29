@@ -14,10 +14,12 @@ vi.mock('next/dynamic', () => ({
       offices,
       selected,
       onSelect,
+      onDismiss,
     }: {
       offices: Office[];
-      selected?: string;
+      selected?: Office;
       onSelect: (id: string) => void;
+      onDismiss: () => void;
     }) {
       return (
         <div>
@@ -25,12 +27,21 @@ vi.mock('next/dynamic', () => ({
             <button
               type="button"
               key={office.id}
-              aria-pressed={office.id === selected}
+              aria-pressed={office.id === selected?.id}
               onClick={() => onSelect(office.id)}
             >
               Mappa: {office.name}
             </button>
           ))}
+          {selected && (
+            <aside aria-label="Dettagli sede sulla mappa">
+              <h2>{selected.name}</h2>
+              <p>{selected.address}</p>
+              <button type="button" onClick={onDismiss}>
+                Chiudi dettagli sede
+              </button>
+            </aside>
+          )}
         </div>
       );
     },
@@ -103,10 +114,16 @@ describe('cartografia comunale', () => {
     vi.mocked(readFile).mockResolvedValue(JSON.stringify(fixture));
     render(await MunicipalMap({ istatCode: fixture.istatCode }));
     fireEvent.click(screen.getByRole('button', { name: 'Mappa: Nord' }));
+    expect(
+      screen.getByRole('complementary', { name: 'Dettagli sede sulla mappa' }),
+    ).toHaveTextContent('Indirizzo di prova');
     expect(screen.getByRole('button', { name: /Nord, Anagrafe/ })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('complementary', { name: 'Dettagli sede sulla mappa' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Mappa: Nord' }));
     fireEvent.click(screen.getByRole('button', { name: /Centro, Municipio/ }));
     expect(screen.getByRole('button', { name: 'Mappa: Centro' })).toHaveAttribute(
       'aria-pressed',
@@ -129,7 +146,21 @@ describe('cartografia comunale', () => {
     render(await MunicipalMap({ istatCode: fixture.istatCode }));
     expect(screen.getByRole('radio', { name: 'Live' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'Zones' })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Sedi/ }));
+    expect(screen.getByRole('button', { name: /Feed/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Mostra Nord sulla mappa' })).toBeInTheDocument();
+    expect(screen.queryByRole('searchbox')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /^Feed/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Esplora' }));
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Cerca una sede' }), {
+      target: { value: 'Nord' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Mostra risultati della ricerca' }));
+    expect(screen.getByRole('button', { name: /^Feed/ })).toHaveTextContent('1');
+    expect(screen.getByRole('button', { name: /Nord, Anagrafe/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Centro, Municipio/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Esplora' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Azzera ricerca e filtri' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Feed/ }));
     expect(screen.getByRole('button', { name: /Centro, Municipio/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Nord, Anagrafe/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('radio', { name: 'Zones' }));

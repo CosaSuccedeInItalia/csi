@@ -151,7 +151,7 @@ describe('elenco comuni', () => {
       />,
     );
 
-    expect(screen.getByRole('link', { name: /Roma/ })).toHaveAttribute('href', '/comuni/058091');
+    expect(screen.getByRole('link', { name: /^Roma$/ })).toHaveAttribute('href', '/comuni/058091');
     expect(screen.getAllByText('RM · Lazio')).toHaveLength(2);
     expect(screen.getAllByText('Capoluogo')).toHaveLength(1);
     expect(screen.getByText('Guidonia Montecelio')).toBeInTheDocument();
