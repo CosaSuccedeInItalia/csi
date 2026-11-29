@@ -1,0 +1,16 @@
+{
+  "037006": {
+    "ipaId": "c_a944",
+    "address": "Piazza Maggiore 6",
+    "longitude": 11.34239,
+    "latitude": 44.49395,
+    "url": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/querydata.php?resource=accessi&progressivoodonimo=759950&accesso=6"
+  },
+  "028001": {
+    "ipaId": "c_a001",
+    "address": "Piazza Caduti, 1",
+    "longitude": 11.7888331,
+    "latitude": 45.3593301,
+    "url": "https://anncsu.open.agenziaentrate.gov.it/age-inspire/opendata/anncsu/querydata.php?resource=accessi&progressivoodonimo=605285&accesso=1"
+  }
+}
