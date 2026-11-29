@@ -80,10 +80,10 @@ export const municipalMapSchema = z
       z.object({
         id: z.string().min(1),
         name: z.string().min(1),
-        category: z.enum(['municipio', 'anagrafe']),
+        category: z.enum(['municipio', 'anagrafe', 'sede-comunale', 'ufficio']),
         address: z.string().min(1),
-        longitude: z.number().min(-180).max(180),
-        latitude: z.number().min(-90).max(90),
+        longitude: z.number().min(-180).max(180).optional(),
+        latitude: z.number().min(-90).max(90).optional(),
         sourceId: z.string().min(1),
         locationSourceId: z.string().min(1).optional(),
         url: officialUrl.optional(),
@@ -109,16 +109,33 @@ export const municipalMapSchema = z
       new Set(sources.map(({ id }) => id)).size === sources.length &&
       new Set(offices.map(({ id }) => id)).size === offices.length &&
       sources.some(({ kind }) => kind === 'boundary') &&
+      offices.every(
+        ({ longitude, latitude }) => (longitude === undefined) === (latitude === undefined),
+      ) &&
       offices.every(({ sourceId }) =>
         sources.some(({ id, kind }) => id === sourceId && kind === 'offices'),
       ) &&
       offices.every(
-        ({ locationSourceId }) =>
+        ({ sourceId, locationSourceId }) =>
           !locationSourceId ||
-          sources.some(({ id, kind }) => id === locationSourceId && kind === 'offices'),
+          (locationSourceId !== sourceId &&
+            sources.some(({ id, kind }) => id === locationSourceId && kind === 'offices')),
       ),
   );
 
 export type MunicipalMapData = z.infer<typeof municipalMapSchema>;
 export type Office = MunicipalMapData['offices'][number];
 export type OfficeCategory = Office['category'];
+
+export const officeCategoryLabels: Record<OfficeCategory, string> = {
+  municipio: 'Municipio',
+  anagrafe: 'Anagrafe',
+  'sede-comunale': 'Sede comunale',
+  ufficio: 'Ufficio',
+};
+
+export function hasOfficeCoordinates(
+  office: Office,
+): office is Office & { longitude: number; latitude: number } {
+  return office.longitude !== undefined && office.latitude !== undefined;
+}

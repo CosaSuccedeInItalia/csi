@@ -156,6 +156,35 @@ function ThemeControl() {
   );
 }
 
+function MunicipalityMapTab({ pathname }: { pathname: string }) {
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+  const currentPage = `${pathname}${query ? `?${query}` : ''}`;
+  return (
+    <>
+      <Link href={`${currentPage}#municipal-map-workspace`} aria-current="location">
+        Mappa
+      </Link>
+      <Link href={currentPage} aria-current="page">
+        Scheda comune
+      </Link>
+    </>
+  );
+}
+
+function PilotMapTab({ active }: { active: boolean }) {
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+  return (
+    <Link
+      href={`/comuni/015146${query ? `?${query}` : ''}`}
+      aria-current={active ? 'page' : undefined}
+    >
+      Mappa · Milano
+    </Link>
+  );
+}
+
 export function FlowlyShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const theme = useThemePreference();
@@ -168,6 +197,7 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
   const activeHome = pathname === '/';
   const activeList = pathname === '/comuni';
   const activeComuneSection = pathname === '/comuni' || pathname.startsWith('/comuni/');
+  const activeComuneDetail = /^\/comuni\/\d{6}$/.test(pathname);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -275,16 +305,25 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
                   Elenco
                 </DirectoryLink>
               </Suspense>
-              <Link
-                href="/comuni/015146"
-                aria-current={pathname === '/comuni/015146' ? 'page' : undefined}
-              >
-                Mappa
-              </Link>
-              {pathname.startsWith('/comuni/') && pathname !== '/comuni/015146' && (
-                <Link href={pathname} aria-current="page">
-                  Scheda comune
-                </Link>
+              {activeComuneDetail ? (
+                <Suspense
+                  fallback={
+                    <>
+                      <Link href={`${pathname}#municipal-map-workspace`} aria-current="location">
+                        Mappa
+                      </Link>
+                      <Link href={pathname} aria-current="page">
+                        Scheda comune
+                      </Link>
+                    </>
+                  }
+                >
+                  <MunicipalityMapTab pathname={pathname} />
+                </Suspense>
+              ) : (
+                <Suspense fallback={<Link href="/comuni/015146">Mappa · Milano</Link>}>
+                  <PilotMapTab active={pathname === '/comuni/015146'} />
+                </Suspense>
               )}
             </>
           )}
@@ -293,7 +332,7 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
         <main
           id="contenuto"
           tabIndex={-1}
-          className={`flowly-content outline-none${pathname === '/comuni/015146' ? ' flowly-content--map' : ''}`}
+          className={`flowly-content outline-none${activeComuneDetail ? ' flowly-content--map' : ''}`}
         >
           {children}
         </main>

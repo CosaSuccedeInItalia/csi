@@ -123,12 +123,12 @@ describe('popup sede sulla mappa', () => {
 
     const popup = PopupStub.instances[0];
     expect(PopupStub.instances).toHaveLength(1);
-    expect(popup?.coordinates).toEqual([registry!.longitude, registry!.latitude]);
+    expect(popup?.coordinates).toEqual([registry!.longitude!, registry!.latitude!]);
     expect(popup?.content?.querySelector('.fleet-map-callout-category')).toHaveTextContent(
       'Anagrafe',
     );
     expect(popup?.content).toHaveTextContent('viale Tibaldi 41');
-    expect(Math.abs(municipality!.longitude - registry!.longitude)).toBeLessThan(0.00001);
-    expect(Math.abs(municipality!.latitude - registry!.latitude)).toBeLessThan(0.00001);
+    expect(Math.abs(municipality!.longitude! - registry!.longitude!)).toBeLessThan(0.00001);
+    expect(Math.abs(municipality!.latitude! - registry!.latitude!)).toBeLessThan(0.00001);
   });
 });

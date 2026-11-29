@@ -2,10 +2,15 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { loadMunicipalMap } from './load-map-data';
-import { municipalMapSchema, type MunicipalMapData, type Office } from './map-data';
+import {
+  hasOfficeCoordinates,
+  municipalMapSchema,
+  type MunicipalMapData,
+  type Office,
+} from './map-data';
 import { MunicipalMap } from './municipal-map';
 
 vi.mock('server-only', () => ({}));
@@ -27,7 +32,7 @@ vi.mock('next/dynamic', () => ({
     }) {
       return (
         <div>
-          {offices.map((office) => (
+          {offices.filter(hasOfficeCoordinates).map((office) => (
             <button
               type="button"
               key={office.id}
@@ -107,6 +112,10 @@ describe('cartografia comunale', () => {
     vi.mocked(readFile).mockReset();
   });
 
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('legge solo il file richiesto e rifiuta codici incoerenti', async () => {
     vi.mocked(readFile).mockResolvedValue(JSON.stringify(fixture));
     await expect(loadMunicipalMap('999999')).resolves.toMatchObject({ state: 'available' });
@@ -117,6 +126,38 @@ describe('cartografia comunale', () => {
     await expect(loadMunicipalMap('015146')).resolves.toEqual({ state: 'unavailable' });
     await expect(loadMunicipalMap('../015146')).resolves.toEqual({ state: 'missing' });
     expect(readFile).toHaveBeenCalledTimes(2);
+  });
+
+  it('distingue il file non presente dai dati non leggibili', async () => {
+    vi.mocked(readFile).mockRejectedValueOnce(Object.assign(new Error(), { code: 'ENOENT' }));
+    await expect(loadMunicipalMap('058091')).resolves.toEqual({ state: 'missing' });
+
+    vi.mocked(readFile).mockResolvedValueOnce('{json non valido');
+    await expect(loadMunicipalMap('058091')).resolves.toEqual({ state: 'unavailable' });
+
+    vi.mocked(readFile).mockRejectedValueOnce(new Error('EACCES'));
+    await expect(loadMunicipalMap('058091')).resolves.toEqual({ state: 'unavailable' });
+  });
+
+  it('usa il dataset Milano incluso e il directory override per gli altri comuni', async () => {
+    const configuredDir = path.resolve(process.cwd(), 'external-municipal-maps');
+    vi.stubEnv('CSI_MUNICIPAL_MAP_DIR', configuredDir);
+    vi.mocked(readFile).mockImplementation(async (filePath) => {
+      const data = String(filePath).endsWith('015146.json')
+        ? { ...fixture, istatCode: '015146' }
+        : fixture;
+      return JSON.stringify(data);
+    });
+
+    await expect(loadMunicipalMap('015146')).resolves.toMatchObject({ state: 'available' });
+    await expect(loadMunicipalMap('999999')).resolves.toMatchObject({ state: 'available' });
+
+    expect(readFile).toHaveBeenNthCalledWith(
+      1,
+      path.join(process.cwd(), 'src/features/comuni/maps/data', '015146.json'),
+      'utf8',
+    );
+    expect(readFile).toHaveBeenNthCalledWith(2, path.join(configuredDir, '999999.json'), 'utf8');
   });
 
   it('valida il dataset Milano completo e conserva fonti e sedi rettificate', () => {
@@ -176,7 +217,7 @@ describe('cartografia comunale', () => {
       'true',
     );
     fireEvent.click(screen.getByRole('button', { name: 'Esplora' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Anagrafi' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Anagrafe' }));
     expect(screen.queryByRole('button', { name: /Centro/ })).toBeNull();
     expect(screen.getByRole('status')).toHaveTextContent('1 sede');
     expect(screen.getByRole('link', { name: 'Scheda ufficiale di Nord' })).toHaveAttribute(
@@ -191,7 +232,7 @@ describe('cartografia comunale', () => {
     vi.mocked(readFile).mockResolvedValue(JSON.stringify(fixture));
     render(await MunicipalMap({ istatCode: fixture.istatCode }));
     expect(screen.getByRole('radio', { name: 'Live' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Zones' })).toBeInTheDocument();
+    expect(screen.queryByRole('radio', { name: 'Zones' })).toBeNull();
     expect(screen.getByRole('button', { name: /Feed/ })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'Mostra Nord sulla mappa' })).toBeInTheDocument();
     expect(screen.queryByRole('searchbox')).toBeNull();
@@ -209,8 +250,36 @@ describe('cartografia comunale', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Feed/ }));
     expect(screen.getByRole('button', { name: /Centro, Municipio/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Nord, Anagrafe/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('radio', { name: 'Zones' }));
-    expect(screen.getByRole('radio', { name: 'Zones' })).toBeChecked();
+    expect(screen.queryByRole('radio', { name: 'Zones' })).toBeNull();
+  });
+
+  it('mantiene consultabili le sedi senza coordinate e mostra solo filtri presenti', async () => {
+    const noLocationData: MunicipalMapData = {
+      ...fixture,
+      offices: [
+        {
+          ...fixture.offices[0]!,
+          id: 'ufficio-protocollo',
+          name: 'Ufficio Protocollo',
+          category: 'ufficio',
+          longitude: undefined,
+          latitude: undefined,
+        },
+      ],
+    };
+    vi.mocked(readFile).mockResolvedValue(JSON.stringify(noLocationData));
+    render(await MunicipalMap({ istatCode: fixture.istatCode, name: 'Comune di prova' }));
+
+    expect(screen.getByText('Ufficio Protocollo')).toBeInTheDocument();
+    expect(screen.getByText(/Coordinate non disponibili/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Mappa: Ufficio Protocollo' })).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: 'Mostra Ufficio Protocollo sulla mappa' }),
+    ).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Esplora' }));
+    expect(screen.getByRole('button', { name: 'Ufficio' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Municipio' })).toBeNull();
   });
 
   it('mostra dettagli verificati con fonti e collegamenti e li apre dal callout', async () => {
@@ -323,13 +392,49 @@ describe('cartografia comunale', () => {
       ),
     };
     expect(municipalMapSchema.safeParse(withValidDetails).success).toBe(true);
+    const officeWithoutCoordinates: Office = {
+      ...fixture.offices[0]!,
+      id: 'ufficio-senza-marker',
+      category: 'ufficio',
+      longitude: undefined,
+      latitude: undefined,
+    };
+    const locatedMunicipalSeat: Office = {
+      ...fixture.offices[0]!,
+      id: 'sede-comunale',
+      category: 'sede-comunale',
+    };
+    expect(
+      municipalMapSchema.safeParse({
+        ...fixture,
+        offices: [...fixture.offices, officeWithoutCoordinates, locatedMunicipalSeat],
+      }).success,
+    ).toBe(true);
+    expect(
+      municipalMapSchema.safeParse({
+        ...fixture,
+        offices: [...fixture.offices, { ...officeWithoutCoordinates, longitude: 9.2 }],
+      }).success,
+    ).toBe(false);
     const withLocationSource: MunicipalMapData = {
       ...fixture,
+      sources: [
+        ...fixture.sources,
+        { ...source, id: 'location', kind: 'offices', name: 'Coordinate uffici' },
+      ],
       offices: fixture.offices.map((office) =>
-        office.id === 'b' ? { ...office, locationSourceId: 'offices' } : office,
+        office.id === 'b' ? { ...office, locationSourceId: 'location' } : office,
       ),
     };
     expect(municipalMapSchema.safeParse(withLocationSource).success).toBe(true);
+    expect(
+      municipalMapSchema.safeParse({
+        ...withLocationSource,
+        offices: withLocationSource.offices.map((office) =>
+          office.id === 'b' ? { ...office, locationSourceId: office.sourceId } : office,
+        ),
+      }).success,
+    ).toBe(false);
     expect(
       municipalMapSchema.safeParse({
         ...withLocationSource,
@@ -370,7 +475,9 @@ describe('cartografia comunale', () => {
   it('spiega l’assenza dei dati per i comuni non coperti', async () => {
     vi.mocked(readFile).mockRejectedValue(Object.assign(new Error(), { code: 'ENOENT' }));
     render(await MunicipalMap({ istatCode: '058091' }));
-    expect(screen.getByText(/dati cartografici non sono ancora disponibili/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/sedi e i confini cartografici non sono ancora disponibili/),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('group', { name: 'Categoria' })).toBeNull();
   });
 
@@ -386,7 +493,7 @@ describe('cartografia comunale', () => {
       }),
     );
     render(await MunicipalMap({ istatCode: fixture.istatCode }));
-    expect(screen.getByText('Confini dei municipi', { exact: true })).toBeInTheDocument();
+    expect(screen.getByText('Confini delle zone', { exact: true })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Confini dei municipi di prova' })).toBeInTheDocument();
   });
 });

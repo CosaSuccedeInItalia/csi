@@ -10,7 +10,12 @@ import type {
   Popup as LibrePopup,
 } from 'maplibre-gl';
 
-import type { MunicipalMapData, Office } from './map-data';
+import {
+  hasOfficeCoordinates,
+  officeCategoryLabels,
+  type MunicipalMapData,
+  type Office,
+} from './map-data';
 
 type CanvasProps = {
   boundary: MunicipalMapData['boundary'];
@@ -22,6 +27,7 @@ type CanvasProps = {
   onShowDetails: (id: string) => void;
   mode: 'live' | 'zones';
   districtCount: number;
+  name: string;
 };
 
 function getBounds(boundary: CanvasProps['boundary']): LngLatBoundsLike {
@@ -56,6 +62,10 @@ export function createOfficePopup(
   onDismiss: () => void,
   onShowDetails: (id: string) => void,
 ) {
+  if (!hasOfficeCoordinates(office)) {
+    throw new Error('Impossibile ancorare il popup: sede senza coordinate.');
+  }
+
   const content = document.createElement('aside');
   content.className = 'fleet-map-callout';
   content.setAttribute('aria-labelledby', 'fleet-map-callout-title');
@@ -71,7 +81,7 @@ export function createOfficePopup(
   const category = document.createElement('span');
   category.className = 'fleet-map-callout-category';
   category.dataset.category = office.category;
-  category.textContent = office.category === 'municipio' ? 'Municipio' : 'Anagrafe';
+  category.textContent = officeCategoryLabels[office.category];
 
   const title = document.createElement('h4');
   title.id = 'fleet-map-callout-title';
@@ -118,6 +128,7 @@ export function MapCanvas({
   onShowDetails,
   mode,
   districtCount,
+  name,
 }: CanvasProps) {
   const container = useRef<HTMLDivElement>(null);
   const [engine, setEngine] = useState<{
@@ -142,17 +153,12 @@ export function MapCanvas({
       .then(({ Map, Marker, Popup, setWorkerUrl }) => {
         if (disposed) return;
         setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
-        const bounds = getBounds(boundary) as [number, number, number, number];
+        const bounds = getBounds(boundary);
         map = new Map({
           container: element,
-          ...(mode === 'zones'
-            ? { bounds, fitBoundsOptions: fitOptions }
-            : {
-                center: [9.19, 45.464],
-                zoom: 14.7,
-                pitch: 64,
-                bearing: -16,
-              }),
+          bounds,
+          fitBoundsOptions: { ...fitOptions, maxZoom: mode === 'live' ? 14.7 : 13 },
+          ...(mode === 'live' ? { pitch: 64, bearing: -16 } : {}),
           renderWorldCopies: false,
           maxPitch: 65,
           pitchWithRotate: true,
@@ -165,7 +171,7 @@ export function MapCanvas({
           .getCanvas()
           .setAttribute(
             'aria-label',
-            `Mappa OpenStreetMap di Milano, vista ${mode === 'live' ? '3D obliqua' : 'dall’alto'}`,
+            `Mappa OpenStreetMap di ${name}, vista ${mode === 'live' ? '3D obliqua' : 'dall’alto'}`,
           );
         const instance = map;
         map.once('style.load', () => {
@@ -175,17 +181,6 @@ export function MapCanvas({
           instance.addSource('municipal-boundary', {
             type: 'geojson',
             data: { type: 'Feature', properties: {}, geometry: boundary },
-          });
-          instance.addSource('municipal-districts', {
-            type: 'geojson',
-            data: {
-              type: 'FeatureCollection',
-              features: (districts ?? []).map(({ name, geometry }, index) => ({
-                type: 'Feature' as const,
-                properties: { name, accent: index % 2 === 0 ? '#37d8c0' : '#f3bc64' },
-                geometry,
-              })),
-            },
           });
           const firstSymbol = instance
             .getStyle()
@@ -199,32 +194,48 @@ export function MapCanvas({
             },
             firstSymbol,
           );
-          instance.addLayer(
-            {
-              id: 'municipal-districts-fill',
-              type: 'fill',
-              source: 'municipal-districts',
-              paint: {
-                'fill-color': ['get', 'accent'],
-                'fill-opacity': mode === 'zones' ? 0.12 : 0.055,
+          if (districts?.length) {
+            instance.addSource('municipal-districts', {
+              type: 'geojson',
+              data: {
+                type: 'FeatureCollection',
+                features: districts.map(({ name: districtName, geometry }, index) => ({
+                  type: 'Feature' as const,
+                  properties: {
+                    name: districtName,
+                    accent: index % 2 === 0 ? '#37d8c0' : '#f3bc64',
+                  },
+                  geometry,
+                })),
               },
-            },
-            firstSymbol,
-          );
-          instance.addLayer(
-            {
-              id: 'municipal-districts-line',
-              type: 'line',
-              source: 'municipal-districts',
-              paint: {
-                'line-color': ['get', 'accent'],
-                'line-width': mode === 'zones' ? 1.15 : 0.85,
-                'line-opacity': 0.82,
-                'line-dasharray': [2, 2],
+            });
+            instance.addLayer(
+              {
+                id: 'municipal-districts-fill',
+                type: 'fill',
+                source: 'municipal-districts',
+                paint: {
+                  'fill-color': ['get', 'accent'],
+                  'fill-opacity': mode === 'zones' ? 0.12 : 0.055,
+                },
               },
-            },
-            firstSymbol,
-          );
+              firstSymbol,
+            );
+            instance.addLayer(
+              {
+                id: 'municipal-districts-line',
+                type: 'line',
+                source: 'municipal-districts',
+                paint: {
+                  'line-color': ['get', 'accent'],
+                  'line-width': mode === 'zones' ? 1.15 : 0.85,
+                  'line-opacity': 0.82,
+                  'line-dasharray': [2, 2],
+                },
+              },
+              firstSymbol,
+            );
+          }
           instance.addLayer(
             {
               id: 'municipal-boundary-line',
@@ -277,18 +288,18 @@ export function MapCanvas({
       window.clearTimeout(timer);
       map?.remove();
     };
-  }, [boundary, districts, mode]);
+  }, [boundary, districts, mode, name]);
 
   useEffect(() => {
     if (!engine || failed) return;
-    markers.current = offices.map((office) => {
+    markers.current = offices.filter(hasOfficeCoordinates).map((office) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'office-marker';
       button.dataset.category = office.category;
       button.setAttribute(
         'aria-label',
-        `${office.name}, ${office.category === 'municipio' ? 'Municipio' : 'Anagrafe'}, ${office.address}`,
+        `${office.name}, ${officeCategoryLabels[office.category]}, ${office.address}`,
       );
       button.onclick = () => onSelect(office.id);
       button.dataset.officeId = office.id;
@@ -313,13 +324,13 @@ export function MapCanvas({
       button.style.zIndex = active ? '10' : '1';
     }
     const office = selected;
-    if (office) {
+    if (office && hasOfficeCoordinates(office)) {
       engine.map.easeTo({ center: [office.longitude, office.latitude], zoom: 15.2, duration: 500 });
     }
   }, [engine, failed, offices, selected]);
 
   useEffect(() => {
-    if (!engine || failed || !selected) {
+    if (!engine || failed || !selected || !hasOfficeCoordinates(selected)) {
       popup.current?.remove();
       popup.current = null;
       return;
@@ -359,7 +370,10 @@ export function MapCanvas({
       <div className="fleet-map-footer">
         <span className="fleet-map-counts">
           {offices.length} {offices.length === 1 ? 'sede' : 'sedi'}
-          {districtCount > 0 && <> · {districtCount} municipi</>}
+          {offices.some((office) => !hasOfficeCoordinates(office)) && (
+            <> · {offices.filter(hasOfficeCoordinates).length} con marker</>
+          )}
+          {districtCount > 0 && <> · {districtCount} zone</>}
         </span>
         <div className="fleet-map-attribution" aria-label="Attribuzione cartografica">
           <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
@@ -370,7 +384,7 @@ export function MapCanvas({
           <span className="fleet-map-attribution-divider" aria-hidden="true">
             |
           </span>
-          <a href="#fonti-cartografiche">Fonti Milano</a>
+          <a href="#fonti-cartografiche">Fonti del comune</a>
         </div>
         {engine && !failed && (
           <div className="fleet-map-controls">

@@ -7,8 +7,19 @@ import { municipalMapSchema } from './map-data';
 
 export async function loadMunicipalMap(istatCode: string) {
   if (!/^\d{6}$/.test(istatCode)) return { state: 'missing' } as const;
+  const bundledDataDir = path.resolve(process.cwd(), 'src/features/comuni/maps/data');
+  const configuredDataDir = process.env.CSI_MUNICIPAL_MAP_DIR?.trim();
+  const dataDir =
+    istatCode === '015146' || !configuredDataDir
+      ? bundledDataDir
+      : path.resolve(process.cwd(), configuredDataDir);
+  const file = path.resolve(dataDir, `${istatCode}.json`);
+  const relativeFile = path.relative(dataDir, file);
+  if (relativeFile.startsWith('..') || path.isAbsolute(relativeFile)) {
+    return { state: 'missing' } as const;
+  }
+
   try {
-    const file = path.join(process.cwd(), 'src/features/comuni/maps/data', `${istatCode}.json`);
     const payload: unknown = JSON.parse(await readFile(file, 'utf8'));
     const result = municipalMapSchema.safeParse(payload);
     if (result.success && result.data.istatCode === istatCode) {

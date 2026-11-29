@@ -26,7 +26,11 @@ describe('FlowlyShell', () => {
     expect(shell).not.toBeNull();
     expect(screen.getByRole('complementary', { name: 'Navigazione principale' })).toBeVisible();
     expect(screen.getByRole('navigation', { name: 'Sezione Comuni' })).toBeVisible();
-    expect(screen.getByRole('link', { name: 'Mappa' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Mappa' })).toHaveAttribute('aria-current', 'location');
+    expect(screen.getByRole('link', { name: 'Mappa' })).toHaveAttribute(
+      'href',
+      '/comuni/015146#municipal-map-workspace',
+    );
     expect(screen.getByRole('main')).toHaveClass('flowly-content--map');
     expect(screen.getByRole('main').parentElement).toHaveClass('flowly-main-surface');
     expect(screen.getByText('Contenuto della mappa')).toBeVisible();
@@ -48,6 +52,42 @@ describe('FlowlyShell', () => {
     expect(screen.getByRole('link', { name: 'Elenco comuni' })).toHaveAttribute(
       'href',
       '/comuni?q=Milano',
+    );
+  });
+
+  it('porta alla mappa del comune aperto e conserva la query di ritorno', () => {
+    vi.mocked(usePathname).mockReturnValue('/comuni/058091');
+    vi.mocked(useSearchParams).mockReturnValue(new URLSearchParams('q=Roma') as never);
+
+    render(
+      <FlowlyShell>
+        <section>Dettaglio comune</section>
+      </FlowlyShell>,
+    );
+
+    expect(screen.getByRole('link', { name: 'Mappa' })).toHaveAttribute(
+      'href',
+      '/comuni/058091?q=Roma#municipal-map-workspace',
+    );
+    expect(screen.getByRole('link', { name: 'Mappa' })).toHaveAttribute('aria-current', 'location');
+    expect(screen.getByRole('link', { name: 'Scheda comune' })).toHaveAttribute(
+      'href',
+      '/comuni/058091?q=Roma',
+    );
+  });
+
+  it('indica che la mappa pilota della sezione è Milano', () => {
+    vi.mocked(usePathname).mockReturnValue('/comuni');
+    vi.mocked(useSearchParams).mockReturnValue(new URLSearchParams('q=Roma') as never);
+    render(
+      <FlowlyShell>
+        <section>Elenco dei comuni</section>
+      </FlowlyShell>,
+    );
+
+    expect(screen.getByRole('link', { name: 'Mappa · Milano' })).toHaveAttribute(
+      'href',
+      '/comuni/015146?q=Roma',
     );
   });
 });

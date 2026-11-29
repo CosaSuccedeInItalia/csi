@@ -6,7 +6,11 @@ import { MapExplorer } from './map-explorer';
 export async function MunicipalMap({ istatCode, name }: { istatCode: string; name?: string }) {
   const result = await loadMunicipalMap(istatCode);
   return (
-    <section aria-labelledby="territorio-heading" className="space-y-5">
+    <section
+      id="municipal-map-workspace"
+      aria-labelledby="territorio-heading"
+      className="space-y-5"
+    >
       <h2
         id="territorio-heading"
         className={
@@ -43,8 +47,10 @@ export async function MunicipalMap({ istatCode, name }: { istatCode: string; nam
                   {source.kind === 'boundary'
                     ? 'Confine'
                     : source.kind === 'districts'
-                      ? 'Municipi'
-                      : 'Sedi'}{' '}
+                      ? 'Suddivisioni interne'
+                      : result.data.offices.some((office) => office.locationSourceId === source.id)
+                        ? 'Coordinate sedi'
+                        : 'Sedi'}{' '}
                   ·{' '}
                   <a className="underline underline-offset-4" href={source.url}>
                     {source.name}
@@ -65,8 +71,8 @@ export async function MunicipalMap({ istatCode, name }: { istatCode: string; nam
       ) : (
         <p className="flowly-map-sources rounded-xl border bg-card p-5 text-muted-foreground">
           {result.state === 'missing'
-            ? 'Per questo comune i dati cartografici non sono ancora disponibili.'
-            : 'Al momento non riusciamo a mostrare i dati cartografici di questo comune.'}
+            ? 'Per questo comune le sedi e i confini cartografici non sono ancora disponibili.'
+            : 'I dati cartografici di questo comune non sono disponibili in questo momento.'}
         </p>
       )}
     </section>

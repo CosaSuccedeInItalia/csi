@@ -4,7 +4,12 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { OfficeDetailsContent } from './office-details';
-import type { MunicipalMapData, OfficeCategory } from './map-data';
+import {
+  hasOfficeCoordinates,
+  officeCategoryLabels,
+  type MunicipalMapData,
+  type OfficeCategory,
+} from './map-data';
 
 const MapCanvas = dynamic(() => import('./map-canvas').then((module) => module.MapCanvas), {
   ssr: false,
@@ -14,13 +19,6 @@ const MapCanvas = dynamic(() => import('./map-canvas').then((module) => module.M
     </p>
   ),
 });
-
-const labels: Record<OfficeCategory, string> = { municipio: 'Municipio', anagrafe: 'Anagrafe' };
-const suggestions = [
-  { value: 'all', label: 'Tutte le sedi' },
-  { value: 'municipio', label: 'Municipi' },
-  { value: 'anagrafe', label: 'Anagrafi' },
-] as const;
 
 export function MapExplorer({
   boundary,
@@ -60,6 +58,11 @@ export function MapExplorer({
       (office.name + ' ' + office.address).toLocaleLowerCase('it').includes(query),
   );
   const current = visible.find((office) => office.id === selected);
+  const categories = Array.from(new Set(offices.map((office) => office.category)));
+  const suggestions: Array<{ value: OfficeCategory | 'all'; label: string }> = [
+    { value: 'all', label: 'Tutte le sedi' },
+    ...categories.map((value) => ({ value, label: officeCategoryLabels[value] })),
+  ];
 
   useEffect(() => {
     if (!current) return;
@@ -100,14 +103,14 @@ export function MapExplorer({
           {(
             [
               ['live', 'Live'],
-              ['zones', 'Zones'],
+              ...(districts?.length ? ([['zones', 'Zones']] as const) : []),
             ] as const
           ).map(([value, label]) => (
             <label key={value} className="fleet-tab">
               <input
                 className="sr-only"
                 type="radio"
-                name="map-view"
+                name={`map-view-${name ?? 'comune'}`}
                 value={value}
                 checked={mode === value}
                 onChange={() => setMode(value)}
@@ -120,19 +123,18 @@ export function MapExplorer({
         <div className="fleet-map-frame">
           <div className="fleet-map-top">
             <span className="fleet-map-title">
-              {mode === 'live' ? 'Milano · Live' : 'Municipi di Milano'}
+              {mode === 'live' ? `${name ?? 'Comune'} · Live` : `${name ?? 'Comune'} · Zones`}
             </span>
             <ul aria-label="Legenda" className="fleet-legend">
-              <li>
-                <span className="office-dot" data-category="municipio" aria-hidden="true" />{' '}
-                Municipio
-              </li>
-              <li>
-                <span className="office-dot" data-category="anagrafe" aria-hidden="true" /> Anagrafe
-              </li>
+              {categories.map((category) => (
+                <li key={category}>
+                  <span className="office-dot" data-category={category} aria-hidden="true" />{' '}
+                  {officeCategoryLabels[category]}
+                </li>
+              ))}
               {!!districts?.length && (
                 <li>
-                  <span className="fleet-district-key" aria-hidden="true" /> Confini dei municipi
+                  <span className="fleet-district-key" aria-hidden="true" /> Confini delle zone
                 </li>
               )}
             </ul>
@@ -147,6 +149,7 @@ export function MapExplorer({
             onShowDetails={showOfficeDetails}
             mode={mode}
             districtCount={districts?.length ?? 0}
+            name={name ?? 'Comune'}
           />
         </div>
       </div>
@@ -157,7 +160,7 @@ export function MapExplorer({
       >
         <div className="fleet-office-header">
           <h3 id="office-list-heading" className="font-semibold">
-            {name ?? 'Milano'}
+            {name ?? 'Comune'}
           </h3>
           <div className="fleet-panel-switch" role="group" aria-label="Contenuto pannello">
             <button
@@ -192,14 +195,15 @@ export function MapExplorer({
                   <path d="m67 48 7 5-1-8M50 31h21M50 38h14" />
                 </svg>
               </div>
-              <h4>Esplora Milano</h4>
-              <p>Trova una sede comunale o inquadra i municipi sulla mappa.</p>
+              <h4>Esplora {name ?? 'il comune'}</h4>
+              <p>Trova una sede comunale o inquadra i confini disponibili sulla mappa.</p>
               <button
                 type="button"
                 className="fleet-beacon-primary"
                 onClick={() => {
                   setCategory('all');
                   setSearch('');
+                  setSelected(null);
                   setExpandedDetailsOffice(null);
                   setPanelView('feed');
                 }}
@@ -246,14 +250,14 @@ export function MapExplorer({
                             data-category={office.category}
                             aria-hidden="true"
                           />
-                          {labels[office.category]}
+                          {officeCategoryLabels[office.category]}
                         </span>
                         <span className="fleet-feed-detail">{name ?? 'Comune'}</span>
                       </div>
                       <button
                         type="button"
                         aria-pressed={current?.id === office.id}
-                        aria-label={`${office.name}, ${labels[office.category]}, ${office.address}`}
+                        aria-label={`${office.name}, ${officeCategoryLabels[office.category]}, ${office.address}`}
                         className="fleet-feed-name"
                         onClick={() => selectFromMap(office.id)}
                       >
@@ -261,15 +265,17 @@ export function MapExplorer({
                       </button>
                       <p className="fleet-feed-address">{office.address}</p>
                       <div className="fleet-feed-actions">
-                        <button
-                          type="button"
-                          className="fleet-feed-action"
-                          aria-pressed={current?.id === office.id}
-                          aria-label={`Mostra ${office.name} sulla mappa`}
-                          onClick={() => selectFromMap(office.id)}
-                        >
-                          Mostra sulla mappa
-                        </button>
+                        {hasOfficeCoordinates(office) ? (
+                          <button
+                            type="button"
+                            className="fleet-feed-action"
+                            aria-pressed={current?.id === office.id}
+                            aria-label={`Mostra ${office.name} sulla mappa`}
+                            onClick={() => selectFromMap(office.id)}
+                          >
+                            Mostra sulla mappa
+                          </button>
+                        ) : null}
                         {office.details && (
                           <button
                             type="button"
@@ -291,6 +297,11 @@ export function MapExplorer({
                           </a>
                         )}
                       </div>
+                      {!hasOfficeCoordinates(office) && (
+                        <p className="fleet-office-no-location">
+                          Coordinate non disponibili: sede consultabile nell’elenco, senza marker.
+                        </p>
+                      )}
                       {office.details && expandedDetailsOffice === office.id && (
                         <OfficeDetailsContent
                           id={`office-details-${encodeURIComponent(office.id)}`}
