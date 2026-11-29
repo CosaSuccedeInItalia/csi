@@ -3187,6 +3187,10 @@ html[data-theme='dark'] .comune-directory-table thead {
   .comune-pagination-right {
     margin-inline-start: auto;
     gap: 6px;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
   .comune-toolbar-controls {
     position: relative;
