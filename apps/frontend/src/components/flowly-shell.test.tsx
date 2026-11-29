@@ -31,4 +31,23 @@ describe('FlowlyShell', () => {
     expect(screen.getByRole('main').parentElement).toHaveClass('flowly-main-surface');
     expect(screen.getByText('Contenuto della mappa')).toBeVisible();
   });
+
+  it('preserves the active directory query on both the Elenco tab and rail link', () => {
+    vi.mocked(useSearchParams).mockReturnValue(new URLSearchParams('q=Milano') as never);
+
+    render(
+      <FlowlyShell>
+        <section>Dettaglio comune</section>
+      </FlowlyShell>,
+    );
+
+    expect(screen.getByRole('link', { name: 'Elenco' })).toHaveAttribute(
+      'href',
+      '/comuni?q=Milano',
+    );
+    expect(screen.getByRole('link', { name: 'Elenco comuni' })).toHaveAttribute(
+      'href',
+      '/comuni?q=Milano',
+    );
+  });
 });

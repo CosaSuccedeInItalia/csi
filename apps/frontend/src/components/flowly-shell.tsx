@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useSyncExternalStore, type ReactNode } from 'react';
-import type { MouseEvent } from 'react';
+
+import { comuniHref, parseComuniQuery } from '@/lib/comuni-query';
 
 const destinations = [
   { href: '/', label: 'Home', icon: 'home' },
@@ -99,6 +100,35 @@ function GlobalSearch() {
   return <GlobalSearchForm query={searchParams.get('q') ?? ''} />;
 }
 
+function DirectoryLink({
+  children,
+  className,
+  active,
+  label,
+  tooltip,
+}: {
+  children: ReactNode;
+  className: string;
+  active: boolean;
+  label?: string;
+  tooltip?: string;
+}) {
+  const searchParams = useSearchParams();
+  const href = comuniHref(parseComuniQuery(Object.fromEntries(searchParams.entries())));
+
+  return (
+    <Link
+      href={href}
+      className={className}
+      aria-label={label}
+      aria-current={active ? 'page' : undefined}
+      data-tooltip={tooltip}
+    >
+      {children}
+    </Link>
+  );
+}
+
 function ThemeControl() {
   const theme = useThemePreference();
 
@@ -124,13 +154,6 @@ function ThemeControl() {
       ))}
     </div>
   );
-}
-
-function preserveListQuery(event: MouseEvent<HTMLAnchorElement>) {
-  const query = window.location.search;
-  if (query) {
-    event.currentTarget.href = `/comuni${query}`;
-  }
 }
 
 export function FlowlyShell({ children }: { children: ReactNode }) {
@@ -164,11 +187,37 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
         <nav className="flowly-rail-nav" aria-label="Accesso rapido">
           {destinations.map(({ href, label, icon }) => {
             const active = pathname === href || (icon === 'list' && activeComuneSection);
+            if (icon === 'list') {
+              return (
+                <Suspense
+                  key={label}
+                  fallback={
+                    <Link
+                      href="/comuni"
+                      className="flowly-rail-link"
+                      aria-label={label}
+                      aria-current={active ? 'page' : undefined}
+                      data-tooltip={label}
+                    >
+                      <Icon name={icon} />
+                    </Link>
+                  }
+                >
+                  <DirectoryLink
+                    className="flowly-rail-link"
+                    label={label}
+                    tooltip={label}
+                    active={active}
+                  >
+                    <Icon name={icon} />
+                  </DirectoryLink>
+                </Suspense>
+              );
+            }
             return (
               <Link
                 key={label}
                 href={href}
-                onClick={icon === 'list' ? preserveListQuery : undefined}
                 className="flowly-rail-link"
                 aria-label={label}
                 aria-current={active ? 'page' : undefined}
@@ -215,13 +264,17 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
             </Link>
           ) : (
             <>
-              <Link
-                href="/comuni"
-                onClick={preserveListQuery}
-                aria-current={activeList ? 'page' : undefined}
+              <Suspense
+                fallback={
+                  <Link href="/comuni" aria-current={activeList ? 'page' : undefined}>
+                    Elenco
+                  </Link>
+                }
               >
-                Elenco
-              </Link>
+                <DirectoryLink className="" active={activeList}>
+                  Elenco
+                </DirectoryLink>
+              </Suspense>
               <Link
                 href="/comuni/015146"
                 aria-current={pathname === '/comuni/015146' ? 'page' : undefined}
