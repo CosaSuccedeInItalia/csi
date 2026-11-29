@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   outputFileTracingRoot: path.join(appDir, '../..'),
   outputFileTracingIncludes: {
+    '/': ['./src/features/comuni/maps/data/015146.json'],
     '/comuni/*': ['./src/features/comuni/maps/data/*.json'],
     '/maplibre/*': ['./node_modules/maplibre-gl/dist/maplibre-gl-{worker,shared}.mjs'],
   },
