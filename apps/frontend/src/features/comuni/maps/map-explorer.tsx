@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { OfficeDetailsContent } from './office-details';
 import type { MunicipalMapData, OfficeCategory } from './map-data';
 
 const MapCanvas = dynamic(() => import('./map-canvas').then((module) => module.MapCanvas), {
@@ -30,6 +31,7 @@ export function MapExplorer({
   const [category, setCategory] = useState<OfficeCategory | 'all'>('all');
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
+  const [expandedDetailsOffice, setExpandedDetailsOffice] = useState<string | null>(null);
   const [mode, setMode] = useState<'live' | 'zones'>('live');
   const [panelView, setPanelView] = useState<'explore' | 'feed'>('feed');
   const list = useRef<HTMLUListElement>(null);
@@ -43,6 +45,12 @@ export function MapExplorer({
   }, [selected]);
   const selectFromMap = useCallback((id: string) => {
     setSelected(id);
+    setExpandedDetailsOffice(null);
+    setPanelView('feed');
+  }, []);
+  const showOfficeDetails = useCallback((id: string) => {
+    setSelected(id);
+    setExpandedDetailsOffice(id);
     setPanelView('feed');
   }, []);
   const query = search.trim().toLocaleLowerCase('it');
@@ -75,6 +83,14 @@ export function MapExplorer({
         Math.min(0, row.top - bounds.top) + Math.max(0, row.bottom - bounds.bottom);
     }
   }, [current, panelView]);
+
+  useEffect(() => {
+    if (!expandedDetailsOffice || panelView !== 'feed') return;
+    const item = Array.from(list.current?.children ?? []).find(
+      (element) => (element as HTMLElement).dataset.officeId === expandedDetailsOffice,
+    );
+    item?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [expandedDetailsOffice, panelView]);
 
   return (
     <div className="fleet-map-workspace">
@@ -128,6 +144,7 @@ export function MapExplorer({
             selected={current}
             onSelect={selectFromMap}
             onDismiss={dismissSelection}
+            onShowDetails={showOfficeDetails}
             mode={mode}
             districtCount={districts?.length ?? 0}
           />
@@ -183,6 +200,7 @@ export function MapExplorer({
                 onClick={() => {
                   setCategory('all');
                   setSearch('');
+                  setExpandedDetailsOffice(null);
                   setPanelView('feed');
                 }}
               >
@@ -197,6 +215,7 @@ export function MapExplorer({
                     onClick={() => {
                       setCategory(suggestion.value);
                       setSelected(null);
+                      setExpandedDetailsOffice(null);
                       setPanelView('feed');
                     }}
                   >
@@ -236,7 +255,7 @@ export function MapExplorer({
                         aria-pressed={current?.id === office.id}
                         aria-label={`${office.name}, ${labels[office.category]}, ${office.address}`}
                         className="fleet-feed-name"
-                        onClick={() => setSelected(office.id)}
+                        onClick={() => selectFromMap(office.id)}
                       >
                         {office.name}
                       </button>
@@ -247,16 +266,38 @@ export function MapExplorer({
                           className="fleet-feed-action"
                           aria-pressed={current?.id === office.id}
                           aria-label={`Mostra ${office.name} sulla mappa`}
-                          onClick={() => setSelected(office.id)}
+                          onClick={() => selectFromMap(office.id)}
                         >
                           Mostra sulla mappa
                         </button>
+                        {office.details && (
+                          <button
+                            type="button"
+                            className="fleet-feed-action"
+                            aria-expanded={expandedDetailsOffice === office.id}
+                            aria-controls={`office-details-${encodeURIComponent(office.id)}`}
+                            onClick={() =>
+                              expandedDetailsOffice === office.id
+                                ? setExpandedDetailsOffice(null)
+                                : showOfficeDetails(office.id)
+                            }
+                          >
+                            Orari e contatti
+                          </button>
+                        )}
                         {office.url && (
                           <a className="fleet-feed-source" href={office.url}>
                             Scheda ufficiale <span className="sr-only">di {office.name}</span>
                           </a>
                         )}
                       </div>
+                      {office.details && expandedDetailsOffice === office.id && (
+                        <OfficeDetailsContent
+                          id={`office-details-${encodeURIComponent(office.id)}`}
+                          officeName={office.name}
+                          details={office.details}
+                        />
+                      )}
                     </article>
                   </li>
                 ))}
@@ -284,6 +325,7 @@ export function MapExplorer({
               onChange={(event) => {
                 setSearch(event.target.value);
                 setSelected(null);
+                setExpandedDetailsOffice(null);
               }}
             />
             <div className="fleet-office-search-actions">
@@ -294,6 +336,7 @@ export function MapExplorer({
                 onClick={() => {
                   setCategory('all');
                   setSearch('');
+                  setExpandedDetailsOffice(null);
                   setPanelView('feed');
                 }}
               >

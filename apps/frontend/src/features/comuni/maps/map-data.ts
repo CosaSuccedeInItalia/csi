@@ -15,6 +15,59 @@ const municipalityGeometry = z.discriminatedUnion('type', [
   z.object({ type: z.literal('MultiPolygon'), coordinates: z.array(polygon).min(1) }),
 ]);
 const officialUrl = z.url({ protocol: /^https?$/ });
+const detailsUrl = z.url({ protocol: /^https$/ });
+const officeDetails = z
+  .object({
+    verifiedOn: z.iso.date().optional(),
+    openingHours: z
+      .array(
+        z.object({
+          label: z.string().min(1),
+          schedule: z.array(z.string().min(1)).min(1),
+          appointmentRequired: z.boolean().optional(),
+          bookingUrl: detailsUrl.optional(),
+          sourceUrl: detailsUrl,
+        }),
+      )
+      .min(1)
+      .optional(),
+    contacts: z
+      .array(
+        z.discriminatedUnion('type', [
+          z.object({
+            type: z.literal('phone'),
+            label: z.string().min(1),
+            value: z.string().min(1),
+            sourceUrl: detailsUrl,
+          }),
+          z.object({
+            type: z.literal('email'),
+            label: z.string().min(1),
+            value: z.email(),
+            sourceUrl: detailsUrl,
+          }),
+          z.object({
+            type: z.literal('pec'),
+            label: z.string().min(1),
+            value: z.email(),
+            sourceUrl: detailsUrl,
+          }),
+          z.object({
+            type: z.literal('website'),
+            label: z.string().min(1),
+            value: detailsUrl,
+            sourceUrl: detailsUrl,
+          }),
+        ]),
+      )
+      .min(1)
+      .optional(),
+  })
+  .refine(
+    ({ verifiedOn, openingHours, contacts }) =>
+      Boolean(verifiedOn || openingHours?.length || contacts?.length),
+    { message: 'I dettagli della sede non possono essere vuoti' },
+  );
 
 export const municipalMapSchema = z
   .object({
@@ -32,7 +85,9 @@ export const municipalMapSchema = z
         longitude: z.number().min(-180).max(180),
         latitude: z.number().min(-90).max(90),
         sourceId: z.string().min(1),
+        locationSourceId: z.string().min(1).optional(),
         url: officialUrl.optional(),
+        details: officeDetails.optional(),
       }),
     ),
     sources: z
@@ -56,6 +111,11 @@ export const municipalMapSchema = z
       sources.some(({ kind }) => kind === 'boundary') &&
       offices.every(({ sourceId }) =>
         sources.some(({ id, kind }) => id === sourceId && kind === 'offices'),
+      ) &&
+      offices.every(
+        ({ locationSourceId }) =>
+          !locationSourceId ||
+          sources.some(({ id, kind }) => id === locationSourceId && kind === 'offices'),
       ),
   );
 

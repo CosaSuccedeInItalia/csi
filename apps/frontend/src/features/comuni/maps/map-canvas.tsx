@@ -14,6 +14,7 @@ type CanvasProps = {
   selected?: Office | undefined;
   onSelect: (id: string) => void;
   onDismiss: () => void;
+  onShowDetails: (id: string) => void;
   mode: 'live' | 'zones';
   districtCount: number;
 };
@@ -50,6 +51,7 @@ export function MapCanvas({
   selected,
   onSelect,
   onDismiss,
+  onShowDetails,
   mode,
   districtCount,
 }: CanvasProps) {
@@ -281,6 +283,15 @@ export function MapCanvas({
           </span>
           <h4 id="fleet-map-callout-title">{selected.name}</h4>
           <p>{selected.address}</p>
+          {selected.details && (
+            <button
+              type="button"
+              className="fleet-map-callout-details"
+              onClick={() => onShowDetails(selected.id)}
+            >
+              Orari e contatti
+            </button>
+          )}
         </aside>
       )}
       <div className="fleet-map-footer">

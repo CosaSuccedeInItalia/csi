@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { loadMunicipalMap } from './load-map-data';
-import type { MunicipalMapData, Office } from './map-data';
+import { municipalMapSchema, type MunicipalMapData, type Office } from './map-data';
 import { MunicipalMap } from './municipal-map';
 
 vi.mock('server-only', () => ({}));
@@ -15,11 +15,13 @@ vi.mock('next/dynamic', () => ({
       selected,
       onSelect,
       onDismiss,
+      onShowDetails,
     }: {
       offices: Office[];
       selected?: Office;
       onSelect: (id: string) => void;
       onDismiss: () => void;
+      onShowDetails: (id: string) => void;
     }) {
       return (
         <div>
@@ -40,6 +42,11 @@ vi.mock('next/dynamic', () => ({
               <button type="button" onClick={onDismiss}>
                 Chiudi dettagli sede
               </button>
+              {selected.details && (
+                <button type="button" onClick={() => onShowDetails(selected.id)}>
+                  Orari e contatti sulla mappa
+                </button>
+              )}
             </aside>
           )}
         </div>
@@ -165,6 +172,160 @@ describe('cartografia comunale', () => {
     expect(screen.getByRole('button', { name: /Nord, Anagrafe/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('radio', { name: 'Zones' }));
     expect(screen.getByRole('radio', { name: 'Zones' })).toBeChecked();
+  });
+
+  it('mostra dettagli verificati con fonti e collegamenti e li apre dal callout', async () => {
+    const detailedFixture: MunicipalMapData = {
+      ...fixture,
+      offices: fixture.offices.map((office) =>
+        office.id === 'b'
+          ? {
+              ...office,
+              details: {
+                verifiedOn: '2026-02-12',
+                openingHours: [
+                  {
+                    label: 'Sportello anagrafico',
+                    schedule: ['Lun–ven 08:30–15:30'],
+                    appointmentRequired: true,
+                    bookingUrl: 'https://example.org/appuntamento',
+                    sourceUrl: 'https://example.org/orari',
+                  },
+                ],
+                contacts: [
+                  {
+                    type: 'phone',
+                    label: 'Telefono centralino',
+                    value: '+39 02 0202',
+                    sourceUrl: 'https://example.org/telefono',
+                  },
+                  {
+                    type: 'email',
+                    label: 'Email ufficio',
+                    value: 'anagrafe@example.org',
+                    sourceUrl: 'https://example.org/email',
+                  },
+                  {
+                    type: 'pec',
+                    label: 'PEC protocollo',
+                    value: 'protocollo@example.org',
+                    sourceUrl: 'https://example.org/pec',
+                  },
+                  {
+                    type: 'website',
+                    label: 'Pagina dell’ufficio',
+                    value: 'https://example.org/sedi',
+                    sourceUrl: 'https://example.org/sito',
+                  },
+                ],
+              },
+            }
+          : office,
+      ),
+    };
+    vi.mocked(readFile).mockResolvedValue(JSON.stringify(detailedFixture));
+    render(await MunicipalMap({ istatCode: fixture.istatCode }));
+
+    expect(screen.queryByRole('group', { name: 'Orari e contatti di Nord' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Orari e contatti' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Mappa: Nord' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Orari e contatti sulla mappa' }));
+
+    const details = screen.getByRole('group', { name: 'Orari e contatti di Nord' });
+    expect(details).toHaveTextContent('Verificato il 12 febbraio 2026');
+    expect(details).toHaveTextContent('Sportello anagrafico');
+    expect(details).toHaveTextContent('Lun–ven 08:30–15:30');
+    expect(details).toHaveTextContent('Accesso su appuntamento');
+    expect(screen.getByRole('link', { name: 'Prenota un appuntamento' })).toHaveAttribute(
+      'href',
+      'https://example.org/appuntamento',
+    );
+    expect(screen.getByRole('link', { name: '+39 02 0202' })).toHaveAttribute(
+      'href',
+      'tel:+39020202',
+    );
+    expect(screen.getByRole('link', { name: 'anagrafe@example.org' })).toHaveAttribute(
+      'href',
+      'mailto:anagrafe@example.org',
+    );
+    expect(screen.getByRole('link', { name: 'protocollo@example.org' })).toHaveAttribute(
+      'href',
+      'mailto:protocollo@example.org',
+    );
+    expect(screen.getByRole('link', { name: 'Pagina dell’ufficio' })).toHaveAttribute(
+      'href',
+      'https://example.org/sedi',
+    );
+    expect(screen.getByRole('button', { name: 'Orari e contatti' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+  });
+
+  it('richiede URL HTTPS e impedisce dettagli completamente vuoti', () => {
+    const details = {
+      verifiedOn: '2026-02-12',
+      contacts: [
+        {
+          type: 'phone' as const,
+          label: 'Centralino',
+          value: '+39 02 0202',
+          sourceUrl: 'https://example.org/contatti',
+        },
+      ],
+    };
+    const withValidDetails: MunicipalMapData = {
+      ...fixture,
+      offices: fixture.offices.map((office) =>
+        office.id === 'b' ? { ...office, details } : office,
+      ),
+    };
+    expect(municipalMapSchema.safeParse(withValidDetails).success).toBe(true);
+    const withLocationSource: MunicipalMapData = {
+      ...fixture,
+      offices: fixture.offices.map((office) =>
+        office.id === 'b' ? { ...office, locationSourceId: 'offices' } : office,
+      ),
+    };
+    expect(municipalMapSchema.safeParse(withLocationSource).success).toBe(true);
+    expect(
+      municipalMapSchema.safeParse({
+        ...withLocationSource,
+        offices: withLocationSource.offices.map((office) =>
+          office.id === 'b' ? { ...office, locationSourceId: 'missing-source' } : office,
+        ),
+      }).success,
+    ).toBe(false);
+    expect(
+      municipalMapSchema.safeParse({
+        ...withValidDetails,
+        offices: withValidDetails.offices.map((office) =>
+          office.id === 'b'
+            ? {
+                ...office,
+                details: {
+                  ...details,
+                  contacts: details.contacts.map((contact) => ({
+                    ...contact,
+                    sourceUrl: 'http://example.org/contatti',
+                  })),
+                },
+              }
+            : office,
+        ),
+      }).success,
+    ).toBe(false);
+    expect(
+      municipalMapSchema.safeParse({
+        ...fixture,
+        offices: fixture.offices.map((office) =>
+          office.id === 'b' ? { ...office, details: {} } : office,
+        ),
+      }).success,
+    ).toBe(false);
   });
 
   it('spiega l’assenza dei dati per i comuni non coperti', async () => {
