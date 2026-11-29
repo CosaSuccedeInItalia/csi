@@ -5,8 +5,6 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useSyncExternalStore, type ReactNode } from 'react';
 import type { MouseEvent } from 'react';
 
-import { PortalNavigation } from './portal-navigation';
-
 const destinations = [
   { href: '/', label: 'Elenco comuni', icon: 'list' },
   { href: '/stato', label: 'Stato dei servizi', icon: 'pulse' },
@@ -126,10 +124,6 @@ function ThemeControl() {
   );
 }
 
-function isMapRoute(pathname: string) {
-  return pathname === '/comuni/015146';
-}
-
 function preserveListQuery(event: MouseEvent<HTMLAnchorElement>) {
   const query = window.location.search;
   if (query) {
@@ -147,17 +141,6 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
-
-  if (isMapRoute(pathname)) {
-    return (
-      <div className="fleet-shell">
-        <PortalNavigation />
-        <main id="contenuto" tabIndex={-1} className="fleet-main min-w-0 outline-none">
-          {children}
-        </main>
-      </div>
-    );
-  }
 
   return (
     <div className="flowly-shell">
@@ -236,7 +219,11 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
           )}
         </nav>
 
-        <main id="contenuto" tabIndex={-1} className="flowly-content outline-none">
+        <main
+          id="contenuto"
+          tabIndex={-1}
+          className={`flowly-content outline-none${pathname === '/comuni/015146' ? ' flowly-content--map' : ''}`}
+        >
           {children}
         </main>
       </div>

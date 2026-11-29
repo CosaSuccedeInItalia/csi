@@ -538,6 +538,25 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
   padding: 22px 24px 28px;
 }
 
+.flowly-content--map {
+  padding: 0;
+}
+
+.flowly-content--map .fleet-shell {
+  min-height: 100%;
+  background: transparent;
+}
+
+.flowly-content--map .fleet-main {
+  max-width: none;
+  margin: 0;
+  padding: 24px 24px 28px;
+}
+
+.flowly-content--map .fleet-shell .fleet-main:has(.fleet-map-workspace) {
+  padding-right: 24px;
+}
+
 .flowly-shell .flowly-content form:not(.flowly-global-search) {
   display: grid;
   grid-template-columns: minmax(15rem, 1fr) minmax(20rem, 1.6fr) auto;
@@ -1755,6 +1774,15 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
     flex: 0 0 auto;
     overflow: visible;
     padding: 17px 14px 24px;
+  }
+
+  .flowly-content--map {
+    padding: 0;
+  }
+
+  .flowly-content--map .fleet-main,
+  .flowly-content--map .fleet-shell .fleet-main:has(.fleet-map-workspace) {
+    padding: 12px;
   }
 
   .flowly-shell .flowly-content form:not(.flowly-global-search) {
