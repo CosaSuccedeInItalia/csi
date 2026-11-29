@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { loadMunicipalMap } from './load-map-data';
@@ -115,6 +117,43 @@ describe('cartografia comunale', () => {
     await expect(loadMunicipalMap('015146')).resolves.toEqual({ state: 'unavailable' });
     await expect(loadMunicipalMap('../015146')).resolves.toEqual({ state: 'missing' });
     expect(readFile).toHaveBeenCalledTimes(2);
+  });
+
+  it('valida il dataset Milano completo e conserva fonti e sedi rettificate', () => {
+    const actual = municipalMapSchema.parse(
+      JSON.parse(
+        readFileSync(path.join(process.cwd(), 'src/features/comuni/maps/data/015146.json'), 'utf8'),
+      ),
+    );
+    const municipio1 = actual.offices.find(
+      (office) => office.id === 'milano-ds1299-via-guglielmo-marconi-2',
+    );
+    const anagrafeConAppuntamento = actual.offices.find(
+      (office) =>
+        office.category === 'anagrafe' &&
+        office.details?.openingHours?.some((group) => group.appointmentRequired),
+    );
+    const accessHours = actual.offices.filter((office) =>
+      office.details?.openingHours?.some((group) => !/telefonate/i.test(group.label)),
+    );
+    const telephoneHours = actual.offices.flatMap(
+      (office) =>
+        office.details?.openingHours?.filter((group) => /telefonate/i.test(group.label)) ?? [],
+    );
+
+    expect(actual.offices).toHaveLength(22);
+    expect(actual.offices.filter((office) => office.details?.contacts?.length)).toHaveLength(22);
+    expect(accessHours).toHaveLength(19);
+    expect(accessHours.filter((office) => office.category === 'anagrafe')).toHaveLength(13);
+    expect(accessHours.filter((office) => office.category === 'municipio')).toHaveLength(6);
+    expect(telephoneHours).toHaveLength(3);
+    expect(municipio1).toMatchObject({
+      name: 'Municipio 1 - Centro storico',
+      address: 'Via Dogana 2',
+      locationSourceId: 'milano-ds634',
+    });
+    expect(anagrafeConAppuntamento?.details?.openingHours?.[0]?.sourceUrl).toMatch(/^https:\/\//);
+    expect(anagrafeConAppuntamento?.details?.contacts?.[0]?.value).toBe('020202');
   });
 
   it('sincronizza la selezione, filtra le sedi e mostra le fonti', async () => {
