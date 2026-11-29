@@ -1,31 +1,31 @@
-import { Suspense } from 'react';
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
 
-import { ComuneBrowser } from '@/features/comuni/comune-browser';
-import { parseComuniQuery } from '@/lib/comuni-query';
-
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+import { comuniHref, parseComuniQuery } from '@/lib/comuni-query';
 
 type HomePageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export default async function HomePage({ searchParams }: HomePageProps) {
-  const query = parseComuniQuery(await searchParams);
-
+  const raw = await searchParams;
+  if (['q', 'regione', 'provincia', 'page', 'pageSize'].some((key) => key in raw)) {
+    redirect(comuniHref(parseComuniQuery(raw)));
+  }
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flowly-page-heading">
-        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-[28px]">
-          Comuni d’Italia
-        </h1>
-        <p className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
-          Cerca per nome, regione o provincia. I dati arrivano dall’elenco ufficiale ISTAT.
-        </p>
-      </div>
-      <Suspense fallback={<p role="status">Stiamo caricando i comuni…</p>}>
-        <ComuneBrowser query={query} />
-      </Suspense>
+    <div className="flowly-home-page">
+      <section className="flowly-home-intro" aria-labelledby="home-title">
+        <h1 id="home-title">CosaSuccedeInItalia</h1>
+        <p>Dati pubblici sui comuni italiani, consultabili per nome, regione e provincia.</p>
+        <div className="flowly-home-actions">
+          <Link href="/comuni" className="flowly-home-primary">
+            Esplora i comuni <span aria-hidden="true">→</span>
+          </Link>
+          <Link href="/comuni/015146" className="flowly-home-secondary">
+            Apri la mappa di Milano
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

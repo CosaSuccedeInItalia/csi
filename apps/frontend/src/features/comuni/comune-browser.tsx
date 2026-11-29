@@ -42,7 +42,7 @@ export async function ComuneBrowser({ query }: { query: ComuniQuery }) {
           {comuni.data.items.length === 0 ? (
             <EmptyResults query={query} />
           ) : (
-            <ComuneList items={comuni.data.items} />
+            <ComuneList items={comuni.data.items} query={query} />
           )}
           <Pagination meta={comuni.data.meta} query={query} />
           <ProvenanceNote provenance={comuni.provenance} />

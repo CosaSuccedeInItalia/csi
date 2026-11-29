@@ -1,9 +1,10 @@
 import type { Comune, Provincia, Provenance, Regione } from '@csi/shared';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { redirect } from 'next/navigation';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import ComuneNotFound from '@/app/comuni/[codiceIstat]/not-found';
+import HomePage from '@/app/page';
 import { ComuneBrowser } from '@/features/comuni/comune-browser';
 import { ComuneDetail } from '@/features/comuni/comune-detail';
 import { ComuneList, EmptyResults, LoadError } from '@/features/comuni/comune-list';
@@ -12,7 +13,15 @@ import { ProvenanceNote } from '@/features/comuni/provenance-note';
 import { listComuni, listProvince, listRegioni } from '@/lib/territori';
 
 const push = vi.fn();
-vi.mock('next/navigation', () => ({ redirect: vi.fn(), useRouter: () => ({ push }) }));
+const searchParamsState = vi.hoisted(() => ({ value: '' }));
+afterEach(() => {
+  searchParamsState.value = '';
+});
+vi.mock('next/navigation', () => ({
+  redirect: vi.fn(),
+  useRouter: () => ({ push }),
+  useSearchParams: () => new URLSearchParams(searchParamsState.value),
+}));
 vi.mock('@/lib/territori', () => ({
   listComuni: vi.fn(),
   listProvince: vi.fn(),
@@ -65,6 +74,7 @@ describe('ricerca e filtri', () => {
       />,
     );
 
+    expect(screen.getByRole('search')).toHaveAttribute('action', '/comuni');
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Roma' } });
     fireEvent.change(screen.getByLabelText('Regione'), { target: { value: '12' } });
     const provincia = screen.getByLabelText('Provincia');
@@ -74,7 +84,9 @@ describe('ricerca e filtri', () => {
 
     expect(push).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Cerca' }));
-    expect(push).toHaveBeenCalledExactlyOnceWith('/?q=Roma&regione=12&provincia=058&pageSize=50');
+    expect(push).toHaveBeenCalledExactlyOnceWith(
+      '/comuni?q=Roma&regione=12&provincia=058&pageSize=50',
+    );
   });
 
   it('spiega il limite, porta il focus sul campo e accetta la correzione', () => {
@@ -92,7 +104,7 @@ describe('ricerca e filtri', () => {
     fireEvent.change(campo, { target: { value: 'c'.repeat(100) } });
     fireEvent.click(cerca);
     expect(campo).toHaveAttribute('aria-invalid', 'false');
-    expect(push).toHaveBeenCalledExactlyOnceWith(`/?q=${'c'.repeat(100)}`);
+    expect(push).toHaveBeenCalledExactlyOnceWith(`/comuni?q=${'c'.repeat(100)}`);
   });
 });
 
@@ -101,6 +113,23 @@ describe('URL dell’elenco comuni', () => {
     vi.clearAllMocks();
     vi.mocked(listRegioni).mockResolvedValue({ ok: true, data: regioni, provenance });
     vi.mocked(listProvince).mockResolvedValue({ ok: true, data: province, provenance });
+  });
+
+  it('mostra Home separata e inoltra i vecchi URL query all’elenco senza loop', async () => {
+    render(await HomePage({ searchParams: Promise.resolve({}) }));
+    expect(screen.getByRole('heading', { name: 'CosaSuccedeInItalia' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Esplora i comuni' })).toHaveAttribute(
+      'href',
+      '/comuni',
+    );
+    expect(screen.getByRole('link', { name: 'Apri la mappa di Milano' })).toHaveAttribute(
+      'href',
+      '/comuni/015146',
+    );
+
+    vi.mocked(redirect).mockClear();
+    await HomePage({ searchParams: Promise.resolve({ q: 'Roma', page: '2', pageSize: '50' }) });
+    expect(redirect).toHaveBeenCalledExactlyOnceWith('/comuni?q=Roma&page=2&pageSize=50');
   });
 
   it('mostra il limite sul campo anche per un URL diretto e non invia la ricerca all’API', async () => {
@@ -115,9 +144,13 @@ describe('URL dell’elenco comuni', () => {
   });
 
   it.each([
-    { total: 0, totalPages: 0, href: '/?q=Roma&regione=12&provincia=058&pageSize=50' },
-    { total: 1, totalPages: 1, href: '/?q=Roma&regione=12&provincia=058&pageSize=50' },
-    { total: 51, totalPages: 2, href: '/?q=Roma&regione=12&provincia=058&page=2&pageSize=50' },
+    { total: 0, totalPages: 0, href: '/comuni?q=Roma&regione=12&provincia=058&pageSize=50' },
+    { total: 1, totalPages: 1, href: '/comuni?q=Roma&regione=12&provincia=058&pageSize=50' },
+    {
+      total: 51,
+      totalPages: 2,
+      href: '/comuni?q=Roma&regione=12&provincia=058&page=2&pageSize=50',
+    },
   ])('porta a una pagina valida con $total risultati', async ({ total, totalPages, href }) => {
     const query = { q: 'Roma', regione: '12', provincia: '058', page: 7, pageSize: 50 };
     vi.mocked(listComuni).mockResolvedValue({
@@ -151,10 +184,15 @@ describe('elenco comuni', () => {
       />,
     );
 
-    expect(screen.getByRole('link', { name: /^Roma$/ })).toHaveAttribute('href', '/comuni/058091');
-    expect(screen.getAllByText('RM · Lazio')).toHaveLength(2);
-    expect(screen.getAllByText('Capoluogo')).toHaveLength(1);
-    expect(screen.getByText('Guidonia Montecelio')).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /^Roma$/ })).toHaveLength(2);
+    expect(screen.getAllByRole('link', { name: /^Roma$/ })[0]).toHaveAttribute(
+      'href',
+      '/comuni/058091',
+    );
+    expect(screen.getByRole('columnheader', { name: 'Provincia' })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'Codice ISTAT' })).toBeInTheDocument();
+    expect(screen.getAllByText('Capoluogo')).toHaveLength(2);
+    expect(screen.getAllByText('Guidonia Montecelio')).toHaveLength(2);
   });
 
   it('mostra lo stato vuoto', () => {
@@ -163,15 +201,15 @@ describe('elenco comuni', () => {
     expect(screen.getByRole('heading', { name: 'Nessun comune trovato' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Mostra tutti i comuni' })).toHaveAttribute(
       'href',
-      '/',
+      '/comuni',
     );
   });
 
   it('mostra lo stato di errore', () => {
-    render(<LoadError href="/?q=roma" />);
+    render(<LoadError href="/comuni?q=roma" />);
 
     expect(screen.getByRole('alert')).toHaveTextContent('Non riusciamo a caricare i comuni');
-    expect(screen.getByRole('link', { name: 'Riprova' })).toHaveAttribute('href', '/?q=roma');
+    expect(screen.getByRole('link', { name: 'Riprova' })).toHaveAttribute('href', '/comuni?q=roma');
   });
 });
 
@@ -190,9 +228,19 @@ describe('fonte e dettaglio', () => {
   });
 
   it('mostra tutti i campi del comune', () => {
-    render(<ComuneDetail comune={roma} provenance={{ ...provenance, lastAcquiredAt: null }} />);
+    render(
+      <ComuneDetail
+        comune={roma}
+        provenance={{ ...provenance, lastAcquiredAt: null }}
+        backHref="/comuni?q=Roma&regione=12&page=2&pageSize=50"
+      />,
+    );
 
     expect(screen.getByRole('heading', { name: 'Roma' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Torna all’elenco' })).toHaveAttribute(
+      'href',
+      '/comuni?q=Roma&regione=12&page=2&pageSize=50',
+    );
     expect(screen.getByText('058091')).toBeInTheDocument();
     expect(screen.getByText('H501')).toBeInTheDocument();
     expect(screen.getByText('Sì')).toBeInTheDocument();
@@ -204,6 +252,19 @@ describe('fonte e dettaglio', () => {
   it('spiega il codice sconosciuto', () => {
     render(<ComuneNotFound />);
     expect(screen.getByRole('heading', { name: 'Comune non trovato' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Torna all’elenco' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Torna all’elenco' })).toHaveAttribute(
+      'href',
+      '/comuni',
+    );
+  });
+
+  it('mantiene ricerca e filtri tornando da un codice sconosciuto', () => {
+    searchParamsState.value = 'q=Roma&regione=12&provincia=058&page=2&pageSize=50';
+    render(<ComuneNotFound />);
+    expect(screen.getByRole('link', { name: 'Torna all’elenco' })).toHaveAttribute(
+      'href',
+      '/comuni?q=Roma&regione=12&provincia=058&page=2&pageSize=50',
+    );
+    searchParamsState.value = '';
   });
 });

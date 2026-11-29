@@ -768,6 +768,198 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
   color: var(--muted-foreground);
 }
 
+.flowly-home-page {
+  display: grid;
+  max-width: 1040px;
+  gap: 16px;
+}
+
+.flowly-home-intro {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background:
+    radial-gradient(
+      ellipse at 88% 4%,
+      color-mix(in srgb, var(--primary) 13%, transparent),
+      transparent 44%
+    ),
+    var(--card);
+  padding: clamp(24px, 5vw, 56px);
+}
+
+.flowly-home-intro h1 {
+  max-width: 16ch;
+  margin-top: 9px;
+  color: var(--foreground);
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.flowly-home-intro > p:not(.flowly-home-eyebrow) {
+  max-width: 54ch;
+  margin-top: 12px;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.flowly-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.flowly-home-primary,
+.flowly-home-secondary {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.flowly-home-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.flowly-home-primary:hover {
+  filter: brightness(1.08);
+}
+
+.flowly-home-secondary {
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.flowly-home-secondary:hover {
+  background: var(--muted);
+}
+
+.flowly-home-primary:focus-visible,
+.flowly-home-secondary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.comune-directory-table-wrap {
+  display: none;
+}
+
+.comune-directory-mobile {
+  display: grid;
+  gap: 10px;
+}
+
+.comune-directory-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--card-foreground);
+  font-size: 13px;
+  text-align: left;
+}
+
+.comune-directory-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--muted);
+}
+
+.comune-directory-table th,
+.comune-directory-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+
+.comune-directory-table thead th {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.comune-directory-table tbody tr {
+  background: var(--card);
+  transition: background-color 120ms ease;
+}
+
+.comune-directory-table tbody tr:hover {
+  background: var(--muted);
+}
+
+.comune-directory-table tbody th {
+  min-width: 220px;
+  text-align: left;
+}
+
+.comune-directory-name {
+  color: var(--foreground);
+  font-weight: 620;
+  text-decoration: none;
+}
+
+.comune-directory-name:hover,
+.comune-directory-open:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.comune-directory-secondary {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.comune-directory-open {
+  white-space: nowrap;
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.comune-directory-table a:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.flowly-shell .comune-directory-table .comune-directory-table-title {
+  color: var(--foreground);
+}
+
+@media (min-width: 768px) {
+  .comune-directory-table-wrap {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .comune-directory-mobile {
+    display: none;
+  }
+}
+
 .flowly-shell .comune-feed-card {
   border-color: var(--border);
   background: var(--card);

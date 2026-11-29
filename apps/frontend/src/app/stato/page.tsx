@@ -24,9 +24,9 @@ export default async function StatoPage() {
         </h1>
         <p className="text-lg leading-relaxed text-muted-foreground">
           Pagina tecnica: dice se il servizio che fornisce i dati risponde. L’elenco dei comuni è
-          nella{' '}
-          <Link href="/" className="font-medium underline underline-offset-4">
-            pagina principale
+          nell’{' '}
+          <Link href="/comuni" className="font-medium underline underline-offset-4">
+            elenco dei comuni
           </Link>
           .
         </p>

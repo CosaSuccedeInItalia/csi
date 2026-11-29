@@ -66,7 +66,7 @@ export function comuniHref(query: ComuniQuery): string {
     params.set('pageSize', String(query.pageSize));
   }
   const qs = params.toString();
-  return qs ? `/?${qs}` : '/';
+  return qs ? `/comuni?${qs}` : '/comuni';
 }
 
 function first(value: string | string[] | undefined): string {

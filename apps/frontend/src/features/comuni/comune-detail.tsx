@@ -9,16 +9,18 @@ export function ComuneDetail({
   comune,
   provenance,
   children,
+  backHref = '/comuni',
 }: {
   comune: Comune;
   provenance: Provenance;
   children?: ReactNode;
+  backHref?: string;
 }) {
   return (
     <article className="flowly-comune-detail fleet-comune-detail flex flex-col gap-8">
       <div className="fleet-comune-heading flex flex-col items-start gap-2 rounded-2xl border bg-accent px-5 py-6 text-accent-foreground sm:px-8">
         <Link
-          href="/"
+          href={backHref}
           className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
         >
           Torna all’elenco

@@ -51,7 +51,7 @@ export function ComuneSearch({
 
   return (
     <form
-      action="/"
+      action="/comuni"
       method="get"
       onSubmit={onSubmit}
       className="flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-6"

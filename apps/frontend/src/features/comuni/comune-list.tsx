@@ -7,46 +7,105 @@ import type { PageMeta } from '@/lib/territori';
 
 const numberFormat = new Intl.NumberFormat('it-IT');
 
-export function ComuneList({ items }: { items: Comune[] }) {
+function comuneDetailHref(codiceIstat: string, query?: ComuniQuery) {
+  const listHref = query ? comuniHref(query) : '/comuni';
+  return `/comuni/${codiceIstat}${listHref.includes('?') ? listHref.slice(listHref.indexOf('?')) : ''}`;
+}
+
+export function ComuneList({ items, query }: { items: Comune[]; query?: ComuniQuery }) {
   return (
-    <ul className="comune-feed-list grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((comune) => (
-        <li key={comune.codiceIstat}>
-          <article className="fleet-feed-card comune-feed-card h-full">
-            <div className="fleet-feed-card-top">
-              <span className="fleet-feed-category fleet-feed-category--comune">Comune</span>
-              <span className="fleet-feed-detail">{comune.codiceIstat}</span>
-            </div>
-            <Link
-              href={`/comuni/${comune.codiceIstat}`}
-              className="fleet-feed-name comune-feed-name"
-            >
-              {comune.nome}
-            </Link>
-            {comune.nomeAltraLingua ? (
-              <p className="fleet-feed-address">{comune.nomeAltraLingua}</p>
-            ) : null}
-            <div className="comune-feed-meta">
-              <span>
-                {comune.provincia.sigla} · {comune.regione.nome}
-              </span>
-              {comune.capoluogoProvincia ? (
-                <Badge variant="secondary" className="h-auto px-2 py-0.5 text-xs">
-                  Capoluogo
-                </Badge>
-              ) : null}
+    <>
+      <div className="comune-directory-table-wrap">
+        <table className="comune-directory-table">
+          <caption className="sr-only">Elenco dei comuni italiani</caption>
+          <thead>
+            <tr>
+              <th scope="col">Comune</th>
+              <th scope="col">Provincia</th>
+              <th scope="col">Regione</th>
+              <th scope="col">Codice ISTAT</th>
+              <th scope="col">
+                <span className="sr-only">Scheda</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.map((comune) => (
+              <tr key={comune.codiceIstat}>
+                <th scope="row">
+                  <Link
+                    href={comuneDetailHref(comune.codiceIstat, query)}
+                    className="comune-directory-name"
+                  >
+                    {comune.nome}
+                  </Link>
+                  {comune.nomeAltraLingua ? (
+                    <span className="comune-directory-secondary">{comune.nomeAltraLingua}</span>
+                  ) : null}
+                  {comune.capoluogoProvincia ? (
+                    <Badge variant="secondary" className="mt-1 h-auto px-2 py-0.5 text-xs">
+                      Capoluogo
+                    </Badge>
+                  ) : null}
+                </th>
+                <td>
+                  {comune.provincia.nome} ({comune.provincia.sigla})
+                </td>
+                <td>{comune.regione.nome}</td>
+                <td className="font-mono text-sm">{comune.codiceIstat}</td>
+                <td>
+                  <Link
+                    href={comuneDetailHref(comune.codiceIstat, query)}
+                    className="comune-directory-open"
+                    aria-label={`Apri la scheda di ${comune.nome}`}
+                  >
+                    Apri scheda <span aria-hidden="true">↗</span>
+                  </Link>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ul className="comune-directory-mobile">
+        {items.map((comune) => (
+          <li key={comune.codiceIstat}>
+            <article className="fleet-feed-card comune-feed-card">
+              <div className="fleet-feed-card-top">
+                <span className="fleet-feed-category fleet-feed-category--comune">Comune</span>
+                <span className="fleet-feed-detail">{comune.codiceIstat}</span>
+              </div>
               <Link
-                href={`/comuni/${comune.codiceIstat}`}
-                className="comune-feed-open"
-                aria-label={`Apri la scheda di ${comune.nome}`}
+                href={comuneDetailHref(comune.codiceIstat, query)}
+                className="fleet-feed-name comune-feed-name"
               >
-                Apri scheda <span aria-hidden="true">↗</span>
+                {comune.nome}
               </Link>
-            </div>
-          </article>
-        </li>
-      ))}
-    </ul>
+              {comune.nomeAltraLingua ? (
+                <p className="fleet-feed-address">{comune.nomeAltraLingua}</p>
+              ) : null}
+              <div className="comune-feed-meta">
+                <span>
+                  {comune.provincia.sigla} · {comune.regione.nome}
+                </span>
+                {comune.capoluogoProvincia ? (
+                  <Badge variant="secondary" className="h-auto px-2 py-0.5 text-xs">
+                    Capoluogo
+                  </Badge>
+                ) : null}
+                <Link
+                  href={comuneDetailHref(comune.codiceIstat, query)}
+                  className="comune-feed-open"
+                  aria-label={`Apri la scheda di ${comune.nome}`}
+                >
+                  Apri scheda <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -71,7 +130,10 @@ export function EmptyResults({ query }: { query: ComuniQuery }) {
           : 'L’elenco è vuoto in questo momento.'}
       </p>
       {filtered ? (
-        <Link href="/" className="mt-4 inline-flex min-h-11 items-center font-semibold underline">
+        <Link
+          href="/comuni"
+          className="mt-4 inline-flex min-h-11 items-center font-semibold underline"
+        >
           Mostra tutti i comuni
         </Link>
       ) : null}

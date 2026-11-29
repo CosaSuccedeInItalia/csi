@@ -1,4 +1,8 @@
+import { Suspense } from 'react';
+
 import Link from 'next/link';
+
+import { DirectoryReturnLink } from '@/features/comuni/directory-return-link';
 
 export default function ComuneNotFound() {
   return (
@@ -7,9 +11,9 @@ export default function ComuneNotFound() {
       <p className="text-lg leading-relaxed text-muted-foreground">
         Questo codice non corrisponde a un comune. Controlla l’indirizzo oppure torna all’elenco.
       </p>
-      <Link href="/" className="font-semibold underline underline-offset-4">
-        Torna all’elenco
-      </Link>
+      <Suspense fallback={<Link href="/comuni">Torna all’elenco</Link>}>
+        <DirectoryReturnLink />
+      </Suspense>
     </div>
   );
 }

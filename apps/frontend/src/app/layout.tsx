@@ -7,10 +7,10 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Comuni italiani · CosaSuccedeInItalia',
+    default: 'CosaSuccedeInItalia',
     template: '%s · CosaSuccedeInItalia',
   },
-  description: 'Cerca i comuni italiani per nome, regione e provincia. Dati ISTAT.',
+  description: 'Dati pubblici sui comuni italiani. Consulta elenco, schede e mappa.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

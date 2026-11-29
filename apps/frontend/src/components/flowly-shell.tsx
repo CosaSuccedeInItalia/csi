@@ -6,11 +6,13 @@ import { Suspense, useEffect, useSyncExternalStore, type ReactNode } from 'react
 import type { MouseEvent } from 'react';
 
 const destinations = [
-  { href: '/', label: 'Elenco comuni', icon: 'list' },
+  { href: '/', label: 'Home', icon: 'home' },
+  { href: '/comuni', label: 'Elenco comuni', icon: 'list' },
   { href: '/stato', label: 'Stato dei servizi', icon: 'pulse' },
 ] as const;
 
 const iconPaths = {
+  home: 'm3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z',
   list: 'M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z',
   map: 'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
   pulse: 'M3 12h4l3-7 4 14 3-7h4',
@@ -62,7 +64,7 @@ function useThemePreference() {
 
 function GlobalSearchForm({ query = '' }: { query?: string }) {
   return (
-    <form className="flowly-global-search" action="/" method="get" role="search">
+    <form className="flowly-global-search" action="/comuni" method="get" role="search">
       <label className="sr-only" htmlFor="flowly-global-search">
         Cerca un comune
       </label>
@@ -127,16 +129,22 @@ function ThemeControl() {
 function preserveListQuery(event: MouseEvent<HTMLAnchorElement>) {
   const query = window.location.search;
   if (query) {
-    event.currentTarget.href = `/${query}`;
+    event.currentTarget.href = `/comuni${query}`;
   }
 }
 
 export function FlowlyShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const theme = useThemePreference();
-  const activeTitle = pathname === '/stato' ? 'Stato dei servizi' : 'Comuni italiani';
-  const activeList = pathname === '/' || pathname === '/comuni';
-  const inComuneSection = activeList || pathname.startsWith('/comuni/');
+  const activeTitle =
+    pathname === '/'
+      ? 'CosaSuccedeInItalia'
+      : pathname === '/stato'
+        ? 'Stato dei servizi'
+        : 'Comuni italiani';
+  const activeHome = pathname === '/';
+  const activeList = pathname === '/comuni';
+  const activeComuneSection = pathname === '/comuni' || pathname.startsWith('/comuni/');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -155,7 +163,7 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
         </Link>
         <nav className="flowly-rail-nav" aria-label="Accesso rapido">
           {destinations.map(({ href, label, icon }) => {
-            const active = icon === 'list' ? inComuneSection : pathname === href;
+            const active = pathname === href || (icon === 'list' && activeComuneSection);
             return (
               <Link
                 key={label}
@@ -189,16 +197,26 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
 
         <nav
           className="flowly-page-tabs"
-          aria-label={pathname === '/stato' ? 'Sezione Stato dei servizi' : 'Sezione Comuni'}
+          aria-label={
+            pathname === '/stato'
+              ? 'Sezione Stato dei servizi'
+              : activeHome
+                ? 'Sezione Home'
+                : 'Sezione Comuni'
+          }
         >
           {pathname === '/stato' ? (
             <Link href="/stato" aria-current="page">
               Panoramica
             </Link>
+          ) : activeHome ? (
+            <Link href="/" aria-current="page">
+              Panoramica
+            </Link>
           ) : (
             <>
               <Link
-                href="/"
+                href="/comuni"
                 onClick={preserveListQuery}
                 aria-current={activeList ? 'page' : undefined}
               >

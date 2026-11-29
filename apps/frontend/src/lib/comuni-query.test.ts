@@ -41,7 +41,9 @@ describe('parseComuniQuery', () => {
 
 describe('comuniHref', () => {
   it('non mette in URL una ricerca più corta di 2 lettere', () => {
-    expect(comuniHref({ q: 'r', regione: '', provincia: '', page: 1, pageSize: 20 })).toBe('/');
+    expect(comuniHref({ q: 'r', regione: '', provincia: '', page: 1, pageSize: 20 })).toBe(
+      '/comuni',
+    );
     expect(apiComuniQuery({ q: 'r', regione: '03', provincia: '', page: 2, pageSize: 20 }).q).toBe(
       '',
     );
@@ -49,13 +51,13 @@ describe('comuniHref', () => {
 
   it('non inoltra una ricerca oltre il limite', () => {
     const raw = parseComuniQuery({ q: 'c'.repeat(101), regione: '12' });
-    expect(comuniHref(raw)).toBe('/?regione=12');
+    expect(comuniHref(raw)).toBe('/comuni?regione=12');
     expect(apiComuniQuery(raw).q).toBe('');
   });
 
   it('costruisce un indirizzo condivisibile', () => {
     expect(
       comuniHref({ q: 'milano', regione: '03', provincia: '015', page: 2, pageSize: 20 }),
-    ).toBe('/?q=milano&regione=03&provincia=015&page=2');
+    ).toBe('/comuni?q=milano&regione=03&provincia=015&page=2');
   });
 });
