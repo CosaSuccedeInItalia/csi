@@ -3,7 +3,12 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 import { useEffect, useRef, useState } from 'react';
-import type { LngLatBoundsLike, Map as LibreMap, Marker as LibreMarker } from 'maplibre-gl';
+import type {
+  LngLatBoundsLike,
+  Map as LibreMap,
+  Marker as LibreMarker,
+  Popup as LibrePopup,
+} from 'maplibre-gl';
 
 import type { MunicipalMapData, Office } from './map-data';
 
@@ -44,6 +49,65 @@ const fitOptions = {
   duration: 0,
 };
 
+export function createOfficePopup(
+  Popup: typeof LibrePopup,
+  map: LibreMap,
+  office: Office,
+  onDismiss: () => void,
+  onShowDetails: (id: string) => void,
+) {
+  const content = document.createElement('aside');
+  content.className = 'fleet-map-callout';
+  content.setAttribute('aria-labelledby', 'fleet-map-callout-title');
+
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'fleet-map-callout-close';
+  close.setAttribute('aria-label', 'Chiudi dettagli sede');
+  close.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>';
+  close.addEventListener('click', onDismiss);
+
+  const category = document.createElement('span');
+  category.className = 'fleet-map-callout-category';
+  category.dataset.category = office.category;
+  category.textContent = office.category === 'municipio' ? 'Municipio' : 'Anagrafe';
+
+  const title = document.createElement('h4');
+  title.id = 'fleet-map-callout-title';
+  title.textContent = office.name;
+
+  const address = document.createElement('p');
+  address.textContent = office.address;
+
+  content.append(close, category, title, address);
+
+  if (office.details) {
+    const details = document.createElement('button');
+    details.type = 'button';
+    details.className = 'fleet-map-callout-details';
+    details.textContent = 'Orari e contatti';
+    details.addEventListener('click', () => onShowDetails(office.id));
+    content.append(details);
+  }
+
+  return new Popup({
+    closeButton: false,
+    closeOnClick: false,
+    closeOnMove: false,
+    focusAfterOpen: false,
+    maxWidth: 'none',
+    // Scalar offsets remain relative to MapLibre's chosen auto-anchor, so
+    // the popup keeps a gap from the marker even when it flips at map edges.
+    offset: 22,
+    className: 'fleet-map-callout-popup',
+    padding: { top: 12, right: 12, bottom: 12, left: 12 },
+  })
+    .setLngLat([office.longitude, office.latitude])
+    .setDOMContent(content)
+    .addTo(map);
+}
+
 export function MapCanvas({
   boundary,
   districts,
@@ -56,9 +120,14 @@ export function MapCanvas({
   districtCount,
 }: CanvasProps) {
   const container = useRef<HTMLDivElement>(null);
-  const [engine, setEngine] = useState<{ map: LibreMap; Marker: typeof LibreMarker } | null>(null);
+  const [engine, setEngine] = useState<{
+    map: LibreMap;
+    Marker: typeof LibreMarker;
+    Popup: typeof LibrePopup;
+  } | null>(null);
   const [failed, setFailed] = useState(false);
   const markers = useRef<LibreMarker[]>([]);
+  const popup = useRef<LibrePopup | null>(null);
 
   useEffect(() => {
     const element = container.current;
@@ -70,7 +139,7 @@ export function MapCanvas({
     };
     const timer = window.setTimeout(fail, 10_000);
     void import('maplibre-gl')
-      .then(({ Map, Marker, setWorkerUrl }) => {
+      .then(({ Map, Marker, Popup, setWorkerUrl }) => {
         if (disposed) return;
         setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
         const bounds = getBounds(boundary) as [number, number, number, number];
@@ -197,7 +266,7 @@ export function MapCanvas({
               buildingLayer,
             );
           }
-          setEngine({ map: instance, Marker });
+          setEngine({ map: instance, Marker, Popup });
         });
         map.on('error', fail);
         map.on('webglcontextlost', fail);
@@ -241,13 +310,34 @@ export function MapCanvas({
       const button = marker.getElement();
       const active = button.dataset.officeId === selected?.id;
       button.setAttribute('aria-pressed', String(active));
-      button.style.zIndex = active ? '2' : '1';
+      button.style.zIndex = active ? '10' : '1';
     }
     const office = selected;
     if (office) {
       engine.map.easeTo({ center: [office.longitude, office.latitude], zoom: 15.2, duration: 500 });
     }
   }, [engine, failed, offices, selected]);
+
+  useEffect(() => {
+    if (!engine || failed || !selected) {
+      popup.current?.remove();
+      popup.current = null;
+      return;
+    }
+
+    const currentPopup = createOfficePopup(
+      engine.Popup,
+      engine.map,
+      selected,
+      onDismiss,
+      onShowDetails,
+    );
+    popup.current = currentPopup;
+    return () => {
+      currentPopup.remove();
+      if (popup.current === currentPopup) popup.current = null;
+    };
+  }, [engine, failed, onDismiss, onShowDetails, selected]);
 
   return (
     <div className="fleet-map-canvas relative min-w-0 bg-map">
@@ -266,34 +356,6 @@ export function MapCanvas({
           Caricamento della mappa…
         </p>
       ) : null}
-      {selected && !failed && (
-        <aside className="fleet-map-callout" aria-labelledby="fleet-map-callout-title">
-          <button
-            type="button"
-            className="fleet-map-callout-close"
-            aria-label="Chiudi dettagli sede"
-            onClick={onDismiss}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 6 12 12M18 6 6 18" />
-            </svg>
-          </button>
-          <span className="fleet-map-callout-category" data-category={selected.category}>
-            {selected.category === 'municipio' ? 'Municipio' : 'Anagrafe'}
-          </span>
-          <h4 id="fleet-map-callout-title">{selected.name}</h4>
-          <p>{selected.address}</p>
-          {selected.details && (
-            <button
-              type="button"
-              className="fleet-map-callout-details"
-              onClick={() => onShowDetails(selected.id)}
-            >
-              Orari e contatti
-            </button>
-          )}
-        </aside>
-      )}
       <div className="fleet-map-footer">
         <span className="fleet-map-counts">
           {offices.length} {offices.length === 1 ? 'sede' : 'sedi'}
