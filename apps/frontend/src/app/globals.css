@@ -589,7 +589,7 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
 
 .flowly-content--map .fleet-office-panel {
   border-color: var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--card);
 }
 
@@ -617,9 +617,13 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
 
 .flowly-content--map .fleet-feed-card {
   border-color: var(--border);
-  border-radius: 10px;
-  background: var(--muted);
+  border-radius: 8px;
+  background: var(--card);
   color: var(--card-foreground);
+}
+
+.flowly-content--map .fleet-feed-card-top {
+  margin-bottom: 4px;
 }
 
 .flowly-content--map .fleet-feed-card .fleet-feed-detail,
@@ -640,6 +644,76 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
 .flowly-content--map .fleet-feed-action:hover {
   background: var(--accent);
   color: var(--accent-foreground);
+}
+
+.flowly-content--map .fleet-count {
+  border-radius: 6px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.flowly-content--map .fleet-office-list {
+  scrollbar-color: var(--input) transparent;
+}
+
+.flowly-content--map .fleet-map-deck {
+  grid-template-rows: 36px minmax(0, 1fr);
+}
+
+.flowly-content--map .fleet-map-deck::before {
+  display: none;
+}
+
+.flowly-content--map .fleet-tabs {
+  align-items: stretch;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+  padding: 0 10px;
+}
+
+.flowly-content--map .fleet-tab,
+.flowly-content--map .fleet-tab:first-of-type {
+  flex: 0 0 auto;
+  clip-path: none;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.flowly-content--map .fleet-tab::before {
+  display: none;
+}
+
+.flowly-content--map .fleet-tab:has(:checked) {
+  color: var(--foreground);
+}
+
+.flowly-content--map .fleet-tab:has(:checked)::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--foreground);
+  content: '';
+}
+
+.flowly-content--map .fleet-map-frame {
+  margin: 14px 12px 12px;
+  border-color: var(--border);
+  border-radius: 12px;
+}
+
+.flowly-content--map .fleet-office-panel {
+  margin-top: 36px;
+  padding: 6px;
+}
+
+.flowly-content--map .fleet-office-header {
+  min-height: 34px;
+  padding-inline: 8px;
 }
 
 .flowly-map-sources {
@@ -1779,6 +1853,10 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
     max-height: 38rem;
     margin-top: 0;
   }
+
+  .flowly-content--map .fleet-office-panel {
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 600px) {
@@ -1908,6 +1986,10 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
 
   .fleet-map-deck {
     min-height: 25rem;
+  }
+
+  .flowly-content--map .fleet-map-frame {
+    margin: 10px 6px;
   }
 
   .fleet-map-attribution {
