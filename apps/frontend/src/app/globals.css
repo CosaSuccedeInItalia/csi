@@ -539,22 +539,116 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
 }
 
 .flowly-content--map {
-  padding: 0;
+  padding: 22px 24px 28px;
 }
 
-.flowly-content--map .fleet-shell {
-  min-height: 100%;
-  background: transparent;
+.flowly-comune-detail {
+  gap: 24px;
 }
 
-.flowly-content--map .fleet-main {
-  max-width: none;
+.flowly-section-heading {
   margin: 0;
-  padding: 24px 24px 28px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.flowly-content--map .fleet-shell .fleet-main:has(.fleet-map-workspace) {
-  padding-right: 24px;
+.flowly-data-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  padding-inline: 16px;
+  box-shadow: none;
+}
+
+.flowly-source-card {
+  border-color: var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 16px;
+  color: var(--card-foreground);
+  font-size: 12px;
+}
+
+.flowly-source-card h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.flowly-source-card p {
+  line-height: 1.55;
+}
+
+.flowly-source-card ul {
+  display: grid;
+  gap: 8px;
+}
+
+.flowly-content--map .fleet-office-panel {
+  border-color: var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.flowly-content--map .fleet-office-header {
+  border-radius: 8px;
+  background: var(--secondary);
+  color: var(--card-foreground);
+}
+
+.flowly-content--map .fleet-panel-switch {
+  border-color: var(--border);
+  border-radius: 7px;
+  background: var(--muted);
+}
+
+.flowly-content--map .fleet-panel-switch button {
+  border-radius: 5px;
+  color: var(--muted-foreground);
+}
+
+.flowly-content--map .fleet-panel-switch button[aria-pressed='true'] {
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.flowly-content--map .fleet-feed-card {
+  border-color: var(--border);
+  border-radius: 10px;
+  background: var(--muted);
+  color: var(--card-foreground);
+}
+
+.flowly-content--map .fleet-feed-card .fleet-feed-detail,
+.flowly-content--map .fleet-feed-card .fleet-feed-address {
+  color: var(--muted-foreground);
+}
+
+.flowly-content--map .fleet-feed-card .fleet-feed-name {
+  color: var(--foreground);
+}
+
+.flowly-content--map .fleet-feed-action {
+  border-radius: 6px;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.flowly-content--map .fleet-feed-action:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.flowly-map-sources {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 16px;
+  color: var(--card-foreground);
+  font-size: 12px;
 }
 
 .flowly-shell .flowly-content form:not(.flowly-global-search) {
@@ -1777,12 +1871,7 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
   }
 
   .flowly-content--map {
-    padding: 0;
-  }
-
-  .flowly-content--map .fleet-main,
-  .flowly-content--map .fleet-shell .fleet-main:has(.fleet-map-workspace) {
-    padding: 12px;
+    padding: 17px 14px 24px;
   }
 
   .flowly-shell .flowly-content form:not(.flowly-global-search) {

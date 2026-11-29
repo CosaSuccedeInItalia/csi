@@ -15,7 +15,7 @@ export function ComuneDetail({
   children?: ReactNode;
 }) {
   return (
-    <article className="fleet-comune-detail flex flex-col gap-8">
+    <article className="flowly-comune-detail fleet-comune-detail flex flex-col gap-8">
       <div className="fleet-comune-heading flex flex-col items-start gap-2 rounded-2xl border bg-accent px-5 py-6 text-accent-foreground sm:px-8">
         <Link
           href="/"
@@ -36,8 +36,8 @@ export function ComuneDetail({
         ) : null}
       </div>
       {children}
-      <h2 className="text-2xl font-semibold tracking-tight">Anagrafica del comune</h2>
-      <dl className="divide-y divide-border rounded-xl bg-card px-4 ring-1 ring-foreground/10">
+      <h2 className="flowly-section-heading">Anagrafica del comune</h2>
+      <dl className="flowly-data-card divide-y divide-border">
         <Field label="Codice ISTAT" value={comune.codiceIstat} />
         <Field label="Nome" value={comune.nome} />
         <Field label="Nome in altra lingua" value={comune.nomeAltraLingua ?? 'Non indicato'} />
@@ -49,7 +49,9 @@ export function ComuneDetail({
           value={`${comune.provincia.nome} · ${comune.provincia.sigla} (${comune.provincia.codice})`}
         />
       </dl>
-      <ProvenanceNote provenance={provenance} />
+      <div className="flowly-source-card">
+        <ProvenanceNote provenance={provenance} />
+      </div>
     </article>
   );
 }

@@ -26,7 +26,7 @@ export async function MunicipalMap({ istatCode, name }: { istatCode: string; nam
           <aside
             id="fonti-cartografiche"
             aria-label="Fonti cartografiche"
-            className="rounded-xl border bg-card p-5 text-sm"
+            className="flowly-map-sources rounded-xl border bg-card p-5 text-sm"
           >
             <h3 className="font-semibold">Fonti cartografiche</h3>
             <p className="mt-1 text-muted-foreground">
@@ -63,7 +63,7 @@ export async function MunicipalMap({ istatCode, name }: { istatCode: string; nam
           </aside>
         </>
       ) : (
-        <p className="rounded-xl border bg-card p-5 text-muted-foreground">
+        <p className="flowly-map-sources rounded-xl border bg-card p-5 text-muted-foreground">
           {result.state === 'missing'
             ? 'Per questo comune i dati cartografici non sono ancora disponibili.'
             : 'Al momento non riusciamo a mostrare i dati cartografici di questo comune.'}
