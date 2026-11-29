@@ -818,7 +818,7 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
 
 .flowly-overview-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -869,6 +869,52 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
 .flowly-overview-actions svg {
   width: 16px;
   height: 16px;
+}
+
+.flowly-overview-area .flowly-overview-icon {
+  border-color: color-mix(in srgb, var(--overview-accent) 22%, var(--border));
+  background: color-mix(in srgb, var(--overview-accent) 11%, var(--card));
+  color: var(--overview-accent);
+}
+
+.flowly-overview-icon.is-economy {
+  --overview-accent: #0f766e;
+}
+
+.flowly-overview-icon.is-politics {
+  --overview-accent: #3974bd;
+}
+
+.flowly-overview-icon.is-health {
+  --overview-accent: #e66c72;
+}
+
+.flowly-overview-icon.is-education {
+  --overview-accent: #8758c4;
+}
+
+.flowly-overview-icon.is-works {
+  --overview-accent: #c48a26;
+}
+
+.flowly-overview-icon.is-contracts {
+  --overview-accent: #4384bc;
+}
+
+.flowly-overview-icon.is-territory {
+  --overview-accent: #0f766e;
+}
+
+.flowly-overview-icon.is-environment {
+  --overview-accent: #548b48;
+}
+
+.flowly-overview-icon.is-society {
+  --overview-accent: #8056b8;
+}
+
+.flowly-overview-icon.is-justice {
+  --overview-accent: #64748b;
 }
 
 .flowly-overview-status {
@@ -989,7 +1035,7 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
   text-underline-offset: 3px;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1200px) {
   .flowly-overview-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -119,17 +119,31 @@ describe('URL dell’elenco comuni', () => {
   it('mostra la panoramica della piattaforma e inoltra i vecchi URL query all’elenco', async () => {
     render(await HomePage({ searchParams: Promise.resolve({}) }));
     expect(screen.getByRole('heading', { name: 'CosaSuccedeInItalia' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Esplora gli ambiti' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Territorio e comuni' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Economia e lavoro' })).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: 'Istituzioni e spesa pubblica' }),
+      screen.getByRole('heading', { name: 'I pilastri della piattaforma' }),
     ).toBeInTheDocument();
+    const pillarCards = Array.from(
+      screen
+        .getByRole('region', { name: 'I pilastri della piattaforma' })
+        .querySelectorAll('.flowly-overview-area'),
+    );
     expect(
-      screen.getByRole('heading', { name: 'Salute, istruzione e servizi' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Ambiente e mobilità' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Società e cultura' })).toBeInTheDocument();
+      pillarCards.map((card) => [
+        card.querySelector('h3')?.textContent,
+        card.querySelector('p')?.textContent,
+      ]),
+    ).toEqual([
+      ['Economia e tasse', 'Entrate, spese e debito'],
+      ['Politica', 'Eletti, attività e decisioni'],
+      ['Sanità', 'Costi, strutture e servizi'],
+      ['Istruzione', 'Scuole e investimenti'],
+      ['Opere pubbliche', 'Cantieri, costi e ritardi'],
+      ['Appalti pubblici', 'Contratti e aggiudicatari'],
+      ['Territorio', 'Comuni e qualità della vita'],
+      ['Ambiente', 'Inquinamento e risorse'],
+      ['Popolazione e lavoro', 'Demografia e occupazione'],
+      ['Giustizia e sicurezza', 'Criminalità e tribunali'],
+    ]);
     expect(screen.getByRole('heading', { name: 'Disponibile oggi' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Elenco dei comuni' })).toHaveAttribute(
       'href',
@@ -140,8 +154,11 @@ describe('URL dell’elenco comuni', () => {
       '/comuni/015146',
     );
     expect(screen.getByText('Elenco territoriale e mappa comunale')).toBeInTheDocument();
-    expect(screen.getByText(/La consultazione parte da Territorio e comuni/)).toBeInTheDocument();
+    expect(screen.getByText('Il territorio è il primo pilastro consultabile.')).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /Esplora i comuni/ })).toHaveLength(1);
+    expect(
+      screen.getByRole('region', { name: 'I pilastri della piattaforma' }).querySelectorAll('a'),
+    ).toHaveLength(1);
     expect(screen.getByRole('link', { name: 'ISTAT' })).toHaveAttribute(
       'href',
       provenance.sourceUrl,

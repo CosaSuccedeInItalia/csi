@@ -12,39 +12,73 @@ type HomePageProps = {
 
 const areas = [
   {
-    title: 'Territorio e comuni',
-    topics: 'Anagrafiche, confini e sedi',
-    icon: 'territory',
+    title: 'Economia e tasse',
+    topics: 'Entrate, spese e debito',
+    icon: 'wallet',
+    accent: 'economy',
+    available: false,
+  },
+  {
+    title: 'Politica',
+    topics: 'Eletti, attività e decisioni',
+    icon: 'temple',
+    accent: 'politics',
+    available: false,
+  },
+  {
+    title: 'Sanità',
+    topics: 'Costi, strutture e servizi',
+    icon: 'heart',
+    accent: 'health',
+    available: false,
+  },
+  {
+    title: 'Istruzione',
+    topics: 'Scuole e investimenti',
+    icon: 'book',
+    accent: 'education',
+    available: false,
+  },
+  {
+    title: 'Opere pubbliche',
+    topics: 'Cantieri, costi e ritardi',
+    icon: 'crane',
+    accent: 'works',
+    available: false,
+  },
+  {
+    title: 'Appalti pubblici',
+    topics: 'Contratti e aggiudicatari',
+    icon: 'buildings',
+    accent: 'contracts',
+    available: false,
+  },
+  {
+    title: 'Territorio',
+    topics: 'Comuni e qualità della vita',
+    icon: 'pin',
+    accent: 'territory',
     available: true,
   },
   {
-    title: 'Economia e lavoro',
-    topics: 'Redditi, fisco, lavoro, casa e costo della vita',
-    icon: 'economy',
+    title: 'Ambiente',
+    topics: 'Inquinamento e risorse',
+    icon: 'leaf',
+    accent: 'environment',
     available: false,
   },
   {
-    title: 'Istituzioni e spesa pubblica',
-    topics: 'Politica, bilanci, appalti e opere',
-    icon: 'institutions',
+    title: 'Popolazione e lavoro',
+    topics: 'Demografia e occupazione',
+    icon: 'group',
+    accent: 'society',
     available: false,
   },
   {
-    title: 'Salute, istruzione e servizi',
-    topics: 'Sanità, scuola, servizi, diritti e agevolazioni',
-    icon: 'services',
-    available: false,
-  },
-  {
-    title: 'Ambiente e mobilità',
-    topics: 'Ambiente, energia e trasporti',
-    icon: 'mobility',
-    available: false,
-  },
-  {
-    title: 'Società e cultura',
-    topics: 'Popolazione, giustizia, sicurezza, turismo e cultura',
-    icon: 'society',
+    title: 'Giustizia e sicurezza',
+    topics: 'Criminalità e tribunali',
+    icon: 'scales',
+    accent: 'justice',
     available: false,
   },
 ] as const;
@@ -66,11 +100,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
       <section className="flowly-overview-areas" aria-labelledby="overview-areas-title">
         <div className="flowly-overview-section-heading">
-          <h2 id="overview-areas-title">Esplora gli ambiti</h2>
-          <p>
-            La consultazione parte da Territorio e comuni. Gli altri ambiti fanno parte del
-            progetto.
-          </p>
+          <h2 id="overview-areas-title">I pilastri della piattaforma</h2>
+          <p>Il territorio è il primo pilastro consultabile.</p>
         </div>
         <div className="flowly-overview-grid">
           {areas.map((area) => (
@@ -79,7 +110,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               key={area.title}
             >
               <div className="flowly-overview-area-top">
-                <span className="flowly-overview-icon" aria-hidden="true">
+                <span className={`flowly-overview-icon is-${area.accent}`} aria-hidden="true">
                   <AreaIcon name={area.icon} />
                 </span>
                 {area.available ? (
@@ -158,20 +189,29 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   );
 }
 
-function AreaIcon({ name }: { name: string }) {
-  const paths: Record<string, string> = {
-    territory: 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V10Z',
-    economy: 'M3 3v18h18M7 14l4-4 4 3 6-7M17 6h4v4',
-    institutions: 'M3 21h18M5 18V9m7 9V9m7 9V9M3 6l9-4 9 4v2H3V6Z',
-    services: 'M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Zm-4-11 3 3 5-6',
-    mobility: 'M3 17h2m14 0h2M5 17l1.5-6h11L19 17m-14 0v2h3v-2h8v2h3v-2m-13-6 1-4h8l1 4',
-    society:
-      'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6-7a4 4 0 0 1 0 8m2 3a4 4 0 0 1 3 4v2',
-    available: 'M5 12h14m-7-7 7 7-7 7',
-    map: 'M3 6 9 3l6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15',
-    sources: 'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',
-  };
+const iconPaths = {
+  territory: 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V10Z',
+  wallet:
+    'M4 6h16a1 1 0 0 1 1 1v13H5a2 2 0 0 1-2-2V6Zm0 0V5a2 2 0 0 1 2-2h13v3m2 5h-5a2 2 0 0 0 0 4h5v-4Zm-5 2h.01',
+  temple: 'M3 21h18M5 18V9m7 9V9m7 9V9M3 6l9-4 9 4v2H3V6Z',
+  heart:
+    'M20.8 8.7c0 5.2-8.8 11-8.8 11S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z',
+  book: 'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Zm0 0V22m4-15h8m-8 4h8',
+  crane: 'M3 21h18M5 21V5m0 1h14l-3 3m3-3v4m-4 11v-8m-4 8v-5m-4 5v-2',
+  buildings: 'M3 21h18M5 18V7l7-4 7 4v11M9 9h1m4 0h1m-6 4h1m4 0h1m-6 5v-3h4v3',
+  pin: 'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  leaf: 'M20 4c-8 0-14 4-14 11 0 3 2 5 5 5 7 0 9-8 9-16ZM4 21c2-5 6-8 11-11',
+  group:
+    'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6-7a4 4 0 0 1 0 8m2 3a4 4 0 0 1 3 4v2',
+  scales: 'M12 3v18m-6 0h12M5 7h14m-14 0 3-4 3 4m5 0 3-4 3 4M5 7l-3 8h6L5 7Zm14 0-3 8h6l-3-8Z',
+  available: 'M5 12h14m-7-7 7 7-7 7',
+  map: 'M3 6 9 3l6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15',
+  sources: 'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',
+} as const;
 
+type AreaIconName = keyof typeof iconPaths;
+
+function AreaIcon({ name }: { name: AreaIconName }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -181,7 +221,7 @@ function AreaIcon({ name }: { name: string }) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d={paths[name] ?? paths.territory} />
+      <path d={iconPaths[name]} />
     </svg>
   );
 }
