@@ -15,14 +15,7 @@ export default async function ComuniIndexPage({ searchParams }: ComuniPageProps)
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flowly-page-heading">
-        <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-[28px]">
-          Elenco dei comuni
-        </h1>
-        <p className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
-          Cerca per nome, regione o provincia. I dati arrivano dall’elenco ufficiale ISTAT.
-        </p>
-      </div>
+      <h1 className="sr-only">Elenco dei comuni</h1>
       <Suspense fallback={<p role="status">Stiamo caricando i comuni…</p>}>
         <ComuneBrowser query={query} />
       </Suspense>

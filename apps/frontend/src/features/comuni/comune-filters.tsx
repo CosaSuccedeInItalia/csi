@@ -1,5 +1,90 @@
+import { Select } from '@base-ui/react/select';
 import type { Provincia, Regione } from '@csi/shared';
 import { useId } from 'react';
+
+const ALL_REGIONS = '__all_regions__';
+const ALL_PROVINCES = '__all_provinces__';
+
+export function FilterSelect({
+  label,
+  id,
+  value,
+  emptyValue,
+  placeholder,
+  disabled,
+  options,
+  onChange,
+  hiddenName,
+  includeEmptyOption = true,
+}: {
+  label: string;
+  id: string;
+  value: string;
+  emptyValue: string;
+  placeholder: string;
+  disabled?: boolean;
+  options: { value: string; label: string }[];
+  onChange: (value: string) => void;
+  hiddenName?: string;
+  includeEmptyOption?: boolean;
+}) {
+  return (
+    <div className="comune-filter-field">
+      <Select.Root
+        value={value || emptyValue}
+        onValueChange={(next) => onChange(!next || next === emptyValue ? '' : next)}
+        disabled={disabled}
+      >
+        <Select.Label className="comune-filter-label">{label}</Select.Label>
+        <Select.Trigger id={id} className="comune-select-trigger">
+          <Select.Value placeholder={placeholder}>
+            {(selected) =>
+              options.find((option) => option.value === selected)?.label ?? placeholder
+            }
+          </Select.Value>
+          <Select.Icon className="comune-select-chevron" aria-hidden="true">
+            ⌄
+          </Select.Icon>
+        </Select.Trigger>
+        <Select.Portal>
+          <Select.Positioner
+            className="comune-select-positioner"
+            side="bottom"
+            align="start"
+            sideOffset={4}
+            alignItemWithTrigger={false}
+          >
+            <Select.Popup className="comune-select-popup">
+              <Select.List>
+                {includeEmptyOption ? (
+                  <Select.Item value={emptyValue} className="comune-select-item">
+                    <Select.ItemText>{placeholder}</Select.ItemText>
+                    <Select.ItemIndicator className="comune-select-check" aria-hidden="true">
+                      ✓
+                    </Select.ItemIndicator>
+                  </Select.Item>
+                ) : null}
+                {options.map((option) => (
+                  <Select.Item
+                    key={option.value}
+                    value={option.value}
+                    className="comune-select-item"
+                  >
+                    <Select.ItemText>{option.label}</Select.ItemText>
+                    <Select.ItemIndicator className="comune-select-check" aria-hidden="true">
+                      ✓
+                    </Select.ItemIndicator>
+                  </Select.Item>
+                ))}
+              </Select.List>
+            </Select.Popup>
+          </Select.Positioner>
+        </Select.Portal>
+      </Select.Root>
+      {hiddenName ? <input type="hidden" name={hiddenName} value={value} /> : null}
+    </div>
+  );
+}
 
 export function ComuneFilters({
   regione,
@@ -16,53 +101,38 @@ export function ComuneFilters({
   onRegioneChange: (regione: string) => void;
   onProvinciaChange: (provincia: string) => void;
 }) {
-  const regioneId = useId();
-  const provinciaId = useId();
+  const id = useId();
   const provinceDellaRegione = province.filter((item) => item.regioneCodice === regione);
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      <div className="flex flex-col gap-2">
-        <label htmlFor={regioneId} className="font-medium">
-          Regione
-        </label>
-        <select
-          id={regioneId}
-          name="regione"
-          value={regione}
-          onChange={(event) => onRegioneChange(event.target.value)}
-          className="min-h-12 rounded-lg border border-input bg-card px-3 text-base"
-        >
-          <option value="">Tutte le regioni</option>
-          {regioni.map((regione) => (
-            <option key={regione.codice} value={regione.codice}>
-              {regione.nome}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor={provinciaId} className="font-medium">
-          Provincia
-        </label>
-        <select
-          id={provinciaId}
-          name="provincia"
-          value={provincia}
-          disabled={regione === ''}
-          onChange={(event) => onProvinciaChange(event.target.value)}
-          className="min-h-12 rounded-lg border border-input bg-card px-3 text-base disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <option value="">
-            {regione === '' ? 'Scegli prima una regione' : 'Tutte le province'}
-          </option>
-          {provinceDellaRegione.map((provincia) => (
-            <option key={provincia.codice} value={provincia.codice}>
-              {provincia.nome} ({provincia.sigla})
-            </option>
-          ))}
-        </select>
-      </div>
+    <div className="comune-filter-grid">
+      <FilterSelect
+        id={`${id}-regione`}
+        label="Regione"
+        value={regione}
+        emptyValue={ALL_REGIONS}
+        placeholder="Tutte le regioni"
+        options={regioni.map((item) => ({ value: item.codice, label: item.nome }))}
+        onChange={(value) => {
+          onRegioneChange(value);
+          onProvinciaChange('');
+        }}
+        hiddenName="regione"
+      />
+      <FilterSelect
+        id={`${id}-provincia`}
+        label="Provincia"
+        value={provincia}
+        emptyValue={ALL_PROVINCES}
+        placeholder={regione ? 'Tutte le province' : 'Scegli prima una regione'}
+        disabled={!regione}
+        options={provinceDellaRegione.map((item) => ({
+          value: item.codice,
+          label: `${item.nome} (${item.sigla})`,
+        }))}
+        onChange={onProvinciaChange}
+        hiddenName="provincia"
+      />
     </div>
   );
 }

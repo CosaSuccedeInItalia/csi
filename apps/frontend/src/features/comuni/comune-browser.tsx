@@ -27,27 +27,29 @@ export async function ComuneBrowser({ query }: { query: ComuniQuery }) {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <ComuneSearch
-        query={query}
-        regioni={regioni.ok ? regioni.data : []}
-        province={province.ok ? province.data : []}
-      />
-      {(!regioni.ok || !province.ok || comuni?.ok === false) && (
-        <LoadError href={comuniHref(query)} />
-      )}
-      {regioni.ok && province.ok && comuni?.ok && (
-        <>
-          <ResultSummary meta={comuni.data.meta} query={query} />
-          {comuni.data.items.length === 0 ? (
-            <EmptyResults query={query} />
-          ) : (
-            <ComuneList items={comuni.data.items} query={query} />
-          )}
-          <Pagination meta={comuni.data.meta} query={query} />
-          <ProvenanceNote provenance={comuni.provenance} />
-        </>
-      )}
+    <div className="comune-directory-view">
+      <section className="comune-directory-panel" aria-label="Directory dei comuni">
+        <ComuneSearch
+          query={query}
+          regioni={regioni.ok ? regioni.data : []}
+          province={province.ok ? province.data : []}
+        />
+        {(!regioni.ok || !province.ok || comuni?.ok === false) && (
+          <LoadError href={comuniHref(query)} />
+        )}
+        {regioni.ok && province.ok && comuni?.ok && (
+          <>
+            <ResultSummary meta={comuni.data.meta} query={query} />
+            {comuni.data.items.length === 0 ? (
+              <EmptyResults query={query} />
+            ) : (
+              <ComuneList items={comuni.data.items} query={query} />
+            )}
+            <Pagination meta={comuni.data.meta} query={query} />
+          </>
+        )}
+      </section>
+      {regioni.ok && province.ok && comuni?.ok && <ProvenanceNote provenance={comuni.provenance} />}
     </div>
   );
 }

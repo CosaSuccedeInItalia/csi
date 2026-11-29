@@ -4,7 +4,7 @@ import type { Provincia, Regione } from '@csi/shared';
 import { useRouter } from 'next/navigation';
 import { useId, useRef, useState, type FormEvent } from 'react';
 
-import { ComuneFilters } from '@/features/comuni/comune-filters';
+import { ComuneFilters, FilterSelect } from '@/features/comuni/comune-filters';
 import {
   comuniHref,
   comuniSearchError,
@@ -29,11 +29,14 @@ export function ComuneSearch({
   const hintId = useId();
   const errorId = useId();
   const [draft, setDraft] = useState(query);
+  const [filtersOpen, setFiltersOpen] = useState(Boolean(query.regione || query.provincia));
   const [previousQuery, setPreviousQuery] = useState(query);
   if (
     query.q !== previousQuery.q ||
     query.regione !== previousQuery.regione ||
-    query.provincia !== previousQuery.provincia
+    query.provincia !== previousQuery.provincia ||
+    query.sort !== previousQuery.sort ||
+    query.direction !== previousQuery.direction
   ) {
     setPreviousQuery(query);
     setDraft(query);
@@ -54,14 +57,19 @@ export function ComuneSearch({
       action="/comuni"
       method="get"
       onSubmit={onSubmit}
-      className="flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-6"
+      className="comune-search-form"
       role="search"
     >
       {query.pageSize !== DEFAULT_PAGE_SIZE && (
         <input type="hidden" name="pageSize" value={query.pageSize} />
       )}
-      <div className="flex flex-col gap-2">
-        <label htmlFor={inputId} className="font-medium">
+      <p className="comune-directory-breadcrumb">
+        <span>Territorio</span>
+        <span aria-hidden="true">›</span>
+        <strong>Comuni</strong>
+      </p>
+      <div className="comune-search-field">
+        <label htmlFor={inputId} className="sr-only">
           Cerca un comune
         </label>
         <input
@@ -74,40 +82,99 @@ export function ComuneSearch({
             const q = event.target.value;
             setDraft((current) => ({ ...current, q }));
           }}
-          placeholder="Ad esempio Roma"
+          placeholder="Cerca un comune…"
           autoComplete="off"
           enterKeyHint="search"
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${hintId} ${errorId}` : hintId}
-          className="min-h-12 w-full rounded-lg border border-input bg-card px-3 text-base"
+          className="comune-search-input"
         />
-        <p id={hintId} className="text-sm text-muted-foreground">
+        <p id={hintId} className="comune-search-hint">
           Da {MIN_QUERY_LENGTH} a {MAX_QUERY_LENGTH} caratteri. Maiuscole e accenti non contano.
         </p>
-        <p
-          id={errorId}
-          role="status"
-          className="text-sm font-medium text-destructive empty:sr-only"
-        >
+        <p id={errorId} role="status" className="comune-search-error empty:sr-only">
           {error}
         </p>
       </div>
-      <ComuneFilters
-        regione={draft.regione}
-        provincia={draft.provincia}
-        regioni={regioni}
-        province={province}
-        onRegioneChange={(regione) =>
-          setDraft((current) => ({ ...current, regione, provincia: '' }))
-        }
-        onProvinciaChange={(provincia) => setDraft((current) => ({ ...current, provincia }))}
+      <FilterSelect
+        id={`${inputId}-sort`}
+        label="Ordina per"
+        value={draft.sort}
+        emptyValue="__default_sort__"
+        placeholder="Nome"
+        includeEmptyOption={false}
+        options={[
+          { value: 'nome', label: 'Nome' },
+          { value: 'provincia', label: 'Provincia' },
+          { value: 'regione', label: 'Regione' },
+          { value: 'codiceIstat', label: 'Codice ISTAT' },
+        ]}
+        onChange={(sort) => {
+          const next = {
+            ...draft,
+            sort: sort as ComuniQuery['sort'],
+            direction: 'asc' as const,
+            page: 1,
+          };
+          setDraft(next);
+          router.push(comuniHref({ ...next, pageSize: query.pageSize }));
+        }}
       />
       <button
-        type="submit"
-        className="min-h-12 rounded-lg bg-primary px-5 font-semibold text-primary-foreground sm:self-start"
+        type="button"
+        className="comune-filters-toggle"
+        aria-expanded={filtersOpen}
+        aria-controls="comune-filters-panel"
+        onClick={() => setFiltersOpen((open) => !open)}
       >
-        Cerca
+        Filtri
+        {draft.regione || draft.provincia ? (
+          <span className="comune-filter-count">Attivi</span>
+        ) : null}
       </button>
+      <input type="hidden" name="sort" value={draft.sort === 'nome' ? '' : draft.sort} />
+      <input
+        type="hidden"
+        name="direction"
+        value={draft.direction === 'asc' ? '' : draft.direction}
+      />
+      {filtersOpen ? (
+        <button type="submit" className="comune-search-submit">
+          Applica
+        </button>
+      ) : null}
+      {!filtersOpen ? (
+        <button type="submit" className="comune-search-icon" aria-label="Cerca comuni">
+          ⌕
+        </button>
+      ) : null}
+      {filtersOpen ? (
+        <div id="comune-filters-panel" className="comune-filters-panel">
+          <ComuneFilters
+            regione={draft.regione}
+            provincia={draft.provincia}
+            regioni={regioni}
+            province={province}
+            onRegioneChange={(regione) =>
+              setDraft((current) => ({ ...current, regione, provincia: '' }))
+            }
+            onProvinciaChange={(provincia) => setDraft((current) => ({ ...current, provincia }))}
+          />
+          {draft.regione || draft.provincia ? (
+            <button
+              type="button"
+              className="comune-filters-clear"
+              onClick={() => {
+                const next = { ...draft, regione: '', provincia: '', page: 1 };
+                setDraft(next);
+                router.push(comuniHref({ ...next, pageSize: query.pageSize }));
+              }}
+            >
+              Rimuovi filtri
+            </button>
+          ) : null}
+        </div>
+      ) : null}
     </form>
   );
 }

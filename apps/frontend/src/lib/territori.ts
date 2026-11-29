@@ -53,6 +53,8 @@ export async function listComuni(query: ComuniQuery): Promise<ApiResult<ComuniPa
   }
   params.set('page', String(sent.page));
   params.set('pageSize', String(sent.pageSize));
+  if (sent.sort !== 'nome') params.set('sort', sent.sort);
+  if (sent.direction !== 'asc') params.set('direction', sent.direction);
 
   const result = await getJson(`/api/v1/comuni?${params.toString()}`);
   if (!result.ok) {

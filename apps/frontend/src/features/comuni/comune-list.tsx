@@ -2,6 +2,7 @@ import type { Comune } from '@csi/shared';
 import Link from 'next/link';
 
 import { Badge } from '@/components/ui/badge';
+import { ComunePageSizeSelect } from '@/features/comuni/comune-page-size-select';
 import { comuniHref, type ComuniQuery } from '@/lib/comuni-query';
 import type { PageMeta } from '@/lib/territori';
 
@@ -20,13 +21,11 @@ export function ComuneList({ items, query }: { items: Comune[]; query?: ComuniQu
           <caption className="sr-only">Elenco dei comuni italiani</caption>
           <thead>
             <tr>
-              <th scope="col">Comune</th>
-              <th scope="col">Provincia</th>
-              <th scope="col">Regione</th>
-              <th scope="col">Codice ISTAT</th>
-              <th scope="col">
-                <span className="sr-only">Scheda</span>
-              </th>
+              <SortHeader label="Comune" column="nome" query={query} />
+              <SortHeader label="Provincia" column="provincia" query={query} />
+              <SortHeader label="Regione" column="regione" query={query} />
+              <SortHeader label="Codice ISTAT" column="codiceIstat" query={query} />
+              <th scope="col">Azioni</th>
             </tr>
           </thead>
           <tbody>
@@ -59,7 +58,7 @@ export function ComuneList({ items, query }: { items: Comune[]; query?: ComuniQu
                     className="comune-directory-open"
                     aria-label={`Apri la scheda di ${comune.nome}`}
                   >
-                    Apri scheda <span aria-hidden="true">↗</span>
+                    <span aria-hidden="true">↗</span>
                   </Link>
                 </td>
               </tr>
@@ -98,7 +97,7 @@ export function ComuneList({ items, query }: { items: Comune[]; query?: ComuniQu
                   className="comune-feed-open"
                   aria-label={`Apri la scheda di ${comune.nome}`}
                 >
-                  Apri scheda <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             </article>
@@ -154,34 +153,102 @@ export function LoadError({ href }: { href: string }) {
 }
 
 export function Pagination({ meta, query }: { meta: PageMeta; query: ComuniQuery }) {
-  if (meta.totalPages <= 1) {
-    return null;
-  }
-  const previous = meta.page > 1 ? comuniHref({ ...query, page: meta.page - 1 }) : null;
-  const next = meta.page < meta.totalPages ? comuniHref({ ...query, page: meta.page + 1 }) : null;
-
+  const first = meta.total === 0 ? 0 : (meta.page - 1) * meta.pageSize + 1;
+  const last = Math.min(meta.page * meta.pageSize, meta.total);
+  const pages = visiblePages(meta.page, meta.totalPages);
   return (
-    <nav
-      aria-label="Pagine dei risultati"
-      className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
-    >
-      {previous ? (
-        <Link href={previous} className="inline-flex min-h-12 items-center font-semibold underline">
-          Pagina precedente
-        </Link>
-      ) : (
-        <span className="text-muted-foreground">Pagina precedente</span>
-      )}
-      <p>
-        Pagina {numberFormat.format(meta.page)} di {numberFormat.format(meta.totalPages)}
-      </p>
-      {next ? (
-        <Link href={next} className="inline-flex min-h-12 items-center font-semibold underline">
-          Pagina successiva
-        </Link>
-      ) : (
-        <span className="text-muted-foreground">Pagina successiva</span>
-      )}
+    <nav aria-label="Pagine dei risultati" className="comune-pagination">
+      <div className="comune-page-size">
+        <span id="page-size-label">Righe per pagina</span>
+        <ComunePageSizeSelect query={query} />
+      </div>
+      <span className="comune-page-range">
+        {numberFormat.format(first)}–{numberFormat.format(last)} di{' '}
+        {numberFormat.format(meta.total)} comuni
+      </span>
+      <div className="comune-page-links">
+        {meta.page > 1 ? (
+          <Link
+            href={comuniHref({ ...query, page: meta.page - 1 })}
+            className="comune-page-arrow"
+            aria-label="Pagina precedente"
+          >
+            ‹
+          </Link>
+        ) : (
+          <span className="comune-page-arrow" aria-disabled="true">
+            ‹
+          </span>
+        )}
+        {pages.map((page, index) =>
+          page === null ? (
+            <span key={`ellipsis-${index}`} className="comune-page-ellipsis" aria-hidden="true">
+              …
+            </span>
+          ) : page === meta.page ? (
+            <span key={page} className="comune-page-number" aria-current="page">
+              {page}
+            </span>
+          ) : (
+            <Link
+              key={page}
+              className="comune-page-number"
+              href={comuniHref({ ...query, page })}
+              aria-label={`Pagina ${page}`}
+            >
+              {page}
+            </Link>
+          ),
+        )}
+        {meta.page < meta.totalPages ? (
+          <Link
+            href={comuniHref({ ...query, page: meta.page + 1 })}
+            className="comune-page-arrow"
+            aria-label="Pagina successiva"
+          >
+            ›
+          </Link>
+        ) : (
+          <span className="comune-page-arrow" aria-disabled="true">
+            ›
+          </span>
+        )}
+      </div>
     </nav>
+  );
+}
+
+function SortHeader({
+  label,
+  column,
+  query,
+}: {
+  label: string;
+  column: ComuniQuery['sort'];
+  query?: ComuniQuery;
+}) {
+  if (!query) return <th scope="col">{label}</th>;
+  const active = query.sort === column;
+  const direction = active && query.direction === 'asc' ? 'desc' : 'asc';
+  const ariaSort = active ? (query.direction === 'asc' ? 'ascending' : 'descending') : 'none';
+  return (
+    <th scope="col" aria-sort={ariaSort}>
+      <Link
+        href={comuniHref({ ...query, sort: column, direction, page: 1 })}
+        className="comune-sort-link"
+      >
+        {label}
+        <span aria-hidden="true">{active ? (query.direction === 'asc' ? ' ↑' : ' ↓') : ' ↕'}</span>
+      </Link>
+    </th>
+  );
+}
+
+function visiblePages(current: number, total: number): (number | null)[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages = new Set([1, total, current, current - 1, current + 1]);
+  const sorted = [...pages].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
+  return sorted.flatMap((page, index) =>
+    index > 0 && page - sorted[index - 1] > 1 ? [null, page] : [page],
   );
 }

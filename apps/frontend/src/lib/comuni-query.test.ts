@@ -18,6 +18,8 @@ describe('parseComuniQuery', () => {
       provincia: '058',
       page: 3,
       pageSize: 50,
+      sort: 'nome',
+      direction: 'asc',
     });
   });
 
@@ -28,6 +30,8 @@ describe('parseComuniQuery', () => {
       provincia: '',
       page: 1,
       pageSize: 100,
+      sort: 'nome',
+      direction: 'asc',
     });
   });
 
@@ -41,12 +45,28 @@ describe('parseComuniQuery', () => {
 
 describe('comuniHref', () => {
   it('non mette in URL una ricerca più corta di 2 lettere', () => {
-    expect(comuniHref({ q: 'r', regione: '', provincia: '', page: 1, pageSize: 20 })).toBe(
-      '/comuni',
-    );
-    expect(apiComuniQuery({ q: 'r', regione: '03', provincia: '', page: 2, pageSize: 20 }).q).toBe(
-      '',
-    );
+    expect(
+      comuniHref({
+        q: 'r',
+        regione: '',
+        provincia: '',
+        page: 1,
+        pageSize: 20,
+        sort: 'nome',
+        direction: 'asc',
+      }),
+    ).toBe('/comuni');
+    expect(
+      apiComuniQuery({
+        q: 'r',
+        regione: '03',
+        provincia: '',
+        page: 2,
+        pageSize: 20,
+        sort: 'nome',
+        direction: 'asc',
+      }).q,
+    ).toBe('');
   });
 
   it('non inoltra una ricerca oltre il limite', () => {
@@ -57,7 +77,34 @@ describe('comuniHref', () => {
 
   it('costruisce un indirizzo condivisibile', () => {
     expect(
-      comuniHref({ q: 'milano', regione: '03', provincia: '015', page: 2, pageSize: 20 }),
+      comuniHref({
+        q: 'milano',
+        regione: '03',
+        provincia: '015',
+        page: 2,
+        pageSize: 20,
+        sort: 'nome',
+        direction: 'asc',
+      }),
     ).toBe('/comuni?q=milano&regione=03&provincia=015&page=2');
+  });
+
+  it('normalizza e serializza ordinamento non predefinito insieme ai filtri e alla pagina', () => {
+    const query = parseComuniQuery({
+      q: 'Roma',
+      regione: '12',
+      provincia: '058',
+      page: '3',
+      sort: 'provincia',
+      direction: 'desc',
+    });
+    expect(query).toMatchObject({ sort: 'provincia', direction: 'desc' });
+    expect(comuniHref(query)).toBe(
+      '/comuni?q=Roma&regione=12&provincia=058&page=3&sort=provincia&direction=desc',
+    );
+    expect(parseComuniQuery({ sort: 'non-valido', direction: 'later' })).toMatchObject({
+      sort: 'nome',
+      direction: 'asc',
+    });
   });
 });

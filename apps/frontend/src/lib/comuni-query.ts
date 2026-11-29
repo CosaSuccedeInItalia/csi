@@ -9,6 +9,8 @@ export interface ComuniQuery {
   provincia: string;
   page: number;
   pageSize: number;
+  sort: 'nome' | 'provincia' | 'regione' | 'codiceIstat';
+  direction: 'asc' | 'desc';
 }
 
 type RawSearchParams = Record<string, string | string[] | undefined>;
@@ -26,6 +28,8 @@ export function parseComuniQuery(raw: RawSearchParams): ComuniQuery {
     provincia,
     page: Number.isSafeInteger((page - 1) * pageSize) ? page : 1,
     pageSize,
+    sort: parseSort(first(raw.sort)),
+    direction: first(raw.direction) === 'desc' ? 'desc' : 'asc',
   };
 }
 
@@ -65,8 +69,14 @@ export function comuniHref(query: ComuniQuery): string {
   if (query.pageSize !== DEFAULT_PAGE_SIZE) {
     params.set('pageSize', String(query.pageSize));
   }
+  if (query.sort !== 'nome') params.set('sort', query.sort);
+  if (query.direction !== 'asc') params.set('direction', query.direction);
   const qs = params.toString();
   return qs ? `/comuni?${qs}` : '/comuni';
+}
+
+function parseSort(value: string): ComuniQuery['sort'] {
+  return value === 'provincia' || value === 'regione' || value === 'codiceIstat' ? value : 'nome';
 }
 
 function first(value: string | string[] | undefined): string {

@@ -7,7 +7,7 @@ import ComuneNotFound from '@/app/comuni/[codiceIstat]/not-found';
 import HomePage from '@/app/page';
 import { ComuneBrowser } from '@/features/comuni/comune-browser';
 import { ComuneDetail } from '@/features/comuni/comune-detail';
-import { ComuneList, EmptyResults, LoadError } from '@/features/comuni/comune-list';
+import { ComuneList, EmptyResults, LoadError, Pagination } from '@/features/comuni/comune-list';
 import { ComuneSearch } from '@/features/comuni/comune-search';
 import { ProvenanceNote } from '@/features/comuni/provenance-note';
 import { listComuni, listProvince, listRegioni } from '@/lib/territori';
@@ -50,7 +50,15 @@ const roma: Comune = {
   provincia: { codice: '058', nome: 'Roma', sigla: 'RM' },
 };
 
-const emptyQuery = { q: '', regione: '', provincia: '', page: 1, pageSize: 20 };
+const emptyQuery = {
+  q: '',
+  regione: '',
+  provincia: '',
+  page: 1,
+  pageSize: 20,
+  sort: 'nome' as const,
+  direction: 'asc' as const,
+};
 
 const regioni: Regione[] = [
   { codice: '03', nome: 'Lombardia', ripartizione: 'Nord-ovest' },
@@ -66,7 +74,21 @@ describe('ricerca e filtri', () => {
     push.mockClear();
   });
 
-  it('applica insieme testo e filtri dopo il cambio di regione e riparte dalla prima pagina', () => {
+  it('espone provincia disabilitata senza regione e restituisce il focus con Escape', async () => {
+    render(<ComuneSearch query={emptyQuery} regioni={regioni} province={province} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Filtri' }));
+    const provincia = screen.getByRole('combobox', { name: 'Provincia' });
+    expect(provincia).toBeDisabled();
+
+    const regione = screen.getByRole('combobox', { name: 'Regione' });
+    regione.focus();
+    fireEvent.keyDown(regione, { key: 'ArrowDown' });
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole('listbox'), { key: 'Escape' });
+    expect(regione).toHaveFocus();
+  });
+
+  it('applica insieme testo e filtri dopo il cambio di regione e riparte dalla prima pagina', async () => {
     render(
       <ComuneSearch
         query={{ ...emptyQuery, regione: '03', provincia: '215', page: 4, pageSize: 50 }}
@@ -77,14 +99,15 @@ describe('ricerca e filtri', () => {
 
     expect(screen.getByRole('search')).toHaveAttribute('action', '/comuni');
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Roma' } });
-    fireEvent.change(screen.getByLabelText('Regione'), { target: { value: '12' } });
-    const provincia = screen.getByLabelText('Provincia');
-    expect(provincia).toHaveValue('');
-    expect(screen.queryByRole('option', { name: 'Milano (MI)' })).toBeNull();
-    fireEvent.change(provincia, { target: { value: '058' } });
+    const regionTrigger = screen.getByRole('combobox', { name: 'Regione' });
+    fireEvent.keyDown(regionTrigger, { key: 'ArrowDown' });
+    fireEvent.keyDown(await screen.findByRole('option', { name: 'Lazio' }), { key: 'Enter' });
+    const provinceTrigger = screen.getByRole('combobox', { name: 'Provincia' });
+    fireEvent.keyDown(provinceTrigger, { key: 'ArrowDown' });
+    fireEvent.keyDown(await screen.findByRole('option', { name: 'Roma (RM)' }), { key: 'Enter' });
 
     expect(push).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Cerca' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Applica' }));
     expect(push).toHaveBeenCalledExactlyOnceWith(
       '/comuni?q=Roma&regione=12&provincia=058&pageSize=50',
     );
@@ -93,7 +116,7 @@ describe('ricerca e filtri', () => {
   it('spiega il limite, porta il focus sul campo e accetta la correzione', () => {
     render(<ComuneSearch query={emptyQuery} regioni={regioni} province={province} />);
     const campo = screen.getByRole('searchbox');
-    const cerca = screen.getByRole('button', { name: 'Cerca' });
+    const cerca = screen.getByRole('button', { name: 'Cerca comuni' });
     fireEvent.change(campo, { target: { value: 'c'.repeat(101) } });
     fireEvent.click(cerca);
 
@@ -181,7 +204,7 @@ describe('URL dell’elenco comuni', () => {
     expect(screen.getByRole('searchbox')).toHaveAccessibleDescription(
       /Usa al massimo 100 caratteri/,
     );
-    expect(screen.getByLabelText('Regione')).toHaveValue('12');
+    expect(screen.getByRole('combobox', { name: 'Regione' })).toHaveTextContent('Lazio');
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
@@ -194,7 +217,15 @@ describe('URL dell’elenco comuni', () => {
       href: '/comuni?q=Roma&regione=12&provincia=058&page=2&pageSize=50',
     },
   ])('porta a una pagina valida con $total risultati', async ({ total, totalPages, href }) => {
-    const query = { q: 'Roma', regione: '12', provincia: '058', page: 7, pageSize: 50 };
+    const query = {
+      q: 'Roma',
+      regione: '12',
+      provincia: '058',
+      page: 7,
+      pageSize: 50,
+      sort: 'nome' as const,
+      direction: 'asc' as const,
+    };
     vi.mocked(listComuni).mockResolvedValue({
       ok: true,
       data: { items: [], meta: { page: 7, pageSize: 50, total, totalPages }, provenance },
@@ -235,6 +266,28 @@ describe('elenco comuni', () => {
     expect(screen.getByRole('columnheader', { name: 'Codice ISTAT' })).toBeInTheDocument();
     expect(screen.getAllByText('Capoluogo')).toHaveLength(2);
     expect(screen.getAllByText('Guidonia Montecelio')).toHaveLength(2);
+  });
+
+  it('mostra una paginazione compatta e conserva filtri e ordinamento nei link', () => {
+    const query = {
+      ...emptyQuery,
+      q: 'Roma',
+      regione: '12',
+      sort: 'provincia' as const,
+      direction: 'desc' as const,
+      page: 3,
+      pageSize: 10,
+    };
+    render(
+      <Pagination meta={{ page: 3, pageSize: 10, total: 96, totalPages: 10 }} query={query} />,
+    );
+
+    expect(screen.getByText('21–30 di 96 comuni')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Pagina 4' })).toHaveAttribute(
+      'href',
+      '/comuni?q=Roma&regione=12&page=4&pageSize=10&sort=provincia&direction=desc',
+    );
+    expect(screen.getByRole('combobox', { name: 'Righe per pagina' })).toBeInTheDocument();
   });
 
   it('mostra lo stato vuoto', () => {

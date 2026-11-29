@@ -30,7 +30,15 @@ function comune(overrides: Partial<Comune> = {}): Comune {
   };
 }
 
-const query: ComuniQuery = { q: 'ro', regione: '12', provincia: '058', page: 2, pageSize: 20 };
+const query: ComuniQuery = {
+  q: 'ro',
+  regione: '12',
+  provincia: '058',
+  page: 2,
+  pageSize: 20,
+  sort: 'nome',
+  direction: 'asc',
+};
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -85,6 +93,25 @@ describe('listComuni', () => {
     await listComuni({ ...query, q: 'r', regione: '', provincia: '', page: 1 });
     const [url] = fetchMock.mock.calls[0] as [URL];
     expect(url.searchParams.has('q')).toBe(false);
+  });
+
+  it('invia l’ordinamento richiesto all’API', async () => {
+    vi.stubEnv('BACKEND_URL', 'http://backend.test');
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        json({
+          data: [comune()],
+          meta: { page: 1, pageSize: 20, total: 1, totalPages: 1 },
+          provenance,
+        }),
+      );
+    vi.stubGlobal('fetch', fetchMock);
+
+    await listComuni({ ...query, sort: 'provincia', direction: 'desc', page: 1 });
+    const [url] = fetchMock.mock.calls[0] as [URL];
+    expect(url.searchParams.get('sort')).toBe('provincia');
+    expect(url.searchParams.get('direction')).toBe('desc');
   });
 
   it('segnala un errore di rete', async () => {
