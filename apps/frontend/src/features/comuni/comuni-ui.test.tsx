@@ -118,6 +118,42 @@ describe('ricerca e filtri', () => {
     );
   });
 
+  it('scarta solo i filtri non applicati alla chiusura esterna e conserva ricerca e ordinamento', async () => {
+    render(
+      <ComuneSearch
+        query={{
+          ...emptyQuery,
+          regione: '03',
+          provincia: '215',
+          pageSize: 50,
+          sort: 'provincia',
+          direction: 'desc',
+        }}
+        regioni={regioni}
+        province={province}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Filtri/ }));
+    const regionTrigger = screen.getByRole('combobox', { name: 'Regione' });
+    fireEvent.keyDown(regionTrigger, { key: 'ArrowDown' });
+    fireEvent.keyDown(await screen.findByRole('option', { name: 'Lazio' }), { key: 'Enter' });
+    fireEvent.pointerDown(document.body);
+
+    expect(screen.getByRole('button', { name: /Filtri/ })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Filtri/ }));
+    expect(screen.getByRole('combobox', { name: 'Regione' })).toHaveTextContent('Lombardia');
+    expect(screen.getByRole('combobox', { name: 'Provincia' })).toHaveTextContent('Milano (MI)');
+
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Roma' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Cerca comuni' }));
+    expect(push).toHaveBeenCalledExactlyOnceWith(
+      '/comuni?q=Roma&regione=03&provincia=215&pageSize=50&sort=provincia&direction=desc',
+    );
+  });
+
   it('spiega il limite, porta il focus sul campo e accetta la correzione', () => {
     render(<ComuneSearch query={emptyQuery} regioni={regioni} province={province} />);
     const campo = screen.getByRole('searchbox');

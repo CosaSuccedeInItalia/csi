@@ -2,7 +2,7 @@
 
 import type { Provincia, Regione } from '@csi/shared';
 import { useRouter } from 'next/navigation';
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
 
 import { ComuneFilters, FilterSelect } from '@/features/comuni/comune-filters';
 import {
@@ -33,6 +33,10 @@ export function ComuneSearch({
   const [draft, setDraft] = useState(query);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [previousQuery, setPreviousQuery] = useState(query);
+  const closeFiltersWithoutApply = useCallback(() => {
+    setDraft((current) => ({ ...current, regione: query.regione, provincia: query.provincia }));
+    setFiltersOpen(false);
+  }, [query.regione, query.provincia]);
   if (
     query.q !== previousQuery.q ||
     query.regione !== previousQuery.regione ||
@@ -50,7 +54,7 @@ export function ComuneSearch({
       const target = event.target;
       if (!(target instanceof Element)) return;
       if (target.closest('.comune-select-positioner')) return;
-      if (!filtersMenuRef.current?.contains(target)) setFiltersOpen(false);
+      if (!filtersMenuRef.current?.contains(target)) closeFiltersWithoutApply();
     }
     function onKeyDown(event: KeyboardEvent) {
       const target = event.target;
@@ -60,7 +64,7 @@ export function ComuneSearch({
         (target instanceof Element && target.closest('.comune-select-positioner'))
       )
         return;
-      setFiltersOpen(false);
+      closeFiltersWithoutApply();
       filtersTriggerRef.current?.focus();
     }
     document.addEventListener('pointerdown', onPointerDown);
@@ -69,7 +73,7 @@ export function ComuneSearch({
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [filtersOpen]);
+  }, [closeFiltersWithoutApply, filtersOpen]);
 
   const error = comuniSearchError(draft.q);
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -176,13 +180,13 @@ export function ComuneSearch({
             className="comune-filters-toggle"
             aria-expanded={filtersOpen}
             aria-controls="comune-filters-panel"
-            onClick={() => setFiltersOpen((open) => !open)}
+            onClick={() => (filtersOpen ? closeFiltersWithoutApply() : setFiltersOpen(true))}
           >
             <svg aria-hidden="true" viewBox="0 0 16 16">
               <path d="M2 3h12L9 8v5l-2 1V8z" />
             </svg>
             Filtri
-            {draft.regione || draft.provincia ? (
+            {query.regione || query.provincia ? (
               <span className="comune-filter-count">Attivi</span>
             ) : null}
           </button>
