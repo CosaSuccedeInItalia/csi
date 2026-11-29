@@ -37,20 +37,43 @@ export class TerritoryService {
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? 20;
     const where = this.comuneWhere(query);
-    const [total, rows, acquisition] = await this.prisma.$transaction(
-      [
-        this.prisma.territoryComune.count({ where }),
-        this.prisma.territoryComune.findMany({
-          where,
-          include: comuneInclude,
-          orderBy: [{ nameIt: 'asc' }, { istatCode: 'asc' }],
-          skip: (page - 1) * pageSize,
-          take: pageSize,
-        }),
-        this.acquisition(),
-      ],
-      snapshot,
-    );
+    const [total, rows, acquisition] = await this.prisma.$transaction(async (tx) => {
+      const total = await tx.territoryComune.count({ where });
+      const normalized = query.q ? normalizeName(query.q) : undefined;
+      const exactWhere = normalized ? { ...where, nameNormalized: normalized } : undefined;
+      const exactCount = exactWhere ? await tx.territoryComune.count({ where: exactWhere }) : 0;
+      const offset = (page - 1) * pageSize;
+      const orderBy: Prisma.TerritoryComuneOrderByWithRelationInput[] = [
+        { nameIt: 'asc' },
+        { istatCode: 'asc' },
+      ];
+      const exact =
+        exactWhere && offset < exactCount
+          ? await tx.territoryComune.findMany({
+              where: exactWhere,
+              include: comuneInclude,
+              orderBy,
+              skip: offset,
+              take: pageSize,
+            })
+          : [];
+      const remaining = pageSize - exact.length;
+      const otherWhere = normalized
+        ? { ...where, nameNormalized: { contains: normalized, not: normalized } }
+        : where;
+      const others =
+        remaining > 0
+          ? await tx.territoryComune.findMany({
+              where: otherWhere,
+              include: comuneInclude,
+              orderBy,
+              skip: Math.max(0, offset - exactCount),
+              take: remaining,
+            })
+          : [];
+      const acquisition = await tx.territoryIstatAcquisition.findUnique({ where: { id: 1 } });
+      return [total, [...exact, ...others], acquisition] as const;
+    }, snapshot);
     return {
       data: rows.map(toComune),
       meta: {

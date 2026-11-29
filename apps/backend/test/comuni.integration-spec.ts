@@ -103,6 +103,55 @@ describe('elenco comuni against PostgreSQL', () => {
     ]);
   });
 
+  it('prioritizes exact normalized names across pages and filters', async () => {
+    const roma = await prisma.territoryComune.findUniqueOrThrow({ where: { istatCode: '058091' } });
+    const synthetic = await prisma.territoryComune.findMany({
+      where: { nameIt: { startsWith: 'Zeta sintetico' } },
+      take: 25,
+      orderBy: { istatCode: 'asc' },
+    });
+    try {
+      for (const [index, row] of synthetic.entries()) {
+        await prisma.territoryComune.update({
+          where: { id: row.id },
+          data: {
+            nameIt: `Aróma ${String(index).padStart(2, '0')}`,
+            nameNormalized: `aroma ${String(index).padStart(2, '0')}`,
+          },
+        });
+      }
+      const first = await request(app.getHttpServer()).get('/api/v1/comuni').query({ q: 'RÓMA' });
+      const second = await request(app.getHttpServer())
+        .get('/api/v1/comuni')
+        .query({ q: 'roma', page: 2 });
+      expect(first.body.meta.total).toBe(26);
+      expect(first.body.data[0].codiceIstat).toBe('058091');
+      expect(second.body.data).toHaveLength(6);
+      const ids = [...first.body.data, ...second.body.data].map(
+        (item: { codiceIstat: string }) => item.codiceIstat,
+      );
+      expect(new Set(ids).size).toBe(26);
+      const filtered = await request(app.getHttpServer())
+        .get('/api/v1/comuni')
+        .query({ q: 'ROMA', regione: '12', provincia: '258' });
+      expect(filtered.body.data[0].codiceIstat).toBe('058091');
+      expect(
+        filtered.body.data.every(
+          (item: { regione: { codice: string }; provincia: { codice: string } }) =>
+            item.regione.codice === '12' && item.provincia.codice === '258',
+        ),
+      ).toBe(true);
+      expect(roma.nameIt).toBe('Roma');
+    } finally {
+      for (const row of synthetic) {
+        await prisma.territoryComune.update({
+          where: { id: row.id },
+          data: { nameIt: row.nameIt, nameNormalized: row.nameNormalized },
+        });
+      }
+    }
+  });
+
   it('filters by region and by the statistical province code', async () => {
     const region = await request(app.getHttpServer())
       .get('/api/v1/comuni')
