@@ -43,10 +43,12 @@ export class TerritoryService {
       const exactWhere = normalized ? { ...where, nameNormalized: normalized } : undefined;
       const exactCount = exactWhere ? await tx.territoryComune.count({ where: exactWhere }) : 0;
       const offset = (page - 1) * pageSize;
-      const orderBy: Prisma.TerritoryComuneOrderByWithRelationInput[] = [
-        { nameIt: 'asc' },
-        { istatCode: 'asc' },
-      ];
+      const direction = query.direction ?? 'asc';
+      const orderBy: Prisma.TerritoryComuneOrderByWithRelationInput[] = [];
+      if (query.sort === 'provincia') orderBy.push({ uts: { name: direction } });
+      if (query.sort === 'regione') orderBy.push({ region: { name: direction } });
+      if (query.sort !== 'codiceIstat') orderBy.push({ nameIt: direction });
+      orderBy.push({ istatCode: direction });
       const exact =
         exactWhere && offset < exactCount
           ? await tx.territoryComune.findMany({

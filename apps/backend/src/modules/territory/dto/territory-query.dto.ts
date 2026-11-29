@@ -1,6 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform, Type } from 'class-transformer';
-import { IsInt, IsOptional, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
+import { IsIn, IsInt, IsOptional, Matches, Max, MaxLength, Min, MinLength } from 'class-validator';
 
 function trimString(value: unknown): unknown {
   return typeof value === 'string' ? value.trim() : value;
@@ -38,6 +38,16 @@ export class ListComuniQueryDto {
   @IsOptional()
   @Matches(/^\d{3}$/, { message: 'provincia deve essere il codice ISTAT di 3 cifre' })
   provincia?: string;
+
+  @ApiPropertyOptional({ enum: ['nome', 'provincia', 'regione', 'codiceIstat'], default: 'nome' })
+  @IsOptional()
+  @IsIn(['nome', 'provincia', 'regione', 'codiceIstat'])
+  sort?: 'nome' | 'provincia' | 'regione' | 'codiceIstat';
+
+  @ApiPropertyOptional({ enum: ['asc', 'desc'], default: 'asc' })
+  @IsOptional()
+  @IsIn(['asc', 'desc'])
+  direction?: 'asc' | 'desc';
 
   @ApiPropertyOptional({ default: 1, minimum: 1, example: 1 })
   @Type(() => Number)

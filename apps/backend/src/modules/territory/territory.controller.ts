@@ -34,11 +34,18 @@ export class ComuniController {
   @ApiOperation({
     summary: 'Elenco dei comuni italiani',
     description:
-      'Ricerca per denominazione italiana, filtri per regione e unità territoriale sovracomunale, paginazione. I dati arrivano dall’import ISTAT, non da una chiamata esterna a ogni richiesta.',
+      'Ricerca per denominazione italiana, filtri per regione e unità territoriale sovracomunale, paginazione e ordinamento. Una corrispondenza esatta precede gli altri risultati anche con ordinamento esplicito. I dati arrivano dall’import ISTAT, non da una chiamata esterna a ogni richiesta.',
   })
   @ApiQuery({ name: 'q', required: false, example: 'milano', description: 'Almeno 2 caratteri' })
   @ApiQuery({ name: 'regione', required: false, example: '03' })
   @ApiQuery({ name: 'provincia', required: false, example: '215' })
+  @ApiQuery({
+    name: 'sort',
+    required: false,
+    enum: ['nome', 'provincia', 'regione', 'codiceIstat'],
+    default: 'nome',
+  })
+  @ApiQuery({ name: 'direction', required: false, enum: ['asc', 'desc'], default: 'asc' })
   @ApiQuery({ name: 'page', required: false, example: 1 })
   @ApiQuery({ name: 'pageSize', required: false, example: 20 })
   @ApiOkResponse({ type: ComuniListResponseDto })

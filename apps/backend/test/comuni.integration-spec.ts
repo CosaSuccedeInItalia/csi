@@ -126,6 +126,10 @@ describe('elenco comuni against PostgreSQL', () => {
         .query({ q: 'roma', page: 2 });
       expect(first.body.meta.total).toBe(26);
       expect(first.body.data[0].codiceIstat).toBe('058091');
+      const sorted = await request(app.getHttpServer())
+        .get('/api/v1/comuni')
+        .query({ q: 'roma', sort: 'codiceIstat', direction: 'desc' });
+      expect(sorted.body.data[0].codiceIstat).toBe('058091');
       expect(second.body.data).toHaveLength(6);
       const ids = [...first.body.data, ...second.body.data].map(
         (item: { codiceIstat: string }) => item.codiceIstat,
@@ -197,6 +201,38 @@ describe('elenco comuni against PostgreSQL', () => {
     expect(names).toEqual(
       [...names].sort((left, right) => (left < right ? -1 : left > right ? 1 : 0)),
     );
+  });
+
+  it.each(['nome', 'provincia', 'regione', 'codiceIstat'] as const)(
+    'sorts %s consistently across pages in both directions',
+    async (sort) => {
+      for (const direction of ['asc', 'desc']) {
+        const all = await request(app.getHttpServer())
+          .get('/api/v1/comuni')
+          .query({ sort, direction, pageSize: 10 });
+        const first = await request(app.getHttpServer())
+          .get('/api/v1/comuni')
+          .query({ sort, direction, pageSize: 5 });
+        const second = await request(app.getHttpServer())
+          .get('/api/v1/comuni')
+          .query({ sort, direction, pageSize: 5, page: 2 });
+        expect(all.status).toBe(200);
+        expect([...first.body.data, ...second.body.data]).toEqual(all.body.data);
+        expect(
+          new Set(all.body.data.map((item: { codiceIstat: string }) => item.codiceIstat)).size,
+        ).toBe(10);
+      }
+    },
+  );
+
+  it('rejects unsupported sorting parameters', async () => {
+    expect(
+      (await request(app.getHttpServer()).get('/api/v1/comuni').query({ sort: 'invalid' })).status,
+    ).toBe(400);
+    expect(
+      (await request(app.getHttpServer()).get('/api/v1/comuni').query({ direction: 'invalid' }))
+        .status,
+    ).toBe(400);
   });
 
   it('returns the detail, 404 and 400', async () => {
