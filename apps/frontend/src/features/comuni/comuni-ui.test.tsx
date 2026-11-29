@@ -116,61 +116,45 @@ describe('URL dell’elenco comuni', () => {
     vi.mocked(listProvince).mockResolvedValue({ ok: true, data: province, provenance });
   });
 
-  it('mostra Home separata e inoltra i vecchi URL query all’elenco senza loop', async () => {
-    vi.mocked(listComuni).mockResolvedValue({
-      ok: true,
-      data: {
-        items: [roma],
-        meta: { page: 1, pageSize: 5, total: 7894, totalPages: 1579 },
-        provenance,
-      },
-      provenance,
-    });
+  it('mostra la panoramica della piattaforma e inoltra i vecchi URL query all’elenco', async () => {
     render(await HomePage({ searchParams: Promise.resolve({}) }));
+    expect(screen.getByRole('heading', { name: 'CosaSuccedeInItalia' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Esplora gli ambiti' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Territorio e comuni' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Economia e lavoro' })).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: 'Panoramica dei comuni italiani' }),
+      screen.getByRole('heading', { name: 'Istituzioni e spesa pubblica' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Comuni' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Regioni' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Province' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Sedi a Milano' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Apri elenco' })).toHaveAttribute('href', '/comuni');
-    expect(screen.getByRole('link', { name: 'Apri mappa' })).toHaveAttribute(
+    expect(
+      screen.getByRole('heading', { name: 'Salute, istruzione e servizi' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Ambiente e mobilità' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Società e cultura' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Disponibile oggi' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Elenco dei comuni' })).toHaveAttribute(
+      'href',
+      '/comuni',
+    );
+    expect(screen.getByRole('link', { name: 'Mappa di Milano' })).toHaveAttribute(
       'href',
       '/comuni/015146',
     );
-    expect(
-      screen.getByText('22', { selector: '.flowly-dashboard-metric-value' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('9', { selector: '.flowly-dashboard-compact-breakdown strong' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('13', { selector: '.flowly-dashboard-compact-breakdown strong' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('table', { name: /Prime cinque schede comunali/ })).toBeInTheDocument();
+    expect(screen.getByText('Elenco territoriale e mappa comunale')).toBeInTheDocument();
+    expect(screen.getByText(/La consultazione parte da Territorio e comuni/)).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Esplora i comuni/ })).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'ISTAT' })).toHaveAttribute(
+      'href',
+      provenance.sourceUrl,
+    );
+    expect(screen.getByRole('link', { name: 'Open Data del Comune di Milano' })).toHaveAttribute(
+      'href',
+      'https://dati.comune.milano.it/',
+    );
+    expect(listComuni).not.toHaveBeenCalled();
 
     vi.mocked(redirect).mockClear();
     await HomePage({ searchParams: Promise.resolve({ q: 'Roma', page: '2', pageSize: '50' }) });
     expect(redirect).toHaveBeenCalledExactlyOnceWith('/comuni?q=Roma&page=2&pageSize=50');
-  });
-
-  it('mostra indicatori non disponibili se i servizi territoriali non rispondono', async () => {
-    vi.mocked(listComuni).mockResolvedValue({ ok: false, kind: 'error', reason: 'network' });
-    vi.mocked(listRegioni).mockResolvedValue({ ok: false, kind: 'error', reason: 'network' });
-    vi.mocked(listProvince).mockResolvedValue({ ok: false, kind: 'error', reason: 'network' });
-
-    render(await HomePage({ searchParams: Promise.resolve({}) }));
-
-    expect(screen.getAllByText('—')).toHaveLength(3);
-    expect(screen.getByRole('alert')).toHaveTextContent('Non è stato possibile caricare l’elenco');
-    expect(
-      screen.getByText('Distribuzione regionale non disponibile in questo momento.'),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Apri mappa' })).toHaveAttribute(
-      'href',
-      '/comuni/015146',
-    );
   });
 
   it('mostra il limite sul campo anche per un URL diretto e non invia la ricerca all’API', async () => {

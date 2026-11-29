@@ -725,7 +725,7 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
   font-size: 12px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) {
+.flowly-shell .flowly-content form:not(.flowly-global-search) {
   display: grid;
   grid-template-columns: minmax(15rem, 1fr) minmax(20rem, 1.6fr) auto;
   align-items: end;
@@ -735,26 +735,26 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
   padding: 12px 14px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) > div:first-of-type {
+.flowly-shell .flowly-content form:not(.flowly-global-search) > div:first-of-type {
   gap: 3px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) > div:first-of-type label,
-.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) > div:nth-of-type(2) label {
+.flowly-shell .flowly-content form:not(.flowly-global-search) > div:first-of-type label,
+.flowly-shell .flowly-content form:not(.flowly-global-search) > div:nth-of-type(2) label {
   font-size: 12px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) input,
-.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) select {
+.flowly-shell .flowly-content form:not(.flowly-global-search) input,
+.flowly-shell .flowly-content form:not(.flowly-global-search) select {
   min-height: 36px;
   font-size: 13px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) > div:first-of-type p {
+.flowly-shell .flowly-content form:not(.flowly-global-search) > div:first-of-type p {
   font-size: 11px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) > button[type='submit'] {
+.flowly-shell .flowly-content form:not(.flowly-global-search) > button[type='submit'] {
   min-height: 36px;
   align-self: end;
   white-space: nowrap;
@@ -768,642 +768,180 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
   color: var(--muted-foreground);
 }
 
-.flowly-dashboard-page {
+.flowly-overview {
   display: grid;
-  gap: 14px;
+  gap: 18px;
   color: var(--foreground);
 }
 
-.flowly-dashboard-heading {
+.flowly-overview-heading {
+  display: grid;
+  gap: 4px;
+}
+
+.flowly-overview-heading h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.flowly-overview-heading p,
+.flowly-overview-section-heading p,
+.flowly-overview-panel-heading p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.flowly-overview-areas {
+  display: grid;
+  gap: 10px;
+}
+
+.flowly-overview-section-heading {
   display: flex;
-  min-height: 30px;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
 }
 
-.flowly-dashboard-heading h1 {
-  font-size: 20px;
-  font-weight: 640;
-  letter-spacing: -0.02em;
+.flowly-overview-section-heading h2,
+.flowly-overview-panel-heading h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
 }
 
-.flowly-dashboard-heading p {
-  color: var(--muted-foreground);
-  font-size: 12px;
-}
-
-.flowly-dashboard-metrics {
+.flowly-overview-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
-.flowly-dashboard-metric,
-.flowly-dashboard-card,
-.flowly-dashboard-table-card {
+.flowly-overview-area,
+.flowly-overview-panel {
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 13px;
   background: var(--card);
   color: var(--card-foreground);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
 }
 
-.flowly-dashboard-metric {
+.flowly-overview-area {
   display: flex;
-  min-height: 186px;
+  min-height: 136px;
   flex-direction: column;
-  padding: 13px 15px 0;
-}
-
-.flowly-dashboard-metric-top,
-.flowly-dashboard-card-header {
-  display: flex;
   align-items: flex-start;
+  padding: 13px 14px 12px;
+}
+
+.flowly-overview-area.is-available {
+  border-color: color-mix(in srgb, var(--primary) 36%, var(--border));
+}
+
+.flowly-overview-area-top,
+.flowly-overview-panel-heading {
+  display: flex;
+  width: 100%;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
-.flowly-dashboard-metric-top h2 {
-  color: var(--muted-foreground);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.flowly-dashboard-metric-top > span,
-.flowly-dashboard-header-icon {
+.flowly-overview-icon {
   display: grid;
-  width: 27px;
-  height: 27px;
+  width: 30px;
+  height: 30px;
   flex: none;
   place-items: center;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--background);
-  color: var(--primary);
-}
-
-.flowly-dashboard-metric-top svg,
-.flowly-dashboard-header-icon svg {
-  width: 15px;
-  height: 15px;
-}
-
-.flowly-dashboard-metric-value {
-  margin-top: 4px;
-  font-size: 27px;
-  font-weight: 680;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-}
-
-.flowly-dashboard-metric-context {
-  min-height: 15px;
-  margin-top: 3px;
-  color: var(--muted-foreground);
-  font-size: 11px;
-}
-
-.flowly-dashboard-metric-breakdown {
-  display: flex;
-  min-height: 47px;
-  align-items: center;
-  padding: 4px 0 7px;
-  color: var(--muted-foreground);
-  font-size: 10px;
-}
-
-.flowly-dashboard-metric-action {
-  display: flex;
-  min-height: 32px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: auto;
-  border-top: 1px solid var(--border);
-  color: var(--muted-foreground);
-  font-size: 13px;
-  font-weight: 550;
-}
-
-.flowly-dashboard-metric-action:hover,
-.flowly-dashboard-all:hover {
-  color: var(--foreground);
-}
-
-.flowly-dashboard-insights {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(260px, 0.92fr);
-  gap: 12px;
-}
-
-.flowly-dashboard-card {
-  min-height: 282px;
-  padding: 14px 16px;
-}
-
-.flowly-dashboard-card-header h2 {
-  font-size: 14px;
-  font-weight: 620;
-}
-
-.flowly-dashboard-card-header p {
-  margin-top: 3px;
-  color: var(--muted-foreground);
-  font-size: 12px;
-}
-
-.flowly-region-chart {
-  margin-top: 18px;
-}
-
-.flowly-region-chart-plot {
-  display: grid;
-  height: 164px;
-  grid-template-columns: repeat(20, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 5px;
-  border-bottom: 1px solid var(--border);
-}
-
-.flowly-region-column {
-  display: grid;
-  min-width: 0;
-  grid-template-rows: 15px minmax(0, 1fr) 32px;
-  justify-items: center;
-  text-align: center;
-}
-
-.flowly-region-value {
-  color: var(--muted-foreground);
-  font-size: 9px;
-  line-height: 13px;
-}
-
-.flowly-region-bar {
-  display: block;
-  width: min(18px, 72%);
-  min-height: 0;
-  align-self: end;
-  border: 1px solid color-mix(in srgb, #35b99f 55%, transparent);
-  border-radius: 4px 4px 1px 1px;
-  background-color: #35b99f;
-  background-image: repeating-linear-gradient(
-    135deg,
-    transparent 0 5px,
-    rgb(255 255 255 / 12%) 5px 6px
-  );
-}
-
-.flowly-region-label {
-  display: -webkit-box;
-  align-self: start;
-  max-width: 100%;
-  margin-top: 5px;
-  overflow: hidden;
-  color: var(--muted-foreground);
-  font-size: 8px;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.flowly-region-details {
-  margin-top: 8px;
-  color: var(--muted-foreground);
-  font-size: 11px;
-}
-
-.flowly-region-details summary {
-  width: fit-content;
-  cursor: pointer;
-}
-
-.flowly-region-details summary:focus-visible,
-.flowly-dashboard-page a:focus-visible,
-.flowly-dashboard-page button:focus-visible,
-.flowly-dashboard-page input:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
-.flowly-region-details ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px 16px;
-  margin-top: 8px;
-}
-
-.flowly-region-details li {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.flowly-region-details strong {
-  color: var(--foreground);
-  font-variant-numeric: tabular-nums;
-}
-
-.flowly-dashboard-region-list {
-  margin-top: 13px;
-}
-
-.flowly-dashboard-region-list li + li {
-  border-top: 1px solid var(--border);
-}
-
-.flowly-dashboard-region-list a {
-  display: grid;
-  min-height: 39px;
-  grid-template-columns: 26px minmax(0, 1fr) auto 16px;
-  align-items: center;
-  gap: 8px;
-  border-radius: 6px;
-  padding: 4px 2px;
-  color: var(--foreground);
-  font-size: 13px;
-}
-
-.flowly-dashboard-region-list a:hover {
-  background: var(--muted);
-}
-
-.flowly-dashboard-region-icon {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--background);
-  color: var(--primary);
-}
-
-.flowly-dashboard-region-icon svg {
-  width: 13px;
-  height: 13px;
-}
-
-.flowly-dashboard-region-count {
-  font-variant-numeric: tabular-nums;
-}
-
-.flowly-dashboard-region-arrow {
-  color: var(--muted-foreground);
-  text-align: right;
-}
-
-.flowly-dashboard-fallback {
-  margin-top: 20px;
-  color: var(--muted-foreground);
-  font-size: 11px;
-}
-
-.flowly-dashboard-table-card {
-  overflow: hidden;
-}
-
-.flowly-dashboard-table-toolbar {
-  display: flex;
-  min-height: 59px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  border-bottom: 1px solid var(--border);
-  padding: 10px 14px;
-}
-
-.flowly-dashboard-table-toolbar h2 {
-  font-size: 14px;
-  font-weight: 620;
-}
-
-.flowly-dashboard-table-toolbar p {
-  margin-top: 2px;
-  color: var(--muted-foreground);
-  font-size: 11px;
-}
-
-.flowly-dashboard-table-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.flowly-dashboard-search {
-  display: flex;
-  width: min(220px, 24vw);
-  min-height: 32px;
-  align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--background);
-  padding: 0 4px 0 9px;
-}
-
-.flowly-dashboard-search input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  color: var(--foreground);
-  font-size: 12px;
-  outline: none;
-}
-
-.flowly-dashboard-search button {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  flex: none;
-  place-items: center;
-  border-radius: 5px;
-  color: var(--muted-foreground);
-}
-
-.flowly-dashboard-search button:hover {
-  background: var(--muted);
-  color: var(--foreground);
-}
-
-.flowly-dashboard-search svg {
-  width: 14px;
-  height: 14px;
-}
-
-.flowly-dashboard-all {
-  display: inline-flex;
-  min-height: 32px;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  color: var(--muted-foreground);
-  font-size: 12px;
-}
-
-.flowly-dashboard-table-scroll {
-  overflow-x: auto;
-}
-
-.flowly-dashboard-table {
-  width: 100%;
-  border-collapse: collapse;
-  color: var(--card-foreground);
-  font-size: 13px;
-  text-align: left;
-}
-
-.flowly-dashboard-table th,
-.flowly-dashboard-table td {
-  border-bottom: 1px solid var(--border);
-  padding: 9px 14px;
-  vertical-align: middle;
-}
-
-.flowly-dashboard-table thead th {
   background: var(--muted);
   color: var(--muted-foreground);
-  font-size: 10px;
-  font-weight: 600;
 }
 
-.flowly-dashboard-table tbody tr:hover {
-  background: var(--muted);
+.flowly-overview-icon svg,
+.flowly-overview-actions svg {
+  width: 16px;
+  height: 16px;
 }
 
-.flowly-dashboard-table tbody tr:last-child th,
-.flowly-dashboard-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.flowly-dashboard-table tbody th {
-  min-width: 170px;
-  color: var(--foreground);
-  font-weight: 560;
-  text-align: left;
-}
-
-.flowly-dashboard-table tbody th a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.flowly-dashboard-table tbody td:last-child a {
-  display: grid;
-  width: 26px;
-  height: 26px;
-  place-items: center;
-  border-radius: 6px;
-  color: var(--muted-foreground);
-}
-
-.flowly-dashboard-table tbody td:last-child a:hover {
-  background: var(--background);
-  color: var(--foreground);
-}
-
-.flowly-dashboard-table tbody td:last-child svg {
-  width: 14px;
-  height: 14px;
-}
-
-.flowly-dashboard-alt-name {
-  display: block;
-  margin-top: 2px;
-  color: var(--muted-foreground);
-  font-size: 10px;
-  font-weight: 400;
-}
-
-.flowly-dashboard-code {
-  font-family: var(--font-mono, monospace);
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-}
-
-.flowly-dashboard-empty {
-  padding: 20px 14px;
-  color: var(--muted-foreground);
-  font-size: 11px;
-}
-
-.flowly-dashboard-empty a {
-  display: inline-flex;
-  margin-top: 8px;
-  color: var(--foreground);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.flowly-dashboard-provenance {
-  border-top: 1px solid var(--border);
-  padding: 0 14px;
-  font-size: 10px;
-}
-
-.flowly-dashboard-name-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.flowly-dashboard-name-list li {
-  overflow: hidden;
-  max-width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--background);
-  padding: 4px 6px;
-  color: var(--foreground);
-  font-size: 10px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.flowly-dashboard-compact-breakdown {
-  display: grid;
-  width: 100%;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 9px;
-}
-
-.flowly-dashboard-compact-breakdown li {
-  display: flex;
-  justify-content: space-between;
-  gap: 5px;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.flowly-dashboard-compact-breakdown li span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.flowly-dashboard-compact-breakdown strong,
-.flowly-dashboard-mini-bars strong {
-  color: var(--foreground);
-  font-variant-numeric: tabular-nums;
-}
-
-.flowly-dashboard-mini-bars {
-  display: grid;
-  width: 100%;
-  gap: 3px;
-}
-
-.flowly-dashboard-mini-bars li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 28% 18px;
-  align-items: center;
-  gap: 6px;
-  font-size: 10px;
-}
-
-.flowly-dashboard-mini-bars li > span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.flowly-dashboard-mini-track {
-  height: 4px;
-  overflow: hidden;
+.flowly-overview-status {
   border-radius: 999px;
-  background: var(--muted);
+  background: color-mix(in srgb, var(--primary) 10%, var(--card));
+  color: var(--primary);
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 600;
 }
 
-.flowly-dashboard-mini-track > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background-color: #35b99f;
-  background-image: repeating-linear-gradient(
-    135deg,
-    transparent 0 5px,
-    rgb(255 255 255 / 12%) 5px 6px
-  );
+.flowly-overview-area h3 {
+  margin: 9px 0 3px;
+  font-size: 14px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.flowly-overview-area > p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.flowly-overview-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 9px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.flowly-overview-card-link:hover,
+.flowly-overview-source-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 1050px) {
-  .flowly-dashboard-metrics {
+  .flowly-overview-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .flowly-dashboard-insights {
-    grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr);
-  }
 }
 
-@media (max-width: 760px) {
-  .flowly-dashboard-heading {
-    display: block;
+@media (max-width: 700px) {
+  .flowly-overview {
+    gap: 16px;
   }
 
-  .flowly-dashboard-heading h1 {
-    font-size: 16px;
+  .flowly-overview-heading h1 {
+    font-size: 21px;
   }
 
-  .flowly-dashboard-heading p {
-    margin-top: 3px;
+  .flowly-overview-section-heading {
+    display: grid;
+    gap: 3px;
   }
 
-  .flowly-dashboard-insights {
+  .flowly-overview-grid,
+  .flowly-overview-bottom {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .flowly-dashboard-chart-card {
-    min-height: 275px;
-  }
-
-  .flowly-dashboard-region-card {
-    min-height: 250px;
-  }
-
-  .flowly-dashboard-table-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .flowly-dashboard-table-actions {
-    width: 100%;
-  }
-
-  .flowly-dashboard-search {
-    width: 100%;
-  }
-
-  .flowly-dashboard-table-scroll {
-    overflow-x: auto;
-  }
-
-  .flowly-dashboard-table {
-    min-width: 620px;
+  .flowly-overview-area {
+    min-height: 122px;
   }
 }
-
-@media (max-width: 440px) {
-  .flowly-dashboard-metrics {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .flowly-dashboard-metric {
-    min-height: 166px;
-  }
-
-  .flowly-dashboard-table-actions {
-    flex-wrap: wrap;
-  }
-
-  .flowly-dashboard-all {
-    padding: 0 2px;
-  }
-}
-
 .comune-directory-table-wrap {
   display: none;
 }
@@ -2754,7 +2292,7 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
     padding: 17px 14px 24px;
   }
 
-  .flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) {
+  .flowly-shell .flowly-content form:not(.flowly-global-search) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
