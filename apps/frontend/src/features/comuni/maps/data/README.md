@@ -31,3 +31,9 @@ Gli URL possono essere aggiornati sul posto. Il programma stampa i checksum e va
 ## Municipi DS379
 
 Le nove geometrie originali provengono dal [dataset DS379 del Comune di Milano](https://dati.comune.milano.it/dataset/ds379-infogeo-municipi-superficie), risorsa GeoJSON in EPSG:4326, licenza CC BY 4.0. La risorsa riporta ultima modifica il 25 giugno 2020; la data di riferimento non è dichiarata. Per riprodurre il file scaricare anche l'URL ds379.geojson indicato nello script nella cartella degli input, con questo nome. SHA-256 della risorsa verificata: 913e39d7c5970e9053c68c07c50cbcda3f154f95904f447fe2ef08b115264581. I confini dei municipi e quello ISTAT derivano da fonti e date diverse.
+
+## Orari e contatti
+
+Il file editoriale 015146.details.json associa i dati verificati il 29 novembre 2026 agli ID delle sedi. Ogni orario e recapito indica l'URL istituzionale e il servizio pertinente. Le email dei municipi provengono da DS1299, risorsa aggiornata nel 2023, e sono etichettate di conseguenza. Le sedi anagrafiche riportano l'infoline generale, non un numero locale. Per via Passerini la pagina delle sedi indica un orario, mentre un comunicato del 2023 ne annuncia la chiusura. I dettagli restano assenti in attesa di chiarimento. Le variazioni temporanee vanno verificate sui siti comunali.
+
+La scheda del Municipio 1 indica via Dogana 2, mentre DS1299 indica via Marconi 2. Il collegamento alla scheda è etichettato con l'indirizzo indicato dalla stessa. Il rapporto fra i due accessi e le coordinate di via Dogana non sono stati accertati.

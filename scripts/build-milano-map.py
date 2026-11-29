@@ -88,6 +88,15 @@ for filename, source_id, category in [
         if not name or not address:
             raise ValueError("Missing office data")
         offices.append(office)
+details_path = Path(__file__).resolve().parents[1] / "apps/frontend/src/features/comuni/maps/data/015146.details.json"
+details = json.loads(details_path.read_text(encoding="utf-8"))
+office_ids = {office["id"] for office in offices}
+if not set(details).issubset(office_ids):
+    raise ValueError("Editorial details reference an unknown office")
+for office in offices:
+    if office["id"] in details:
+        office["details"] = details[office["id"]]
+
 if len({item["id"] for item in offices}) != len(offices):
     raise ValueError("Duplicate office identifiers")
 district_data = json.loads((args.source_dir / "ds379.geojson").read_text(encoding="utf-8"))

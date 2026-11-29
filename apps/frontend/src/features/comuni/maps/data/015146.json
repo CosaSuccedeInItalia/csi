@@ -267,7 +267,24 @@
       "address": "Via Guglielmo Marconi 2",
       "longitude": 9.18985741768964,
       "latitude": 45.4633646580698,
-      "sourceId": "milano-ds1299"
+      "sourceId": "milano-ds1299",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "contacts": [
+          {
+            "type": "email",
+            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "value": "M.Municipio1@comune.milano.it",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+          },
+          {
+            "type": "website",
+            "label": "Scheda Municipio 1 - indirizzo indicato: via Dogana 2",
+            "value": "https://www.comune.milano.it/web/municipio-1/sede-municipio-1",
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-1/sede-municipio-1"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds1299-viale-zara-100",
@@ -276,7 +293,18 @@
       "address": "Viale Zara 100",
       "longitude": 9.19589480157642,
       "latitude": 45.497278789517,
-      "sourceId": "milano-ds1299"
+      "sourceId": "milano-ds1299",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "contacts": [
+          {
+            "type": "email",
+            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "value": "M.Municipio2@comune.milano.it",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds1299-via-sansovino-9",
@@ -285,7 +313,24 @@
       "address": "Via Sansovino 9",
       "longitude": 9.21857390729287,
       "latitude": 45.4792249782667,
-      "sourceId": "milano-ds1299"
+      "sourceId": "milano-ds1299",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "contacts": [
+          {
+            "type": "email",
+            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "value": "M.Municipio3@comune.milano.it",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+          },
+          {
+            "type": "phone",
+            "label": "Protocollo - prenotazioni, lun–ven 14:00–15:30",
+            "value": "02 884.58308",
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-3/servizi/ufficio-protocollo"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds1299-via-oglio-18",
@@ -294,7 +339,24 @@
       "address": "Via Oglio 18",
       "longitude": 9.21780038417137,
       "latitude": 45.4403671711589,
-      "sourceId": "milano-ds1299"
+      "sourceId": "milano-ds1299",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "contacts": [
+          {
+            "type": "email",
+            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "value": "M.Municipio4@comune.milano.it",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+          },
+          {
+            "type": "phone",
+            "label": "Protocollo - prenotazioni",
+            "value": "02 884.58490",
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-4/servizi/ufficio-protocollo"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds1299-viale-tibaldi-41",
@@ -303,7 +365,18 @@
       "address": "Viale Tibaldi 41",
       "longitude": 9.18319353884224,
       "latitude": 45.444604431264,
-      "sourceId": "milano-ds1299"
+      "sourceId": "milano-ds1299",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "contacts": [
+          {
+            "type": "email",
+            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "value": "M.Municipio5@comune.milano.it",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds1299-viale-legioni-romane-54",
@@ -312,7 +385,32 @@
       "address": "Viale Legioni Romane 54",
       "longitude": 9.12767089895275,
       "latitude": 45.4595868109128,
-      "sourceId": "milano-ds1299"
+      "sourceId": "milano-ds1299",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "contacts": [
+          {
+            "type": "email",
+            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "value": "M.Municipio6@comune.milano.it",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+          },
+          {
+            "type": "phone",
+            "label": "Protocollo - prenotazioni",
+            "value": "02 884.56384",
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-6/servizi/ufficio-protocollo"
+          }
+        ],
+        "openingHours": [
+          {
+            "label": "Ufficio Protocollo",
+            "schedule": ["Lun–ven 09:00–12:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-6/servizi/ufficio-protocollo"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds1299-via-anselmo-da-baggio-55",
@@ -321,7 +419,24 @@
       "address": "Via Anselmo da Baggio 55",
       "longitude": 9.08868519510992,
       "latitude": 45.4634318317571,
-      "sourceId": "milano-ds1299"
+      "sourceId": "milano-ds1299",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "contacts": [
+          {
+            "type": "email",
+            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "value": "M.Municipio7@comune.milano.it",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+          },
+          {
+            "type": "phone",
+            "label": "Area Municipio 7",
+            "value": "02 884.58700",
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-7/sedi/area-municipio-7"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds1299-via-quarenghi-21",
@@ -330,7 +445,24 @@
       "address": "Via Quarenghi 21",
       "longitude": 9.11510409784692,
       "latitude": 45.496472318274,
-      "sourceId": "milano-ds1299"
+      "sourceId": "milano-ds1299",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "contacts": [
+          {
+            "type": "email",
+            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "value": "M.Municipio8@comune.milano.it",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+          },
+          {
+            "type": "phone",
+            "label": "Area Municipio 8",
+            "value": "02 884.58800",
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-8/sedi/area-municipio-8"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds1299-via-guerzoni-38",
@@ -339,7 +471,18 @@
       "address": "Via Guerzoni 38",
       "longitude": 9.17573905361164,
       "latitude": 45.5001399883657,
-      "sourceId": "milano-ds1299"
+      "sourceId": "milano-ds1299",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "contacts": [
+          {
+            "type": "email",
+            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "value": "M.Municipio9@comune.milano.it",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-sede-via-larga-12-ingresso-provvisorio-da-via-pecorari-3",
@@ -348,7 +491,30 @@
       "address": "(sede via Larga 12) INGRESSO PROVVISORIO da Via Pecorari 3",
       "longitude": 9.192323000293767,
       "latitude": 45.46184599990516,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": [
+              "Lun–ven 08:30–15:30",
+              "Gio 08:30–19:00 (ultimo ingresso 18:30)",
+              "Sab 08:30–11:30"
+            ],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-via-padova-118",
@@ -357,7 +523,26 @@
       "address": "via Padova 118",
       "longitude": 9.230720000401659,
       "latitude": 45.49658899981122,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun–ven 08:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-via-sansovino-9",
@@ -366,7 +551,26 @@
       "address": "via Sansovino 9",
       "longitude": 9.218573999819345,
       "latitude": 45.47922500031219,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun–ven 08:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-via-oglio-18",
@@ -375,7 +579,26 @@
       "address": "via Oglio 18",
       "longitude": 9.218008000104913,
       "latitude": 45.44018999998373,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun–ven 08:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-viale-tibaldi-41",
@@ -384,7 +607,26 @@
       "address": "viale Tibaldi 41",
       "longitude": 9.183193999677986,
       "latitude": 45.444604000168425,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun–ven 08:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-via-san-paolino-18",
@@ -393,7 +635,26 @@
       "address": "via San Paolino 18",
       "longitude": 9.163039566846756,
       "latitude": 45.43112314924546,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun–ven 08:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-viale-legioni-romane-54",
@@ -402,7 +663,26 @@
       "address": "viale Legioni Romane 54",
       "longitude": 9.127471000445809,
       "latitude": 45.459548999872624,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun–ven 08:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-piazza-stovani-3",
@@ -411,7 +691,26 @@
       "address": "piazza Stovani 3",
       "longitude": 9.09251800010174,
       "latitude": 45.460589999893024,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun–ven 08:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-via-quarenghi-21",
@@ -420,7 +719,26 @@
       "address": "via Quarenghi 21",
       "longitude": 9.115161999656863,
       "latitude": 45.49625100024309,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun–ven 08:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-piazzale-accursio-5",
@@ -429,7 +747,26 @@
       "address": "piazzale Accursio 5",
       "longitude": 9.146148000180409,
       "latitude": 45.491438999825235,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun–ven 08:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-largo-de-benedetti-1",
@@ -438,7 +775,26 @@
       "address": "Largo De Benedetti 1",
       "longitude": 9.193904000159531,
       "latitude": 45.48612300008762,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun–ven 08:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-via-baldinucci-76",
@@ -447,7 +803,26 @@
       "address": "via Baldinucci 76",
       "longitude": 9.168775999841996,
       "latitude": 45.503404000128675,
-      "sourceId": "milano-ds549"
+      "sourceId": "milano-ds549",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Sportello anagrafico",
+            "schedule": ["Lun–ven 08:30–15:30"],
+            "appointmentRequired": true,
+            "sourceUrl": "https://www.comune.milano.it/argomenti/anagrafe/sedi-anagrafiche"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Infoline comunale condivisa",
+            "value": "020202",
+            "sourceUrl": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici"
+          }
+        ]
+      }
     },
     {
       "id": "milano-ds549-via-passerini-5",
