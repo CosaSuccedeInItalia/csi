@@ -725,7 +725,7 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
   font-size: 12px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search) {
+.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) {
   display: grid;
   grid-template-columns: minmax(15rem, 1fr) minmax(20rem, 1.6fr) auto;
   align-items: end;
@@ -735,26 +735,26 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
   padding: 12px 14px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search) > div:first-of-type {
+.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) > div:first-of-type {
   gap: 3px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search) > div:first-of-type label,
-.flowly-shell .flowly-content form:not(.flowly-global-search) > div:nth-of-type(2) label {
+.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) > div:first-of-type label,
+.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) > div:nth-of-type(2) label {
   font-size: 12px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search) input,
-.flowly-shell .flowly-content form:not(.flowly-global-search) select {
+.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) input,
+.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) select {
   min-height: 36px;
   font-size: 13px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search) > div:first-of-type p {
+.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) > div:first-of-type p {
   font-size: 11px;
 }
 
-.flowly-shell .flowly-content form:not(.flowly-global-search) > button[type='submit'] {
+.flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) > button[type='submit'] {
   min-height: 36px;
   align-self: end;
   white-space: nowrap;
@@ -946,12 +946,13 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
   width: min(18px, 72%);
   min-height: 0;
   align-self: end;
-  border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  border: 1px solid color-mix(in srgb, #35b99f 55%, transparent);
   border-radius: 4px 4px 1px 1px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--primary) 85%, white 15%),
-    var(--primary)
+  background-color: #35b99f;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    rgb(255 255 255 / 12%) 5px 6px
   );
 }
 
@@ -1320,7 +1321,12 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--primary);
+  background-color: #35b99f;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    rgb(255 255 255 / 12%) 5px 6px
+  );
 }
 
 @media (max-width: 1050px) {
@@ -2748,7 +2754,7 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
     padding: 17px 14px 24px;
   }
 
-  .flowly-shell .flowly-content form:not(.flowly-global-search) {
+  .flowly-shell .flowly-content form:not(.flowly-global-search, .flowly-dashboard-search) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
