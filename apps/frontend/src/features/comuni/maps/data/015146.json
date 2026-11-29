@@ -264,9 +264,9 @@
       "id": "milano-ds1299-via-guglielmo-marconi-2",
       "name": "Municipio 1 - Centro storico",
       "category": "municipio",
-      "address": "Via Guglielmo Marconi 2",
-      "longitude": 9.18985741768964,
-      "latitude": 45.4633646580698,
+      "address": "Via Dogana 2",
+      "longitude": 9.189098,
+      "latitude": 45.463342,
       "sourceId": "milano-ds1299",
       "details": {
         "verifiedOn": "2026-11-29",
@@ -279,12 +279,13 @@
           },
           {
             "type": "website",
-            "label": "Scheda Municipio 1 - indirizzo indicato: via Dogana 2",
+            "label": "Scheda ufficiale Municipio 1 - via Dogana 2",
             "value": "https://www.comune.milano.it/web/municipio-1/sede-municipio-1",
             "sourceUrl": "https://www.comune.milano.it/web/municipio-1/sede-municipio-1"
           }
         ]
-      }
+      },
+      "locationSourceId": "milano-ds634"
     },
     {
       "id": "milano-ds1299-viale-zara-100",
@@ -880,6 +881,15 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.it",
       "referenceDate": "2026-01-28"
+    },
+    {
+      "id": "milano-ds634",
+      "kind": "offices",
+      "name": "Comune di Milano – Numeri civici con coordinate geografiche (DS634)",
+      "url": "https://dati.comune.milano.it/dataset/ds634-numeri-civici-coordinate",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.it",
+      "referenceDate": "2026-11-01"
     },
     {
       "id": "milano-ds379",

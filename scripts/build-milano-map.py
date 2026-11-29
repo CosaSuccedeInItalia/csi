@@ -87,6 +87,15 @@ for filename, source_id, category in [
         }
         if not name or not address:
             raise ValueError("Missing office data")
+        # DS1299 conserva il vecchio indirizzo; la sede attuale è in via Dogana 2.
+        # Coordinate del civico dal dataset comunale DS634, rilascio 2026-11-01.
+        if office["id"] == "milano-ds1299-via-guglielmo-marconi-2":
+            office["address"] = "Via Dogana 2"
+            office["longitude"] = 9.189098
+            office["latitude"] = 45.463342
+            office["locationSourceId"] = "milano-ds634"
+            if not geometry.covers(Point(office["longitude"], office["latitude"])):
+                raise ValueError("Corrected Municipio 1 point outside boundary")
         offices.append(office)
 details_path = Path(__file__).resolve().parents[1] / "apps/frontend/src/features/comuni/maps/data/015146.details.json"
 details = json.loads(details_path.read_text(encoding="utf-8"))
@@ -122,6 +131,7 @@ result = {
         {"id": "istat-confini-2026", "kind": "boundary", "name": "Istat – Confini delle unità amministrative a fini statistici, generalizzati", "url": sources["istat.zip"], "license": "CC BY 4.0", "licenseUrl": license_url, "referenceDate": "2026-01-01"},
         {"id": "milano-ds1299", "kind": "offices", "name": "Comune di Milano – Sedi municipi nel Comune di Milano (DS1299)", "url": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano", "license": "CC BY 4.0", "licenseUrl": license_url, "referenceDate": "2023-03-07"},
         {"id": "milano-ds549", "kind": "offices", "name": "Comune di Milano – Sedi dei servizi anagrafici (DS549)", "url": "https://dati.comune.milano.it/dataset/ds549-sedi-dei-servizi-anagrafici", "license": "CC BY 4.0", "licenseUrl": license_url, "referenceDate": "2026-01-28"},
+        {"id": "milano-ds634", "kind": "offices", "name": "Comune di Milano – Numeri civici con coordinate geografiche (DS634)", "url": "https://dati.comune.milano.it/dataset/ds634-numeri-civici-coordinate", "license": "CC BY 4.0", "licenseUrl": license_url, "referenceDate": "2026-11-01"},
         {"id": "milano-ds379", "kind": "districts", "name": "Comune di Milano – Territorio: superficie dei Municipi (DS379)", "url": "https://dati.comune.milano.it/dataset/ds379-infogeo-municipi-superficie", "license": "CC BY 4.0", "licenseUrl": license_url, "referenceDate": None},
     ],
 }
