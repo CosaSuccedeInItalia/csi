@@ -98,6 +98,11 @@ describe('ricerca e filtri', () => {
     );
 
     expect(screen.getByRole('search')).toHaveAttribute('action', '/comuni');
+    expect(screen.getByRole('button', { name: /Filtri/ })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Filtri/ }));
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Roma' } });
     const regionTrigger = screen.getByRole('combobox', { name: 'Regione' });
     fireEvent.keyDown(regionTrigger, { key: 'ArrowDown' });
@@ -204,6 +209,7 @@ describe('URL dell’elenco comuni', () => {
     expect(screen.getByRole('searchbox')).toHaveAccessibleDescription(
       /Usa al massimo 100 caratteri/,
     );
+    fireEvent.click(screen.getByRole('button', { name: /Filtri/ }));
     expect(screen.getByRole('combobox', { name: 'Regione' })).toHaveTextContent('Lazio');
     expect(screen.queryByRole('alert')).toBeNull();
   });

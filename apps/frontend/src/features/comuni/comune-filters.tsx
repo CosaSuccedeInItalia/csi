@@ -16,6 +16,8 @@ export function FilterSelect({
   onChange,
   hiddenName,
   includeEmptyOption = true,
+  leadingIcon,
+  fieldClassName,
 }: {
   label: string;
   id: string;
@@ -27,9 +29,11 @@ export function FilterSelect({
   onChange: (value: string) => void;
   hiddenName?: string;
   includeEmptyOption?: boolean;
+  leadingIcon?: string;
+  fieldClassName?: string;
 }) {
   return (
-    <div className="comune-filter-field">
+    <div className={`comune-filter-field ${fieldClassName ?? ''}`}>
       <Select.Root
         value={value || emptyValue}
         onValueChange={(next) => onChange(!next || next === emptyValue ? '' : next)}
@@ -37,7 +41,12 @@ export function FilterSelect({
       >
         <Select.Label className="comune-filter-label">{label}</Select.Label>
         <Select.Trigger id={id} className="comune-select-trigger">
-          <Select.Value placeholder={placeholder}>
+          {leadingIcon ? (
+            <span className="comune-select-leading-icon" aria-hidden="true">
+              {leadingIcon}
+            </span>
+          ) : null}
+          <Select.Value className="comune-select-value" placeholder={placeholder}>
             {(selected) =>
               options.find((option) => option.value === selected)?.label ?? placeholder
             }

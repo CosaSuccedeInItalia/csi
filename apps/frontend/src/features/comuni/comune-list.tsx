@@ -162,57 +162,59 @@ export function Pagination({ meta, query }: { meta: PageMeta; query: ComuniQuery
         <span id="page-size-label">Righe per pagina</span>
         <ComunePageSizeSelect query={query} />
       </div>
-      <span className="comune-page-range">
-        {numberFormat.format(first)}–{numberFormat.format(last)} di{' '}
-        {numberFormat.format(meta.total)} comuni
-      </span>
-      <div className="comune-page-links">
-        {meta.page > 1 ? (
-          <Link
-            href={comuniHref({ ...query, page: meta.page - 1 })}
-            className="comune-page-arrow"
-            aria-label="Pagina precedente"
-          >
-            ‹
-          </Link>
-        ) : (
-          <span className="comune-page-arrow" aria-disabled="true">
-            ‹
-          </span>
-        )}
-        {pages.map((page, index) =>
-          page === null ? (
-            <span key={`ellipsis-${index}`} className="comune-page-ellipsis" aria-hidden="true">
-              …
-            </span>
-          ) : page === meta.page ? (
-            <span key={page} className="comune-page-number" aria-current="page">
-              {page}
-            </span>
-          ) : (
+      <div className="comune-pagination-right">
+        <span className="comune-page-range">
+          {numberFormat.format(first)}–{numberFormat.format(last)} di{' '}
+          {numberFormat.format(meta.total)} comuni
+        </span>
+        <div className="comune-page-links">
+          {meta.page > 1 ? (
             <Link
-              key={page}
-              className="comune-page-number"
-              href={comuniHref({ ...query, page })}
-              aria-label={`Pagina ${page}`}
+              href={comuniHref({ ...query, page: meta.page - 1 })}
+              className="comune-page-arrow"
+              aria-label="Pagina precedente"
             >
-              {page}
+              ‹
             </Link>
-          ),
-        )}
-        {meta.page < meta.totalPages ? (
-          <Link
-            href={comuniHref({ ...query, page: meta.page + 1 })}
-            className="comune-page-arrow"
-            aria-label="Pagina successiva"
-          >
-            ›
-          </Link>
-        ) : (
-          <span className="comune-page-arrow" aria-disabled="true">
-            ›
-          </span>
-        )}
+          ) : (
+            <span className="comune-page-arrow" aria-disabled="true">
+              ‹
+            </span>
+          )}
+          {pages.map((page, index) =>
+            page === null ? (
+              <span key={`ellipsis-${index}`} className="comune-page-ellipsis" aria-hidden="true">
+                …
+              </span>
+            ) : page === meta.page ? (
+              <span key={page} className="comune-page-number" aria-current="page">
+                {page}
+              </span>
+            ) : (
+              <Link
+                key={page}
+                className="comune-page-number"
+                href={comuniHref({ ...query, page })}
+                aria-label={`Pagina ${page}`}
+              >
+                {page}
+              </Link>
+            ),
+          )}
+          {meta.page < meta.totalPages ? (
+            <Link
+              href={comuniHref({ ...query, page: meta.page + 1 })}
+              className="comune-page-arrow"
+              aria-label="Pagina successiva"
+            >
+              ›
+            </Link>
+          ) : (
+            <span className="comune-page-arrow" aria-disabled="true">
+              ›
+            </span>
+          )}
+        </div>
       </div>
     </nav>
   );

@@ -2,7 +2,7 @@
 
 import type { Provincia, Regione } from '@csi/shared';
 import { useRouter } from 'next/navigation';
-import { useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 
 import { ComuneFilters, FilterSelect } from '@/features/comuni/comune-filters';
 import {
@@ -28,8 +28,10 @@ export function ComuneSearch({
   const inputId = useId();
   const hintId = useId();
   const errorId = useId();
+  const filtersMenuRef = useRef<HTMLDivElement>(null);
+  const filtersTriggerRef = useRef<HTMLButtonElement>(null);
   const [draft, setDraft] = useState(query);
-  const [filtersOpen, setFiltersOpen] = useState(Boolean(query.regione || query.provincia));
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [previousQuery, setPreviousQuery] = useState(query);
   if (
     query.q !== previousQuery.q ||
@@ -42,6 +44,33 @@ export function ComuneSearch({
     setDraft(query);
   }
 
+  useEffect(() => {
+    if (!filtersOpen) return;
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('.comune-select-positioner')) return;
+      if (!filtersMenuRef.current?.contains(target)) setFiltersOpen(false);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      const target = event.target;
+      if (
+        event.key !== 'Escape' ||
+        event.defaultPrevented ||
+        (target instanceof Element && target.closest('.comune-select-positioner'))
+      )
+        return;
+      setFiltersOpen(false);
+      filtersTriggerRef.current?.focus();
+    }
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [filtersOpen]);
+
   const error = comuniSearchError(draft.q);
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -50,6 +79,7 @@ export function ComuneSearch({
       return;
     }
     router.push(comuniHref({ ...draft, pageSize: query.pageSize, page: 1 }));
+    setFiltersOpen(false);
   }
 
   return (
@@ -64,117 +94,146 @@ export function ComuneSearch({
         <input type="hidden" name="pageSize" value={query.pageSize} />
       )}
       <p className="comune-directory-breadcrumb">
+        <span className="comune-breadcrumb-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16">
+            <path d="M2 3h5l1.5 2H14v8H2z" />
+          </svg>
+        </span>
         <span>Territorio</span>
         <span aria-hidden="true">›</span>
+        <span className="comune-breadcrumb-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16">
+            <path d="M2 3h12v10H2zM2 6h12M6 6v7" />
+          </svg>
+        </span>
         <strong>Comuni</strong>
       </p>
-      <div className="comune-search-field">
-        <label htmlFor={inputId} className="sr-only">
-          Cerca un comune
-        </label>
-        <input
-          ref={inputRef}
-          id={inputId}
-          name="q"
-          type="search"
-          value={draft.q}
-          onChange={(event) => {
-            const q = event.target.value;
-            setDraft((current) => ({ ...current, q }));
+      <div className="comune-toolbar-controls">
+        <div className="comune-search-field">
+          <label htmlFor={inputId} className="sr-only">
+            Cerca un comune
+          </label>
+          <button type="submit" className="comune-search-icon" aria-label="Cerca comuni">
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <circle cx="8.5" cy="8.5" r="5.5" />
+              <path d="m13 13 4 4" />
+            </svg>
+          </button>
+          <input
+            ref={inputRef}
+            id={inputId}
+            name="q"
+            type="search"
+            value={draft.q}
+            onChange={(event) => {
+              const q = event.target.value;
+              setDraft((current) => ({ ...current, q }));
+            }}
+            placeholder="Cerca un comune…"
+            autoComplete="off"
+            enterKeyHint="search"
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? `${hintId} ${errorId}` : hintId}
+            className="comune-search-input"
+          />
+          <p id={hintId} className="comune-search-hint">
+            Da {MIN_QUERY_LENGTH} a {MAX_QUERY_LENGTH} caratteri. Maiuscole e accenti non contano.
+          </p>
+          <p id={errorId} role="status" className="comune-search-error empty:sr-only">
+            {error}
+          </p>
+        </div>
+        <FilterSelect
+          id={`${inputId}-sort`}
+          label="Ordina per"
+          leadingIcon="↕"
+          fieldClassName="comune-sort-field"
+          value={draft.sort}
+          emptyValue="__default_sort__"
+          placeholder="Nome"
+          includeEmptyOption={false}
+          options={[
+            { value: 'nome', label: 'Nome' },
+            { value: 'provincia', label: 'Provincia' },
+            { value: 'regione', label: 'Regione' },
+            { value: 'codiceIstat', label: 'Codice ISTAT' },
+          ]}
+          onChange={(sort) => {
+            const next = {
+              ...draft,
+              sort: sort as ComuniQuery['sort'],
+              direction: 'asc' as const,
+              page: 1,
+            };
+            setDraft(next);
+            router.push(comuniHref({ ...next, pageSize: query.pageSize }));
           }}
-          placeholder="Cerca un comune…"
-          autoComplete="off"
-          enterKeyHint="search"
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? `${hintId} ${errorId}` : hintId}
-          className="comune-search-input"
         />
-        <p id={hintId} className="comune-search-hint">
-          Da {MIN_QUERY_LENGTH} a {MAX_QUERY_LENGTH} caratteri. Maiuscole e accenti non contano.
-        </p>
-        <p id={errorId} role="status" className="comune-search-error empty:sr-only">
-          {error}
-        </p>
+        <div className="comune-filter-menu" ref={filtersMenuRef}>
+          <button
+            ref={filtersTriggerRef}
+            type="button"
+            className="comune-filters-toggle"
+            aria-expanded={filtersOpen}
+            aria-controls="comune-filters-panel"
+            onClick={() => setFiltersOpen((open) => !open)}
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M2 3h12L9 8v5l-2 1V8z" />
+            </svg>
+            Filtri
+            {draft.regione || draft.provincia ? (
+              <span className="comune-filter-count">Attivi</span>
+            ) : null}
+          </button>
+          {filtersOpen ? (
+            <div
+              id="comune-filters-panel"
+              className="comune-filters-panel"
+              role="group"
+              aria-label="Filtri territoriali"
+            >
+              <ComuneFilters
+                regione={draft.regione}
+                provincia={draft.provincia}
+                regioni={regioni}
+                province={province}
+                onRegioneChange={(regione) =>
+                  setDraft((current) => ({ ...current, regione, provincia: '' }))
+                }
+                onProvinciaChange={(provincia) =>
+                  setDraft((current) => ({ ...current, provincia }))
+                }
+              />
+              <div className="comune-filters-actions">
+                {draft.regione || draft.provincia ? (
+                  <button
+                    type="button"
+                    className="comune-filters-clear"
+                    onClick={() => {
+                      const next = { ...draft, regione: '', provincia: '', page: 1 };
+                      setDraft(next);
+                      router.push(comuniHref({ ...next, pageSize: query.pageSize }));
+                      setFiltersOpen(false);
+                    }}
+                  >
+                    Rimuovi
+                  </button>
+                ) : null}
+                <button type="submit" className="comune-search-submit">
+                  Applica
+                </button>
+              </div>
+            </div>
+          ) : null}
+        </div>
       </div>
-      <FilterSelect
-        id={`${inputId}-sort`}
-        label="Ordina per"
-        value={draft.sort}
-        emptyValue="__default_sort__"
-        placeholder="Nome"
-        includeEmptyOption={false}
-        options={[
-          { value: 'nome', label: 'Nome' },
-          { value: 'provincia', label: 'Provincia' },
-          { value: 'regione', label: 'Regione' },
-          { value: 'codiceIstat', label: 'Codice ISTAT' },
-        ]}
-        onChange={(sort) => {
-          const next = {
-            ...draft,
-            sort: sort as ComuniQuery['sort'],
-            direction: 'asc' as const,
-            page: 1,
-          };
-          setDraft(next);
-          router.push(comuniHref({ ...next, pageSize: query.pageSize }));
-        }}
-      />
-      <button
-        type="button"
-        className="comune-filters-toggle"
-        aria-expanded={filtersOpen}
-        aria-controls="comune-filters-panel"
-        onClick={() => setFiltersOpen((open) => !open)}
-      >
-        Filtri
-        {draft.regione || draft.provincia ? (
-          <span className="comune-filter-count">Attivi</span>
-        ) : null}
-      </button>
       <input type="hidden" name="sort" value={draft.sort === 'nome' ? '' : draft.sort} />
       <input
         type="hidden"
         name="direction"
         value={draft.direction === 'asc' ? '' : draft.direction}
       />
-      {filtersOpen ? (
-        <button type="submit" className="comune-search-submit">
-          Applica
-        </button>
-      ) : null}
-      {!filtersOpen ? (
-        <button type="submit" className="comune-search-icon" aria-label="Cerca comuni">
-          ⌕
-        </button>
-      ) : null}
-      {filtersOpen ? (
-        <div id="comune-filters-panel" className="comune-filters-panel">
-          <ComuneFilters
-            regione={draft.regione}
-            provincia={draft.provincia}
-            regioni={regioni}
-            province={province}
-            onRegioneChange={(regione) =>
-              setDraft((current) => ({ ...current, regione, provincia: '' }))
-            }
-            onProvinciaChange={(provincia) => setDraft((current) => ({ ...current, provincia }))}
-          />
-          {draft.regione || draft.provincia ? (
-            <button
-              type="button"
-              className="comune-filters-clear"
-              onClick={() => {
-                const next = { ...draft, regione: '', provincia: '', page: 1 };
-                setDraft(next);
-                router.push(comuniHref({ ...next, pageSize: query.pageSize }));
-              }}
-            >
-              Rimuovi filtri
-            </button>
-          ) : null}
-        </div>
-      ) : null}
     </form>
   );
 }

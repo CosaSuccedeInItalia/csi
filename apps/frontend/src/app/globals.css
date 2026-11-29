@@ -2899,3 +2899,293 @@ html[data-theme='dark'] .comune-select-popup {
     min-height: 22rem;
   }
 }
+
+/* Flowly directory toolbar, compact filters and footer alignment. */
+.comune-directory-panel {
+  --card: #fff;
+  --card-foreground: #202020;
+  --foreground: #202020;
+  --muted: #f5f5f5;
+  --muted-foreground: #777;
+  --border: #e8e8e8;
+  background: var(--card);
+}
+html[data-theme='dark'] .comune-directory-panel {
+  --card: #181818;
+  --card-foreground: #f2f2f2;
+  --foreground: #f2f2f2;
+  --muted: #202020;
+  --muted-foreground: #a0a0a0;
+  --border: #2c2c2c;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='system'] .comune-directory-panel {
+    --card: #181818;
+    --card-foreground: #f2f2f2;
+    --foreground: #f2f2f2;
+    --muted: #202020;
+    --muted-foreground: #a0a0a0;
+    --border: #2c2c2c;
+  }
+}
+.flowly-shell .flowly-content form.comune-search-form {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 16px;
+}
+.comune-directory-breadcrumb {
+  display: flex;
+  min-width: max-content;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 13px;
+}
+.comune-breadcrumb-icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+}
+.comune-breadcrumb-icon svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.comune-directory-breadcrumb > span:nth-of-type(2) {
+  color: var(--muted-foreground);
+}
+.comune-toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.comune-search-field {
+  position: relative;
+  display: block;
+  flex: 0 0 192px;
+  width: 192px;
+  min-width: 0;
+}
+.comune-search-field > label,
+.comune-search-form .comune-search-hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+.comune-search-form .comune-search-error {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+.comune-search-form .comune-search-error:not(:empty) {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+}
+.comune-search-input {
+  width: 100%;
+  min-height: 32px !important;
+  border-radius: 8px !important;
+  padding: 0 8px 0 30px !important;
+  font-size: 12px !important;
+}
+.comune-search-icon {
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  left: 6px;
+  display: grid;
+  width: 20px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  padding: 0;
+  cursor: pointer;
+}
+.comune-search-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.comune-sort-field {
+  flex: 0 0 100px;
+  width: 100px;
+  min-width: 100px !important;
+}
+.comune-sort-field .comune-filter-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+.comune-sort-field .comune-select-trigger {
+  width: 100%;
+  min-height: 32px;
+  gap: 5px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+.comune-sort-field .comune-select-leading-icon {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.comune-select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.comune-filter-menu {
+  position: relative;
+  flex: 0 0 82px;
+  width: 82px;
+}
+.comune-filters-toggle {
+  display: inline-flex;
+  width: 82px;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+.comune-filters-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.comune-filters-panel {
+  position: absolute;
+  z-index: 35;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  width: min(340px, calc(100vw - 24px));
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 12px;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 18%);
+}
+.comune-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.comune-filters-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.comune-filters-clear,
+.comune-search-submit {
+  min-height: 32px;
+  font-size: 12px;
+}
+.comune-directory-table thead {
+  background: #fafafa;
+}
+html[data-theme='dark'] .comune-directory-table thead {
+  background: #1e1e1e;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='system'] .comune-directory-table thead {
+    background: #1e1e1e;
+  }
+}
+.comune-directory-table th,
+.comune-directory-table td {
+  border-bottom-color: color-mix(in srgb, var(--border) 78%, transparent);
+}
+.comune-directory-table tbody tr {
+  height: 64px;
+}
+.comune-pagination {
+  justify-content: flex-start;
+}
+.comune-pagination-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-inline-start: auto;
+}
+.comune-page-size-trigger {
+  min-height: 32px;
+}
+.comune-page-number,
+.comune-page-arrow {
+  min-width: 28px;
+  height: 28px;
+}
+.comune-directory-view > aside[aria-label='Fonte dei dati'] {
+  margin-top: 16px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .flowly-shell .flowly-content form.comune-search-form {
+    min-height: 52px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+  }
+  .comune-directory-breadcrumb {
+    display: none;
+  }
+  .comune-toolbar-controls {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) 100px 82px;
+    gap: 6px;
+    margin: 0;
+  }
+  .comune-search-field {
+    grid-column: 1 / -1;
+    flex: none;
+    width: 100%;
+  }
+  .comune-filters-panel {
+    max-width: calc(100vw - 24px);
+  }
+  .comune-pagination {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .comune-pagination-right {
+    margin-inline-start: auto;
+    gap: 6px;
+  }
+}
