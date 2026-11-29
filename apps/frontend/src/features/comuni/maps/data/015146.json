@@ -282,6 +282,26 @@
             "label": "Scheda ufficiale Municipio 1 - via Dogana 2",
             "value": "https://www.comune.milano.it/web/municipio-1/sede-municipio-1",
             "sourceUrl": "https://www.comune.milano.it/web/municipio-1/sede-municipio-1"
+          },
+          {
+            "type": "phone",
+            "label": "Protocollo - prenotazioni",
+            "value": "02 884.52689",
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-1/servizi/ufficio-protocollo"
+          },
+          {
+            "type": "email",
+            "label": "Ufficio Protocollo",
+            "value": "m.municipio1SportelloCittadino@comune.milano.it",
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-1/servizi/ufficio-protocollo"
+          }
+        ],
+        "openingHours": [
+          {
+            "label": "Ufficio Protocollo",
+            "schedule": ["Lun–ven 09:30–12:00"],
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-1/servizi/ufficio-protocollo",
+            "appointmentRequired": true
           }
         ]
       },
@@ -300,9 +320,23 @@
         "contacts": [
           {
             "type": "email",
-            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "label": "Contatto istituzionale del Municipio",
             "value": "M.Municipio2@comune.milano.it",
-            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-2"
+          },
+          {
+            "type": "email",
+            "label": "Protocollo - prenotazioni",
+            "value": "M.Municipio2IdoneitaAbitativa@comune.milano.it",
+            "sourceUrl": "https://www.museodelnovecento.org/web/municipio-2/servizi/ufficio-protocollo"
+          }
+        ],
+        "openingHours": [
+          {
+            "label": "Ufficio Protocollo (scheda aggiornata 2024)",
+            "schedule": ["Lun–ven 09:30–13:00"],
+            "sourceUrl": "https://www.museodelnovecento.org/web/municipio-2/servizi/ufficio-protocollo",
+            "appointmentRequired": true
           }
         ]
       }
@@ -320,14 +354,21 @@
         "contacts": [
           {
             "type": "email",
-            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "label": "Contatto istituzionale del Municipio",
             "value": "M.Municipio3@comune.milano.it",
-            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+            "sourceUrl": "https://fareimpresa.comune.milano.it/it/web/municipio-3/sedi/area-municipio-3"
           },
           {
             "type": "phone",
             "label": "Protocollo - prenotazioni, lun–ven 14:00–15:30",
             "value": "02 884.58308",
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-3/servizi/ufficio-protocollo"
+          }
+        ],
+        "openingHours": [
+          {
+            "label": "Protocollo - orario telefonate",
+            "schedule": ["Lun–ven 14:00–15:30"],
             "sourceUrl": "https://www.comune.milano.it/web/municipio-3/servizi/ufficio-protocollo"
           }
         ]
@@ -346,9 +387,9 @@
         "contacts": [
           {
             "type": "email",
-            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "label": "Contatto istituzionale del Municipio",
             "value": "M.Municipio4@comune.milano.it",
-            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-4/sedi/area-municipio-4"
           },
           {
             "type": "phone",
@@ -372,9 +413,28 @@
         "contacts": [
           {
             "type": "email",
-            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "label": "Contatto istituzionale del Municipio",
             "value": "M.Municipio5@comune.milano.it",
-            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+            "sourceUrl": "https://fareimpresa.comune.milano.it/web/municipio-5"
+          },
+          {
+            "type": "phone",
+            "label": "Coordinamento Municipio - informazioni e appuntamenti",
+            "value": "02 884.58500",
+            "sourceUrl": "https://www.museodelnovecento.org/web/municipio-5/sedi/unita-coordinamento-municipio-5"
+          },
+          {
+            "type": "email",
+            "label": "Ufficio Protocollo",
+            "value": "M.Municipio5SportelloCittadino@comune.milano.it",
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-5/servizi/ufficio-protocollo"
+          }
+        ],
+        "openingHours": [
+          {
+            "label": "Coordinamento Municipio - orario telefonate",
+            "schedule": ["Lun–ven 09:00–12:00 e 14:00–16:00"],
+            "sourceUrl": "https://www.museodelnovecento.org/web/municipio-5/sedi/unita-coordinamento-municipio-5"
           }
         ]
       }
@@ -409,6 +469,11 @@
             "schedule": ["Lun–ven 09:00–12:30"],
             "appointmentRequired": true,
             "sourceUrl": "https://www.comune.milano.it/web/municipio-6/servizi/ufficio-protocollo"
+          },
+          {
+            "label": "Protocollo - orario telefonate",
+            "schedule": ["Lun–ven 08:30–09:30 e 14:30–15:30"],
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-6/servizi/ufficio-protocollo"
           }
         ]
       }
@@ -426,15 +491,29 @@
         "contacts": [
           {
             "type": "email",
-            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "label": "Contatto istituzionale del Municipio",
             "value": "M.Municipio7@comune.milano.it",
-            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+            "sourceUrl": "https://www.comune.milano.it/web/municipio-7"
           },
           {
             "type": "phone",
             "label": "Area Municipio 7",
             "value": "02 884.58700",
             "sourceUrl": "https://www.comune.milano.it/web/municipio-7/sedi/area-municipio-7"
+          },
+          {
+            "type": "phone",
+            "label": "Protocollo - prenotazioni",
+            "value": "02 884.65775",
+            "sourceUrl": "https://www.comune.milano.it/en/web/municipio-7/servizi/ufficio-protocollo-del-municipio-7"
+          }
+        ],
+        "openingHours": [
+          {
+            "label": "Ufficio Protocollo",
+            "schedule": ["Lun–ven 09:00–12:00 e 14:00–15:30"],
+            "sourceUrl": "https://www.comune.milano.it/en/web/municipio-7/servizi/ufficio-protocollo-del-municipio-7",
+            "appointmentRequired": true
           }
         ]
       }
@@ -452,15 +531,23 @@
         "contacts": [
           {
             "type": "email",
-            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "label": "Contatto istituzionale del Municipio",
             "value": "M.Municipio8@comune.milano.it",
-            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+            "sourceUrl": "https://fareimpresa.comune.milano.it/web/municipio-8"
           },
           {
             "type": "phone",
             "label": "Area Municipio 8",
             "value": "02 884.58800",
             "sourceUrl": "https://www.comune.milano.it/web/municipio-8/sedi/area-municipio-8"
+          }
+        ],
+        "openingHours": [
+          {
+            "label": "Ufficio Protocollo",
+            "schedule": ["Lun–ven 08:30–09:30"],
+            "sourceUrl": "https://fareimpresa.comune.milano.it/web/municipio-8",
+            "appointmentRequired": false
           }
         ]
       }
@@ -478,9 +565,23 @@
         "contacts": [
           {
             "type": "email",
-            "label": "Contatto istituzionale del Municipio (dataset 2023)",
+            "label": "Contatto istituzionale del Municipio",
             "value": "M.Municipio9@comune.milano.it",
-            "sourceUrl": "https://dati.comune.milano.it/dataset/ds1299-sedi-municipi-nel-comune-di-milano"
+            "sourceUrl": "https://www.comune.milano.it/it/web/municipio-9/sedi/area-municipio-9"
+          },
+          {
+            "type": "phone",
+            "label": "Protocollo - prenotazioni",
+            "value": "02 884.58777",
+            "sourceUrl": "https://www.comune.milano.it/it/web/municipio-9/servizi/ufficio-protocollo"
+          }
+        ],
+        "openingHours": [
+          {
+            "label": "Ufficio Protocollo",
+            "schedule": ["Lun–ven 09:30–12:30"],
+            "sourceUrl": "https://www.comune.milano.it/it/web/municipio-9/servizi/ufficio-protocollo",
+            "appointmentRequired": true
           }
         ]
       }
