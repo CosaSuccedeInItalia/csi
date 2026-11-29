@@ -138,8 +138,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             </span>
           </header>
           <p className="flowly-overview-source-copy">
-            I dati hanno ambiti e provenienze distinti. L’attribuzione completa è indicata nelle
-            rispettive pagine.
+            L’attribuzione completa è indicata nelle rispettive pagine.
           </p>
           <div className="flowly-overview-source-links">
             <a
