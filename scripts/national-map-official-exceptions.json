@@ -1,0 +1,109 @@
+{
+  "021014": {
+    "sourceUrl": "https://www.gemeinde.kuens.bz.it/it/contatto",
+    "legalUrl": "https://www.gemeinde.kuens.bz.it/it/Note_legali",
+    "office": {
+      "id": "official-021014",
+      "name": "Comune di Caines",
+      "category": "sede-comunale",
+      "address": "Via Passo Giovo 48, 39010 Rifiano",
+      "url": "https://www.gemeinde.kuens.bz.it/it/contatto",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "Uffici comunali",
+            "schedule": [
+              "Lun, mer, ven 08:00–12:00",
+              "Mar e gio 08:00–12:00 e 14:00–17:00",
+              "Sab e dom chiuso"
+            ],
+            "sourceUrl": "https://www.gemeinde.kuens.bz.it/it/contatto"
+          }
+        ],
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Comune",
+            "value": "+39 0473 241163",
+            "sourceUrl": "https://www.gemeinde.kuens.bz.it/it/contatto"
+          },
+          {
+            "type": "email",
+            "label": "Comune",
+            "value": "caines@comune.caines.bz.it",
+            "sourceUrl": "https://www.gemeinde.kuens.bz.it/it/contatto"
+          },
+          {
+            "type": "pec",
+            "label": "Comune",
+            "value": "kuens.caines@legalmail.it",
+            "sourceUrl": "https://www.gemeinde.kuens.bz.it/it/contatto"
+          }
+        ]
+      }
+    }
+  },
+  "047024": {
+    "sourceUrl": "https://www.comune.sanmarcellopiteglio.pt.it/it-it/download/statuto-comune-di-san-marcello-piteglio-526-23-1378-523c639a3a5117b7df1b8ec51b9a278a",
+    "legalUrl": "https://www.comune.sanmarcellopiteglio.pt.it/it-it/note-legali",
+    "office": {
+      "id": "official-047024",
+      "name": "Comune di San Marcello Piteglio",
+      "category": "sede-comunale",
+      "address": "Via Pietro Leopoldo 10–24, San Marcello",
+      "url": "https://www.comune.sanmarcellopiteglio.pt.it/",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Ufficio Protocollo",
+            "value": "0573 621220",
+            "sourceUrl": "https://www.comune.sanmarcellopiteglio.pt.it/it-it/amministrazione/uffici"
+          },
+          {
+            "type": "email",
+            "label": "Ufficio Protocollo",
+            "value": "protocollo@comunesanmarcellopiteglio.it",
+            "sourceUrl": "https://www.comune.sanmarcellopiteglio.pt.it/it-it/amministrazione/uffici"
+          },
+          {
+            "type": "pec",
+            "label": "Comune",
+            "value": "comunedisanmarcellopiteglio@pec.it",
+            "sourceUrl": "https://www.comune.sanmarcellopiteglio.pt.it/it-it/amministrazione/uffici"
+          }
+        ]
+      }
+    }
+  },
+  "058110": {
+    "sourceUrl": "https://comune.valmontone.rm.it/luogo/palazzo-del-municipio/",
+    "legalUrl": "https://comune.valmontone.rm.it/",
+    "office": {
+      "id": "official-058110",
+      "name": "Comune di Valmontone",
+      "category": "sede-comunale",
+      "address": "Via Nazionale 5, 00038 Valmontone",
+      "url": "https://comune.valmontone.rm.it/",
+      "details": {
+        "verifiedOn": "2026-11-29",
+        "contacts": [
+          {
+            "type": "phone",
+            "label": "Centralino comunale",
+            "value": "+39 06 959901",
+            "sourceUrl": "https://comune.valmontone.rm.it/"
+          },
+          {
+            "type": "pec",
+            "label": "Protocollo",
+            "value": "protocollo@cert.comune.valmontone.rm.it",
+            "sourceUrl": "https://comune.valmontone.rm.it/"
+          }
+        ]
+      }
+    }
+  }
+}
