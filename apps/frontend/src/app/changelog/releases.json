@@ -1,0 +1,15 @@
+{
+  "upcoming": {
+    "version": "0.1.0",
+    "date": "2026-11-29",
+    "title": "Elenco e mappe dei comuni",
+    "changes": [
+      "Cerca i comuni mentre digiti il nome o il codice ISTAT, anche dalle prime cifre del codice.",
+      "Consulta più risultati a colpo d’occhio con le righe compatte dell’elenco.",
+      "Apri dalla scheda di ogni comune la mappa con i confini, le sedi disponibili e le loro fonti.",
+      "Consulta i recapiti istituzionali delle sedi e gli orari di apertura verificati sui siti comunali.",
+      "Consulta le novità della piattaforma dal changelog nella barra laterale."
+    ]
+  },
+  "releases": []
+}

@@ -1360,7 +1360,7 @@ html[data-theme='dark'] .comune-select-popup {
 .comune-directory-table th,
 .comune-directory-table td {
   border-bottom: 1px solid var(--border);
-  padding: 12px 14px;
+  padding: 4px 14px;
   vertical-align: middle;
 }
 
@@ -1375,7 +1375,6 @@ html[data-theme='dark'] .comune-select-popup {
 .comune-directory-table tbody tr {
   background: var(--card);
   transition: background-color 120ms ease;
-  height: 64px;
 }
 
 .comune-directory-table tbody tr:hover {
@@ -2433,6 +2432,48 @@ html[data-theme='dark'] .comune-select-popup {
   color: #f2f0f4;
 }
 
+.fleet-general-contacts {
+  margin: 4px 6px 0;
+}
+
+.fleet-general-contacts h4 {
+  color: #f3f1f5;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.fleet-general-contacts .fleet-office-detail-group {
+  margin-top: 6px;
+}
+
+.fleet-general-contacts .fleet-office-detail-group h5 {
+  display: none;
+}
+
+.fleet-address-provenance a {
+  color: #bcebe3;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fleet-office-service-hours {
+  margin-top: 6px;
+}
+
+.fleet-office-review-note {
+  margin-top: 5px;
+  padding-left: 7px;
+  border-left: 2px solid #d9a441;
+  color: #e0c48d;
+}
+
+.fleet-office-service-hours h6 {
+  margin-bottom: 2px;
+  color: #e4e1e8;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
 .fleet-feed-card-top {
   display: flex;
   align-items: center;
@@ -3129,9 +3170,6 @@ html[data-theme='dark'] .comune-directory-table thead {
 .comune-directory-table th,
 .comune-directory-table td {
   border-bottom-color: color-mix(in srgb, var(--border) 78%, transparent);
-}
-.comune-directory-table tbody tr {
-  height: 64px;
 }
 .comune-pagination {
   justify-content: flex-start;

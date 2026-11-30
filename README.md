@@ -59,6 +59,12 @@ pnpm build
 
 `GET /api/v1/comuni`, `GET /api/v1/comuni/{codiceIstat}`, `GET /api/v1/regioni`, `GET /api/v1/province`. L'elenco arriva dall'XLSX ISTAT importato dal worker, con attribuzione CC BY 4.0 in ogni risposta. La pagina è `http://localhost:3000/`, la scheda `http://localhost:3000/comuni/{codiceIstat}`. Il comando e le variabili sono in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
+## Note di versione
+
+Il [changelog](http://localhost:3000/changelog) viene compilato nell'immagine del frontend. Ogni voce in `apps/frontend/src/app/changelog/releases.json` riporta versione, data e titolo. Durante lo sviluppo le novità in `upcoming` compaiono in anteprima con la versione prevista e la data delle note.
+
+Prima di creare un tag stabile `vX.Y.Z`, spostare la voce da `upcoming` in testa a `releases` e verificare che riporti la versione `X.Y.Z` e la data di rilascio in formato `AAAA-MM-GG`. Impostare `upcoming` a `null` quando non ci sono altre novità in preparazione. Verificare con `node scripts/check-release-notes.mjs X.Y.Z` e includere il file nel commit da taggare. Il workflow controlla la voce prima di costruire entrambe le immagini. L'immagine del frontend mostra le versioni pubblicate presenti al tag.
+
 ## Contribuire
 
 Un solo branch permanente: `main`. Il lavoro sta su branch `feature|fix|docs|refactor|chore/<issue>-descrizione` e entra tramite pull request. Non fare push su `main`.

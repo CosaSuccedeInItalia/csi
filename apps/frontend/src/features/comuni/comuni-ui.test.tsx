@@ -1,5 +1,5 @@
 import type { Comune, Provincia, Provenance, Regione } from '@csi/shared';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { redirect } from 'next/navigation';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -13,13 +13,15 @@ import { ProvenanceNote } from '@/features/comuni/provenance-note';
 import { listComuni, listProvince, listRegioni } from '@/lib/territori';
 
 const push = vi.fn();
+const replace = vi.fn();
+const router = { push, replace };
 const searchParamsState = vi.hoisted(() => ({ value: '' }));
 afterEach(() => {
   searchParamsState.value = '';
 });
 vi.mock('next/navigation', () => ({
   redirect: vi.fn(),
-  useRouter: () => ({ push }),
+  useRouter: () => router,
   useSearchParams: () => new URLSearchParams(searchParamsState.value),
 }));
 vi.mock('@/lib/territori', () => ({
@@ -72,6 +74,44 @@ const province: Provincia[] = [
 describe('ricerca e filtri', () => {
   beforeEach(() => {
     push.mockClear();
+    replace.mockClear();
+  });
+
+  it('aggiorna i risultati durante la digitazione senza perdere il testo su risposte intermedie', () => {
+    vi.useFakeTimers();
+    try {
+      const query = { ...emptyQuery, regione: '12', page: 4, pageSize: 50 };
+      const { rerender } = render(
+        <ComuneSearch query={query} regioni={regioni} province={province} />,
+      );
+      const field = screen.getByRole('searchbox');
+      fireEvent.change(field, { target: { value: '0' } });
+      act(() => vi.advanceTimersByTime(400));
+      expect(replace).not.toHaveBeenCalled();
+
+      fireEvent.change(field, { target: { value: '058' } });
+      act(() => vi.advanceTimersByTime(400));
+      expect(replace).toHaveBeenCalledExactlyOnceWith('/comuni?q=058&regione=12&pageSize=50', {
+        scroll: false,
+      });
+
+      fireEvent.change(field, { target: { value: '058091' } });
+      rerender(
+        <ComuneSearch
+          query={{ ...query, q: '058', page: 1 }}
+          regioni={regioni}
+          province={province}
+        />,
+      );
+      expect(field).toHaveValue('058091');
+      act(() => vi.advanceTimersByTime(400));
+      expect(replace).toHaveBeenLastCalledWith('/comuni?q=058091&regione=12&pageSize=50', {
+        scroll: false,
+      });
+      expect(push).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('espone provincia disabilitata senza regione e restituisce il focus con Escape', async () => {
@@ -213,23 +253,23 @@ describe('URL dell’elenco comuni', () => {
       'href',
       '/comuni',
     );
-    expect(screen.getByRole('link', { name: 'Mappa di Milano' })).toHaveAttribute(
-      'href',
-      '/comuni/015146',
-    );
+    expect(screen.queryByRole('link', { name: 'Mappa di Milano' })).not.toBeInTheDocument();
     expect(screen.getByText('Elenco territoriale e mappa comunale')).toBeInTheDocument();
-    expect(screen.getByText('Il territorio è il primo pilastro consultabile.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Bilancio della Camera/ })).toHaveAttribute(
+      'href',
+      '/economia',
+    );
     expect(screen.getAllByRole('link', { name: /Esplora i comuni/ })).toHaveLength(1);
     expect(
       screen.getByRole('region', { name: 'I pilastri della piattaforma' }).querySelectorAll('a'),
-    ).toHaveLength(1);
+    ).toHaveLength(2);
     expect(screen.getByRole('link', { name: 'ISTAT' })).toHaveAttribute(
       'href',
       provenance.sourceUrl,
     );
-    expect(screen.getByRole('link', { name: 'Open Data del Comune di Milano' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'OpenStreetMap' })).toHaveAttribute(
       'href',
-      'https://dati.comune.milano.it/',
+      'https://www.openstreetmap.org/copyright',
     );
     expect(listComuni).not.toHaveBeenCalled();
 

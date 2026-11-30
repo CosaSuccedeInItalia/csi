@@ -384,6 +384,13 @@
       "sourceId": "milano-ds1299",
       "details": {
         "verifiedOn": "2026-11-29",
+        "openingHours": [
+          {
+            "label": "ResidenzaMi – ritiro della posta",
+            "schedule": ["Lun 09:30–12:30 / 13:00–16:00", "Mer 13:00–16:00"],
+            "sourceUrl": "https://servizicrm.comune.milano.it/centro-supporto/KA-03251/ResidenzaMi-ritiro-posta-presso-Municipi"
+          }
+        ],
         "contacts": [
           {
             "type": "email",

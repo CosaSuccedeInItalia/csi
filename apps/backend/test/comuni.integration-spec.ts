@@ -103,6 +103,26 @@ describe('elenco comuni against PostgreSQL', () => {
     ]);
   });
 
+  it('searches by ISTAT code and prefix without dropping leading zeroes or region filters', async () => {
+    const exact = await request(app.getHttpServer()).get('/api/v1/comuni').query({ q: '058091' });
+    expect(exact.status).toBe(200);
+    expect(exact.body.meta.total).toBe(1);
+    expect(exact.body.data[0]).toMatchObject({ codiceIstat: '058091', nome: 'Roma' });
+
+    const prefix = await request(app.getHttpServer())
+      .get('/api/v1/comuni')
+      .query({ q: '058', regione: '12', sort: 'codiceIstat', pageSize: 2, page: 2 });
+    expect(prefix.status).toBe(200);
+    expect(prefix.body.meta.total).toBeGreaterThan(4);
+    expect(prefix.body.data).toHaveLength(2);
+    for (const row of prefix.body.data) expect(row.codiceIstat).toMatch(/^058/);
+
+    const excluded = await request(app.getHttpServer())
+      .get('/api/v1/comuni')
+      .query({ q: '058091', regione: '03' });
+    expect(excluded.body.meta.total).toBe(0);
+  });
+
   it('prioritizes exact normalized names across pages and filters', async () => {
     const roma = await prisma.territoryComune.findUniqueOrThrow({ where: { istatCode: '058091' } });
     const synthetic = await prisma.territoryComune.findMany({

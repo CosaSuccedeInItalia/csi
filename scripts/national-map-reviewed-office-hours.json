@@ -1,0 +1,416 @@
+[
+  {
+    "municipalityCode": "001042",
+    "officeId": "ipa-c_b279",
+    "address": "Via Asilo 38",
+    "openingHours": [
+      {
+        "label": "Anagrafe",
+        "schedule": [
+          "Lun, Mer, Ven 09:30–12:30",
+          "Mar 09:00–12:00 / 16:00–17:00",
+          "Gio 15:00–17:00"
+        ],
+        "sourceUrl": "https://www.comune.burolo.to.it/unita-organizzativa/unita-organizzativa-2"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "001052",
+    "officeId": "ipa-C_B605",
+    "address": "Frazione Mezzavilla 7Bis",
+    "openingHours": [
+      {
+        "label": "Ufficio tecnico",
+        "schedule": [
+          "Gio 09:00–12:30"
+        ],
+        "sourceUrl": "https://www.comune.canischio.to.it/it-it/amministrazione/uffici/tecnico-3422-1-9bd615cb0b217f7e194a5659976c60a2"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "001076",
+    "officeId": "ipa-c_c610",
+    "address": "Frazione Roccaforte N. 1",
+    "openingHours": [
+      {
+        "label": "Ufficio demografico",
+        "schedule": [
+          "Lun, Mer, Ven 10:00–12:30",
+          "Mar, Gio 16:00–18:00"
+        ],
+        "sourceUrl": "https://www.comune.chianocco.to.it/Amministrazione/Uffici/Ufficio-Demografico"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "010025",
+    "officeId": "ipa-c_d969",
+    "address": "Via Garibaldi, 9",
+    "openingHours": [
+      {
+        "label": "Ufficio relazioni con il pubblico",
+        "schedule": [
+          "Mar–Ven 08:30–13:30"
+        ],
+        "sourceUrl": "https://www.comune.genova.it/amministrazione/uffici/ufficio-relazioni-con-il-pubblico"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "010025",
+    "officeId": "ipa-uo-AD2KBJ",
+    "address": "Via COSTANTINO RETA 3",
+    "openingHours": [
+      {
+        "label": "Ufficio organi istituzionali",
+        "schedule": [
+          "Lun–Ven 08:30–12:00"
+        ],
+        "sourceUrl": "https://www.comune.genova.it/servizi/amministrazione/iscrizione-al-registro-anagrafico-delle-associazioni"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "010025",
+    "officeId": "ipa-uo-C6NDZ5",
+    "address": "Via Sestri 7",
+    "openingHours": [
+      {
+        "label": "Ufficio organi istituzionali",
+        "schedule": [
+          "Lun, Mer, Ven 09:00–12:00"
+        ],
+        "sourceUrl": "https://www.comune.genova.it/servizi/amministrazione/iscrizione-al-registro-anagrafico-delle-associazioni"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "010025",
+    "officeId": "ipa-uo-I4RFTY",
+    "address": "Via PINASCO 7",
+    "openingHours": [
+      {
+        "label": "Ufficio organi istituzionali",
+        "schedule": [
+          "Lun–Ven 08:30–12:00"
+        ],
+        "sourceUrl": "https://www.comune.genova.it/servizi/amministrazione/iscrizione-al-registro-anagrafico-delle-associazioni"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "037006",
+    "officeId": "ipa-c_a944",
+    "address": "Piazza Maggiore 6",
+    "openingHours": [
+      {
+        "label": "Anagrafe (su appuntamento)",
+        "schedule": [
+          "Lun–Ven 08:15–13:15",
+          "Mar anche 14:30–17:30"
+        ],
+        "sourceUrl": "https://quartieri.comune.bologna.it/myportal/C_A944/api/content/download?id=6adf3f2d72812c009a2c1dde#page=3",
+        "appointmentRequired": true
+      },
+      {
+        "label": "Anagrafe (servizi ad accesso libero)",
+        "schedule": [
+          "Lun–Ven 08:15–12:30"
+        ],
+        "sourceUrl": "https://quartieri.comune.bologna.it/myportal/C_A944/api/content/download?id=6adf3f2d72812c009a2c1dde#page=3"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "038027",
+    "officeId": "ipa-c_m323",
+    "address": "Piazza Xxv Aprile, 8 Migliaro",
+    "openingHours": [
+      {
+        "label": "Anagrafe di Migliaro",
+        "schedule": [
+          "Mar 09:00–12:30 / 15:00–17:00"
+        ],
+        "sourceUrl": "https://www.comune.fiscaglia.fe.it/home/amministrazione/uffici/Ufficio-1.html"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-0P6XPO",
+    "address": "Via Fabiola,14",
+    "openingHours": [
+      {
+        "label": "Sportelli anagrafici",
+        "schedule": [
+          "Lun, Mer, Ven 08:30–13:00",
+          "Mar, Gio 08:30–17:00"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS546855"
+      },
+      {
+        "label": "Ritiro carta d’identità elettronica",
+        "schedule": [
+          "Lun, Mer, Ven 08:30–13:00",
+          "Mar, Gio 08:30–15:30"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS546855"
+      },
+      {
+        "label": "Protocollo",
+        "schedule": [
+          "Lun–Ven 08:30–12:00",
+          "Mar, Gio anche 14:00–16:00"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS546855"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-AOYJGL",
+    "address": "Via Flaminia, 872",
+    "openingHours": [
+      {
+        "label": "Protocollo",
+        "schedule": [
+          "Lun–Ven 08:30–14:00"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/bando-concorso.page?contentId=BEC1662101"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-FRZYP6",
+    "address": "Via Claudio, 1",
+    "openingHours": [
+      {
+        "label": "Anagrafe di Ostia",
+        "schedule": [
+          "Lun, Mer, Ven 08:30–13:00",
+          "Mar, Gio 08:30–17:00"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/rubrica-uffici.page?cpz=amministrativa&mun=municipio_x"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-GB611B",
+    "address": "Via Tiburtina 1163",
+    "openingHours": [
+      {
+        "label": "Protocollo",
+        "schedule": [
+          "Lun–Ven 08:30–12:30",
+          "Mar, Gio anche 14:30–16:30"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/municipio-iv-uffici-e-contatti.page?contentId=UFF23513"
+      },
+      {
+        "label": "Ufficio relazioni con il pubblico",
+        "schedule": [
+          "Lun–Gio 08:30–12:00",
+          "Mar, Gio anche 14:00–16:00"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/municipio-iv-uffici-e-contatti.page?contentId=UFF23713"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-NWG5KL",
+    "address": "Piazza di cinecitta', 11",
+    "openingHours": [
+      {
+        "label": "Ufficio relazioni con il pubblico",
+        "schedule": [
+          "Lun–Ven 08:30–12:30",
+          "Mar, Gio anche 14:30–16:30"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/municipio-vii-urp.page"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-WDFOCJ",
+    "address": "Via Aurelia, 470",
+    "openingHours": [
+      {
+        "label": "Sportello residenze",
+        "schedule": [
+          "Lun, Mer, Ven 08:30–13:00",
+          "Mar, Gio 08:30–16:00"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS1457589"
+      },
+      {
+        "label": "Rilascio carta d’identità elettronica",
+        "schedule": [
+          "Lun, Mer, Ven 08:30–13:00",
+          "Mar, Gio 08:30–16:00"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS1457589",
+        "appointmentRequired": true,
+        "bookingUrl": "https://www.prenotazionicie.interno.gov.it/"
+      },
+      {
+        "label": "Ritiro carta d’identità elettronica",
+        "schedule": [
+          "Lun, Mer, Ven 08:30–13:00",
+          "Mar, Gio 08:30–15:00"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS1457589"
+      },
+      {
+        "label": "Matrimoni",
+        "schedule": [
+          "Lun–Ven 08:30–13:00"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS1457589"
+      },
+      {
+        "label": "Protocollo",
+        "schedule": [
+          "Lun–Ven 08:30–13:00"
+        ],
+        "sourceUrl": "https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS1457589"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "082053",
+    "officeId": "ipa-uo-ENKB0G",
+    "address": "Viale Lazio, 119/A",
+    "openingHours": [
+      {
+        "label": "Carta d’identità elettronica (con prenotazione)",
+        "schedule": [
+          "Lun–Ven 08:30–13:00"
+        ],
+        "sourceUrl": "https://repository.comune.palermo.it/struttura-amministrativa.php?grp=2&id=3612&lev=4&sez=2",
+        "appointmentRequired": true,
+        "bookingUrl": "https://www.prenotazionicie.interno.gov.it/"
+      },
+      {
+        "label": "Carta d’identità elettronica (accesso libero)",
+        "schedule": [
+          "Mer 14:30–17:00"
+        ],
+        "sourceUrl": "https://repository.comune.palermo.it/struttura-amministrativa.php?grp=2&id=3612&lev=4&sez=2"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "108012",
+    "officeId": "ipa-c_b212",
+    "address": "Piazza Cesare Battisti, 1",
+    "openingHours": [
+      {
+        "label": "Anagrafe",
+        "schedule": [
+          "Lun, Mar, Gio, Ven 09:00–12:30",
+          "Mer 14:00–18:00"
+        ],
+        "sourceUrl": "https://www.comune.brugherio.mb.it/it/unita_organizzative/29879"
+      },
+      {
+        "label": "Ufficio relazioni con il pubblico",
+        "schedule": [
+          "Lun–Gio 09:00–12:30",
+          "Mer anche 14:00–17:45"
+        ],
+        "sourceUrl": "https://www.comune.brugherio.mb.it/it/unita_organizzative/sezione-comunicazione-e-ufficio-relazioni-con-il-pubblico-urp"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "108012",
+    "officeId": "ipa-uo-8DJK3D",
+    "address": "Piazza Cesare Battisti 1",
+    "openingHours": [
+      {
+        "label": "Ufficio relazioni con il pubblico",
+        "schedule": [
+          "Lun–Gio 09:00–12:30",
+          "Mer anche 14:00–17:45"
+        ],
+        "sourceUrl": "https://www.comune.brugherio.mb.it/it/unita_organizzative/sezione-comunicazione-e-ufficio-relazioni-con-il-pubblico-urp"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "108012",
+    "officeId": "ipa-uo-T8FKMB",
+    "address": "Piazza Cesare Battisti 1",
+    "openingHours": [
+      {
+        "label": "Anagrafe",
+        "schedule": [
+          "Lun, Mar, Gio, Ven 09:00–12:30",
+          "Mer 14:00–18:00"
+        ],
+        "sourceUrl": "https://www.comune.brugherio.mb.it/it/unita_organizzative/29879"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "108040",
+    "officeId": "ipa-c_i709",
+    "address": "Viale Vittorio Veneto, 3/5",
+    "openingHours": [
+      {
+        "label": "Anagrafe",
+        "schedule": [
+          "Lun, Mer, Ven 09:00–12:00",
+          "Mar, Gio 15:00–17:45"
+        ],
+        "sourceUrl": "https://www.comune.seveso.mb.it/it/unita_organizzative/14918"
+      },
+      {
+        "label": "Ufficio relazioni con il pubblico",
+        "schedule": [
+          "Lun, Mar 09:00–12:00",
+          "Gio 15:00–17:45",
+          "Ven 09:00–13:00"
+        ],
+        "sourceUrl": "https://www.comune.seveso.mb.it/it/news/1902790"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "108040",
+    "officeId": "ipa-uo-43AX7O",
+    "address": "Viale Vittorio Veneto, 3/5",
+    "openingHours": [
+      {
+        "label": "Ufficio relazioni con il pubblico",
+        "schedule": [
+          "Lun, Mar 09:00–12:00",
+          "Gio 15:00–17:45",
+          "Ven 09:00–13:00"
+        ],
+        "sourceUrl": "https://www.comune.seveso.mb.it/it/news/1902790"
+      }
+    ]
+  },
+  {
+    "municipalityCode": "108040",
+    "officeId": "ipa-uo-WB2HLB",
+    "address": "Viale Vittorio Veneto, 3/5",
+    "openingHours": [
+      {
+        "label": "Anagrafe",
+        "schedule": [
+          "Lun, Mer, Ven 09:00–12:00",
+          "Mar, Gio 15:00–17:45"
+        ],
+        "sourceUrl": "https://www.comune.seveso.mb.it/it/unita_organizzative/14918"
+      }
+    ]
+  }
+]

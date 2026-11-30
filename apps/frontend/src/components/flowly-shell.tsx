@@ -8,15 +8,18 @@ import { comuniHref, parseComuniQuery } from '@/lib/comuni-query';
 
 const destinations = [
   { href: '/', label: 'Home', icon: 'home' },
+  { href: '/economia', label: 'Economia e tasse', icon: 'wallet' },
   { href: '/comuni', label: 'Elenco comuni', icon: 'list' },
   { href: '/stato', label: 'Stato dei servizi', icon: 'pulse' },
+  { href: '/changelog', label: 'Changelog', icon: 'changelog' },
 ] as const;
 
 const iconPaths = {
   home: 'm3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z',
+  wallet: 'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8m0 4h-5v4h5',
   list: 'M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z',
-  map: 'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
   pulse: 'M3 12h4l3-7 4 14 3-7h4',
+  changelog: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7',
   sun: 'M12 3v2m0 14v2m9-9h-2M5 12H3m15.36 6.36-1.42-1.42M7.05 7.05 5.64 5.64m12.72 0-1.42 1.41M7.05 16.95l-1.41 1.41M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
   moon: 'M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z',
   system: 'M3 4h18v13H3zM8 21h8m-4-4v4',
@@ -87,7 +90,7 @@ function GlobalSearchForm({ query = '' }: { query?: string }) {
         id="flowly-global-search"
         name="q"
         type="search"
-        placeholder="Cerca comuni"
+        placeholder="Comune o codice ISTAT"
         defaultValue={query}
       />
       <kbd aria-hidden="true">↵</kbd>
@@ -172,32 +175,19 @@ function MunicipalityMapTab({ pathname }: { pathname: string }) {
   );
 }
 
-function PilotMapTab({ active }: { active: boolean }) {
-  const searchParams = useSearchParams();
-  const query = searchParams.toString();
-  return (
-    <Link
-      href={`/comuni/015146${query ? `?${query}` : ''}`}
-      aria-current={active ? 'page' : undefined}
-    >
-      Mappa · Milano
-    </Link>
-  );
-}
-
 export function FlowlyShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const theme = useThemePreference();
-  const activeTitle =
-    pathname === '/'
-      ? 'CosaSuccedeInItalia'
-      : pathname === '/stato'
-        ? 'Stato dei servizi'
-        : 'Comuni italiani';
   const activeHome = pathname === '/';
   const activeList = pathname === '/comuni';
   const activeComuneSection = pathname === '/comuni' || pathname.startsWith('/comuni/');
   const activeComuneDetail = /^\/comuni\/\d{6}$/.test(pathname);
+  const activeTitle = activeHome
+    ? 'CosaSuccedeInItalia'
+    : activeComuneSection
+      ? 'Comuni italiani'
+      : (destinations.find((destination) => destination.href === pathname)?.label ??
+        'CosaSuccedeInItalia');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -276,21 +266,11 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
 
         <nav
           className="flowly-page-tabs"
-          aria-label={
-            pathname === '/stato'
-              ? 'Sezione Stato dei servizi'
-              : activeHome
-                ? 'Sezione Home'
-                : 'Sezione Comuni'
-          }
+          aria-label={`Sezione ${activeHome ? 'Home' : activeComuneSection ? 'Comuni' : activeTitle}`}
         >
-          {pathname === '/stato' ? (
-            <Link href="/stato" aria-current="page">
-              Panoramica
-            </Link>
-          ) : activeHome ? (
-            <Link href="/" aria-current="page">
-              Panoramica
+          {!activeComuneSection ? (
+            <Link href={pathname} aria-current="page">
+              {pathname === '/changelog' ? 'Versioni' : 'Panoramica'}
             </Link>
           ) : (
             <>
@@ -305,7 +285,7 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
                   Elenco
                 </DirectoryLink>
               </Suspense>
-              {activeComuneDetail ? (
+              {activeComuneDetail && (
                 <Suspense
                   fallback={
                     <>
@@ -319,10 +299,6 @@ export function FlowlyShell({ children }: { children: ReactNode }) {
                   }
                 >
                   <MunicipalityMapTab pathname={pathname} />
-                </Suspense>
-              ) : (
-                <Suspense fallback={<Link href="/comuni/015146">Mappa · Milano</Link>}>
-                  <PilotMapTab active={pathname === '/comuni/015146'} />
                 </Suspense>
               )}
             </>

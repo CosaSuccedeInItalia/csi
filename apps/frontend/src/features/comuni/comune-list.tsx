@@ -42,7 +42,7 @@ export function ComuneList({ items, query }: { items: Comune[]; query?: ComuniQu
                     <span className="comune-directory-secondary">{comune.nomeAltraLingua}</span>
                   ) : null}
                   {comune.capoluogoProvincia ? (
-                    <Badge variant="secondary" className="mt-1 h-auto px-2 py-0.5 text-xs">
+                    <Badge variant="secondary" className="ms-2 h-auto px-1.5 text-xs">
                       Capoluogo
                     </Badge>
                   ) : null}
@@ -125,7 +125,7 @@ export function EmptyResults({ query }: { query: ComuniQuery }) {
       <h2 className="text-lg font-semibold">Nessun comune trovato</h2>
       <p className="mt-2 text-muted-foreground">
         {filtered
-          ? 'Prova con un altro nome oppure togli un filtro.'
+          ? 'Prova con un altro nome o codice ISTAT, oppure togli un filtro.'
           : 'L’elenco è vuoto in questo momento.'}
       </p>
       {filtered ? (

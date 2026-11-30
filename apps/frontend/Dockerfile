@@ -15,8 +15,11 @@ RUN pnpm install --frozen-lockfile
 COPY tsconfig.base.json ./
 COPY packages/shared packages/shared
 COPY apps/frontend apps/frontend
-RUN pnpm --filter @csi/shared build \
-  && pnpm --filter @csi/frontend build
+COPY scripts/check-release-notes.mjs scripts/check-release-notes.mjs
+ARG CSI_RELEASE_VERSION
+RUN node scripts/check-release-notes.mjs "$CSI_RELEASE_VERSION" \
+  && pnpm --filter @csi/shared build \
+  && CSI_RELEASE_VERSION="$CSI_RELEASE_VERSION" pnpm --filter @csi/frontend build
 
 FROM node:22-bookworm-slim AS runtime
 RUN groupadd --system --gid 10001 csi \

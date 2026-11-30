@@ -76,7 +76,7 @@ describe('FlowlyShell', () => {
     );
   });
 
-  it('indica che la mappa pilota della sezione è Milano', () => {
+  it('shows only the directory tab on the municipality index', () => {
     vi.mocked(usePathname).mockReturnValue('/comuni');
     vi.mocked(useSearchParams).mockReturnValue(new URLSearchParams('q=Roma') as never);
     render(
@@ -85,9 +85,18 @@ describe('FlowlyShell', () => {
       </FlowlyShell>,
     );
 
-    expect(screen.getByRole('link', { name: 'Mappa · Milano' })).toHaveAttribute(
-      'href',
-      '/comuni/015146?q=Roma',
-    );
+    const section = screen.getByRole('navigation', { name: 'Sezione Comuni' });
+    expect(section.querySelectorAll('a')).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Elenco' })).toHaveAttribute('href', '/comuni?q=Roma');
+  });
+
+  it('links to the release history and highlights it when open', () => {
+    vi.mocked(usePathname).mockReturnValue('/changelog');
+    render(<FlowlyShell>Note di versione</FlowlyShell>);
+
+    const link = screen.getByRole('link', { name: 'Changelog' });
+    expect(link).toHaveAttribute('href', '/changelog');
+    expect(link).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('navigation', { name: 'Sezione Changelog' })).toBeVisible();
   });
 });

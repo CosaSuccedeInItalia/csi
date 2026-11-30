@@ -36,11 +36,31 @@ export class TerritoryService {
   async listComuni(query: ListComuniQueryDto): Promise<ComuniListResponse> {
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? 20;
-    const where = this.comuneWhere(query);
+    const normalized = query.q ? normalizeName(query.q) : undefined;
+    const codePrefix = normalized && /^\d{2,6}$/.test(normalized) ? normalized : undefined;
+    const where: Prisma.TerritoryComuneWhereInput = {
+      ...(normalized
+        ? {
+            OR: [
+              { nameNormalized: { contains: normalized } },
+              ...(codePrefix ? [{ istatCode: { startsWith: codePrefix } }] : []),
+            ],
+          }
+        : {}),
+      ...(query.regione ? { region: { istatCode: query.regione } } : {}),
+      ...(query.provincia ? { uts: { istatCode: query.provincia } } : {}),
+    };
+    const exactMatch: Prisma.TerritoryComuneWhereInput | undefined = normalized
+      ? {
+          OR: [
+            { nameNormalized: normalized },
+            ...(codePrefix?.length === 6 ? [{ istatCode: codePrefix }] : []),
+          ],
+        }
+      : undefined;
     const [total, rows, acquisition] = await this.prisma.$transaction(async (tx) => {
       const total = await tx.territoryComune.count({ where });
-      const normalized = query.q ? normalizeName(query.q) : undefined;
-      const exactWhere = normalized ? { ...where, nameNormalized: normalized } : undefined;
+      const exactWhere = exactMatch ? { ...where, AND: [exactMatch] } : undefined;
       const exactCount = exactWhere ? await tx.territoryComune.count({ where: exactWhere }) : 0;
       const offset = (page - 1) * pageSize;
       const direction = query.direction ?? 'asc';
@@ -60,9 +80,7 @@ export class TerritoryService {
             })
           : [];
       const remaining = pageSize - exact.length;
-      const otherWhere = normalized
-        ? { ...where, nameNormalized: { contains: normalized, not: normalized } }
-        : where;
+      const otherWhere = exactMatch ? { ...where, NOT: exactMatch } : where;
       const others =
         remaining > 0
           ? await tx.territoryComune.findMany({
@@ -142,14 +160,6 @@ export class TerritoryService {
       regioneCodice: row.region.istatCode,
     }));
     return { data, provenance: toProvenance(acquisition) };
-  }
-
-  private comuneWhere(query: ListComuniQueryDto): Prisma.TerritoryComuneWhereInput {
-    return {
-      ...(query.q ? { nameNormalized: { contains: normalizeName(query.q) } } : {}),
-      ...(query.regione ? { region: { istatCode: query.regione } } : {}),
-      ...(query.provincia ? { uts: { istatCode: query.provincia } } : {}),
-    };
   }
 
   private acquisition() {

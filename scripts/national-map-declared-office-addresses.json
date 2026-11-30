@@ -1,0 +1,1073 @@
+{
+  "sources": {
+    "osm-reviewed-office-streets": {
+      "name": "OpenStreetMap – vie e civici delle sedi comunali",
+      "url": "https://www.openstreetmap.org/",
+      "license": "ODbL 1.0 © OpenStreetMap contributors",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-b63adf981d": {
+      "name": "Riscontro cartografico della sede",
+      "url": "https://it.callejero.club/ivrea/via-piave",
+      "license": "Da verificare",
+      "licenseUrl": "https://it.callejero.club/ivrea/via-piave",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-394b1a8c8a": {
+      "name": "Comune di Firenze – ubicazione dichiarata della sede",
+      "url": "https://www.comune.firenze.it/riscossioneonline/riscossioneonline/riscossioneonline/riscossioneonline/vivere-il-comune/luoghi/palazzo-vecchio-servizi-demografici",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.firenze.it/riscossioneonline/riscossioneonline/riscossioneonline/riscossioneonline/vivere-il-comune/luoghi/palazzo-vecchio-servizi-demografici",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-ae09b9494b": {
+      "name": "Comune di Albano Laziale – ubicazione dichiarata della sede",
+      "url": "https://comune.albanolaziale.rm.it/vivere-il-comune/luoghi/sede-di-corso-g-matteotti/",
+      "license": "Da verificare",
+      "licenseUrl": "https://comune.albanolaziale.rm.it/vivere-il-comune/luoghi/sede-di-corso-g-matteotti/",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-25ceb0b363": {
+      "name": "Comune di Guidonia Montecelio – ubicazione dichiarata della sede",
+      "url": "https://comune.guidoniamontecelio.rm.it/luogo/anagrafe-villalba",
+      "license": "Da verificare",
+      "licenseUrl": "https://comune.guidoniamontecelio.rm.it/luogo/anagrafe-villalba",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-36e5d613be": {
+      "name": "Comune di Guidonia Montecelio – ubicazione dichiarata della sede",
+      "url": "https://www.comune.guidoniamontecelio.rm.it/luogo/giuseppe-mazzini-5",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.guidoniamontecelio.rm.it/luogo/giuseppe-mazzini-5",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-6b711ccc51": {
+      "name": "Riscontro cartografico della sede",
+      "url": "https://www.comune.roma.it/web-resources/cms/documents/PPC2024_1_InformazioneGenerale_Allegati.pdf",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.roma.it/web-resources/cms/documents/PPC2024_1_InformazioneGenerale_Allegati.pdf",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-77ce0b36c3": {
+      "name": "Riscontro cartografico della sede",
+      "url": "https://distanzechilometriche.net/mappa/torre-annunziata/via-provinciale-schiti/",
+      "license": "Da verificare",
+      "licenseUrl": "https://distanzechilometriche.net/mappa/torre-annunziata/via-provinciale-schiti/",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-e4b5c0a28b": {
+      "name": "Riscontro cartografico della sede",
+      "url": "https://mapcarta.com/33604380",
+      "license": "Da verificare",
+      "licenseUrl": "https://mapcarta.com/33604380",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-db1a2b688d": {
+      "name": "Comune di Grottaglie – ubicazione dichiarata della sede",
+      "url": "https://www.comune.grottaglie.ta.it/it/vivere/752658?category_id=397253",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.grottaglie.ta.it/it/vivere/752658?category_id=397253",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-328282c4e5": {
+      "name": "Comune di Palagianello – ubicazione dichiarata della sede",
+      "url": "https://www.comune.palagianello.ta.it/vivere-il-comune/luoghi/ddgnfndbdvc/",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.palagianello.ta.it/vivere-il-comune/luoghi/ddgnfndbdvc/",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-29ffa26bb1": {
+      "name": "Riscontro cartografico della sede",
+      "url": "https://comune.crosia.cs.it/vivere-il-comune/luoghi/municipio-di/",
+      "license": "Da verificare",
+      "licenseUrl": "https://comune.crosia.cs.it/vivere-il-comune/luoghi/municipio-di/",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-3f9be194a4": {
+      "name": "Riscontro cartografico della sede",
+      "url": "https://it.wikipedia.org/wiki/Centro_direzionale_di_Reggio_Calabria",
+      "license": "Da verificare",
+      "licenseUrl": "https://it.wikipedia.org/wiki/Centro_direzionale_di_Reggio_Calabria",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-2b906a1eba": {
+      "name": "Comune di Barcellona Pozzo di Gotto – ubicazione dichiarata della sede",
+      "url": "https://www.comune.barcellona-pozzo-di-gotto.me.it/amministrazione/unita_organizzativa/ufficio-anagrafe/",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.barcellona-pozzo-di-gotto.me.it/amministrazione/unita_organizzativa/ufficio-anagrafe/",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-d0dcbbefaa": {
+      "name": "Comune di Capo D'Orlando – ubicazione dichiarata della sede",
+      "url": "https://www.comune.capodorlando.me.it/vivere-il-comune/luoghi/default.aspx?luogo=1898",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.capodorlando.me.it/vivere-il-comune/luoghi/default.aspx?luogo=1898",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-7ffef717c9": {
+      "name": "Comune di Messina – ubicazione dichiarata della sede",
+      "url": "https://www.comune.messina.it/Vivere-il-Comune/Luoghi/Municipio-Palazzo-Zanca",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.messina.it/Vivere-il-Comune/Luoghi/Municipio-Palazzo-Zanca",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-3115bc2ec2": {
+      "name": "Comune di Rometta – ubicazione dichiarata della sede",
+      "url": "https://www.comune.rometta.me.it/Vivere-il-comune/Luoghi/Sede-comunale",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.rometta.me.it/Vivere-il-comune/Luoghi/Sede-comunale",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-fba1658c53": {
+      "name": "Comune di Canicatti' – ubicazione dichiarata della sede",
+      "url": "https://www.comune.canicatti.ag.it/it/vivere/756190",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.canicatti.ag.it/it/vivere/756190",
+      "referenceDate": "2026-11-29"
+    },
+    "office-confirmed-f703d2c92f": {
+      "name": "Riscontro cartografico della sede",
+      "url": "https://www.italiamappe.it/stradario/verzino/via-gianni-rodari/",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.italiamappe.it/stradario/verzino/via-gianni-rodari/",
+      "referenceDate": "2026-11-29"
+    }
+  },
+  "points": [
+    {
+      "municipalityCode": "001125",
+      "officeId": "ipa-uo-OZ88RM",
+      "address": "Piazza Vittorio Emnuele",
+      "institutionalUrl": "https://www.comune.ivrea.to.it/it/categorie-dei-servizi/anagrafe-e-stato-civile",
+      "declaredAddress": "Via Piave, 2",
+      "longitude": 7.87581,
+      "latitude": 45.46578,
+      "locationSourceId": "office-confirmed-b63adf981d",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "003043",
+      "officeId": "ipa-uo-N36QGU",
+      "address": "p.zza f.lli cervi",
+      "institutionalUrl": "https://www.comune.castellettosopraticino.no.it/it-it/amministrazione/uffici/demografici-7066-1-e61fbc0984e8e2affbc3726b3e06a4c5",
+      "declaredAddress": "Piazza Fratelli Cervi, 7",
+      "longitude": 8.6424937,
+      "latitude": 45.7141615,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "006114",
+      "officeId": "ipa-uo-ALCF9G",
+      "address": "Piazza Dellepiane",
+      "institutionalUrl": "https://www.comune.noviligure.al.it/it/unita_organizzative/ufficio-stampa-e-comunicazione-istituzionale-tipografia-urp",
+      "declaredAddress": "Piazza Dellepiane, Palazzo Dellepiane",
+      "longitude": 8.785465,
+      "latitude": 44.7590908,
+      "locationSourceId": "openstreetmap-address-geometry",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "010025",
+      "officeId": "ipa-uo-1C6UK8",
+      "address": "Via SANTA FEDE",
+      "institutionalUrl": "https://www.comune.genova.it/vivere-il-comune/luoghi/architettura-residenziale/palazzi/municipio-i-centro-est?page=2",
+      "declaredAddress": "Piazza di Santa Fede, 6–7",
+      "longitude": 8.927179,
+      "latitude": 44.4132757,
+      "locationSourceId": "osm-reviewed-office-streets"
+    },
+    {
+      "municipalityCode": "012026",
+      "officeId": "ipa-uo-FCRSOF",
+      "address": "Via Alberto da Giussano angolo Viale Cadorna",
+      "institutionalUrl": "https://comune.bustoarsizio.va.it/index.php/it/unita_organizzative/ufficio-relazioni-con-il-pubblico-urp",
+      "declaredAddress": "Via Fratelli d’Italia, 12",
+      "longitude": 8.854504,
+      "latitude": 45.6142423,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "013157",
+      "officeId": "ipa-uo-SFOP8A",
+      "address": "P.ZA ROMA",
+      "institutionalUrl": "https://www.comune.montorfano.co.it/amministrazione/uffici/ufficio_8.html",
+      "declaredAddress": "Piazza Roma, 18",
+      "longitude": 9.146843,
+      "latitude": 45.785849,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "016146",
+      "officeId": "ipa-uo-HIACHP",
+      "address": "Piazza Mons. Basilio Belotti",
+      "institutionalUrl": "https://www.comune.oltreilcolle.bg.it/c016146/zf/index.php/uffici/index/detail/categoria/81/id/2",
+      "declaredAddress": "Piazza Monsignor Basilio Belotti, 212",
+      "longitude": 9.76802617,
+      "latitude": 45.8926575,
+      "locationSourceId": "openstreetmap-address-geometry",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "023003",
+      "officeId": "ipa-uo-70L60P",
+      "address": "Piazza Municipio",
+      "institutionalUrl": "https://www.comune.angiari.vr.it/Amministrazione/Uffici/Uffici-Demografici",
+      "declaredAddress": "Piazza Municipio, 441",
+      "longitude": 11.2840087,
+      "latitude": 45.2178135,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "024032",
+      "officeId": "ipa-uo-10AVE9",
+      "address": "Piazza Della Liberta'",
+      "institutionalUrl": "https://www.comune.cogollodelcengio.vi.it/amministrazione/unita_organizzativa/servizi-demografici/",
+      "declaredAddress": "Piazza della Libertà, 1",
+      "longitude": 11.4207683,
+      "latitude": 45.7864413,
+      "locationSourceId": "openstreetmap-addresses"
+    },
+    {
+      "municipalityCode": "033034",
+      "officeId": "ipa-uo-P1LLL9",
+      "address": "Piazza Municipio",
+      "institutionalUrl": "https://www.comune.piozzano.pc.it/it/page/orari-e-contatti-demografici-e-protocollo",
+      "declaredAddress": "Piazza dei Tigli, 5",
+      "longitude": 9.4944933,
+      "latitude": 44.9252923,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "033044",
+      "officeId": "ipa-uo-ID45AG",
+      "address": "Via Sidoli",
+      "institutionalUrl": "https://www.comune.vernasca.pc.it/servizi/urp/servizio_1.html",
+      "declaredAddress": "Via Giuseppe Sidoli, 3",
+      "longitude": 9.8296419,
+      "latitude": 44.7999095,
+      "locationSourceId": "openstreetmap-addresses"
+    },
+    {
+      "municipalityCode": "033044",
+      "officeId": "ipa-uo-G7JE5L",
+      "address": "Via Sidoli",
+      "institutionalUrl": "https://www.comune.vernasca.pc.it/servizi/urp/servizio_1.html",
+      "declaredAddress": "Via Giuseppe Sidoli, 3",
+      "longitude": 9.8296419,
+      "latitude": 44.7999095,
+      "locationSourceId": "openstreetmap-addresses"
+    },
+    {
+      "municipalityCode": "042020",
+      "officeId": "ipa-uo-3U3ABS",
+      "address": "V.LE CORRIDONI",
+      "institutionalUrl": "https://halleyweb.com/c042020/zf/index.php/uffici/index/detail/id/7",
+      "declaredAddress": "Via Corridoni, s.n.c.",
+      "longitude": 12.934976,
+      "latitude": 43.4296206,
+      "locationSourceId": "openstreetmap-address-geometry",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "048017",
+      "officeId": "ipa-uo-DH4L2R",
+      "address": "Palazzo Vecchio Piazza Della Signoria",
+      "institutionalUrl": "https://www.comune.firenze.it/riscossioneonline/riscossioneonline/riscossioneonline/riscossioneonline/vivere-il-comune/luoghi/palazzo-vecchio-servizi-demografici",
+      "declaredAddress": "Piazza della Signoria, 1, Palazzo Vecchio",
+      "longitude": 11.256078,
+      "latitude": 43.769474,
+      "locationSourceId": "office-confirmed-394b1a8c8a"
+    },
+    {
+      "municipalityCode": "048025",
+      "officeId": "ipa-uo-FI5DQ2",
+      "address": "Piazza Umberto I",
+      "institutionalUrl": "https://www.comune.londa.fi.it/vivere-il-comune/luoghi/comune-di-londa",
+      "declaredAddress": "Piazza Umberto I, 9",
+      "longitude": 11.5667702,
+      "latitude": 43.8603924,
+      "locationSourceId": "openstreetmap-addresses"
+    },
+    {
+      "municipalityCode": "049009",
+      "officeId": "ipa-uo-8IE9R4",
+      "address": "Piazza del Municipio",
+      "institutionalUrl": "https://www.comune.livorno.it/it/unita_organizzative/ufficio-urp",
+      "declaredAddress": "Piazza del Municipio, 1",
+      "longitude": 10.3087202,
+      "latitude": 43.5522814,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "056023",
+      "officeId": "ipa-uo-81AWN8",
+      "address": "Piazza DEL BERSAGLIERE",
+      "institutionalUrl": "https://comune.corchiano.vt.it/",
+      "declaredAddress": "Piazza del Bersagliere, 1",
+      "longitude": 12.356625,
+      "latitude": 42.3455483,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "057027",
+      "officeId": "ipa-uo-0AJ13L",
+      "address": "Via Servilia",
+      "institutionalUrl": "https://www.comunefarainsabina.rieti.it/uffici-comunali/affari-generali/",
+      "declaredAddress": "Via Servilia, 74, Passo Corese",
+      "longitude": 12.65519905,
+      "latitude": 42.15842034,
+      "locationSourceId": "osm-reviewed-office-streets",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "058003",
+      "officeId": "ipa-uo-KIJYVO",
+      "address": "Corso Matteotti",
+      "institutionalUrl": "https://comune.albanolaziale.rm.it/vivere-il-comune/luoghi/sede-di-corso-g-matteotti/",
+      "declaredAddress": "Corso Giacomo Matteotti, 117",
+      "longitude": 12.65860998,
+      "latitude": 41.7290276,
+      "locationSourceId": "office-confirmed-ae09b9494b"
+    },
+    {
+      "municipalityCode": "058044",
+      "officeId": "ipa-uo-ZZZZ13",
+      "address": "Piazza Degli Eroi",
+      "institutionalUrl": "https://www.comune.gerano.rm.it/home/amministrazione-comunale/il-municipio/uffici-comunali/anagrafe/",
+      "declaredAddress": "Piazza degli Eroi",
+      "longitude": 12.9941242,
+      "latitude": 41.9337273,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "058047",
+      "officeId": "ipa-uo-BV0DJ9",
+      "address": "Via todini",
+      "institutionalUrl": "https://www.comune.guidoniamontecelio.rm.it/node/4009",
+      "declaredAddress": "Via Todini, 41, Setteville",
+      "longitude": 12.65223858,
+      "latitude": 41.94385039,
+      "locationSourceId": "osm-reviewed-office-streets",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "058047",
+      "officeId": "ipa-uo-H69UV4",
+      "address": "Via tiburtina",
+      "institutionalUrl": "https://comune.guidoniamontecelio.rm.it/novita/riordino-delegazioni-comunali",
+      "declaredAddress": "Via Tiburtina km 20,5, Centro Commerciale Tiburtino",
+      "addressNote": "Per gli appuntamenti già fissati al Centro Commerciale Tiburtino, il Comune indica la delegazione di Setteville, in via Todini 41."
+    },
+    {
+      "municipalityCode": "058047",
+      "officeId": "ipa-uo-SO2RFH",
+      "address": "Piazza Carrara",
+      "institutionalUrl": "https://comune.guidoniamontecelio.rm.it/luogo/anagrafe-villalba",
+      "declaredAddress": "Piazza Carrara, 2, Villalba",
+      "longitude": 12.73357877,
+      "latitude": 41.95438012,
+      "locationSourceId": "office-confirmed-25ceb0b363"
+    },
+    {
+      "municipalityCode": "058047",
+      "officeId": "ipa-uo-U80WBS",
+      "address": "Via Mazzini",
+      "institutionalUrl": "https://www.comune.guidoniamontecelio.rm.it/luogo/giuseppe-mazzini-5",
+      "declaredAddress": "Via Giuseppe Mazzini, 5, Villanova",
+      "longitude": 12.75961729,
+      "latitude": 41.96306704,
+      "locationSourceId": "office-confirmed-36e5d613be"
+    },
+    {
+      "municipalityCode": "058091",
+      "officeId": "ipa-uo-QD2KKT",
+      "address": "Via Mattia Battistini",
+      "institutionalUrl": "https://www.comune.roma.it/web/it/i-quartieri-di-roma-mun14.page",
+      "declaredAddress": "Via Mattia Battistini, 464",
+      "longitude": 12.419261,
+      "latitude": 41.919674,
+      "locationSourceId": "office-confirmed-6b711ccc51"
+    },
+    {
+      "municipalityCode": "060068",
+      "officeId": "ipa-uo-PMR4OM",
+      "address": "Piazza Enrico Risi",
+      "institutionalUrl": "https://www.comune.santeliafiumerapido.fr.it/it/page/numeri-utili-23",
+      "declaredAddress": "Piazza Enrico Risi, 1",
+      "longitude": 13.8657877,
+      "latitude": 41.5399303,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "062032",
+      "officeId": "ipa-uo-0B325Z",
+      "address": "Via Umberto I",
+      "institutionalUrl": "https://forchia.halleyweb.it/zf/index.php/uffici",
+      "declaredAddress": "Via Umberto I, 45",
+      "longitude": 14.53655508,
+      "latitude": 41.0304503,
+      "locationSourceId": "osm-reviewed-office-streets",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "063014",
+      "officeId": "ipa-uo-75HI9T",
+      "address": "Vico S.TOMMASO",
+      "institutionalUrl": "https://www.comune.capri.na.it/it/unita_organizzative/demografici",
+      "declaredAddress": "Vico San Tommaso, 9",
+      "longitude": 14.24413818,
+      "latitude": 40.55059241,
+      "locationSourceId": "osm-reviewed-office-streets",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "063049",
+      "officeId": "ipa-uo-98VP0R",
+      "address": "Piazza Municipio - Palazzo San Giacomo",
+      "institutionalUrl": "https://www.comune.napoli.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252F4%252F3%252FD.b87f8c52246a46d6e539/P/BLOB%3AID%3D19859/E/pdf?mode=download",
+      "declaredAddress": "Piazza Municipio, Palazzo San Giacomo",
+      "longitude": 14.2500943,
+      "latitude": 40.8402643,
+      "locationSourceId": "reviewed-municipal-location"
+    },
+    {
+      "municipalityCode": "063074",
+      "officeId": "ipa-uo-I01J44",
+      "address": "Piazza Don Mose Mascolo",
+      "institutionalUrl": "https://www.comune.santantonioabate.na.it/index.php/it/unita_organizzative/ufficio-relazioni-con-il-pubblico-u-r-p",
+      "declaredAddress": "Piazza Don Mosè Mascolo",
+      "longitude": 14.5440416,
+      "latitude": 40.7213357,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "063074",
+      "officeId": "ipa-uo-54W5OG",
+      "address": "Piazza Don Mose Mascolo",
+      "institutionalUrl": "https://www.comune.santantonioabate.na.it/index.php/it/unita_organizzative/ufficio-relazioni-con-il-pubblico-u-r-p",
+      "declaredAddress": "Piazza Don Mosè Mascolo",
+      "longitude": 14.5440416,
+      "latitude": 40.7213357,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "063078",
+      "officeId": "ipa-uo-80SJ8X",
+      "address": "Via Roma",
+      "institutionalUrl": "https://www.comune.serrara-fontana.na.it/servizi/anagrafe_e_stato_civile/servizio_35.html",
+      "declaredAddress": "Via Roma, 1",
+      "longitude": 13.89868534,
+      "latitude": 40.71988977,
+      "locationSourceId": "osm-reviewed-office-streets",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "063083",
+      "officeId": "ipa-uo-9BL4RG",
+      "address": "Via provinciale schito sn",
+      "institutionalUrl": "https://comune.torreannunziata.na.it/vivere-il-comune/luoghi/comune/",
+      "declaredAddress": "Via Provinciale Schiti, 51",
+      "longitude": 14.4750304,
+      "latitude": 40.7288196,
+      "locationSourceId": "office-confirmed-77ce0b36c3",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "064008",
+      "officeId": "ipa-uo-MYNWGK",
+      "address": "Piazza Del Popolo",
+      "institutionalUrl": "https://www.comune.avellino.it/pdf/news/news_1833_20240123.pdf",
+      "declaredAddress": "Piazza del Popolo, 1",
+      "longitude": 14.7955089,
+      "latitude": 40.9139246,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "064010",
+      "officeId": "ipa-uo-BF8PIG",
+      "address": "Piazza F. Napolitano",
+      "institutionalUrl": "https://comune.baiano.av.it/vivere-il-comune/luoghi/municipio-2-2/",
+      "declaredAddress": "Piazza Francesco Napolitano, 52",
+      "longitude": 14.6171858,
+      "latitude": 40.9515422,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "064010",
+      "officeId": "ipa-uo-MJB9YJ",
+      "address": "Piazza F. Napolitano",
+      "institutionalUrl": "https://comune.baiano.av.it/vivere-il-comune/luoghi/municipio-2-2/",
+      "declaredAddress": "Piazza Francesco Napolitano, 52",
+      "longitude": 14.6171858,
+      "latitude": 40.9515422,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "064017",
+      "officeId": "ipa-uo-LNGSNC",
+      "address": "Piazza Dante",
+      "institutionalUrl": "https://www.comune.caposele.av.it/schedaUnitaOrganizzativa/27",
+      "declaredAddress": "Piazza Dante Alighieri, 1",
+      "longitude": 15.2244383,
+      "latitude": 40.8143111,
+      "locationSourceId": "openstreetmap-addresses"
+    },
+    {
+      "municipalityCode": "064025",
+      "officeId": "ipa-uo-J3VKCQ",
+      "address": "Piazza Trescine",
+      "institutionalUrl": "https://comune.cervinara.av.it/amministrazione/unita_organizzativa/anagrafe/",
+      "declaredAddress": "Piazza Trescine",
+      "longitude": 14.6171211,
+      "latitude": 41.0210877,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "064038",
+      "officeId": "ipa-uo-KLDLVM",
+      "address": "Via Alcide De Gasperi",
+      "institutionalUrl": "https://www.comune.grottaminarda.av.it/it",
+      "declaredAddress": "Via Alcide De Gasperi, 45",
+      "longitude": 15.062374,
+      "latitude": 41.069718,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "064099",
+      "officeId": "ipa-uo-YEZWC4",
+      "address": "Piazza Cicarelli",
+      "institutionalUrl": "https://www.comune.serino.av.it/it/luoghi/342171",
+      "declaredAddress": "Piazza Cicarelli, frazione Sala",
+      "longitude": 14.872473,
+      "latitude": 40.854494,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "065009",
+      "officeId": "ipa-uo-3058TJ",
+      "address": "Via XXIV Maggio",
+      "institutionalUrl": "https://www.comune.ascea.sa.it/amministrazione/uffici/ufficio_9.html",
+      "declaredAddress": "Via XXIV Maggio",
+      "longitude": 15.185439,
+      "latitude": 40.1411359,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "065036",
+      "officeId": "ipa-uo-CANCTJ",
+      "address": "C. so V. Emanuele III",
+      "institutionalUrl": "https://www.comune.castiglionedelgenovesi.sa.it/servizi/anagrafe_e_stato_civile/servizio_36.html",
+      "declaredAddress": "Corso Vittorio Emanuele III, 2",
+      "longitude": 14.847963,
+      "latitude": 40.725072,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "065051",
+      "officeId": "ipa-uo-QBCA74",
+      "address": "Piazza Mercato",
+      "institutionalUrl": "https://www.comune.felitto.sa.it/Amministrazione/Aree-amministrative/Area-Demografia-e-Anagrafe",
+      "declaredAddress": "Piazza Mercato, 1",
+      "longitude": 15.2438251,
+      "latitude": 40.3734614,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "065093",
+      "officeId": "ipa-uo-RMRES9",
+      "address": "Via S. Maria",
+      "institutionalUrl": "https://www.comune.pertosa.sa.it/schedaunitaorganizzativa/25",
+      "declaredAddress": "Via Santa Maria delle Grazie, 29",
+      "longitude": 15.4485591,
+      "latitude": 40.5431933,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "066102",
+      "officeId": "ipa-uo-GQDCQF",
+      "address": "Piazza Mazzini",
+      "institutionalUrl": "https://comune.trasacco.aq.it/amministrazione/unita_organizzativa/ufficio-anagrafe-statistica-e-toponomastica/",
+      "declaredAddress": "Piazza Mazzini",
+      "longitude": 13.5383346,
+      "latitude": 41.9579104,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "067035",
+      "officeId": "ipa-uo-X95183",
+      "address": "Via Milano",
+      "institutionalUrl": "https://piao.dfp.gov.it/data/documents/92323/PIAO_2024_2026_pineto.pdf",
+      "declaredAddress": "Via Milano, 1",
+      "longitude": 14.0676488,
+      "latitude": 42.608228,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "071028",
+      "officeId": "ipa-uo-51GL77",
+      "address": "Piazza Nocelli",
+      "institutionalUrl": "https://www.comune.lucera.fg.it/vivere_il_comune/territorio/territorio_1.html",
+      "declaredAddress": "Piazza Nocelli, Palazzo De Troia",
+      "longitude": 15.33421721,
+      "latitude": 41.50880581,
+      "locationSourceId": "osm-reviewed-office-streets",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "072029",
+      "officeId": "ipa-uo-847L2G",
+      "address": "P.zza Municipio",
+      "institutionalUrl": "https://www.comune.molfetta.ba.it/Servizi/Ufficio-Relazioni-con-il-Pubblico-Urp",
+      "declaredAddress": "Piazza Municipio, Palazzo Giovene",
+      "longitude": 16.59782,
+      "latitude": 41.20563,
+      "locationSourceId": "office-confirmed-e4b5c0a28b",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "072029",
+      "officeId": "ipa-uo-4VHD32",
+      "address": "P.zza Municipio",
+      "institutionalUrl": "https://www.comune.molfetta.ba.it/Vivere-il-comune/Luoghi/Anagrafe-ANPR",
+      "declaredAddress": "Piazza Municipio, 1, Palazzo Giovene",
+      "longitude": 16.59782,
+      "latitude": 41.20563,
+      "locationSourceId": "office-confirmed-e4b5c0a28b",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "073008",
+      "officeId": "ipa-uo-WH69VM",
+      "address": "Via Martiri D'Ungheria",
+      "institutionalUrl": "https://www.comune.grottaglie.ta.it/it/vivere/752658?category_id=397253",
+      "declaredAddress": "Via Martiri d’Ungheria",
+      "longitude": 17.4268158,
+      "latitude": 40.534578,
+      "locationSourceId": "office-confirmed-db1a2b688d",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "073020",
+      "officeId": "ipa-uo-4H2V7U",
+      "address": "Via Massimo D'Azeglio snc",
+      "institutionalUrl": "https://www.comune.palagianello.ta.it/vivere-il-comune/luoghi/ddgnfndbdvc/",
+      "declaredAddress": "Via Massimo D’Azeglio, 1",
+      "longitude": 16.97692394,
+      "latitude": 40.61159052,
+      "locationSourceId": "office-confirmed-328282c4e5"
+    },
+    {
+      "municipalityCode": "074011",
+      "officeId": "ipa-uo-3MHV63",
+      "address": "Via Epitaffio",
+      "institutionalUrl": "https://comune.oria.br.it/amministrazione/unita_organizzativa/ufficio-anagrafe/",
+      "declaredAddress": "Via Epitaffio, 1",
+      "longitude": 17.640996,
+      "latitude": 40.5020419,
+      "locationSourceId": "openstreetmap-addresses"
+    },
+    {
+      "municipalityCode": "074016",
+      "officeId": "ipa-uo-TJLU47",
+      "address": "Piazza Giovanni Falcone",
+      "institutionalUrl": "https://www.comune.sanpietrovernotico.br.it/istruzioni-carta-identita",
+      "declaredAddress": "Piazza Giovanni Falcone",
+      "longitude": 18.0000398,
+      "latitude": 40.4886577,
+      "locationSourceId": "openstreetmap-addresses"
+    },
+    {
+      "municipalityCode": "075013",
+      "officeId": "ipa-uo-G57376",
+      "address": "Largo San Marco",
+      "institutionalUrl": "https://comune.caprarica.lecce.it/",
+      "declaredAddress": "Largo San Marco, 3",
+      "longitude": 18.2452479,
+      "latitude": 40.2624159,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "075019",
+      "officeId": "ipa-uo-BOJ5B7",
+      "address": "Piazza Nassirya",
+      "institutionalUrl": "https://www.comune.castrignanodelcapo.le.it/amministrazione/unita_organizzativa/ufficio-servizi-demografici/",
+      "declaredAddress": "Piazza Nassirya",
+      "longitude": 18.3526898,
+      "latitude": 39.8314531,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "075028",
+      "officeId": "ipa-uo-A8S8U9",
+      "address": "Piazzetta Del Gesu'",
+      "institutionalUrl": "https://www.comune.gaglianodelcapo.le.it/vivere-il-comune/luoghi/comune-di-gagliano-del-capo/",
+      "declaredAddress": "Piazzetta del Gesù",
+      "longitude": 18.3727313,
+      "latitude": 39.8453949,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "075036",
+      "officeId": "ipa-uo-85573W",
+      "address": "Piazza San Vito",
+      "institutionalUrl": "https://www.comune.lequile.le.it/Uffici?IDUfficio=27693",
+      "declaredAddress": "Piazza San Vito, 23",
+      "longitude": 18.1414229,
+      "latitude": 40.3072986,
+      "locationSourceId": "openstreetmap-addresses"
+    },
+    {
+      "municipalityCode": "075047",
+      "officeId": "ipa-uo-2JAEPK",
+      "address": "Via Duca Degli Abruzzi",
+      "institutionalUrl": "https://comune.minervino.le.it/amministrazione/unita_organizzativa/settore-1-affari-generali-e-servizi-demografici/",
+      "declaredAddress": "Via Duca degli Abruzzi, s.n.c.",
+      "longitude": 18.4200057,
+      "latitude": 40.0925359,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "075047",
+      "officeId": "ipa-uo-9W234J",
+      "address": "Via Duca Degli Abruzzi",
+      "institutionalUrl": "https://comune.minervino.le.it/amministrazione/unita_organizzativa/settore-1-affari-generali-e-servizi-demografici/",
+      "declaredAddress": "Via Duca degli Abruzzi, s.n.c.",
+      "longitude": 18.4200057,
+      "latitude": 40.0925359,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "078031",
+      "officeId": "ipa-uo-SGNRDO",
+      "address": "Via Bonifacio VIII",
+      "institutionalUrl": "https://comune.castrolibero.cs.it/",
+      "declaredAddress": "Via Papa Bonifacio VIII, 36, Andreotta",
+      "longitude": 16.21561498,
+      "latitude": 39.30869119,
+      "locationSourceId": "osm-reviewed-office-streets",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "078045",
+      "officeId": "ipa-uo-ZEOXGI",
+      "address": "Piazza giacomo mancini",
+      "institutionalUrl": "https://www.comune.cosenza.it/",
+      "declaredAddress": "Piazza Giacomo Mancini, 33",
+      "longitude": 16.25617922,
+      "latitude": 39.29609841,
+      "locationSourceId": "osm-reviewed-office-streets",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "078047",
+      "officeId": "ipa-uo-GJ0C7M",
+      "address": "Viale della repubblica",
+      "institutionalUrl": "https://comune.crosia.cs.it/amministrazione/unita_organizzativa/ufficio-stato-civile-e-anagrafe/",
+      "declaredAddress": "Via Giuseppe Saragat, 1",
+      "longitude": 16.772801,
+      "latitude": 39.567602,
+      "locationSourceId": "office-confirmed-29ffa26bb1"
+    },
+    {
+      "municipalityCode": "078048",
+      "officeId": "ipa-uo-N3SXCF",
+      "address": "Via PIETRO MANCINI",
+      "institutionalUrl": "https://www.comune.diamante.cs.it/",
+      "declaredAddress": "Piazza Pietro Mancini, 10",
+      "longitude": 15.8217465,
+      "latitude": 39.67607,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "078138",
+      "officeId": "ipa-uo-EQ1CWR",
+      "address": "Via Plinio Il Vecchio",
+      "institutionalUrl": "https://www.comune.scalea.cs.it/vivere-il-comune/luoghi/sede-municipale/",
+      "declaredAddress": "Via Plinio il Vecchio, 1",
+      "longitude": 15.79076,
+      "latitude": 39.8067,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "078138",
+      "officeId": "ipa-uo-GZ7U8F",
+      "address": "Via Plinio Il Vecchio",
+      "institutionalUrl": "https://www.comune.scalea.cs.it/vivere-il-comune/luoghi/sede-municipale/",
+      "declaredAddress": "Via Plinio il Vecchio, 1",
+      "longitude": 15.79076,
+      "latitude": 39.8067,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "078146",
+      "officeId": "ipa-uo-A1EJ57",
+      "address": "Via Municipio",
+      "institutionalUrl": "https://comune.terranova-da-sibari.cs.it/it/unita_organizzative/servizio-amministrativo",
+      "declaredAddress": "Via Municipio, 4",
+      "longitude": 16.34244,
+      "latitude": 39.65769,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "079009",
+      "officeId": "ipa-uo-QPN0VX",
+      "address": "Piazza San Tommaso",
+      "institutionalUrl": "https://comune.belcastro.cz.it/",
+      "declaredAddress": "Piazza San Tommaso",
+      "longitude": 16.78477621,
+      "latitude": 39.0173418,
+      "locationSourceId": "openstreetmap-address-geometry",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "080063",
+      "officeId": "ipa-uo-KP4B3E",
+      "address": "Piazzale Ce.Dir. V. Sant'Anna II Tronc",
+      "institutionalUrl": "https://webold.comune.reggio-calabria.it/on-line/Home/StrutturaUffici/UfficioRelazioniconilPubblico.html",
+      "declaredAddress": "Piazzale CE.DIR., Via Sant’Anna II Tronco",
+      "longitude": 15.65576111,
+      "latitude": 38.1017,
+      "locationSourceId": "office-confirmed-3f9be194a4",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "080065",
+      "officeId": "ipa-uo-PGSF7G",
+      "address": "Piazza Marconi",
+      "institutionalUrl": "https://www.comune.rizziconi.rc.it/home/amministrazione/uffici.html",
+      "declaredAddress": "Piazza Marconi",
+      "longitude": 15.9588353,
+      "latitude": 38.4118461,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "082024",
+      "officeId": "ipa-uo-I55BIS",
+      "address": "Piazza Avvocato P. Miserendino",
+      "institutionalUrl": "https://www.comune.castellana-sicula.pa.it/vivere-il-comune/luoghi/sede-comunale/",
+      "declaredAddress": "Piazza Avvocato Pietro Miserendino",
+      "longitude": 14.0410801,
+      "latitude": 37.7831322,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "082075",
+      "officeId": "ipa-uo-TUM25E",
+      "address": "Via Petriera",
+      "institutionalUrl": "https://comune.ustica.pa.it/vivere-il-comune/luoghi/municipio-del-comune-di-ustica/",
+      "declaredAddress": "Via Petriera",
+      "longitude": 13.1921503,
+      "latitude": 38.7116376,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "083005",
+      "officeId": "ipa-uo-WW5EY3",
+      "address": "Via Medaglia d'oro St. Cattafi angolo Via Del Mare",
+      "institutionalUrl": "https://www.comune.barcellona-pozzo-di-gotto.me.it/amministrazione/unita_organizzativa/ufficio-anagrafe/",
+      "declaredAddress": "Via Medaglia d’Oro Stefano Cattafi, angolo Via del Mare",
+      "longitude": 15.21459997,
+      "latitude": 38.15030187,
+      "locationSourceId": "office-confirmed-2b906a1eba",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "083005",
+      "officeId": "ipa-uo-9J17GS",
+      "address": "Via Don Bosco",
+      "institutionalUrl": "https://www.comune.barcellona-pozzo-di-gotto.me.it/punto_contatto/urp/",
+      "declaredAddress": "Via San Giovanni Bosco, 1",
+      "longitude": 15.2185898,
+      "latitude": 38.1469734,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "083009",
+      "officeId": "ipa-uo-8IG8BE",
+      "address": "Palazzo Satellite",
+      "institutionalUrl": "https://www.comune.capodorlando.me.it/vivere-il-comune/luoghi/default.aspx?luogo=1898",
+      "declaredAddress": "Palazzo Satellite, contrada Muscale",
+      "longitude": 14.742433,
+      "latitude": 38.1542011,
+      "locationSourceId": "office-confirmed-d0dcbbefaa",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "083048",
+      "officeId": "ipa-uo-DAMOR1",
+      "address": "Piazza Unione Europea - Palazzo Zanca",
+      "institutionalUrl": "https://www.comune.messina.it/Vivere-il-Comune/Luoghi/Municipio-Palazzo-Zanca",
+      "declaredAddress": "Piazza Unione Europea, Palazzo Zanca",
+      "longitude": 15.555975,
+      "latitude": 38.193731,
+      "locationSourceId": "office-confirmed-7ffef717c9",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "083076",
+      "officeId": "ipa-uo-ER44XJ",
+      "address": "Piazza Margherita",
+      "institutionalUrl": "https://www.comune.rometta.me.it/Vivere-il-comune/Luoghi/Sede-comunale",
+      "declaredAddress": "Piazza Margherita",
+      "longitude": 15.414451,
+      "latitude": 38.171088,
+      "locationSourceId": "office-confirmed-3115bc2ec2",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "083081",
+      "officeId": "ipa-uo-B1B9G5",
+      "address": "Piazza De Gasperi",
+      "institutionalUrl": "https://comune.sanpieropatti.me.it/",
+      "declaredAddress": "Piazza Alcide De Gasperi",
+      "longitude": 14.9664776,
+      "latitude": 38.0506184,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "084011",
+      "officeId": "ipa-uo-DM0Q7L",
+      "address": "Ex Convento Badia",
+      "institutionalUrl": "https://www.comune.canicatti.ag.it/it/vivere/756190",
+      "declaredAddress": "Ex Convento Badia",
+      "longitude": 13.84535503,
+      "latitude": 37.36061478,
+      "locationSourceId": "office-confirmed-fba1658c53",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "087044",
+      "officeId": "ipa-uo-CXIRZV",
+      "address": "Via RIMEMBRANZE",
+      "institutionalUrl": "https://portale1.halleysud.it/spclarenza/zf/index.php/uffici",
+      "declaredAddress": "Via Rimembranze, s.n.c.",
+      "longitude": 15.0235529,
+      "latitude": 37.5726037,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "089021",
+      "officeId": "ipa-uo-0A5R5P",
+      "address": "Via FABRIZI",
+      "institutionalUrl": "https://comune.priologargallo.sr.it/wp-content/uploads/2024/08/regolamentio-orario-di-servizio.pdf",
+      "declaredAddress": "Via Nicola Fabrizi, s.n.c.",
+      "longitude": 15.1863793,
+      "latitude": 37.1595434,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "089021",
+      "officeId": "ipa-uo-J3B7LU",
+      "address": "Via FABRIZI",
+      "institutionalUrl": "https://comune.priologargallo.sr.it/wp-content/uploads/2024/08/regolamentio-orario-di-servizio.pdf",
+      "declaredAddress": "Via Nicola Fabrizi, s.n.c.",
+      "longitude": 15.1863793,
+      "latitude": 37.1595434,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "094014",
+      "officeId": "ipa-uo-22CPNB",
+      "address": "Via Aldo Moro",
+      "institutionalUrl": "https://comune.cerroalvolturno.is.it/i/uffici-comunali/",
+      "declaredAddress": "Via Aldo Moro, 12",
+      "longitude": 14.1029549,
+      "latitude": 41.653989,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "100005",
+      "officeId": "ipa-uo-5PR4V9",
+      "address": "Piazza del Comune",
+      "institutionalUrl": "https://comunicati.comune.prato.it/generali/?action=dettaglio&comunicato=14202600000377",
+      "declaredAddress": "Piazza del Comune, 9",
+      "longitude": 11.09666556,
+      "latitude": 43.88053044,
+      "locationSourceId": "osm-reviewed-office-streets",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "101027",
+      "officeId": "ipa-uo-1RUJ9W",
+      "address": "Via GIANNI RODARI",
+      "institutionalUrl": "https://verzino.asmenet.it/index.php?action=index&p=10240",
+      "declaredAddress": "Via Gianni Rodari, s.n.c.",
+      "longitude": 16.8529,
+      "latitude": 39.313091,
+      "locationSourceId": "office-confirmed-f703d2c92f",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "102043",
+      "officeId": "ipa-uo-DC5F7H",
+      "address": "Piazza Della Repubblica",
+      "institutionalUrl": "https://www.comune.stefanaconi.vv.it/",
+      "declaredAddress": "Piazza della Repubblica",
+      "longitude": 16.1232917,
+      "latitude": 38.6773859,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "108055",
+      "officeId": "ipa-uo-DJXGE1",
+      "address": "Piazza Don Carlo Gnocchi",
+      "institutionalUrl": "https://www.comune.roncello.mb.it/amministrazione/uffici/ufficio_8.html",
+      "declaredAddress": "Piazza Don Carlo Gnocchi, s.n.c.",
+      "longitude": 9.4570433,
+      "latitude": 45.6050004,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "109005",
+      "officeId": "ipa-uo-ZN50JZ",
+      "address": "Piazza della Concordia",
+      "institutionalUrl": "https://falerone-api.municipiumapp.it/s3/2693/allegati/orari-di-apertura-al-pubblico.pdf",
+      "declaredAddress": "Piazza della Concordia, 6",
+      "longitude": 13.4735899,
+      "latitude": 43.1078749,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "113008",
+      "officeId": "ipa-uo-6DC8OD",
+      "address": "Via Fumu Mossa",
+      "institutionalUrl": "https://comune.budduso.ss.it/unit%C3%A0-organizzative/1949816/area-amministrativa",
+      "declaredAddress": "Piazza Commendator Fumu Mossa, 1",
+      "longitude": 9.2610402,
+      "latitude": 40.5785538,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "113009",
+      "officeId": "ipa-uo-LC5394",
+      "address": "P.zza Giubileo",
+      "institutionalUrl": "https://comune.budoni.ss.it/unit%C3%A0-organizzative/3291370/area-servizi-cittadino",
+      "declaredAddress": "Piazza Giubileo",
+      "longitude": 9.69994,
+      "latitude": 40.70672,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "113017",
+      "officeId": "ipa-uo-QHPVXP",
+      "address": "Via Garibaldi",
+      "institutionalUrl": "https://www.comune.olbia.ot.it/index.php/it/unita_organizzative/servizio-anagrafe",
+      "declaredAddress": "Via Giuseppe Garibaldi, 49",
+      "longitude": 9.50366943,
+      "latitude": 40.92302257,
+      "locationSourceId": "osm-reviewed-office-streets",
+      "locationPrecision": "interpolated"
+    },
+    {
+      "municipalityCode": "114032",
+      "officeId": "ipa-uo-YDSCCM",
+      "address": "Via Municipio",
+      "institutionalUrl": "https://www.comune.onifai.nu.it/",
+      "declaredAddress": "Via Municipio, 17",
+      "longitude": 9.6513171,
+      "latitude": 40.4075646,
+      "locationSourceId": "openstreetmap-addresses"
+    }
+  ]
+}

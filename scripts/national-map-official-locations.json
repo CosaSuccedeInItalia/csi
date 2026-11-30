@@ -1,0 +1,23 @@
+{
+  "001201": {
+    "officeId": "ipa-c_g973",
+    "address": "Piazza Municipio 10",
+    "longitude": 6.938704,
+    "latitude": 45.01122,
+    "url": "https://www.comune.pragelato.to.it/it-it/vivere-il-comune/scheda"
+  },
+  "001281": {
+    "officeId": "ipa-c_l515",
+    "address": "Via Conte Eugenio Brunetta D'Usseaux, 53",
+    "longitude": 7.0280556,
+    "latitude": 45.0490556,
+    "url": "https://www.comune.usseaux.to.it/it-it/vivere-il-comune/scheda"
+  },
+  "004029": {
+    "officeId": "ipa-c_b111",
+    "address": "Piazza Caduti Della Liberta', 14",
+    "longitude": 7.8547288,
+    "latitude": 44.6981037,
+    "url": "https://comune.bra.cn.it/it/vivere/741551"
+  }
+}

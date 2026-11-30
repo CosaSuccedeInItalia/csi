@@ -97,15 +97,13 @@ describe('listComuni', () => {
 
   it('invia l’ordinamento richiesto all’API', async () => {
     vi.stubEnv('BACKEND_URL', 'http://backend.test');
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValue(
-        json({
-          data: [comune()],
-          meta: { page: 1, pageSize: 20, total: 1, totalPages: 1 },
-          provenance,
-        }),
-      );
+    const fetchMock = vi.fn().mockResolvedValue(
+      json({
+        data: [comune()],
+        meta: { page: 1, pageSize: 20, total: 1, totalPages: 1 },
+        provenance,
+      }),
+    );
     vi.stubGlobal('fetch', fetchMock);
 
     await listComuni({ ...query, sort: 'provincia', direction: 'desc', page: 1 });

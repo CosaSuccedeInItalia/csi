@@ -12,7 +12,13 @@ import type {
 
 import {
   hasOfficeCoordinates,
+  getOfficeMapTarget,
+  getVisibleOfficeMapTargets,
+  officeMapCountsLabel,
   officeCategoryLabels,
+  officeLocationDisclosure,
+  officeLocationLabels,
+  summarizeOfficeMap,
   type MunicipalMapData,
   type Office,
 } from './map-data';
@@ -21,6 +27,7 @@ type CanvasProps = {
   boundary: MunicipalMapData['boundary'];
   districts?: MunicipalMapData['districts'];
   offices: Office[];
+  allOffices: Office[];
   selected?: Office | undefined;
   onSelect: (id: string) => void;
   onDismiss: () => void;
@@ -30,7 +37,7 @@ type CanvasProps = {
   name: string;
 };
 
-function getBounds(boundary: CanvasProps['boundary']): LngLatBoundsLike {
+function getBounds(boundary: CanvasProps['boundary'], offices: Office[]): LngLatBoundsLike {
   const polygons = boundary.type === 'Polygon' ? [boundary.coordinates] : boundary.coordinates;
   let west = Infinity,
     south = Infinity,
@@ -46,6 +53,13 @@ function getBounds(boundary: CanvasProps['boundary']): LngLatBoundsLike {
       }
     }
   }
+  for (const office of offices) {
+    if (!hasOfficeCoordinates(office)) continue;
+    west = Math.min(west, office.longitude);
+    south = Math.min(south, office.latitude);
+    east = Math.max(east, office.longitude);
+    north = Math.max(north, office.latitude);
+  }
   return [west, south, east, north];
 }
 
@@ -59,10 +73,11 @@ export function createOfficePopup(
   Popup: typeof LibrePopup,
   map: LibreMap,
   office: Office,
+  target: Office,
   onDismiss: () => void,
   onShowDetails: (id: string) => void,
 ) {
-  if (!hasOfficeCoordinates(office)) {
+  if (!hasOfficeCoordinates(target)) {
     throw new Error('Impossibile ancorare il popup: sede senza coordinate.');
   }
 
@@ -88,9 +103,19 @@ export function createOfficePopup(
   title.textContent = office.name;
 
   const address = document.createElement('p');
-  address.textContent = office.address;
+  address.textContent = officeLocationDisclosure(office);
 
   content.append(close, category, title, address);
+
+  if (target.id !== office.id) {
+    const precision = document.createElement('p');
+    precision.textContent = `Punto condiviso con ${target.name}${target.locationPrecision ? ` · ${officeLocationLabels[target.locationPrecision]}` : ''}`;
+    content.append(precision);
+  } else if (office.locationPrecision) {
+    const precision = document.createElement('p');
+    precision.textContent = officeLocationLabels[office.locationPrecision];
+    content.append(precision);
+  }
 
   if (office.details) {
     const details = document.createElement('button');
@@ -113,7 +138,7 @@ export function createOfficePopup(
     className: 'fleet-map-callout-popup',
     padding: { top: 12, right: 12, bottom: 12, left: 12 },
   })
-    .setLngLat([office.longitude, office.latitude])
+    .setLngLat([target.longitude, target.latitude])
     .setDOMContent(content)
     .addTo(map);
 }
@@ -122,6 +147,7 @@ export function MapCanvas({
   boundary,
   districts,
   offices,
+  allOffices,
   selected,
   onSelect,
   onDismiss,
@@ -139,6 +165,7 @@ export function MapCanvas({
   const [failed, setFailed] = useState(false);
   const markers = useRef<LibreMarker[]>([]);
   const popup = useRef<LibrePopup | null>(null);
+  const counts = summarizeOfficeMap(offices, allOffices);
 
   useEffect(() => {
     const element = container.current;
@@ -153,7 +180,7 @@ export function MapCanvas({
       .then(({ Map, Marker, Popup, setWorkerUrl }) => {
         if (disposed) return;
         setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
-        const bounds = getBounds(boundary);
+        const bounds = getBounds(boundary, allOffices);
         map = new Map({
           container: element,
           bounds,
@@ -288,18 +315,25 @@ export function MapCanvas({
       window.clearTimeout(timer);
       map?.remove();
     };
-  }, [boundary, districts, mode, name]);
+  }, [allOffices, boundary, districts, mode, name]);
 
   useEffect(() => {
     if (!engine || failed) return;
-    markers.current = offices.filter(hasOfficeCoordinates).map((office) => {
+    markers.current = getVisibleOfficeMapTargets(offices, allOffices).map((office) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'office-marker';
       button.dataset.category = office.category;
       button.setAttribute(
         'aria-label',
-        `${office.name}, ${officeCategoryLabels[office.category]}, ${office.address}`,
+        [
+          office.name,
+          officeCategoryLabels[office.category],
+          officeLocationDisclosure(office),
+          office.locationPrecision && officeLocationLabels[office.locationPrecision],
+        ]
+          .filter(Boolean)
+          .join(', '),
       );
       button.onclick = () => onSelect(office.id);
       button.dataset.officeId = office.id;
@@ -313,24 +347,27 @@ export function MapCanvas({
       for (const marker of markers.current) marker.remove();
       markers.current = [];
     };
-  }, [engine, failed, offices, onSelect]);
+  }, [allOffices, engine, failed, offices, onSelect]);
 
   useEffect(() => {
     if (!engine || failed) return;
     for (const marker of markers.current) {
       const button = marker.getElement();
-      const active = button.dataset.officeId === selected?.id;
+      const active =
+        button.dataset.officeId ===
+        (selected ? getOfficeMapTarget(selected, allOffices)?.id : undefined);
       button.setAttribute('aria-pressed', String(active));
       button.style.zIndex = active ? '10' : '1';
     }
-    const office = selected;
-    if (office && hasOfficeCoordinates(office)) {
-      engine.map.easeTo({ center: [office.longitude, office.latitude], zoom: 15.2, duration: 500 });
+    const target = selected ? getOfficeMapTarget(selected, allOffices) : undefined;
+    if (target && hasOfficeCoordinates(target)) {
+      engine.map.easeTo({ center: [target.longitude, target.latitude], zoom: 15.2, duration: 500 });
     }
-  }, [engine, failed, offices, selected]);
+  }, [allOffices, engine, failed, offices, selected]);
 
   useEffect(() => {
-    if (!engine || failed || !selected || !hasOfficeCoordinates(selected)) {
+    const target = selected ? getOfficeMapTarget(selected, allOffices) : undefined;
+    if (!engine || failed || !selected || !target) {
       popup.current?.remove();
       popup.current = null;
       return;
@@ -340,6 +377,7 @@ export function MapCanvas({
       engine.Popup,
       engine.map,
       selected,
+      target,
       onDismiss,
       onShowDetails,
     );
@@ -348,7 +386,7 @@ export function MapCanvas({
       currentPopup.remove();
       if (popup.current === currentPopup) popup.current = null;
     };
-  }, [engine, failed, onDismiss, onShowDetails, selected]);
+  }, [allOffices, engine, failed, onDismiss, onShowDetails, selected]);
 
   return (
     <div className="fleet-map-canvas relative min-w-0 bg-map">
@@ -369,10 +407,7 @@ export function MapCanvas({
       ) : null}
       <div className="fleet-map-footer">
         <span className="fleet-map-counts">
-          {offices.length} {offices.length === 1 ? 'sede' : 'sedi'}
-          {offices.some((office) => !hasOfficeCoordinates(office)) && (
-            <> · {offices.filter(hasOfficeCoordinates).length} con marker</>
-          )}
+          {officeMapCountsLabel(counts)}
           {districtCount > 0 && <> · {districtCount} zone</>}
         </span>
         <div className="fleet-map-attribution" aria-label="Attribuzione cartografica">

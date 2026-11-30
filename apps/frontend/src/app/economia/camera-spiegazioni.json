@@ -1,0 +1,1217 @@
+{
+  "1000": {
+    "breve": "Compensi dei deputati",
+    "sottovoci": {
+      "Indennità parlamentare": {
+        "breve": "Indennità per il mandato",
+        "dettaglio": "Compenso legato all’esercizio del mandato parlamentare."
+      },
+      "Indennità d’ufficio": {
+        "breve": "Indennità per incarichi",
+        "dettaglio": "Somme legate agli incarichi ricoperti all’interno della Camera."
+      },
+      "Altre indennità": {
+        "breve": "Altri compensi",
+        "dettaglio": "Indennità del capitolo registrate a parte rispetto a quelle per mandato e incarichi."
+      }
+    }
+  },
+  "1005": {
+    "breve": "Rimborsi del mandato parlamentare",
+    "sottovoci": {
+      "Rimborso spese di viaggio ai deputati": {
+        "breve": "Viaggi dei deputati",
+        "dettaglio": "Spese di viaggio rimborsate ai deputati nell’ambito del mandato."
+      },
+      "Rimborso delle spese di soggiorno": {
+        "breve": "Permanenza fuori sede",
+        "dettaglio": "Rimborsi riconosciuti per le spese di permanenza legate all’attività parlamentare."
+      },
+      "Rimborso delle spese per l’esercizio del mandato parlamentare": {
+        "breve": "Costi del mandato",
+        "dettaglio": "Rimborso destinato alle spese sostenute per svolgere l’attività parlamentare."
+      },
+      "Rimborso spese telefoniche": {
+        "breve": "Telefono dei deputati",
+        "dettaglio": "Rimborso delle spese telefoniche a carico dei deputati."
+      }
+    }
+  },
+  "1010": {
+    "breve": "Retribuzioni del personale",
+    "sottovoci": {
+      "Stipendi": {
+        "breve": "Retribuzioni del personale",
+        "dettaglio": "Stipendi del personale dipendente della Camera. Le indennità e i rimborsi sono riportati in sottovoci distinte."
+      },
+      "Indennità di incarico": {
+        "breve": "Compensi per incarichi",
+        "dettaglio": "Indennità del personale associate a specifici incarichi di servizio."
+      },
+      "Indennità di missione al personale": {
+        "breve": "Indennità per missioni",
+        "dettaglio": "Somme riconosciute al personale inviato in missione per ragioni di servizio."
+      },
+      "Spese di missione": {
+        "breve": "Costi delle trasferte",
+        "dettaglio": "Spese sostenute per le missioni di servizio del personale."
+      },
+      "Altre indennità e rimborsi": {
+        "breve": "Altri compensi e rimborsi",
+        "dettaglio": "Indennità e rimborsi del personale diversi dalle voci per incarichi e missioni."
+      }
+    }
+  },
+  "1015": {
+    "breve": "Contributi a carico della Camera",
+    "sottovoci": {
+      "Contributi previdenziali": {
+        "breve": "Contributi alla previdenza",
+        "dettaglio": "Versamenti previdenziali a carico della Camera in qualità di datore di lavoro."
+      },
+      "Integrazione al Fondo di previdenza del personale": {
+        "breve": "Versamento integrativo al fondo",
+        "dettaglio": "Risorse aggiuntive che la Camera destina al fondo di previdenza del proprio personale."
+      }
+    }
+  },
+  "1020": {
+    "breve": "Rimborsi sanitari del personale",
+    "sottovoci": {
+      "Spese per cure derivanti da invalidità di servizio": {
+        "breve": "Cure per invalidità di servizio",
+        "dettaglio": "Spese per cure legate a invalidità riconosciute come derivanti dal servizio."
+      },
+      "Contributi e rimborsi socio-sanitari": {
+        "breve": "Sostegno sanitario e sociale",
+        "dettaglio": "Contributi e rimborsi per prestazioni o spese di natura sanitaria e assistenziale."
+      }
+    }
+  },
+  "1025": {
+    "breve": "Collaboratori e servizi esterni",
+    "sottovoci": {
+      "Servizi di segreteria": {
+        "breve": "Supporto di segreteria",
+        "dettaglio": "Costi dei servizi di segreteria contabilizzati tra gli emolumenti per personale non dipendente."
+      },
+      "Servizi di sicurezza": {
+        "breve": "Personale esterno per la sicurezza",
+        "dettaglio": "Costi dei servizi di sicurezza compresi nel capitolo dedicato al personale non dipendente."
+      },
+      "Collaboratori dei deputati": {
+        "breve": "Collaborazioni a supporto dei deputati",
+        "dettaglio": "Compensi per i collaboratori che assistono i deputati nell’attività parlamentare."
+      },
+      "Altri servizi": {
+        "breve": "Altri servizi di personale esterno",
+        "dettaglio": "Servizi del personale non dipendente riportati in forma aggregata nel prospetto."
+      },
+      "Spese di missione": {
+        "breve": "Missioni del personale esterno",
+        "dettaglio": "Spese di missione contabilizzate nel capitolo per il personale non dipendente."
+      },
+      "Spese di trasferta del personale in servizio di scorta": {
+        "breve": "Trasferte delle scorte",
+        "dettaglio": "Spese di trasferta del personale incaricato del servizio di scorta."
+      }
+    }
+  },
+  "1030": {
+    "breve": "Previdenza del personale esterno",
+    "sottovoci": {
+      "Contributi previdenziali": {
+        "breve": "Previdenza del personale esterno",
+        "dettaglio": "Versamenti previdenziali relativi al personale che non è alle dipendenze della Camera."
+      }
+    }
+  },
+  "1035": {
+    "breve": "Affitti delle sedi",
+    "sottovoci": {
+      "Locazione uffici": {
+        "breve": "Affitto degli uffici",
+        "dettaglio": "Canoni pagati per gli immobili utilizzati come uffici della Camera."
+      },
+      "Oneri accessori alle locazioni": {
+        "breve": "Costi collegati agli affitti",
+        "dettaglio": "Spese accessorie previste per gli immobili che la Camera usa in locazione."
+      }
+    }
+  },
+  "1040": {
+    "breve": "Mezzi e attrezzature a noleggio",
+    "sottovoci": {
+      "Automezzi": {
+        "breve": "Noleggio dei veicoli",
+        "dettaglio": "Canoni per l’uso di automezzi presi a noleggio dalla Camera."
+      },
+      "Attrezzature": {
+        "breve": "Noleggio di attrezzature",
+        "dettaglio": "Canoni per l’uso temporaneo di attrezzature operative."
+      },
+      "Impianti di sicurezza": {
+        "breve": "Noleggio di sistemi di sicurezza",
+        "dettaglio": "Canoni per gli impianti di sicurezza utilizzati in noleggio."
+      }
+    }
+  },
+  "1045": {
+    "breve": "Cura di sedi e attrezzature",
+    "sottovoci": {
+      "Apparecchiature medicali": {
+        "breve": "Manutenzione dei dispositivi sanitari",
+        "dettaglio": "Interventi ordinari per mantenere utilizzabili le apparecchiature medicali della Camera."
+      },
+      "Arredi": {
+        "breve": "Manutenzione di mobili e arredi",
+        "dettaglio": "Riparazioni e altri interventi ordinari sugli arredi già in uso."
+      },
+      "Ascensori": {
+        "breve": "Manutenzione degli ascensori",
+        "dettaglio": "Interventi ricorrenti per mantenere in funzione gli ascensori delle sedi."
+      },
+      "Attrezzature dei reparti": {
+        "breve": "Manutenzione delle dotazioni dei reparti",
+        "dettaglio": "Interventi ordinari sulle attrezzature operative dei reparti della Camera."
+      },
+      "Attrezzature d’ufficio": {
+        "breve": "Manutenzione delle dotazioni d’ufficio",
+        "dettaglio": "Interventi ordinari per conservare in funzione le attrezzature degli uffici."
+      },
+      "Fabbricati": {
+        "breve": "Manutenzione degli edifici",
+        "dettaglio": "Interventi ordinari sugli immobili già utilizzati dalla Camera."
+      },
+      "Hardware": {
+        "breve": "Manutenzione dei computer e dei dispositivi",
+        "dettaglio": "Interventi sulle apparecchiature informatiche già in uso, come computer e periferiche."
+      },
+      "Impianti antincendio": {
+        "breve": "Manutenzione antincendio",
+        "dettaglio": "Interventi periodici sui sistemi di rilevazione o protezione antincendio."
+      },
+      "Impianti condizionamento e termoidraulici": {
+        "breve": "Manutenzione di climatizzazione e impianti idrici",
+        "dettaglio": "Interventi ordinari su condizionamento, riscaldamento e impianti idraulici."
+      },
+      "Impianti di sicurezza": {
+        "breve": "Manutenzione dei sistemi di sicurezza",
+        "dettaglio": "Interventi ordinari sugli impianti utilizzati per la sicurezza delle sedi."
+      },
+      "Impianti di telecomunicazione": {
+        "breve": "Manutenzione delle comunicazioni",
+        "dettaglio": "Interventi ordinari sulle reti e sugli impianti di telecomunicazione."
+      },
+      "Impianti elettrici": {
+        "breve": "Manutenzione elettrica",
+        "dettaglio": "Interventi ordinari per mantenere funzionanti gli impianti elettrici delle sedi."
+      },
+      "Software": {
+        "breve": "Manutenzione dei programmi",
+        "dettaglio": "Interventi e servizi per mantenere utilizzabili i programmi informatici già in servizio."
+      },
+      "Altre manutenzioni ordinarie": {
+        "breve": "Altri interventi ordinari",
+        "dettaglio": "Manutenzioni ordinarie raccolte in una voce residuale del capitolo."
+      }
+    }
+  },
+  "1050": {
+    "breve": "Assistenza tecnica e operativa",
+    "sottovoci": {
+      "Assistenze informatiche": {
+        "breve": "Supporto informatico",
+        "dettaglio": "Servizi di assistenza per l’uso e il funzionamento dei sistemi informatici."
+      },
+      "Assistenze operative": {
+        "breve": "Supporto alle attività quotidiane",
+        "dettaglio": "Servizi operativi che affiancano le attività della Camera."
+      },
+      "Assistenze tecniche su impianti e fabbricati": {
+        "breve": "Supporto tecnico per sedi e impianti",
+        "dettaglio": "Assistenza specialistica per gli edifici e gli impianti utilizzati dalla Camera."
+      },
+      "Assistenze tecniche per patrimonio artistico e culturale": {
+        "breve": "Supporto al patrimonio culturale",
+        "dettaglio": "Assistenza tecnica per la gestione del patrimonio artistico e culturale."
+      },
+      "Assistenze tecniche su procedure amministrative": {
+        "breve": "Supporto alle pratiche amministrative",
+        "dettaglio": "Assistenza tecnica nello svolgimento delle procedure amministrative."
+      },
+      "Gestione patrimonio biblioteca": {
+        "breve": "Gestione della biblioteca",
+        "dettaglio": "Servizi legati alla gestione delle raccolte della biblioteca della Camera."
+      },
+      "Supporto operativo nelle sedi della Camera dei deputati": {
+        "breve": "Supporto nelle sedi",
+        "dettaglio": "Servizi operativi svolti negli edifici utilizzati dalla Camera."
+      },
+      "Servizi di guardaroba": {
+        "breve": "Guardaroba",
+        "dettaglio": "Servizi per la gestione del guardaroba nelle sedi della Camera."
+      }
+    }
+  },
+  "1055": {
+    "breve": "Mense e servizi per i pasti",
+    "sottovoci": {
+      "Servizi di ristorazione": {
+        "breve": "Pasti e mensa",
+        "dettaglio": "Servizi che preparano o somministrano i pasti nelle sedi della Camera."
+      },
+      "Servizi di supporto alla ristorazione": {
+        "breve": "Supporto alla mensa",
+        "dettaglio": "Attività che affiancano il servizio di preparazione e somministrazione dei pasti."
+      },
+      "Acquisto derrate alimentari": {
+        "breve": "Acquisto di alimenti",
+        "dettaglio": "Acquisto di prodotti usati per preparare i pasti."
+      }
+    }
+  },
+  "1060": {
+    "breve": "Pulizia, rifiuti e lavanderia",
+    "sottovoci": {
+      "Pulizia": {
+        "breve": "Pulizia delle sedi",
+        "dettaglio": "Interventi di pulizia degli ambienti utilizzati dalla Camera."
+      },
+      "Smaltimento rifiuti": {
+        "breve": "Raccolta e smaltimento dei rifiuti",
+        "dettaglio": "Servizi per gestire i rifiuti prodotti nelle sedi della Camera."
+      },
+      "Lavanderia": {
+        "breve": "Lavaggio di tessili",
+        "dettaglio": "Servizi di lavanderia collegati alle attività delle sedi."
+      }
+    }
+  },
+  "1065": {
+    "breve": "Spostamento di materiali",
+    "sottovoci": {
+      "Facchinaggio": {
+        "breve": "Movimentazione di materiali",
+        "dettaglio": "Servizi di trasporto interno e spostamento di arredi o altri materiali."
+      }
+    }
+  },
+  "1070": {
+    "breve": "Utenze delle sedi",
+    "sottovoci": {
+      "Acqua": {
+        "breve": "Consumi di acqua",
+        "dettaglio": "Importi per l’approvvigionamento idrico delle sedi."
+      },
+      "Gas": {
+        "breve": "Consumi di gas",
+        "dettaglio": "Importi per la fornitura di gas alle sedi."
+      },
+      "Elettricità": {
+        "breve": "Consumi elettrici",
+        "dettaglio": "Importi per la fornitura di energia elettrica alle sedi."
+      }
+    }
+  },
+  "1075": {
+    "breve": "Telefono e connessioni",
+    "sottovoci": {
+      "Telefonia fissa": {
+        "breve": "Linee fisse",
+        "dettaglio": "Spese per le linee e i servizi di telefonia fissa."
+      },
+      "Telefonia mobile": {
+        "breve": "Linee mobili",
+        "dettaglio": "Spese per le linee e i servizi di telefonia mobile."
+      },
+      "Connettività internet e servizi accessori": {
+        "breve": "Connessione a Internet",
+        "dettaglio": "Costi dei collegamenti Internet e dei servizi accessori indicati nella stessa voce."
+      }
+    }
+  },
+  "1080": {
+    "breve": "Spedizioni postali",
+    "sottovoci": {
+      "Spese postali": {
+        "breve": "Posta e invii",
+        "dettaglio": "Spese per i servizi postali utilizzati dalla Camera."
+      }
+    }
+  },
+  "1085": {
+    "breve": "Materiali e forniture di uso corrente",
+    "sottovoci": {
+      "Combustibili, carburanti e lubrificanti": {
+        "breve": "Carburanti e lubrificanti",
+        "dettaglio": "Acquisti di combustibili, carburanti e materiali per il funzionamento dei mezzi o degli impianti."
+      },
+      "Cancelleria, materiali e beni d’ufficio": {
+        "breve": "Materiale d’ufficio",
+        "dettaglio": "Acquisti di cancelleria e altre forniture utilizzate dagli uffici."
+      },
+      "Materiali di consumo dei reparti": {
+        "breve": "Forniture per i reparti",
+        "dettaglio": "Acquisti dei materiali che si consumano durante le attività dei reparti."
+      },
+      "Prodotti farmaceutici e sanitari": {
+        "breve": "Farmaci e prodotti sanitari",
+        "dettaglio": "Acquisto di prodotti farmaceutici e altre forniture sanitarie."
+      },
+      "Vestiario di servizio": {
+        "breve": "Abbigliamento da lavoro",
+        "dettaglio": "Acquisto di capi di vestiario utilizzati dal personale durante il servizio."
+      }
+    }
+  },
+  "1090": {
+    "breve": "Preparazione e stampa dei documenti",
+    "sottovoci": {
+      "Attività preparatorie della stampa degli atti parlamentari": {
+        "breve": "Preparazione dei documenti",
+        "dettaglio": "Lavorazioni che preparano i testi degli atti parlamentari per la stampa."
+      },
+      "Stampa degli atti parlamentari": {
+        "breve": "Stampa dei documenti parlamentari",
+        "dettaglio": "Produzione a stampa degli atti della Camera."
+      },
+      "Stampa pubblicazioni": {
+        "breve": "Stampa di altre pubblicazioni",
+        "dettaglio": "Realizzazione a stampa di pubblicazioni diverse dagli atti parlamentari."
+      }
+    }
+  },
+  "1095": {
+    "breve": "Viaggi e pedaggi",
+    "sottovoci": {
+      "Trasporti aerei": {
+        "breve": "Viaggi in aereo",
+        "dettaglio": "Spese di trasporto aereo registrate nella voce generale del capitolo."
+      },
+      "Trasporti aerei circoscrizione Estero": {
+        "breve": "Voli legati alla circoscrizione Estero",
+        "dettaglio": "Spese di trasporto aereo attribuite alle esigenze della circoscrizione Estero."
+      },
+      "Trasporti marittimi": {
+        "breve": "Viaggi per mare",
+        "dettaglio": "Spese per i trasporti marittimi contabilizzati dal capitolo."
+      },
+      "Trasporti ferroviari": {
+        "breve": "Viaggi in treno",
+        "dettaglio": "Spese per il trasporto ferroviario contabilizzato dal capitolo."
+      },
+      "Pedaggi autostradali": {
+        "breve": "Pedaggi in autostrada",
+        "dettaglio": "Somme pagate per l’uso delle tratte autostradali."
+      }
+    }
+  },
+  "1100": {
+    "breve": "Parcheggi e servizi di mobilità",
+    "sottovoci": {
+      "Accessi alla ZTL Roma Capitale": {
+        "breve": "Accesso alla ZTL di Roma",
+        "dettaglio": "Spese legate all’accesso alla zona a traffico limitato di Roma Capitale."
+      },
+      "Gestione ed abbonamenti aree di sosta": {
+        "breve": "Parcheggi e abbonamenti",
+        "dettaglio": "Gestione delle aree di sosta e abbonamenti per il loro utilizzo."
+      },
+      "Servizi per la mobilità condivisa": {
+        "breve": "Mezzi condivisi",
+        "dettaglio": "Spese per i servizi di mobilità condivisa."
+      },
+      "Noleggio automezzi con conducente": {
+        "breve": "Veicoli con conducente",
+        "dettaglio": "Noleggio di automezzi con servizio di guida incluso."
+      }
+    }
+  },
+  "1105": {
+    "breve": "Assistenza sanitaria e visite",
+    "sottovoci": {
+      "Presidi medico-sanitari": {
+        "breve": "Assistenza sanitaria nelle sedi",
+        "dettaglio": "Spese per i presidi medico-sanitari utilizzati dalla Camera."
+      },
+      "Visite di controllo e medico-collegiali": {
+        "breve": "Visite e valutazioni mediche",
+        "dettaglio": "Visite di controllo e valutazioni effettuate da collegi medici."
+      }
+    }
+  },
+  "1110": {
+    "breve": "Sicurezza e salute sul lavoro",
+    "sottovoci": {
+      "Prestazioni obbligatorie": {
+        "breve": "Obblighi di sicurezza sul lavoro",
+        "dettaglio": "Prestazioni richieste per adempiere agli obblighi di salute e sicurezza sul lavoro."
+      }
+    }
+  },
+  "1115": {
+    "breve": "Corsi per personale e deputati",
+    "sottovoci": {
+      "Formazione ed aggiornamento professionale del personale": {
+        "breve": "Aggiornamento del personale",
+        "dettaglio": "Attività di formazione e aggiornamento professionale per il personale."
+      },
+      "Formazione linguistica ed informatica dei deputati": {
+        "breve": "Corsi per i deputati",
+        "dettaglio": "Formazione linguistica e informatica destinata ai deputati."
+      }
+    }
+  },
+  "1120": {
+    "breve": "Ricerca, consulenze e supporto linguistico",
+    "sottovoci": {
+      "Servizi di studi e ricerche": {
+        "breve": "Ricerche e approfondimenti",
+        "dettaglio": "Servizi di ricerca acquistati per le attività di studio della Camera."
+      },
+      "Studi e consulenze": {
+        "breve": "Consulenze e studi specialistici",
+        "dettaglio": "Incarichi per studi e prestazioni di consulenza."
+      },
+      "Traduzioni e interpretariato": {
+        "breve": "Traduzione e interpretazione",
+        "dettaglio": "Servizi di traduzione di documenti e interpretariato legati alle attività di studio."
+      }
+    }
+  },
+  "1125": {
+    "breve": "Analisi a supporto del Parlamento",
+    "sottovoci": {
+      "Analisi e monitoraggio degli andamenti di finanza pubblica (legge 27 dicembre 2006, n. 296, articolo 1, comma 481)": {
+        "breve": "Monitoraggio dei conti pubblici",
+        "dettaglio": "Risorse per analizzare l’andamento della finanza pubblica secondo la disposizione citata nel consuntivo."
+      },
+      "Analisi della spesa in materia di attuazione delle opere pubbliche (legge 27 dicembre 2013, n. 147, articolo 1, comma 100)": {
+        "breve": "Analisi della spesa per opere pubbliche",
+        "dettaglio": "Risorse per analizzare la spesa connessa alla realizzazione di opere pubbliche."
+      },
+      "Osservatorio in materia di politica internazionale (decretolegge 30 dicembre 2008, n. 209, articolo 1, comma 4)": {
+        "breve": "Osservatorio di politica internazionale",
+        "dettaglio": "Risorse per l’osservatorio citato nella voce, dedicato all’analisi della politica internazionale."
+      }
+    }
+  },
+  "1130": {
+    "breve": "Polizze assicurative",
+    "sottovoci": {
+      "Infortuni dipendenti": {
+        "breve": "Copertura per infortuni",
+        "dettaglio": "Assicurazioni contro gli infortuni del personale dipendente."
+      },
+      "Malattia personale non dipendente": {
+        "breve": "Copertura per malattia",
+        "dettaglio": "Assicurazioni per la malattia del personale non dipendente."
+      },
+      "R.C. - R.C.A. - Polizze professionali": {
+        "breve": "Responsabilità civile e professionale",
+        "dettaglio": "Premi per responsabilità civile, coperture dei veicoli e polizze professionali."
+      },
+      "Copertura assicurativa missioni in zone di guerra": {
+        "breve": "Copertura per missioni in guerra",
+        "dettaglio": "Premi per la copertura assicurativa delle missioni svolte in zone di guerra."
+      }
+    }
+  },
+  "1135": {
+    "breve": "Comunicazione al pubblico",
+    "sottovoci": {
+      "Servizi per la comunicazione esterna": {
+        "breve": "Comunicazione al pubblico",
+        "dettaglio": "Servizi per comunicare all’esterno le attività della Camera."
+      },
+      "Produzione informatica di atti e documenti parlamentari": {
+        "breve": "Documenti parlamentari digitali",
+        "dettaglio": "Produzione informatica di atti e documenti dell’attività parlamentare."
+      },
+      "Servizi fotografici": {
+        "breve": "Fotografie istituzionali",
+        "dettaglio": "Servizi fotografici collegati alla comunicazione della Camera."
+      }
+    }
+  },
+  "1140": {
+    "breve": "Notiziari, giornali e banche dati",
+    "sottovoci": {
+      "Agenzie di informazione e banche dati": {
+        "breve": "Notiziari e banche dati",
+        "dettaglio": "Accesso a servizi di informazione, agenzie e raccolte di dati."
+      },
+      "Acquisto e consultazione digitale di quotidiani, periodici e pubblicazioni varie": {
+        "breve": "Giornali, riviste e pubblicazioni",
+        "dettaglio": "Acquisti e accessi digitali a quotidiani, periodici e altre pubblicazioni."
+      }
+    }
+  },
+  "1145": {
+    "breve": "Altri acquisti, consulenze e servizi",
+    "sottovoci": {
+      "Assistenza e altre spese legali": {
+        "breve": "Assistenza legale",
+        "dettaglio": "Servizi di assistenza legale e altre spese legali incluse in questo capitolo."
+      },
+      "Attività di revisione contabile": {
+        "breve": "Revisione dei conti",
+        "dettaglio": "Servizi di revisione delle registrazioni e dei documenti contabili."
+      },
+      "Consulenza per gli organi giurisdizionali interni": {
+        "breve": "Supporto agli organi di giustizia interna",
+        "dettaglio": "Consulenze per gli organi interni che trattano controversie di loro competenza."
+      },
+      "Consulenze tecnico professionali": {
+        "breve": "Consulenze specialistiche",
+        "dettaglio": "Prestazioni tecniche e professionali acquistate dalla Camera."
+      },
+      "Spedizioni": {
+        "breve": "Spedizione di materiali",
+        "dettaglio": "Invii e servizi di spedizione contabilizzati fra i servizi diversi."
+      },
+      "Spese connesse alle procedure di gara": {
+        "breve": "Costi delle gare",
+        "dettaglio": "Spese legate alle procedure con cui si selezionano fornitori o contraenti."
+      },
+      "Spese per concorsi": {
+        "breve": "Costi dei concorsi",
+        "dettaglio": "Spese necessarie allo svolgimento delle procedure concorsuali."
+      },
+      "Anticipazioni per conto terzi": {
+        "breve": "Anticipi per altri soggetti",
+        "dettaglio": "Somme anticipate dalla Camera per conto di terzi e contabilizzate in questa voce."
+      },
+      "Fondo minute spese": {
+        "breve": "Piccole spese correnti",
+        "dettaglio": "Dotazione per acquisti e pagamenti di modesto importo."
+      },
+      "Spese per conferenze, manifestazioni, mostre": {
+        "breve": "Conferenze, eventi e mostre",
+        "dettaglio": "Costi relativi all’organizzazione o allo svolgimento delle iniziative citate."
+      },
+      "Altre spese": {
+        "breve": "Altre spese del capitolo",
+        "dettaglio": "Importo residuale per beni e servizi diversi. Il prospetto lo presenta in forma aggregata."
+      }
+    }
+  },
+  "1150": {
+    "breve": "Risorse ai gruppi parlamentari",
+    "sottovoci": {
+      "Contributo unico e onnicomprensivo": {
+        "breve": "Contributo ai gruppi",
+        "dettaglio": "Trasferimento complessivo destinato ai gruppi parlamentari della Camera."
+      }
+    }
+  },
+  "1155": {
+    "breve": "Trasferimenti a organismi internazionali",
+    "sottovoci": {
+      "Contributo all’O.S.C.E.": {
+        "breve": "Contributo all’OSCE",
+        "dettaglio": "Somma attribuita all’Organizzazione per la sicurezza e la cooperazione in Europa."
+      },
+      "Contributo all’Assemblea parlamentare dell’Unione del Mediterraneo": {
+        "breve": "Contributo all’assemblea dell’Unione per il Mediterraneo",
+        "dettaglio": "Trasferimento all’assemblea parlamentare collegata alla cooperazione euromediterranea."
+      },
+      "Contributo all’Unione Interparlamentare": {
+        "breve": "Contributo all’Unione interparlamentare",
+        "dettaglio": "Trasferimento all’organizzazione internazionale che riunisce i parlamenti nazionali."
+      },
+      "Contributo all’Assemblea parlamentare per il Mediterraneo": {
+        "breve": "Contributo all’Assemblea parlamentare del Mediterraneo",
+        "dettaglio": "Trasferimento all’organismo di cooperazione tra parlamenti dell’area mediterranea."
+      }
+    }
+  },
+  "1160": {
+    "breve": "Contributi ad altri enti",
+    "sottovoci": {
+      "Fondazione Carlo Finzi": {
+        "breve": "Contributo alla Fondazione Carlo Finzi",
+        "dettaglio": "Somma destinata alla Fondazione Carlo Finzi, riportata fra i contributi vari."
+      },
+      "Contributi ad istituti di studi e ricerche parlamentari": {
+        "breve": "Contributi a enti di ricerca",
+        "dettaglio": "Trasferimenti a istituti che svolgono studi e ricerche in ambito parlamentare."
+      },
+      "Altri contributi": {
+        "breve": "Altri trasferimenti",
+        "dettaglio": "Contributi vari raccolti in una voce aggregata del prospetto."
+      }
+    }
+  },
+  "1165": {
+    "breve": "Controlli sui risultati delle elezioni",
+    "sottovoci": {
+      "Facchinaggio": {
+        "breve": "Movimentazione di materiali",
+        "dettaglio": "Servizi di movimentazione utilizzati nelle attività di verifica dei risultati elettorali."
+      },
+      "Spese di missione": {
+        "breve": "Missioni per le verifiche",
+        "dettaglio": "Spese per trasferte collegate alla verifica dei risultati elettorali."
+      },
+      "Altre spese": {
+        "breve": "Altri costi delle verifiche",
+        "dettaglio": "Spese diverse attribuite alla verifica dei risultati elettorali e riportate in aggregato."
+      }
+    }
+  },
+  "1170": {
+    "breve": "Attività di commissioni, giunte e comitati",
+    "sottovoci": {
+      "Spese di missione": {
+        "breve": "Trasferte degli organi parlamentari",
+        "dettaglio": "Spese di missione attribuite alle commissioni permanenti, alle giunte e ai comitati."
+      },
+      "Spese per convegni e conferenze": {
+        "breve": "Convegni degli organi parlamentari",
+        "dettaglio": "Costi di convegni e conferenze legati alle attività di questi organi."
+      },
+      "Traduzioni e interpretariato": {
+        "breve": "Supporto linguistico",
+        "dettaglio": "Traduzioni e interpretariato per commissioni permanenti, giunte e comitati."
+      },
+      "Altre spese": {
+        "breve": "Altri costi degli organi parlamentari",
+        "dettaglio": "Altre spese di funzionamento di commissioni permanenti, giunte e comitati."
+      }
+    }
+  },
+  "1175": {
+    "breve": "Risorse per le inchieste parlamentari",
+    "sottovoci": {
+      "Commissione parlamentare di inchiesta sul fenomeno della mafia e sulle altre associazioni criminali, anche straniere": {
+        "breve": "Inchiesta sulle mafie",
+        "dettaglio": "Risorse attribuite alla commissione che indaga sui fenomeni mafiosi e sulle altre associazioni criminali."
+      },
+      "Commissione parlamentare di inchiesta sui fatti accaduti presso la comunità « Il Forteto »": {
+        "breve": "Inchiesta sulla comunità Il Forteto",
+        "dettaglio": "Risorse per l’attività della commissione sui fatti avvenuti nella comunità Il Forteto."
+      },
+      "Commissione parlamentare di inchiesta sulle cause del disastro della nave « Moby Prince »": {
+        "breve": "Inchiesta sul Moby Prince",
+        "dettaglio": "Risorse per l’attività della commissione sulle cause del disastro della nave Moby Prince."
+      },
+      "Commissione parlamentare di inchiesta sulla morte di David Rossi": {
+        "breve": "Inchiesta sulla morte di David Rossi",
+        "dettaglio": "Risorse per l’attività della commissione d’inchiesta sulla morte di David Rossi."
+      },
+      "Commissione parlamentare di inchiesta sul femminicidio, nonché su ogni forma di violenza di genere": {
+        "breve": "Inchiesta sulla violenza di genere",
+        "dettaglio": "Risorse per l’attività della commissione sul femminicidio e le altre forme di violenza di genere."
+      },
+      "Commissione parlamentare di inchiesta sulle condizioni di sicurezza e sullo stato di degrado delle città e delle loro periferie": {
+        "breve": "Inchiesta sulla sicurezza urbana",
+        "dettaglio": "Risorse per l’attività della commissione su sicurezza e degrado delle città e delle periferie."
+      },
+      "Commissione parlamentare di inchiesta sulle condizioni di lavoro in Italia, sullo sfruttamento e sulla tutela della salute e della sicurezza nei luoghi di lavoro pubblici e privati": {
+        "breve": "Inchiesta sulle condizioni di lavoro",
+        "dettaglio": "Risorse per l’attività della commissione su sfruttamento, salute e sicurezza nei luoghi di lavoro."
+      },
+      "Commissione parlamentare di inchiesta sulle attività illecite connesse al ciclo dei rifiuti e su altri illeciti ambientali e agroalimentari": {
+        "breve": "Inchiesta sugli illeciti ambientali",
+        "dettaglio": "Risorse per l’attività della commissione sugli illeciti nei rifiuti e negli ambiti ambientale e agroalimentare."
+      },
+      "Commissione parlamentare di inchiesta sulla scomparsa di Emanuela Orlandi e di Mirella Gregori": {
+        "breve": "Inchiesta sulle scomparse Orlandi e Gregori",
+        "dettaglio": "Risorse per l’attività della commissione dedicata alle scomparse di Emanuela Orlandi e Mirella Gregori."
+      },
+      "Commissione parlamentare di inchiesta sulla gestione dell’emergenza sanitaria causata dalla diffusione epidemica del virus SARS-CoV-2 e sulle misure adottate per prevenire e affrontare l’emergenza epidemiologica da SARS-CoV-2": {
+        "breve": "Inchiesta sulla gestione della pandemia",
+        "dettaglio": "Risorse per l’attività della commissione sulla risposta all’emergenza sanitaria da SARS-CoV-2."
+      },
+      "Commissione parlamentare di inchiesta sugli effetti economici e sociali derivanti dalla transizione demografica in atto": {
+        "breve": "Inchiesta sulla transizione demografica",
+        "dettaglio": "Risorse per l’attività della commissione sugli effetti economici e sociali dei cambiamenti della popolazione."
+      },
+      "Commissione parlamentare di inchiesta sul rischio idrogeologico e sismico del territorio italiano": {
+        "breve": "Inchiesta sui rischi naturali",
+        "dettaglio": "Risorse per l’attività della commissione sul rischio idrogeologico e sismico in Italia."
+      }
+    }
+  },
+  "1180": {
+    "breve": "Attività condivise da Camera e Senato",
+    "sottovoci": {
+      "Collaborazioni e consulenze": {
+        "breve": "Collaborazioni per organi bicamerali",
+        "dettaglio": "Incarichi di collaborazione o consulenza per gli organi composti da deputati e senatori."
+      },
+      "Spese di missione": {
+        "breve": "Missioni bicamerali",
+        "dettaglio": "Spese di trasferta attribuite agli altri organi bicamerali."
+      },
+      "Traduzioni e interpretariato": {
+        "breve": "Supporto linguistico bicamerale",
+        "dettaglio": "Servizi di traduzione e interpretazione per gli altri organi bicamerali."
+      },
+      "Spese per convegni e conferenze": {
+        "breve": "Convegni bicamerali",
+        "dettaglio": "Spese per convegni e conferenze degli altri organi bicamerali."
+      },
+      "Altre spese": {
+        "breve": "Altri costi bicamerali",
+        "dettaglio": "Spese di funzionamento degli organi bicamerali raccolte in una voce residuale."
+      },
+      "Rimborso al Senato di spese di funzionamento": {
+        "breve": "Rimborso di costi al Senato",
+        "dettaglio": "Somme rimborsate al Senato per spese di funzionamento degli organi condivisi."
+      }
+    }
+  },
+  "1185": {
+    "breve": "Rapporti con parlamenti e organismi stranieri",
+    "sottovoci": {
+      "Cooperazione interparlamentare bilaterale": {
+        "breve": "Rapporti con altri parlamenti",
+        "dettaglio": "Spese per la collaborazione diretta con i parlamenti di altri Paesi."
+      },
+      "Cooperazione parlamentare in ambito UE": {
+        "breve": "Cooperazione tra parlamenti dell’UE",
+        "dettaglio": "Costi della partecipazione alle attività parlamentari di cooperazione in ambito europeo."
+      },
+      "Attività delle delegazioni presso le assemblee parlamentari internazionali": {
+        "breve": "Delegazioni nelle assemblee internazionali",
+        "dettaglio": "Spese per l’attività delle delegazioni presso assemblee di parlamentari di più Paesi."
+      },
+      "Gruppo italiano presso l’Unione interparlamentare": {
+        "breve": "Gruppo italiano nell’Unione interparlamentare",
+        "dettaglio": "Spese per le attività del gruppo italiano presso l’Unione interparlamentare."
+      },
+      "Partecipazione a conferenze internazionali": {
+        "breve": "Conferenze internazionali",
+        "dettaglio": "Spese per la partecipazione a conferenze con interlocutori internazionali."
+      },
+      "Riunioni connesse a relazioni internazionali": {
+        "breve": "Riunioni per i rapporti internazionali",
+        "dettaglio": "Costi delle riunioni legate alle relazioni internazionali della Camera."
+      },
+      "Traduzioni e interpretariato": {
+        "breve": "Supporto linguistico internazionale",
+        "dettaglio": "Traduzioni e interpretariato per incontri e attività internazionali."
+      },
+      "Altre spese": {
+        "breve": "Altri costi internazionali",
+        "dettaglio": "Spese per attività internazionali aggregate nella categoria residuale del capitolo."
+      }
+    }
+  },
+  "1190": {
+    "breve": "Protocollo e rappresentanza",
+    "sottovoci": {
+      "Spese per la rappresentanza della Camera": {
+        "breve": "Rappresentanza della Camera",
+        "dettaglio": "Spese sostenute nelle occasioni in cui la Camera è rappresentata come istituzione."
+      },
+      "Spese per la rappresentanza dei titolari di cariche istituzionali interne": {
+        "breve": "Rappresentanza delle cariche interne",
+        "dettaglio": "Costi di rappresentanza attribuiti a chi ricopre cariche istituzionali della Camera."
+      },
+      "Spese di missione": {
+        "breve": "Missioni del cerimoniale",
+        "dettaglio": "Spese di trasferta riferite ad attività di protocollo e rappresentanza."
+      },
+      "Traduzioni e interpretariato": {
+        "breve": "Supporto linguistico al cerimoniale",
+        "dettaglio": "Traduzioni e interpretariato per cerimonie e attività di rappresentanza."
+      }
+    }
+  },
+  "1195": {
+    "breve": "Tributi a carico della Camera",
+    "sottovoci": {
+      "Imposte": {
+        "breve": "Imposte della Camera",
+        "dettaglio": "Imposte contabilizzate come spese a carico della Camera."
+      },
+      "Tasse": {
+        "breve": "Tasse della Camera",
+        "dettaglio": "Tasse contabilizzate nella voce distinta dalle imposte."
+      }
+    }
+  },
+  "1200": {
+    "breve": "Controversie e spese legali",
+    "sottovoci": {
+      "Oneri conseguenti a dispositivi giurisdizionali lodi arbitrali e transazioni per il personale in servizio ed in quiescenza": {
+        "breve": "Contenzioso con il personale",
+        "dettaglio": "Oneri per decisioni giudiziarie, arbitrati o accordi riguardanti il personale in servizio o in pensione."
+      },
+      "Oneri conseguenti a dispositivi giurisdizionali lodi arbitrali e transazioni con i terzi": {
+        "breve": "Contenzioso con terzi",
+        "dettaglio": "Oneri per decisioni giudiziarie, arbitrati o accordi riguardanti soggetti esterni."
+      },
+      "Spese legali": {
+        "breve": "Costi legali del contenzioso",
+        "dettaglio": "Spese legali attribuite al capitolo dedicato a decisioni giudiziarie, arbitrati e accordi."
+      }
+    }
+  },
+  "1205": {
+    "breve": "Somme restituite",
+    "sottovoci": {
+      "Altre restituzioni": {
+        "breve": "Altre somme restituite",
+        "dettaglio": "Restituzioni raccolte in un’unica sottovoce del capitolo."
+      }
+    }
+  },
+  "1210": {
+    "breve": "Riserva per spese correnti",
+    "sottovoci": {}
+  },
+  "2000": {
+    "breve": "Investimenti sulle sedi",
+    "sottovoci": {
+      "Ascensori": {
+        "breve": "Investimenti sugli ascensori",
+        "dettaglio": "Interventi sugli ascensori classificati fra le spese in conto capitale."
+      },
+      "Cablaggi": {
+        "breve": "Cablaggi degli edifici",
+        "dettaglio": "Interventi sulle reti di cavi installate negli edifici della Camera."
+      },
+      "Fabbricati": {
+        "breve": "Interventi sugli edifici",
+        "dettaglio": "Spese in conto capitale riguardanti gli immobili della Camera."
+      },
+      "Impianti antincendio": {
+        "breve": "Sistemi antincendio",
+        "dettaglio": "Interventi in conto capitale sugli impianti di prevenzione e protezione antincendio."
+      },
+      "Impianti di condizionamento e termoidraulici": {
+        "breve": "Climatizzazione e reti idriche",
+        "dettaglio": "Interventi in conto capitale su condizionamento, riscaldamento e impianti idraulici."
+      },
+      "Impianti di telecomunicazione": {
+        "breve": "Infrastrutture di telecomunicazione",
+        "dettaglio": "Spese in conto capitale per gli impianti usati nelle comunicazioni."
+      },
+      "Impianti elettrici": {
+        "breve": "Infrastrutture elettriche",
+        "dettaglio": "Spese in conto capitale per gli impianti elettrici delle sedi."
+      },
+      "Impianti per la mobilità sostenibile": {
+        "breve": "Impianti per la mobilità sostenibile",
+        "dettaglio": "Investimenti su impianti destinati a supportare forme di mobilità sostenibile."
+      },
+      "Progettazioni, direzione lavori, collaudi": {
+        "breve": "Progetti e verifiche dei lavori",
+        "dettaglio": "Progettazione, direzione e collaudo degli interventi sugli edifici o sugli impianti."
+      }
+    }
+  },
+  "2005": {
+    "breve": "Investimenti nei sistemi di sicurezza",
+    "sottovoci": {
+      "Impianti di sicurezza": {
+        "breve": "Investimenti in sicurezza",
+        "dettaglio": "Spese in conto capitale per impianti usati nella sicurezza delle sedi."
+      }
+    }
+  },
+  "2010": {
+    "breve": "Acquisti destinati a durare",
+    "sottovoci": {
+      "Arredi": {
+        "breve": "Acquisto di mobili e arredi",
+        "dettaglio": "Acquisti di mobili e arredi registrati fra i beni durevoli."
+      },
+      "Apparecchiature medicali": {
+        "breve": "Acquisto di dispositivi sanitari",
+        "dettaglio": "Acquisti di apparecchiature medicali destinate a durare."
+      },
+      "Attrezzature dei reparti": {
+        "breve": "Acquisto di dotazioni per i reparti",
+        "dettaglio": "Acquisti di attrezzature durevoli per le attività dei reparti."
+      },
+      "Attrezzature d’ufficio": {
+        "breve": "Acquisto di dotazioni d’ufficio",
+        "dettaglio": "Acquisti di attrezzature durevoli usate negli uffici."
+      },
+      "Mezzi di trasporto": {
+        "breve": "Acquisto di veicoli",
+        "dettaglio": "Acquisto di mezzi di trasporto registrati come beni durevoli."
+      },
+      "Altri beni durevoli e attrezzature": {
+        "breve": "Altri acquisti durevoli",
+        "dettaglio": "Beni e attrezzature destinati a più anni d’uso e raccolti nella voce residuale."
+      },
+      "Installazioni rimovibili": {
+        "breve": "Strutture rimovibili",
+        "dettaglio": "Installazioni che possono essere smontate o spostate, registrate fra gli acquisti durevoli."
+      }
+    }
+  },
+  "2015": {
+    "breve": "Investimenti informatici",
+    "sottovoci": {
+      "Hardware": {
+        "breve": "Acquisto di dispositivi informatici",
+        "dettaglio": "Acquisti di apparecchiature informatiche fisiche, come computer e periferiche."
+      },
+      "Software": {
+        "breve": "Acquisto di programmi informatici",
+        "dettaglio": "Spese per programmi registrate come investimento informatico."
+      },
+      "Interventi finanziati dal Fondo nazionale di cybersicurezza (legge 29 dicembre 2022, n. 197, articolo 1, comma 899)": {
+        "breve": "Interventi di cybersicurezza finanziati dallo Stato",
+        "dettaglio": "Progetti informatici finanziati dal Fondo nazionale di cybersicurezza indicato nella voce."
+      }
+    }
+  },
+  "2020": {
+    "breve": "Restauro del patrimonio artistico",
+    "sottovoci": {
+      "Restauro opere d’arte": {
+        "breve": "Restauro di opere d’arte",
+        "dettaglio": "Interventi per conservare o ripristinare opere d’arte del patrimonio della Camera."
+      }
+    }
+  },
+  "2025": {
+    "breve": "Acquisti e restauri della biblioteca",
+    "sottovoci": {
+      "Acquisto patrimonio bibliografico": {
+        "breve": "Acquisizione di libri e raccolte",
+        "dettaglio": "Acquisti che arricchiscono le raccolte bibliografiche della Camera."
+      },
+      "Restauro patrimonio bibliografico": {
+        "breve": "Conservazione dei libri",
+        "dettaglio": "Interventi di restauro sui materiali delle raccolte bibliografiche."
+      }
+    }
+  },
+  "2030": {
+    "breve": "Acquisti e valorizzazione dell’archivio",
+    "sottovoci": {
+      "Acquisto patrimonio archivistico": {
+        "breve": "Acquisizione di documenti d’archivio",
+        "dettaglio": "Spese per acquisire documenti e materiali destinati all’archivio storico."
+      },
+      "Valorizzazione patrimonio archivistico": {
+        "breve": "Valorizzazione dell’archivio",
+        "dettaglio": "Spese per rendere il patrimonio archivistico più conosciuto e fruibile."
+      }
+    }
+  },
+  "2035": {
+    "breve": "Riserva per investimenti imprevisti",
+    "sottovoci": {}
+  },
+  "2040": {
+    "breve": "Capitale della società CD-servizi",
+    "sottovoci": {
+      "Partecipazione al capitale di CD-servizi S.p.a.": {
+        "breve": "Capitale della società CD-servizi",
+        "dettaglio": "Risorse destinate alla partecipazione della Camera al capitale della società CD-servizi S.p.A."
+      }
+    }
+  },
+  "3000": {
+    "breve": "Vitalizi e pensioni degli ex deputati",
+    "sottovoci": {
+      "Assegni vitalizi diretti": {
+        "breve": "Vitalizi agli ex deputati",
+        "dettaglio": "Assegni vitalizi erogati direttamente agli ex parlamentari aventi diritto."
+      },
+      "Pensioni dirette": {
+        "breve": "Pensioni agli ex deputati",
+        "dettaglio": "Trattamenti pensionistici corrisposti direttamente agli ex deputati aventi diritto."
+      },
+      "Assegni vitalizi di reversibilità": {
+        "breve": "Vitalizi ai superstiti",
+        "dettaglio": "Assegni vitalizi riconosciuti ai superstiti aventi diritto."
+      },
+      "Pensioni di reversibilità": {
+        "breve": "Pensioni ai superstiti degli ex deputati",
+        "dettaglio": "Trattamenti pensionistici di reversibilità per i superstiti aventi diritto."
+      },
+      "Rimborso della quota di assegni vitalizi e delle pensioni sostenute dal Senato": {
+        "breve": "Rimborsi previdenziali al Senato",
+        "dettaglio": "Quota rimborsata dalla Camera per assegni e pensioni sostenuti dal Senato."
+      },
+      "Quota da accantonare in relazione al ricalcolo degli assegni vitalizi di cui alla delibera dell’Ufficio di Presidenza n. 14 del 2018": {
+        "breve": "Accantonamento sul ricalcolo dei vitalizi",
+        "dettaglio": "Somme messe da parte in relazione alla delibera del 2018 sul ricalcolo degli assegni vitalizi."
+      }
+    }
+  },
+  "3010": {
+    "breve": "Pensioni del personale",
+    "sottovoci": {
+      "Pensioni dirette": {
+        "breve": "Pensioni al personale",
+        "dettaglio": "Pensioni pagate direttamente al personale in pensione avente diritto."
+      },
+      "Pensioni di reversibilità": {
+        "breve": "Pensioni ai superstiti del personale",
+        "dettaglio": "Pensioni di reversibilità corrisposte ai superstiti di membri del personale aventi diritto."
+      },
+      "Pensioni di grazia": {
+        "breve": "Trattamenti pensionistici speciali",
+        "dettaglio": "Trattamenti riportati con la denominazione ufficiale di pensioni di grazia, distinti dalle pensioni dirette e di reversibilità."
+      }
+    }
+  },
+  "3015": {
+    "breve": "Assistenza per i pensionati",
+    "sottovoci": {
+      "Contributi socio-sanitari ai pensionati": {
+        "breve": "Sostegno socio-sanitario ai pensionati",
+        "dettaglio": "Contributi di assistenza sociale e sanitaria destinati al personale in pensione."
+      }
+    }
+  },
+  "4000": {
+    "breve": "Trasferimenti a partiti e comitati referendari",
+    "sottovoci": {}
+  },
+  "4005": {
+    "breve": "Trasferimenti statali per altri enti",
+    "sottovoci": {
+      "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, articolo 19)": {
+        "breve": "Fondi per l’Ufficio parlamentare di bilancio",
+        "dettaglio": "Trasferimento statale destinato all’organo che analizza i conti pubblici e il rispetto delle regole di bilancio."
+      },
+      "Commissione di garanzia degli statuti e per la trasparenza e il controllo dei rendiconti dei partiti e dei movimenti politici": {
+        "breve": "Fondi per il controllo dei rendiconti dei partiti",
+        "dettaglio": "Trasferimento statale destinato alla commissione che controlla statuti, trasparenza e rendiconti dei partiti."
+      }
+    }
+  },
+  "4010": {
+    "breve": "Contributi trattenuti e riversati",
+    "sottovoci": {
+      "Ritenute previdenziali ed assistenziali a carico dei deputati da versare al Fondo di Solidarietà": {
+        "breve": "Trattenute dei deputati per il Fondo di solidarietà",
+        "dettaglio": "Ritenute assistenziali e previdenziali sui deputati da trasferire al Fondo di solidarietà."
+      },
+      "Ritenute previdenziali a carico dei deputati da versare agli Istituti di appartenenza": {
+        "breve": "Trattenute dei deputati per gli istituti previdenziali",
+        "dettaglio": "Ritenute previdenziali dei deputati da riversare agli istituti di appartenenza."
+      },
+      "Ritenute assistenziali a carico dei deputati cessati dal mandato da versare al Fondo di Solidarietà": {
+        "breve": "Trattenute degli ex deputati per il Fondo di solidarietà",
+        "dettaglio": "Ritenute assistenziali degli ex deputati destinate al Fondo di solidarietà."
+      },
+      "Ritenute previdenziali ed assistenziali a carico del personale da versare agli Istituti competenti": {
+        "breve": "Trattenute del personale per gli istituti",
+        "dettaglio": "Ritenute previdenziali e assistenziali del personale da riversare agli istituti competenti."
+      },
+      "Ritenute previdenziali ed assistenziali a carico dei pensionati da versare agli Istituti competenti": {
+        "breve": "Trattenute dei pensionati per gli istituti",
+        "dettaglio": "Ritenute previdenziali e assistenziali sui pensionati da versare agli istituti competenti."
+      },
+      "Ritenute previdenziali ed assistenziali a carico del personale non dipendente da versare agli Istituti competenti": {
+        "breve": "Trattenute del personale esterno per gli istituti",
+        "dettaglio": "Ritenute previdenziali e assistenziali del personale non dipendente da riversare agli istituti competenti."
+      }
+    }
+  },
+  "4015": {
+    "breve": "Imposte trattenute e riversate",
+    "sottovoci": {
+      "Ritenute fiscali sull’indennità parlamentare": {
+        "breve": "Imposte trattenute sull’indennità",
+        "dettaglio": "Ritenute fiscali applicate all’indennità parlamentare e da riversare al fisco."
+      },
+      "Ritenute fiscali sul trattamento previdenziale dei deputati cessati dal mandato": {
+        "breve": "Imposte trattenute sulla previdenza degli ex deputati",
+        "dettaglio": "Ritenute fiscali sui trattamenti previdenziali degli ex deputati da riversare al fisco."
+      },
+      "Ritenute fiscali sulle altre indennità dei deputati": {
+        "breve": "Imposte trattenute sulle altre indennità",
+        "dettaglio": "Ritenute fiscali sulle indennità aggiuntive corrisposte ai deputati."
+      },
+      "Ritenute fiscali sulle retribuzioni del personale": {
+        "breve": "Imposte trattenute sugli stipendi",
+        "dettaglio": "Ritenute fiscali sulle retribuzioni del personale, contabilizzate come somme da riversare."
+      },
+      "Ritenute fiscali sulle pensioni": {
+        "breve": "Imposte trattenute sulle pensioni",
+        "dettaglio": "Ritenute fiscali sulle pensioni contabilizzate come somme da riversare."
+      },
+      "Ritenute fiscali su prestazioni rese all’Amministrazione": {
+        "breve": "Imposte trattenute sui compensi esterni",
+        "dettaglio": "Ritenute fiscali su prestazioni rese alla Camera e da riversare al fisco."
+      },
+      "IVA su acquisto di beni e servizi": {
+        "breve": "IVA da riversare",
+        "dettaglio": "IVA sugli acquisti di beni e servizi contabilizzata tra le partite di giro."
+      },
+      "Ritenute fiscali sulle somme erogate dal Fondo di previdenza del personale": {
+        "breve": "Imposte trattenute sulle erogazioni del fondo",
+        "dettaglio": "Ritenute fiscali sulle somme erogate dal Fondo di previdenza del personale."
+      }
+    }
+  },
+  "4020": {
+    "breve": "Altre trattenute e somme di passaggio",
+    "sottovoci": {
+      "Ritenute varie a carico dei deputati": {
+        "breve": "Altre trattenute dei deputati",
+        "dettaglio": "Ritenute a carico dei deputati da versare ai soggetti destinatari."
+      },
+      "Ritenute varie a carico dei deputati cessati dal mandato": {
+        "breve": "Altre trattenute degli ex deputati",
+        "dettaglio": "Ritenute a carico dei deputati cessati dal mandato da versare ai destinatari."
+      },
+      "Ritenute varie a carico del personale in servizio": {
+        "breve": "Altre trattenute del personale in servizio",
+        "dettaglio": "Ritenute a carico del personale in servizio da versare ai soggetti destinatari."
+      },
+      "Ritenute varie a carico dei pensionati": {
+        "breve": "Altre trattenute dei pensionati",
+        "dettaglio": "Ritenute a carico dei pensionati da versare ai soggetti destinatari."
+      },
+      "Ritenute varie a carico del personale estraneo": {
+        "breve": "Altre trattenute del personale esterno",
+        "dettaglio": "Ritenute a carico del personale non dipendente da versare ai destinatari."
+      },
+      "Servizi di ristorazione": {
+        "breve": "Somme di passaggio per la mensa",
+        "dettaglio": "Movimenti contabili legati alla ristorazione registrati tra le partite di giro."
+      },
+      "Accantonamenti cautelari": {
+        "breve": "Somme trattenute per cautela",
+        "dettaglio": "Importi messi temporaneamente da parte e registrati tra le somme da gestire o riversare."
+      },
+      "Altri accantonamenti": {
+        "breve": "Altre somme accantonate",
+        "dettaglio": "Altre somme messe da parte e registrate tra le partite di giro."
+      },
+      "Anticipazioni da terzi per servizi vari": {
+        "breve": "Anticipi ricevuti da altri soggetti",
+        "dettaglio": "Somme anticipate da terzi per servizi diversi, registrate tra le partite di giro."
+      }
+    }
+  },
+  "4025": {
+    "breve": "Servizi gestiti per conto di terzi",
+    "sottovoci": {
+      "Beni e servizi per conto del Senato": {
+        "breve": "Acquisti per il Senato",
+        "dettaglio": "Beni e servizi gestiti dalla Camera per conto del Senato e riportati fra le partite di giro."
+      },
+      "Beni e servizi per conto di altri soggetti": {
+        "breve": "Acquisti per altri soggetti",
+        "dettaglio": "Beni e servizi gestiti dalla Camera per altri soggetti, riportati fra le partite di giro."
+      }
+    }
+  },
+  "4030": {
+    "breve": "Incassi non dovuti e restituzioni",
+    "sottovoci": {
+      "Incassi e pagamenti di somme non dovute": {
+        "breve": "Restituzione di somme non dovute",
+        "dettaglio": "Movimenti contabili per registrare incassi non dovuti e restituire le somme ricevute."
+      }
+    }
+  }
+}

@@ -1,0 +1,2306 @@
+{
+  "sources": {
+    "anncsu-civic-offices": {
+      "name": "Agenzia delle Entrate e ISTAT – civici ANNCSU",
+      "url": "https://anncsu.gov.it/it/consultazione-dellarchivio/open-data/index.html",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "referenceDate": "2026-11-29"
+    },
+    "osm-civic-offices": {
+      "name": "OpenStreetMap – civici e strade",
+      "url": "https://www.openstreetmap.org/",
+      "license": "ODbL 1.0 © OpenStreetMap contributors",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-dba6ff54ad": {
+      "name": "Comune di Genova – sede dei servizi demografici",
+      "url": "https://www.comune.genova.it/amministrazione/uffici/ufficio-servizi-demografici-direzione-municipale-ii-centro-ovest",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.genova.it/amministrazione/uffici/ufficio-servizi-demografici-direzione-municipale-ii-centro-ovest",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-3a35e072c4": {
+      "name": "Comune di Cantù – sede di piazza Marconi",
+      "url": "https://www.comune.cantu.co.it/vivere_il_comune/luoghi/luogo_3.html",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.cantu.co.it/vivere_il_comune/luoghi/luogo_3.html",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-fbbb0fc385": {
+      "name": "Maso Canton, Cavedago",
+      "url": "https://www.italiamappe.it/stradario/cavedago/maso-canton/",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.italiamappe.it/stradario/cavedago/maso-canton/",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-a8e35273dc": {
+      "name": "Comune di Vicenza – Palazzo Trissino",
+      "url": "https://eventi.comune.vicenza.it/Luoghi/Corso-Andrea-Palladio",
+      "license": "Da verificare",
+      "licenseUrl": "https://eventi.comune.vicenza.it/Luoghi/Corso-Andrea-Palladio",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-e5abcc293b": {
+      "name": "Palazzo Rinaldi, Treviso",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Rinaldi_(Treviso)",
+      "license": "Da verificare",
+      "licenseUrl": "https://it.wikipedia.org/wiki/Palazzo_Rinaldi_(Treviso)",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-8abf19aa9b": {
+      "name": "Piazza Guglielmo Marconi, Bagnoli di Sopra",
+      "url": "https://www.italiamappe.it/stradario/bagnoli-di-sopra/piazza-guglielmo-marconi/",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.italiamappe.it/stradario/bagnoli-di-sopra/piazza-guglielmo-marconi/",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-2c765b3074": {
+      "name": "OpenStreetMap – edificio di Aurisina 102",
+      "url": "https://www.openstreetmap.org/way/203186658",
+      "license": "ODbL 1.0 © OpenStreetMap contributors",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-cba89ff6da": {
+      "name": "Civico 1 di viale Aurelio Saffi, Cesenatico",
+      "url": "https://www.blia.it/in/91988-63955",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.blia.it/in/91988-63955",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-0dcccf79f6": {
+      "name": "Viale Libero d’Orsi, Castellammare di Stabia",
+      "url": "https://www.italiamappe.it/stradario/castellammare-di-stabia/viale-libero-d%27orsi/",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.italiamappe.it/stradario/castellammare-di-stabia/viale-libero-d%27orsi/",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-8a6cc55726": {
+      "name": "Comune di Sant’Anastasia – sede dell’anagrafe",
+      "url": "https://www.comune.santanastasia.na.it/index.php/it/vivere/sede-anagrafe",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.comune.santanastasia.na.it/index.php/it/vivere/sede-anagrafe",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-796e78f523": {
+      "name": "Via Vittorio Veneto, Carbonara di Bari",
+      "url": "https://www.italiamappe.it/stradario/bari/via-vittorio-veneto/",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.italiamappe.it/stradario/bari/via-vittorio-veneto/",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-4632ccb075": {
+      "name": "Regione Puglia – Palazzo Carafa, Lecce",
+      "url": "https://interregaismart.regione.puglia.it/el/-/palazzo-carafa-palazzi-storici-e-architetture-di-pregio-1",
+      "license": "Da verificare",
+      "licenseUrl": "https://interregaismart.regione.puglia.it/el/-/palazzo-carafa-palazzi-storici-e-architetture-di-pregio-1",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-671570842c": {
+      "name": "Corso Umberto I, Macomer",
+      "url": "https://www.italiamappe.it/stradario/macomer/corso-umberto-i/",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.italiamappe.it/stradario/macomer/corso-umberto-i/",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-8708b622b1": {
+      "name": "Via Andrea Doria, Ciriè",
+      "url": "https://cdn-1.distanzechilometriche.net/mappa/cirie/via-andrea-doria/",
+      "license": "Da verificare",
+      "licenseUrl": "https://cdn-1.distanzechilometriche.net/mappa/cirie/via-andrea-doria/",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-add3c01a68": {
+      "name": "Viale Campania, Torre del Greco",
+      "url": "https://www.italiamappe.it/stradario/torre-del-greco/viale-campania/",
+      "license": "Da verificare",
+      "licenseUrl": "https://www.italiamappe.it/stradario/torre-del-greco/viale-campania/",
+      "referenceDate": "2026-11-29"
+    },
+    "verified-civic-47775c1d32": {
+      "name": "Comune di Alghero – sede dei servizi demografici",
+      "url": "https://comune.alghero.ss.it/it/vivere-il-comune/luoghi/luogo/Sede-Servizi-Demografici/",
+      "license": "Da verificare",
+      "licenseUrl": "https://comune.alghero.ss.it/it/vivere-il-comune/luoghi/luogo/Sede-Servizi-Demografici/",
+      "referenceDate": "2026-11-29"
+    }
+  },
+  "points": [
+    {
+      "municipalityCode": "001086",
+      "officeId": "ipa-uo-KNRV1M",
+      "address": "Via A. D'Oria, 16/5",
+      "longitude": 7.6011605,
+      "latitude": 45.2323859,
+      "locationSourceId": "verified-civic-8708b622b1",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "001097",
+      "officeId": "ipa-uo-BA0ID9",
+      "address": "Piazza Martiri 3 Aprile, 3",
+      "longitude": 7.3741845,
+      "latitude": 44.9829073,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "001115",
+      "officeId": "ipa-uo-2QFURO",
+      "address": "Via Francesco Marchini 1",
+      "longitude": 7.35244,
+      "latitude": 45.04509,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "001160",
+      "officeId": "ipa-uo-QEHAZD",
+      "address": "Piazza 4 Novembre n. 3",
+      "longitude": 7.86379825,
+      "latitude": 45.4935909,
+      "locationSourceId": "openstreetmap-address-geometry",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "002107",
+      "officeId": "ipa-uo-QAJNBJ",
+      "address": "Via Zignone, 24",
+      "longitude": 8.26566,
+      "latitude": 45.75972,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "002150",
+      "officeId": "ipa-uo-5QOFXB",
+      "address": "Via Lignana 41",
+      "longitude": 8.17462,
+      "latitude": 45.3428,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "002152",
+      "officeId": "ipa-c_l566",
+      "address": "Piazza G Ferrari12",
+      "longitude": 8.3278588,
+      "latitude": 45.7264045,
+      "locationSourceId": "openstreetmap-addresses"
+    },
+    {
+      "municipalityCode": "003024",
+      "officeId": "ipa-uo-AZDPJA",
+      "address": "Corso Cavour 16",
+      "longitude": 8.46332,
+      "latitude": 45.69865,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "003024",
+      "officeId": "ipa-uo-WRCFJ9",
+      "address": "Corso Cavour, 16",
+      "longitude": 8.46332,
+      "latitude": 45.69865,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "003032",
+      "officeId": "ipa-uo-AGK38B",
+      "address": "Piazza Dante 25",
+      "longitude": 8.6622523,
+      "latitude": 45.5010614,
+      "locationSourceId": "openstreetmap-addresses"
+    },
+    {
+      "municipalityCode": "003106",
+      "officeId": "ipa-uo-F3S3FV",
+      "address": "Via Rosselli, 1",
+      "longitude": 8.6218969,
+      "latitude": 45.445995,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "003106",
+      "officeId": "ipa-uo-GPMTY8",
+      "address": "Via Rosselli, 1",
+      "longitude": 8.6218969,
+      "latitude": 45.445995,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "003120",
+      "officeId": "ipa-uo-3BAJFH",
+      "address": "Via Garibaldi, 8",
+      "longitude": 8.38306,
+      "latitude": 45.75665,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "003131",
+      "officeId": "ipa-uo-OQL7HD",
+      "address": "Via Chiodini 1",
+      "longitude": 8.720865,
+      "latitude": 45.4625925,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "003133",
+      "officeId": "ipa-c_i025",
+      "address": "Piazza 1 Maggio, 4",
+      "longitude": 8.3909811,
+      "latitude": 45.7726005,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "003158",
+      "officeId": "ipa-uo-ROKE6K",
+      "address": "Piazza Martiri Liberta' 6",
+      "longitude": 8.66903,
+      "latitude": 45.34949,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "004046",
+      "officeId": "ipa-uo-EKNFF7",
+      "address": "Piazza Garibaldi, 1",
+      "longitude": 8.03002,
+      "latitude": 44.75651,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "004082",
+      "officeId": "ipa-uo-T3GR5S",
+      "address": "Via Giolitti 47",
+      "longitude": 7.36306,
+      "latitude": 44.46742,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "004100",
+      "officeId": "ipa-uo-5OAC19",
+      "address": "Piazzadalla Chiesa, 9",
+      "longitude": 7.9820865,
+      "latitude": 44.6563986,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "004115",
+      "officeId": "ipa-uo-TC03TU",
+      "address": "Piazza XX Settembre 1",
+      "longitude": 8.1502702,
+      "latitude": 44.6845572,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "004131",
+      "officeId": "ipa-uo-3OSDJ4",
+      "address": "Piazza XX Settembre N. 2",
+      "longitude": 8.11634,
+      "latitude": 44.46496,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "004189",
+      "officeId": "ipa-uo-5JLUM5",
+      "address": "Via UMBERTO I 13",
+      "longitude": 7.7456738,
+      "latitude": 44.4301457,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "004194",
+      "officeId": "ipa-uo-VF9ND1",
+      "address": "Piazza Umberto I 4",
+      "longitude": 7.9761096,
+      "latitude": 44.6784715,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "004212",
+      "officeId": "ipa-uo-9G80KD",
+      "address": "Piazza Conte Enrico Marone 2",
+      "longitude": 7.93322,
+      "latitude": 44.6965,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "004240",
+      "officeId": "ipa-uo-FYL3WH",
+      "address": "Piazza Martiri Liberta', 1",
+      "longitude": 7.48298,
+      "latitude": 44.59949,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "004243",
+      "officeId": "ipa-uo-QGMLKB",
+      "address": "Via Roma 6",
+      "longitude": 7.46991,
+      "latitude": 44.35959,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "004248",
+      "officeId": "ipa-uo-684NNC",
+      "address": "Via Vittorio Emanuele III, 23",
+      "longitude": 7.17407,
+      "latitude": 44.30697,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "006095",
+      "officeId": "ipa-uo-HL9UM0",
+      "address": "Piazza Marconi 2",
+      "longitude": 8.60109,
+      "latitude": 44.62058,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "006177",
+      "officeId": "ipa-uo-G9Q7PG",
+      "address": "Piazza XXXI Martiri, 1",
+      "longitude": 8.64584,
+      "latitude": 45.01483,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "008031",
+      "officeId": "ipa-uo-FL6MBE",
+      "address": "Viale Matteotti, 157",
+      "longitude": 8.027854,
+      "latitude": 43.8855982,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "008031",
+      "officeId": "ipa-uo-MDA7Q1",
+      "address": "Viale Matteotti, 157",
+      "longitude": 8.027854,
+      "latitude": 43.8855982,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "010025",
+      "officeId": "ipa-uo-AEM90L",
+      "address": "Via SAMPIERDARENA 34",
+      "longitude": 8.8901317,
+      "latitude": 44.4096701,
+      "locationSourceId": "verified-civic-dba6ff54ad",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "010025",
+      "officeId": "ipa-uo-I4RFTY",
+      "address": "Via PINASCO 7",
+      "longitude": 8.9947228,
+      "latitude": 44.3943431,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "010025",
+      "officeId": "ipa-uo-LILZOO",
+      "address": "Piazza OLMO 3",
+      "longitude": 8.9696073,
+      "latitude": 44.424381,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "010025",
+      "officeId": "ipa-uo-S0XECV",
+      "address": "Piazza GAGGERO 2",
+      "longitude": 8.7514895,
+      "latitude": 44.4279623,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "010025",
+      "officeId": "ipa-uo-ZD818V",
+      "address": "Via MASCHERPA 34",
+      "longitude": 8.94453188,
+      "latitude": 44.39662601,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "010046",
+      "officeId": "ipa-uo-QL6A0R",
+      "address": "Piazza Nazioni 4",
+      "longitude": 9.2310002,
+      "latitude": 44.3504191,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "011015",
+      "officeId": "ipa-uo-CX0ZPQ",
+      "address": "Piazza Europa, 1 - Palazzo Civico",
+      "longitude": 9.8282098,
+      "latitude": 44.1071393,
+      "locationSourceId": "openstreetmap-photon",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "011015",
+      "officeId": "ipa-uo-QE07H4",
+      "address": "Piazza Europa, 1 - Palazzo Civico",
+      "longitude": 9.8282098,
+      "latitude": 44.1071393,
+      "locationSourceId": "openstreetmap-photon",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "011027",
+      "officeId": "ipa-uo-SNKGLV",
+      "address": "Piazza Matteotti, 5",
+      "longitude": 9.9597602,
+      "latitude": 44.1134,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "013023",
+      "officeId": "ipa-uo-EDCCBE",
+      "address": "Piazza V. Veneto, 5",
+      "longitude": 8.9221192,
+      "latitude": 45.7842258,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "013036",
+      "officeId": "ipa-uo-9KH4X0",
+      "address": "Largo CLERICI 1",
+      "longitude": 9.0380595,
+      "latitude": 45.7244747,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "013041",
+      "officeId": "ipa-uo-E8W3T6",
+      "address": "Piazza Marconi, 1",
+      "longitude": 9.12617058,
+      "latitude": 45.73949535,
+      "locationSourceId": "verified-civic-3a35e072c4"
+    },
+    {
+      "municipalityCode": "013041",
+      "officeId": "ipa-uo-W5BE8B",
+      "address": "Piazza Parini 4",
+      "longitude": 9.12698484,
+      "latitude": 45.73893574,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "013064",
+      "officeId": "ipa-uo-DIAW3A",
+      "address": "Via PADRE GIOVANNI BATTISTA SCALABRINI, 153",
+      "longitude": 9.08015,
+      "latitude": 45.699201,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "013129",
+      "officeId": "ipa-uo-523PFP",
+      "address": "Via Cantaluppi n. 294",
+      "longitude": 9.12156,
+      "latitude": 45.79478,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "013143",
+      "officeId": "ipa-uo-KBFH2N",
+      "address": "Piazzale Console Teodoro Manlio, 6/8",
+      "longitude": 9.1802365,
+      "latitude": 45.6982328,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "013159",
+      "officeId": "ipa-uo-CGHGEJ",
+      "address": "Piazza Cornaggia n. 2",
+      "longitude": 8.9559,
+      "latitude": 45.67495,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "014072",
+      "officeId": "ipa-uo-5B3HHO",
+      "address": "Via A. De Gasperi, 1",
+      "longitude": 10.3552185,
+      "latitude": 46.4264305,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "014078",
+      "officeId": "ipa-uo-JMQOXK",
+      "address": "Piazza Torelli 3",
+      "longitude": 10.1310339,
+      "latitude": 46.2027376,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "015059",
+      "officeId": "ipa-uo-L7A0FM",
+      "address": "Piazza Matteotti, 1",
+      "longitude": 9.5207381,
+      "latitude": 45.5255315,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "015081",
+      "officeId": "ipa-c_c895",
+      "address": "Via Mazzini, 9",
+      "longitude": 9.2755804,
+      "latitude": 45.5297281,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "015105",
+      "officeId": "ipa-uo-ZT89PW",
+      "address": "P.zza De Gasperi, 1",
+      "longitude": 9.0794138,
+      "latitude": 45.5764028,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "015166",
+      "officeId": "ipa-uo-VPZIUL",
+      "address": "Via Grandi 15",
+      "longitude": 9.1659731,
+      "latitude": 45.5685994,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "015177",
+      "officeId": "ipa-uo-JKLHT2",
+      "address": "Via Colombo 17",
+      "longitude": 9.5009181,
+      "latitude": 45.5773309,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "015182",
+      "officeId": "ipa-uo-8KRT39",
+      "address": "Via De Amicis 1",
+      "longitude": 9.0397713,
+      "latitude": 45.5293228,
+      "locationSourceId": "anncsu-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "015182",
+      "officeId": "ipa-uo-Q60721",
+      "address": "Via De Amicis 1",
+      "longitude": 9.0397713,
+      "latitude": 45.5293228,
+      "locationSourceId": "anncsu-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "015204",
+      "officeId": "ipa-uo-XDQ6PN",
+      "address": "Via Fagnani, 35",
+      "longitude": 8.9712372,
+      "latitude": 45.488054,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "015206",
+      "officeId": "ipa-uo-8PI38E",
+      "address": "V. XXIV Maggio, 1",
+      "longitude": 9.1173783,
+      "latitude": 45.5752207,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "016062",
+      "officeId": "ipa-uo-3KY95D",
+      "address": "Via Marini, 17/19",
+      "longitude": 9.90237,
+      "latitude": 45.64136,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "016087",
+      "officeId": "ipa-uo-AJ7Y1I",
+      "address": "p.zza SS. Apostoli, 1",
+      "longitude": 9.7699521,
+      "latitude": 45.5003676,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "016087",
+      "officeId": "ipa-uo-S7WXQ0",
+      "address": "p.zza SS. Apostoli, 1",
+      "longitude": 9.7699521,
+      "latitude": 45.5003676,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "016172",
+      "officeId": "ipa-uo-6XDOK4",
+      "address": "Via Papa Giovanni XXIII 32",
+      "longitude": 9.56969,
+      "latitude": 45.56893,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "016250",
+      "officeId": "ipa-uo-1OIP6F",
+      "address": "Piazza L. Marcoli, 2",
+      "longitude": 9.4942199,
+      "latitude": 45.6710057,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "017056",
+      "officeId": "ipa-uo-8GV4E6",
+      "address": "Viale Matteotti 10",
+      "longitude": 9.9780402,
+      "latitude": 45.5620307,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "017067",
+      "officeId": "ipa-uo-MKXJ31",
+      "address": "Via G. Carducci, 4 - piano terra",
+      "longitude": 10.5397674,
+      "latitude": 45.4694654,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "017071",
+      "officeId": "ipa-uo-O1E1AR",
+      "address": "Via XX Settembre, 24",
+      "longitude": 10.3192953,
+      "latitude": 45.2332312,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "017072",
+      "officeId": "ipa-uo-AISFDF",
+      "address": "Piazza IV Novembre, 4",
+      "longitude": 10.17478,
+      "latitude": 45.4840099,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "017086",
+      "officeId": "ipa-uo-QOCDFK",
+      "address": "Via Garibaldi, 5",
+      "longitude": 10.3212196,
+      "latitude": 45.3085849,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "017114",
+      "officeId": "ipa-uo-82TMYK",
+      "address": "Piazza Manzoni 17",
+      "longitude": 10.2310475,
+      "latitude": 45.4437406,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "017133",
+      "officeId": "ipa-uo-PBZDPP",
+      "address": "Via XX Settembre, 32",
+      "longitude": 9.8851269,
+      "latitude": 45.5990537,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "018024",
+      "officeId": "ipa-uo-M5FJK3",
+      "address": "Piazza Garibaldi, 12",
+      "longitude": 9.2612684,
+      "latitude": 45.0619346,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "018113",
+      "officeId": "ipa-uo-4C598V",
+      "address": "Piazza Paltineri 9",
+      "longitude": 8.8047674,
+      "latitude": 45.0506649,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "018153",
+      "officeId": "ipa-uo-FQNZ0P",
+      "address": "Via Marconi, 35",
+      "longitude": 9.2959937,
+      "latitude": 45.075983,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "018174",
+      "officeId": "ipa-uo-O855RG",
+      "address": "Via Mazzini, 30",
+      "longitude": 9.1105796,
+      "latitude": 45.0400907,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "019062",
+      "officeId": "ipa-uo-T3UDAD",
+      "address": "Piazza Sen Patrini 13",
+      "longitude": 9.7419071,
+      "latitude": 45.3814952,
+      "locationSourceId": "openstreetmap-photon"
+    },
+    {
+      "municipalityCode": "019093",
+      "officeId": "ipa-uo-8MQ14M",
+      "address": "Via Umberto I, 85",
+      "longitude": 10.1570071,
+      "latitude": 45.2218431,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "020014",
+      "officeId": "ipa-uo-3UFMDP",
+      "address": "Corso Garibaldi, 54",
+      "longitude": 10.975181,
+      "latitude": 45.1888916,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "020015",
+      "officeId": "ipa-uo-A34SK4",
+      "address": "Piazza Mazzini, 1",
+      "longitude": 10.4746,
+      "latitude": 45.298,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "020036",
+      "officeId": "ipa-uo-ZY5I2Z",
+      "address": "Piazza Vittorio Emanuele III N. 15",
+      "longitude": 10.6923185,
+      "latitude": 45.3861996,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "022002",
+      "officeId": "ipa-uo-P7O0LT",
+      "address": "Via S. Antonio 30",
+      "longitude": 11.1934108,
+      "latitude": 46.1450225,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "022032",
+      "officeId": "ipa-uo-ANWZU8",
+      "address": "Piazza Municipio n. 1",
+      "longitude": 11.2427253,
+      "latitude": 46.0039196,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "022052",
+      "officeId": "ipa-c_dez8",
+      "address": "MASO CANTON 51",
+      "longitude": 11.0379,
+      "latitude": 46.185829,
+      "locationSourceId": "verified-civic-fbbb0fc385",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "022062",
+      "officeId": "ipa-uo-2LOXBB",
+      "address": "Corso Dante, 28",
+      "longitude": 11.0346306,
+      "latitude": 46.3650378,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "022139",
+      "officeId": "ipa-uo-KJ9CYL",
+      "address": "Piazza Garibaldi, 4",
+      "longitude": 11.23849,
+      "latitude": 46.0619999,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "022144",
+      "officeId": "ipa-uo-B3ROI4",
+      "address": "P.zza F.lli Fontana, 7",
+      "longitude": 11.0422817,
+      "latitude": 45.9279366,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "022161",
+      "officeId": "ipa-uo-DI1C3Z",
+      "address": "Piazzetta Sichardt 10",
+      "longitude": 11.04445876,
+      "latitude": 45.88715527,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "022243",
+      "officeId": "ipa-uo-IKTLIS",
+      "address": "Piazza Alcide Degasperi 25",
+      "longitude": 10.9835383,
+      "latitude": 46.0242636,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "023015",
+      "officeId": "ipa-uo-2EYHXP",
+      "address": "Piazza XXVI Aprile 21",
+      "longitude": 10.847585,
+      "latitude": 45.474515,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "023044",
+      "officeId": "ipa-uo-DH5DDA",
+      "address": "Via XX Settembre, 29",
+      "longitude": 11.3083334,
+      "latitude": 45.190469,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "023044",
+      "officeId": "ipa-uo-X9BWT9",
+      "address": "Via XX Settembre, 29",
+      "longitude": 11.3083334,
+      "latitude": 45.190469,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "023052",
+      "officeId": "ipa-uo-ALNKLO",
+      "address": "Piazza VITTORIO EMANUELE II 37",
+      "longitude": 10.938314,
+      "latitude": 45.530545,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "023083",
+      "officeId": "ipa-uo-LOFKMC",
+      "address": "Piazza Roma, 1 - Piano Terra",
+      "longitude": 10.833077,
+      "latitude": 45.434077,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "024048",
+      "officeId": "ipa-uo-6267QP",
+      "address": "Via Marconi 14",
+      "longitude": 11.4426379,
+      "latitude": 45.6293345,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "024116",
+      "officeId": "ipa-uo-AV779F",
+      "address": "Piazza Biade 26",
+      "longitude": 11.547404,
+      "latitude": 45.5473653,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "024116",
+      "officeId": "ipa-uo-SPF6KF",
+      "address": "Corso PALLADIO 98 A",
+      "longitude": 11.54565,
+      "latitude": 45.547847,
+      "locationSourceId": "verified-civic-a8e35273dc",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "026005",
+      "officeId": "ipa-uo-LR76BC",
+      "address": "Via TRENTO TRIESTE 26",
+      "longitude": 12.3318557,
+      "latitude": 45.7236184,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "026035",
+      "officeId": "ipa-uo-BB381F",
+      "address": "Via San Pio X, 15",
+      "longitude": 12.1033925,
+      "latitude": 45.6779185,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "026061",
+      "officeId": "ipa-uo-AG4RBP",
+      "address": "Piazza Antonio Canova, 1",
+      "longitude": 11.8789056,
+      "latitude": 45.8534934,
+      "locationSourceId": "openstreetmap-photon"
+    },
+    {
+      "municipalityCode": "026086",
+      "officeId": "ipa-uo-GUTPB9",
+      "address": "Piazza Rinaldi 1  1A",
+      "longitude": 12.2463,
+      "latitude": 45.6678,
+      "locationSourceId": "verified-civic-e5abcc293b",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "026088",
+      "officeId": "ipa-uo-SFILGI",
+      "address": "Piazza V. Emanuele, 103",
+      "longitude": 12.3791698,
+      "latitude": 45.8377061,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "027014",
+      "officeId": "ipa-uo-7KEAAE",
+      "address": "Piazza Marconi, 16",
+      "longitude": 12.0306341,
+      "latitude": 45.4164753,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "027020",
+      "officeId": "ipa-uo-78RS1V",
+      "address": "Piazza della Libertà n. 1",
+      "longitude": 12.2982273,
+      "latitude": 45.5544926,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "027021",
+      "officeId": "ipa-uo-UYR0S1",
+      "address": "Piazza della Vittoria n. 1",
+      "longitude": 12.1596227,
+      "latitude": 45.5465127,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "027021",
+      "officeId": "ipa-uo-XX2XJI",
+      "address": "Piazza della Vittoria n. 1",
+      "longitude": 12.1596227,
+      "latitude": 45.5465127,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "028008",
+      "officeId": "ipa-uo-B613MH",
+      "address": "Via G. Marconi, 57",
+      "longitude": 11.8827,
+      "latitude": 45.1852,
+      "locationSourceId": "verified-civic-8abf19aa9b",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "028052",
+      "officeId": "ipa-uo-8SSJ6C",
+      "address": "Piazza Matteotti, 8",
+      "longitude": 11.5238142,
+      "latitude": 45.1922732,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "028092",
+      "officeId": "ipa-c_l270",
+      "address": "L.go Marconi, 1",
+      "longitude": 11.724586,
+      "latitude": 45.335999,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "028108",
+      "officeId": "ipa-uo-WWVTY7",
+      "address": "Via Roma 22",
+      "longitude": 11.6207565,
+      "latitude": 45.1958766,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "029002",
+      "officeId": "ipa-uo-8Z26DN",
+      "address": "Piazza G. Garibaldi, 1",
+      "longitude": 12.1210179,
+      "latitude": 44.9451242,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "029005",
+      "officeId": "ipa-uo-6K78AF",
+      "address": "Piazza Marconi, 159",
+      "longitude": 11.5000926,
+      "latitude": 45.015227,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "029009",
+      "officeId": "ipa-uo-MLEL3A",
+      "address": "Piazza XX Settembre, 137",
+      "longitude": 11.6771979,
+      "latitude": 44.9351713,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "029024",
+      "officeId": "ipa-uo-A2IBAJ",
+      "address": "Via G. Tasso, 37",
+      "longitude": 11.6407667,
+      "latitude": 45.0317667,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "032001",
+      "officeId": "ipa-uo-BTQHAM",
+      "address": "Aurisina, 102",
+      "longitude": 13.673262,
+      "latitude": 45.749929,
+      "locationSourceId": "verified-civic-2c765b3074",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "033005",
+      "officeId": "ipa-uo-P9AF5D",
+      "address": "Piazzetta Santa Chiara, 11",
+      "longitude": 9.3864703,
+      "latitude": 44.7666242,
+      "locationSourceId": "anncsu-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "033007",
+      "officeId": "ipa-uo-J0L6M3",
+      "address": "Via Emilia, 149",
+      "longitude": 9.8522994,
+      "latitude": 44.9655475,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "033013",
+      "officeId": "ipa-uo-DCAI2Q",
+      "address": "Piazza XX Settembre n. 2",
+      "longitude": 9.43406,
+      "latitude": 45.058578,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "033013",
+      "officeId": "ipa-uo-MKP9NO",
+      "address": "Piazza XX Settembre n. 2",
+      "longitude": 9.43406,
+      "latitude": 45.058578,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "033019",
+      "officeId": "ipa-uo-A7SGPH",
+      "address": "Piazza G. Marconi, 10",
+      "longitude": 9.5700491,
+      "latitude": 44.7132218,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "033037",
+      "officeId": "ipa-uo-DBDE11",
+      "address": "Via Moschini, 16",
+      "longitude": 9.7862232,
+      "latitude": 44.9996482,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "033045",
+      "officeId": "ipa-uo-G0BACC",
+      "address": "Piazza Serena, 18",
+      "longitude": 9.6697831,
+      "latitude": 44.9114768,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "034008",
+      "officeId": "ipa-uo-3H51BP",
+      "address": "Via Mazzini, 16",
+      "longitude": 10.1221606,
+      "latitude": 44.6006659,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "034015",
+      "officeId": "ipa-uo-10RHFA",
+      "address": "Piazza Matteotti, 1",
+      "longitude": 10.172958,
+      "latitude": 44.882553,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "034018",
+      "officeId": "ipa-uo-HMGBSP",
+      "address": "Piazza Ferrari, 1",
+      "longitude": 10.2663039,
+      "latitude": 44.6145044,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "034027",
+      "officeId": "ipa-uo-XPZKRA",
+      "address": "Strada Repubblica, 1",
+      "longitude": 10.328459,
+      "latitude": 44.80128,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "034036",
+      "officeId": "ipa-uo-DN397M",
+      "address": "Piazzale Meli Lupi, 1",
+      "longitude": 10.12248,
+      "latitude": 44.926869,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "035002",
+      "officeId": "ipa-uo-GIOGU8",
+      "address": "Piazza Garibaldi 5/1",
+      "longitude": 10.6729097,
+      "latitude": 44.7626735,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "035036",
+      "officeId": "ipa-uo-CHYFOU",
+      "address": "Piazza Garibaldi, 3/B",
+      "longitude": 10.78334,
+      "latitude": 44.653774,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "036023",
+      "officeId": "ipa-uo-JVEN3F",
+      "address": "Via Santi 40",
+      "longitude": 10.91697,
+      "latitude": 44.65648,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "036044",
+      "officeId": "ipa-uo-XULQ4J",
+      "address": "Via Garibaldi, 48",
+      "longitude": 10.923962,
+      "latitude": 44.738594,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "036046",
+      "officeId": "ipa-uo-UDPEI4",
+      "address": "Via Bellucci n. 1",
+      "longitude": 11.011425,
+      "latitude": 44.4800123,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "037001",
+      "officeId": "ipa-uo-PKEQKR",
+      "address": "Piazza Giovanni XXIII, 1",
+      "longitude": 11.193308,
+      "latitude": 44.546507,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "037032",
+      "officeId": "ipa-uo-74WXL7",
+      "address": "Via Pirandello 12",
+      "longitude": 11.700195,
+      "latitude": 44.349547,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "037033",
+      "officeId": "ipa-uo-NEKCRA",
+      "address": "Piazza Marconi, 6",
+      "longitude": 10.8936831,
+      "latitude": 44.1615719,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "037035",
+      "officeId": "ipa-uo-LCA7RH",
+      "address": "Piazza Dell'Unita' D'Italia, 2",
+      "longitude": 11.5340358,
+      "latitude": 44.7189431,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "038004",
+      "officeId": "ipa-uo-Y7ZMO3",
+      "address": "Via 25 Aprile 1",
+      "longitude": 11.283806,
+      "latitude": 44.725907,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "038005",
+      "officeId": "ipa-uo-L0OWY0",
+      "address": "Piazza Matteotti 60",
+      "longitude": 12.1050061,
+      "latitude": 44.8317585,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "038006",
+      "officeId": "ipa-uo-490DFB",
+      "address": "Piazza Folegatti, 15",
+      "longitude": 12.183613,
+      "latitude": 44.694717,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "038011",
+      "officeId": "ipa-uo-9EIC4G",
+      "address": "Piazza I Maggio, 1",
+      "longitude": 12.1412588,
+      "latitude": 44.7655515,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "038022",
+      "officeId": "ipa-uo-YHO60T",
+      "address": "Via Municipio, 1",
+      "longitude": 11.4986466,
+      "latitude": 44.8402937,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "039001",
+      "officeId": "ipa-uo-4FJKB5",
+      "address": "Piazza Gramsci A., 1",
+      "longitude": 12.0408153,
+      "latitude": 44.5052457,
+      "locationSourceId": "openstreetmap-photon"
+    },
+    {
+      "municipalityCode": "039011",
+      "officeId": "ipa-uo-GELBLD",
+      "address": "Corso Emaldi 115",
+      "longitude": 11.9593852,
+      "latitude": 44.4680367,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "039016",
+      "officeId": "ipa-uo-PECL94",
+      "address": "Piazza Farini 1",
+      "longitude": 12.0328114,
+      "latitude": 44.3721926,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "039017",
+      "officeId": "ipa-uo-3FWEAS",
+      "address": "Piazza Garibaldi n. 5",
+      "longitude": 11.8616073,
+      "latitude": 44.442335,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "040008",
+      "officeId": "ipa-uo-M77VNI",
+      "address": "Via Saffi, 1",
+      "longitude": 12.3955,
+      "latitude": 44.1988,
+      "locationSourceId": "verified-civic-cba89ff6da"
+    },
+    {
+      "municipalityCode": "041036",
+      "officeId": "ipa-uo-RTJ0AS",
+      "address": "Via Kennedy 90",
+      "longitude": 12.78565,
+      "latitude": 43.84917,
+      "locationSourceId": "anncsu-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "042002",
+      "officeId": "ipa-uo-S5DB1N",
+      "address": "Largo XXIV Maggio, 1",
+      "longitude": 13.5187934,
+      "latitude": 43.6166157,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "042023",
+      "officeId": "ipa-uo-WUMT3P",
+      "address": "Largo G.PASTORI N.1",
+      "longitude": 13.116093,
+      "latitude": 43.475571,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "045012",
+      "officeId": "ipa-uo-1QHJRA",
+      "address": "Via Della Liberazione Arpiola 10",
+      "longitude": 9.907145,
+      "latitude": 44.321431,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "046001",
+      "officeId": "ipa-uo-0ZEPXF",
+      "address": "Piazza Vittorio Emanuele, 24",
+      "longitude": 10.6747346,
+      "latitude": 43.8150196,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "046005",
+      "officeId": "ipa-uo-BLL6NH",
+      "address": "Piazza S. Bernardino da Siena, 1",
+      "longitude": 10.30415541,
+      "latitude": 43.9382798,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "046024",
+      "officeId": "ipa-uo-5BBWIS",
+      "address": "Piazza Matteotti 29",
+      "longitude": 10.2271719,
+      "latitude": 43.9592311,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "046024",
+      "officeId": "ipa-uo-ZI7EMI",
+      "address": "Piazza Matteotti, 29",
+      "longitude": 10.2271719,
+      "latitude": 43.9592311,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "046028",
+      "officeId": "ipa-uo-GTCZ79",
+      "address": "Via XXIV Maggio, 22",
+      "longitude": 10.2287725,
+      "latitude": 43.995044,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "047022",
+      "officeId": "ipa-uo-NVOMA7",
+      "address": "Via Garibaldi 8",
+      "longitude": 10.7196627,
+      "latitude": 43.8392336,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "048015",
+      "officeId": "ipa-uo-MKE1K6",
+      "address": "Piazza Mino 24/26",
+      "longitude": 11.2934893,
+      "latitude": 43.8065368,
+      "locationSourceId": "anncsu-indirizzario",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "048021",
+      "officeId": "ipa-uo-IY52NY",
+      "address": "Piazza Giacomo Matteotti 7/8",
+      "longitude": 11.3169819,
+      "latitude": 43.5829733,
+      "locationSourceId": "anncsu-indirizzario",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "048021",
+      "officeId": "ipa-uo-LWR1AM",
+      "address": "Piazza Giacomo Matteotti 7/8",
+      "longitude": 11.3169819,
+      "latitude": 43.5829733,
+      "locationSourceId": "anncsu-indirizzario",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "048039",
+      "officeId": "ipa-uo-QDSUWT",
+      "address": "Piazza Municipio, 1",
+      "longitude": 11.6196764,
+      "latitude": 43.9262473,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "049007",
+      "officeId": "ipa-uo-DANCMJ",
+      "address": "Piazza Carducci, 28",
+      "longitude": 10.5194374,
+      "latitude": 43.3122192,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "050004",
+      "officeId": "ipa-uo-XTM840",
+      "address": "Piazza Indipendenza 7",
+      "longitude": 10.6158209,
+      "latitude": 43.6827756,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "050008",
+      "officeId": "ipa-uo-LHH2SO",
+      "address": "Viale Comaschi, 116",
+      "longitude": 10.5508624,
+      "latitude": 43.6749981,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "050009",
+      "officeId": "ipa-uo-X1JERJ",
+      "address": "P.ZZA REMO BERONCINI 1",
+      "longitude": 10.7452154,
+      "latitude": 43.6996418,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "050026",
+      "officeId": "ipa-uo-6G8644",
+      "address": "Via Uffizi 1",
+      "longitude": 10.4012875,
+      "latitude": 43.7154282,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "050026",
+      "officeId": "ipa-uo-XNXAQE",
+      "address": "Via degli Uffizi 1 56100 Pisa",
+      "longitude": 10.40125399,
+      "latitude": 43.71526609,
+      "locationSourceId": "openstreetmap-address-geometry",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "050028",
+      "officeId": "ipa-uo-3P7OQ7",
+      "address": "Piazza Valli, 8",
+      "longitude": 10.6333518,
+      "latitude": 43.6204896,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "050029",
+      "officeId": "ipa-uo-7TZ4R9",
+      "address": "Corso Matteotti 37",
+      "longitude": 10.635562,
+      "latitude": 43.663891,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "050032",
+      "officeId": "ipa-uo-KG1HUU",
+      "address": "Via Ferrante Aporti, 23a",
+      "longitude": 10.83543012,
+      "latitude": 43.69512045,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "051008",
+      "officeId": "ipa-uo-94E46Q",
+      "address": "Rassina Piazza Mazzini 3",
+      "longitude": 11.8356779,
+      "latitude": 43.6514813,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "051011",
+      "officeId": "ipa-uo-G3OB7D",
+      "address": "Piazza Del Municipio, 1",
+      "longitude": 11.76326,
+      "latitude": 43.5277572,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "051016",
+      "officeId": "ipa-uo-S0K839",
+      "address": "Via Settembrini 21 loc. Badia al Pino",
+      "longitude": 11.7708489,
+      "latitude": 43.4032009,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "051039",
+      "officeId": "ipa-uo-LQ7Q36",
+      "address": "Piazza Repubblica 16",
+      "longitude": 11.5858412,
+      "latitude": 43.5509017,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "052001",
+      "officeId": "ipa-uo-TDDSIA",
+      "address": "Via Roma 2",
+      "longitude": 11.6770527,
+      "latitude": 42.8811202,
+      "locationSourceId": "openstreetmap-addresses"
+    },
+    {
+      "municipalityCode": "052011",
+      "officeId": "ipa-uo-KNDCIJ",
+      "address": "Piazza XX Settembre, 1",
+      "longitude": 11.94778,
+      "latitude": 43.01661,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "054026",
+      "officeId": "ipa-uo-0OG1MP",
+      "address": "Piazza Carpine 16",
+      "longitude": 12.2052436,
+      "latitude": 43.1427686,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "054056",
+      "officeId": "ipa-uo-HJK8C1",
+      "address": "Piazza Matteotti, 1",
+      "longitude": 12.3270652,
+      "latitude": 43.3065526,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "054056",
+      "officeId": "ipa-uo-V37O0R",
+      "address": "p.zza Matteotti 1",
+      "longitude": 12.3270652,
+      "latitude": 43.3065526,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "056048",
+      "officeId": "ipa-uo-NWO325",
+      "address": "Piazza Umberto I, 12",
+      "longitude": 12.2320999,
+      "latitude": 42.4185611,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "057064",
+      "officeId": "ipa-uo-HHP0MQ",
+      "address": "Via Umberto I, 33",
+      "longitude": 12.8421012,
+      "latitude": 42.1649781,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "058007",
+      "officeId": "ipa-uo-PI2A8Q",
+      "address": "Piazza C,. BATTISTI, 25",
+      "longitude": 12.6301043,
+      "latitude": 41.4488732,
+      "locationSourceId": "anncsu-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "058038",
+      "officeId": "ipa-uo-82C0AI",
+      "address": "P.zza San Lorenzo 8 00060 Formello",
+      "longitude": 12.4008248,
+      "latitude": 42.0800783,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "058047",
+      "officeId": "ipa-uo-ECJ991",
+      "address": "Piazza Matteotti 20",
+      "longitude": 12.7154038,
+      "latitude": 41.9905654,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "058065",
+      "officeId": "ipa-uo-6J96Z7",
+      "address": "Piazza A. Frammartino n. 4",
+      "longitude": 12.61664633,
+      "latitude": 42.05170445,
+      "locationSourceId": "openstreetmap-address-geometry",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "058076",
+      "officeId": "ipa-uo-DR244D",
+      "address": "Via Attorno Palazzo Borghese 8 Percile RM",
+      "longitude": 12.9087968,
+      "latitude": 42.0947541,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "058120",
+      "officeId": "ipa-uo-TUIKPU",
+      "address": "Piazza Gen. C.A. Dalla Chiesa, 78",
+      "longitude": 12.2365319,
+      "latitude": 41.7724511,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "059016",
+      "officeId": "ipa-uo-PP6HR6",
+      "address": "Piazza I Maggio , 13 Norma (LT)",
+      "longitude": 12.9735225,
+      "latitude": 41.5857573,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "060056",
+      "officeId": "ipa-uo-G5F2CZ",
+      "address": "Piazza IV Novembre, 1",
+      "longitude": 13.6661453,
+      "latitude": 41.4570762,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "060059",
+      "officeId": "ipa-uo-007V2F",
+      "address": "Via IV NOVEMBRE 1",
+      "longitude": 13.5813216,
+      "latitude": 41.5896243,
+      "locationSourceId": "openstreetmap-photon",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "060074",
+      "officeId": "ipa-uo-W19F3U",
+      "address": "Corso VOLSCI 111",
+      "longitude": 13.6138717,
+      "latitude": 41.7202265,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "061021",
+      "officeId": "ipa-uo-T73NCK",
+      "address": "Piazza Municipio 1",
+      "longitude": 14.2888304,
+      "latitude": 41.075149,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "061101",
+      "officeId": "ipa-uo-98XF0R",
+      "address": "Corso Garibaldi 1",
+      "longitude": 13.9506261,
+      "latitude": 41.1666547,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "062011",
+      "officeId": "ipa-uo-0MNPZR",
+      "address": "Via L.Perrelli 12",
+      "longitude": 14.9798074,
+      "latitude": 41.2208674,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "063024",
+      "officeId": "ipa-uo-QVD022",
+      "address": "Via L. D'Orsi, 1/B",
+      "longitude": 14.4868,
+      "latitude": 40.706402,
+      "locationSourceId": "verified-civic-0dcccf79f6",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "063033",
+      "officeId": "ipa-uo-GYL1YL",
+      "address": "Via Di Vittorio, 21",
+      "longitude": 14.2709811,
+      "latitude": 40.9556638,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "063034",
+      "officeId": "ipa-c_e054",
+      "address": "c. Campano, 200",
+      "longitude": 14.2011517,
+      "latitude": 40.9284133,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "063072",
+      "officeId": "ipa-uo-GDXIJN",
+      "address": "Via San Francesco 2",
+      "longitude": 14.4028635,
+      "latitude": 40.8676033,
+      "locationSourceId": "verified-civic-8a6cc55726"
+    },
+    {
+      "municipalityCode": "063072",
+      "officeId": "ipa-uo-TYJTDK",
+      "address": "Piazza Siano 2",
+      "longitude": 14.402253,
+      "latitude": 40.8670582,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "063084",
+      "officeId": "ipa-uo-HFDP7T",
+      "address": "Viale Campania 1 Palazzo Lasalle",
+      "longitude": 14.3767,
+      "latitude": 40.781521,
+      "locationSourceId": "verified-civic-add3c01a68",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "064032",
+      "officeId": "ipa-uo-QDEP31",
+      "address": "Via Olivieri n. 1",
+      "longitude": 15.151171,
+      "latitude": 41.076205,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "064041",
+      "officeId": "ipa-uo-HRQLBJ",
+      "address": "Corso Amendola 10",
+      "longitude": 15.4240274,
+      "latitude": 41.0496904,
+      "locationSourceId": "anncsu-civic-offices",
+      "locationPrecision": "interpolated"
+    },
+    {
+      "municipalityCode": "065053",
+      "officeId": "ipa-uo-G7AEVQ",
+      "address": "Via Mola 29",
+      "longitude": 14.5534932,
+      "latitude": 40.6190069,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "065076",
+      "officeId": "ipa-uo-M5SC1G",
+      "address": "P.za F. Gagliardi,1",
+      "longitude": 15.7022747,
+      "latitude": 40.27648585,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "065087",
+      "officeId": "ipa-uo-4UX157",
+      "address": "Via Municipio 32",
+      "longitude": 15.65902521,
+      "latitude": 40.34093915,
+      "locationSourceId": "anncsu-civic-offices",
+      "locationPrecision": "interpolated"
+    },
+    {
+      "municipalityCode": "065087",
+      "officeId": "ipa-uo-RWT3VI",
+      "address": "Largo MUNICIPIO N.32",
+      "longitude": 15.65902521,
+      "latitude": 40.34093915,
+      "locationSourceId": "anncsu-civic-offices",
+      "locationPrecision": "interpolated"
+    },
+    {
+      "municipalityCode": "065129",
+      "officeId": "ipa-uo-D55A3R",
+      "address": "Piazza DOMENICO PICA 1",
+      "longitude": 15.48322851,
+      "latitude": 40.4697425,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "066068",
+      "officeId": "ipa-uo-CC1NQG",
+      "address": "Piazza Sant'Antonio, 7",
+      "longitude": 13.7889574,
+      "latitude": 41.808521,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "067013",
+      "officeId": "ipa-uo-35ND4T",
+      "address": "Via Via Vittorio Emanuele II 32",
+      "longitude": 13.8829866,
+      "latitude": 42.5309326,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "067025",
+      "officeId": "ipa-uo-QIRX2I",
+      "address": "Corso Garibaldi, 109",
+      "longitude": 13.9566842,
+      "latitude": 42.7525135,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "069041",
+      "officeId": "ipa-uo-844KDS",
+      "address": "Largo Laporta, 14",
+      "longitude": 14.54605508,
+      "latitude": 42.0209627,
+      "locationSourceId": "openstreetmap-address-geometry",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "069083",
+      "officeId": "ipa-uo-3C9Q6L",
+      "address": "Piazza Papa Giovanni XXIII, 7",
+      "longitude": 14.7316713,
+      "latitude": 42.045412,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "069083",
+      "officeId": "ipa-uo-PLFOMX",
+      "address": "Piazza Papa Giovanni XXIII, 7",
+      "longitude": 14.7316713,
+      "latitude": 42.045412,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "070061",
+      "officeId": "ipa-uo-3SDI2L",
+      "address": "Corso Umberto I n. 90",
+      "longitude": 15.003811,
+      "latitude": 41.749487,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "071024",
+      "officeId": "ipa-uo-20FPJA",
+      "address": "Corso Garibaldi 58",
+      "longitude": 15.5409438,
+      "latitude": 41.4622261,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "071024",
+      "officeId": "ipa-uo-BZGB6W",
+      "address": "Corso Garibaldi 58",
+      "longitude": 15.5409438,
+      "latitude": 41.4622261,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "071049",
+      "officeId": "ipa-uo-84OYHP",
+      "address": "Corso Garibaldi, 56",
+      "longitude": 15.5631578,
+      "latitude": 41.8371621,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "071050",
+      "officeId": "ipa-uo-8M1O0V",
+      "address": "Piazza Padre Pio Nr. 1",
+      "longitude": 15.2593662,
+      "latitude": 41.7405775,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "072006",
+      "officeId": "ipa-uo-3HGATR",
+      "address": "Via TREVISANI N. 206",
+      "longitude": 16.85984859,
+      "latitude": 41.12314688,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "072006",
+      "officeId": "ipa-uo-OGSV4I",
+      "address": "Via Via Vittorio Veneto,92",
+      "longitude": 16.8706534,
+      "latitude": 41.0705509,
+      "locationSourceId": "verified-civic-796e78f523",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "072019",
+      "officeId": "ipa-uo-FQYIHH",
+      "address": "Piazza XX Settembre, 25",
+      "longitude": 17.1146587,
+      "latitude": 40.9667666,
+      "locationSourceId": "anncsu-indirizzario"
+    },
+    {
+      "municipalityCode": "072020",
+      "officeId": "ipa-uo-80UV0J",
+      "address": "Piazza Matteotti 7",
+      "longitude": 16.41297,
+      "latitude": 41.1538499,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "072024",
+      "officeId": "ipa-uo-MCJBXH",
+      "address": "Piazza V. Veneto, 8",
+      "longitude": 16.7100161,
+      "latitude": 41.0129153,
+      "locationSourceId": "osm-civic-offices"
+    },
+    {
+      "municipalityCode": "072048",
+      "officeId": "ipa-uo-JFZKTR",
+      "address": "Largo Marconi 58",
+      "longitude": 16.8872941,
+      "latitude": 41.0419895,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "073007",
+      "officeId": "ipa-uo-V759QP",
+      "address": "Piazza marconi 1",
+      "longitude": 16.7577171,
+      "latitude": 40.577972,
+      "locationSourceId": "openstreetmap-townhall",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "075035",
+      "officeId": "ipa-uo-5RAFI7",
+      "address": "Via Rubichi, 1",
+      "longitude": 18.171694,
+      "latitude": 40.353275,
+      "locationSourceId": "verified-civic-4632ccb075",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "075068",
+      "officeId": "ipa-uo-EBREKK",
+      "address": "Piazza Garibaldi, 12",
+      "longitude": 18.1602173,
+      "latitude": 40.3028149,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "075091",
+      "officeId": "ipa-uo-7EMRKT",
+      "address": "Piazza Umberto I, 10",
+      "longitude": 18.4495649,
+      "latitude": 40.1013208,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "077004",
+      "officeId": "ipa-uo-C3REK8",
+      "address": "Via Sandro Pertini, 11.",
+      "longitude": 16.1900524,
+      "latitude": 40.5873656,
+      "locationSourceId": "openstreetmap-addresses",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "080026",
+      "officeId": "ipa-uo-6HS5HS",
+      "address": "Via Imbriani, 13",
+      "longitude": 16.14122,
+      "latitude": 38.24636,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "080060",
+      "officeId": "ipa-uo-ZYUDR1",
+      "address": "Piazza Diaz, 13",
+      "longitude": 16.0442003,
+      "latitude": 38.2204408,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "080093",
+      "officeId": "ipa-uo-VGQGLU",
+      "address": "Piazza Liberta 2 89029 Taurianova RC",
+      "longitude": 16.01002,
+      "latitude": 38.35437,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "081016",
+      "officeId": "ipa-uo-YBJHW0",
+      "address": "Via Ximenes, 1",
+      "longitude": 13.0339801,
+      "latitude": 37.762049,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "082034",
+      "officeId": "ipa-uo-4IRUWI",
+      "address": "Piazza Garibaldi,1",
+      "longitude": 13.30189,
+      "latitude": 37.8119694,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "082053",
+      "officeId": "ipa-uo-ENKB0G",
+      "address": "Viale Lazio, 119/A",
+      "longitude": 13.33779591,
+      "latitude": 38.14204625,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "083033",
+      "officeId": "ipa-uo-HIJTGB",
+      "address": "Via G. Natoli Gatto 115",
+      "longitude": 14.89525831,
+      "latitude": 38.17427361,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "083041",
+      "officeId": "ipa-uo-J52M0H",
+      "address": "Piazza Mazzini 1",
+      "longitude": 14.9470306,
+      "latitude": 38.5194121,
+      "locationSourceId": "anncsu-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "083048",
+      "officeId": "ipa-uo-1INYY8",
+      "address": "Piazza Unione Europea n.1 Palazzo Zanca",
+      "longitude": 15.5557012,
+      "latitude": 38.1939676,
+      "locationSourceId": "openstreetmap-addresses",
+      "locationPrecision": "building"
+    },
+    {
+      "municipalityCode": "083084",
+      "officeId": "ipa-uo-44TMVS",
+      "address": "Via Medici 259",
+      "longitude": 14.63337653,
+      "latitude": 38.06940366,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "084004",
+      "officeId": "ipa-uo-LT0E5O",
+      "address": "Piazza Ducale N. 8",
+      "longitude": 13.4400854,
+      "latitude": 37.6182989,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "084011",
+      "officeId": "ipa-uo-D3YY9U",
+      "address": "Corso Umberto I, 59",
+      "longitude": 13.8498862,
+      "latitude": 37.3586355,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "084041",
+      "officeId": "ipa-uo-194RG0",
+      "address": "Via Roma n. 13",
+      "longitude": 13.0826528,
+      "latitude": 37.5066524,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "087027",
+      "officeId": "ipa-uo-8HR2P6",
+      "address": "Piazza Buglio n.40",
+      "longitude": 14.6911738,
+      "latitude": 37.2647853,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "087045",
+      "officeId": "ipa-uo-5BGXLW",
+      "address": "Via BELLINI 54",
+      "longitude": 15.0782332,
+      "latitude": 37.5591561,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "087045",
+      "officeId": "ipa-uo-NEWKEZ",
+      "address": "Via BELLINI 54",
+      "longitude": 15.0782332,
+      "latitude": 37.5591561,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "088009",
+      "officeId": "ipa-uo-EWB06G",
+      "address": "Via M.Spadola 56",
+      "longitude": 14.7286072,
+      "latitude": 36.9149368,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "088012",
+      "officeId": "ipa-uo-UZN7TA",
+      "address": "Via Bixio, 66",
+      "longitude": 14.5375995,
+      "latitude": 36.9491857,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "089002",
+      "officeId": "ipa-uo-FPCFRQ",
+      "address": "Corso Garibaldi, 82",
+      "longitude": 15.1354788,
+      "latitude": 36.9084527,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "089009",
+      "officeId": "ipa-uo-9RBH8V",
+      "address": "Via Iv Novembre 79",
+      "longitude": 15.1525028,
+      "latitude": 37.0817656,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "093022",
+      "officeId": "ipa-uo-G4AGPE",
+      "address": "Via puccini n. 8",
+      "longitude": 12.5476464,
+      "latitude": 45.9886253,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "093036",
+      "officeId": "ipa-uo-U9M17M",
+      "address": "Via Carducci 11",
+      "longitude": 12.6181803,
+      "latitude": 46.0092032,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "096034",
+      "officeId": "ipa-uo-OE1L41",
+      "address": "P.ZZA MARTIRI LIBERTA' 3",
+      "longitude": 8.043814,
+      "latitude": 45.6141696,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "097042",
+      "officeId": "ipa-uo-S80WQ7",
+      "address": "Piazza Diaz 1",
+      "longitude": 9.393298,
+      "latitude": 45.855692,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "101016",
+      "officeId": "ipa-uo-1DIAR3",
+      "address": "Corso V. Emanuele, 178",
+      "longitude": 16.91116431,
+      "latitude": 39.30798676,
+      "locationSourceId": "osm-civic-offices",
+      "locationPrecision": "street"
+    },
+    {
+      "municipalityCode": "102007",
+      "officeId": "ipa-uo-UZRYSP",
+      "address": "Corso Umberto I,73",
+      "longitude": 16.19785,
+      "latitude": 38.56543,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "103072",
+      "officeId": "ipa-uo-9Q87D0",
+      "address": "Piazza Garibaldi 15",
+      "longitude": 8.5510179,
+      "latitude": 45.9216943,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "103075",
+      "officeId": "ipa-uo-7AG5PF",
+      "address": "Via Marconi, 21",
+      "longitude": 8.26006,
+      "latitude": 46.06776,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "108016",
+      "officeId": "ipa-c_b798",
+      "address": "P.za Banfi 1",
+      "longitude": 9.3788374,
+      "latitude": 45.6508807,
+      "locationSourceId": "anncsu-civic-offices"
+    },
+    {
+      "municipalityCode": "108024",
+      "officeId": "ipa-uo-0PDADL",
+      "address": "Piazzale Aldo Moro, 1",
+      "longitude": 9.2053922,
+      "latitude": 45.6912934,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "108028",
+      "officeId": "ipa-uo-6GCNE2",
+      "address": "Via Gramsci, 21",
+      "longitude": 9.2439443,
+      "latitude": 45.6106103,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "108040",
+      "officeId": "ipa-uo-43AX7O",
+      "address": "Viale Vittorio Veneto, 3/5",
+      "longitude": 9.1385068,
+      "latitude": 45.6473385,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "108040",
+      "officeId": "ipa-uo-WB2HLB",
+      "address": "Viale Vittorio Veneto, 3/5",
+      "longitude": 9.1385068,
+      "latitude": 45.6473385,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "109033",
+      "officeId": "ipa-uo-31OQ2K",
+      "address": "Via Veneto, 5",
+      "longitude": 13.7963239,
+      "latitude": 43.1846049,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "110009",
+      "officeId": "ipa-uo-6LI98J",
+      "address": "Via Tenente Luigi Morrico 2",
+      "longitude": 16.4176091,
+      "latitude": 41.2741029,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "112001",
+      "officeId": "ipa-uo-Q2W41X",
+      "address": "Via Catalogna, 52/58",
+      "longitude": 8.318995,
+      "latitude": 40.561687,
+      "locationSourceId": "verified-civic-47775c1d32"
+    },
+    {
+      "municipalityCode": "113012",
+      "officeId": "ipa-uo-YJYTCT",
+      "address": "Piazza Garibaldi, 13",
+      "longitude": 9.40661,
+      "latitude": 41.21268,
+      "locationSourceId": "wikidata-municipio"
+    },
+    {
+      "municipalityCode": "113013",
+      "officeId": "ipa-uo-HDFGR4",
+      "address": "Viale Dante, 28",
+      "longitude": 9.4977801,
+      "latitude": 40.8418523,
+      "locationSourceId": "openstreetmap-townhall"
+    },
+    {
+      "municipalityCode": "114023",
+      "officeId": "ipa-uo-3VJHD4",
+      "address": "C.so Umberto I 26",
+      "longitude": 8.77716,
+      "latitude": 40.266682,
+      "locationSourceId": "verified-civic-671570842c",
+      "locationPrecision": "street"
+    }
+  ]
+}

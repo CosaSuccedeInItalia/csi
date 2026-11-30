@@ -22,10 +22,13 @@ export async function MunicipalMap({ istatCode, name }: { istatCode: string; nam
       {result.state === 'available' ? (
         <>
           <MapExplorer
+            istatCode={istatCode}
             boundary={result.data.boundary}
             districts={result.data.districts}
+            generalContacts={result.data.generalContacts}
             name={name}
             offices={result.data.offices}
+            sources={result.data.sources}
           />
           <aside
             id="fonti-cartografiche"
@@ -34,8 +37,12 @@ export async function MunicipalMap({ istatCode, name }: { istatCode: string; nam
           >
             <h3 className="font-semibold">Fonti cartografiche</h3>
             <p className="mt-1 text-muted-foreground">
+              Per ogni sede, la scheda ufficiale rimanda alla pagina del Comune quando disponibile.
+              La vignetta segnala le posizioni indicative. Per orari e aperture consulta il Comune.
+            </p>
+            <p className="mt-1 text-muted-foreground">
               Il confine e l’anagrafica ISTAT possono riferirsi a date diverse. Le date delle sedi
-              indicano l’aggiornamento della risorsa. Per orari e aperture consulta il Comune.
+              indicano l’aggiornamento della risorsa.
             </p>
             <p className="mt-2 text-muted-foreground">
               La mappa di contesto usa dati OpenStreetMap. In vista Live gli edifici sono estrusi

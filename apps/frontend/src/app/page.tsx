@@ -16,7 +16,9 @@ const areas = [
     topics: 'Entrate, spese e debito',
     icon: 'wallet',
     accent: 'economy',
-    available: false,
+    available: true,
+    href: '/economia',
+    linkLabel: 'Bilancio della Camera',
   },
   {
     title: 'Politica',
@@ -59,6 +61,8 @@ const areas = [
     icon: 'pin',
     accent: 'territory',
     available: true,
+    href: '/comuni',
+    linkLabel: 'Esplora i comuni',
   },
   {
     title: 'Ambiente',
@@ -101,7 +105,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <section className="flowly-overview-areas" aria-labelledby="overview-areas-title">
         <div className="flowly-overview-section-heading">
           <h2 id="overview-areas-title">I pilastri della piattaforma</h2>
-          <p>Il territorio è il primo pilastro consultabile.</p>
+          <p>Consulta il bilancio della Camera e i dati sul territorio.</p>
         </div>
         <div className="flowly-overview-grid">
           {areas.map((area) => (
@@ -120,8 +124,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               <h3>{area.title}</h3>
               <p>{area.topics}</p>
               {area.available ? (
-                <Link className="flowly-overview-card-link" href="/comuni">
-                  Esplora i comuni <span aria-hidden="true">→</span>
+                <Link className="flowly-overview-card-link" href={area.href}>
+                  {area.linkLabel} <span aria-hidden="true">→</span>
                 </Link>
               ) : null}
             </article>
@@ -144,13 +148,6 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             <Link href="/comuni">
               <AreaIcon name="territory" />
               <span>Elenco dei comuni</span>
-              <span className="flowly-overview-action-arrow" aria-hidden="true">
-                →
-              </span>
-            </Link>
-            <Link href="/comuni/015146">
-              <AreaIcon name="map" />
-              <span>Mappa di Milano</span>
               <span className="flowly-overview-action-arrow" aria-hidden="true">
                 →
               </span>
@@ -179,8 +176,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             >
               ISTAT <span aria-hidden="true">↗</span>
             </a>
-            <a href="https://dati.comune.milano.it/" target="_blank" rel="noopener noreferrer">
-              Open Data del Comune di Milano <span aria-hidden="true">↗</span>
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              OpenStreetMap <span aria-hidden="true">↗</span>
             </a>
           </div>
         </article>
@@ -205,7 +206,6 @@ const iconPaths = {
     'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6-7a4 4 0 0 1 0 8m2 3a4 4 0 0 1 3 4v2',
   scales: 'M12 3v18m-6 0h12M5 7h14m-14 0 3-4 3 4m5 0 3-4 3 4M5 7l-3 8h6L5 7Zm14 0-3 8h6l-3-8Z',
   available: 'M5 12h14m-7-7 7 7-7 7',
-  map: 'M3 6 9 3l6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15',
   sources: 'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',
 } as const;
 

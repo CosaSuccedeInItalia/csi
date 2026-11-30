@@ -1,0 +1,1042 @@
+[
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-V4KKRH",
+    "address": "Via Petroselli 50",
+    "url": "https://www.comune.roma.it/web/it/municipio-i-uffici-e-contatti.page?contentId=UFF26223",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 01",
+          "value": "protocollo.municipioroma01@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ],
+      "openingHours": [
+        {
+          "label": "Sportello polifunzionale",
+          "schedule": [
+            "Lun–ven 08:30–12:30",
+            "Mar e gio anche 14:00–16:00"
+          ],
+          "sourceUrl": "https://www.comune.roma.it/web/it/municipio-i-uffici-e-contatti.page?contentId=UFF26223"
+        },
+        {
+          "label": "Carta d’identità elettronica",
+          "schedule": [
+            "Prenotazione tramite Agenda CIE"
+          ],
+          "sourceUrl": "https://www.comune.roma.it/web/it/municipio-i-uffici-e-contatti.page?contentId=UFF26223",
+          "appointmentRequired": true,
+          "bookingUrl": "https://www.prenotazionicie.interno.gov.it/"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-6A0E3I",
+    "address": "Via Luigi Petroselli 50",
+    "url": "https://www.comune.roma.it/web/it/municipio-i-uffici-e-contatti.page?contentId=UFF26223",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 01",
+          "value": "protocollo.municipioroma01@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ],
+      "openingHours": [
+        {
+          "label": "Sportello polifunzionale",
+          "schedule": [
+            "Lun–ven 08:30–12:30",
+            "Mar e gio anche 14:00–16:00"
+          ],
+          "sourceUrl": "https://www.comune.roma.it/web/it/municipio-i-uffici-e-contatti.page?contentId=UFF26223"
+        },
+        {
+          "label": "Carta d’identità elettronica",
+          "schedule": [
+            "Prenotazione tramite Agenda CIE"
+          ],
+          "sourceUrl": "https://www.comune.roma.it/web/it/municipio-i-uffici-e-contatti.page?contentId=UFF26223",
+          "appointmentRequired": true,
+          "bookingUrl": "https://www.prenotazionicie.interno.gov.it/"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-5JG6Y8",
+    "address": "Via Dire Daua 11",
+    "url": "https://www.comune.roma.it/web/it/municipio-ii-uffici-e-contatti.page?contentId=UFF22543",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 02",
+          "value": "protocollo.municipioroma02@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        },
+        {
+          "type": "pec",
+          "label": "PEC cambio di residenza",
+          "value": "cambiresidenza.municipioroma2@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web/it/municipio-ii-uffici-e-contatti.page?contentId=UFF22543"
+        }
+      ],
+      "openingHours": [
+        {
+          "label": "Cambio di residenza",
+          "schedule": [
+            "Lun, mer e ven 08:30–13:00",
+            "Mar e gio 08:30–16:30"
+          ],
+          "sourceUrl": "https://www.comune.roma.it/web/it/municipio-ii-uffici-e-contatti.page?contentId=UFF22543"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-H0CKWO",
+    "address": "Piazza Sempione 15",
+    "url": "https://www.comune.roma.it/web/it/rubrica-uffici.page",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 03",
+          "value": "protocollo.municipioroma03@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-GB611B",
+    "address": "Via Tiburtina 1163",
+    "url": "https://www.comune.roma.it/web/it/rubrica-uffici.page",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 04",
+          "value": "protocollo.municipioroma04@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-ZJ8ZFB",
+    "address": "Via Torre Annunziata 1",
+    "url": "https://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF27965",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 05",
+          "value": "protocollo.municipioroma05@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        },
+        {
+          "type": "pec",
+          "label": "PEC cambio di residenza",
+          "value": "cambiresidenza.municipioroma5@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF27965"
+        }
+      ],
+      "openingHours": [
+        {
+          "label": "Rilascio CIE",
+          "schedule": [
+            "Lun, mer e ven 08:30–13:00",
+            "Mar e gio 08:30–16:30"
+          ],
+          "sourceUrl": "https://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF27965",
+          "appointmentRequired": true,
+          "bookingUrl": "https://www.prenotazionicie.interno.gov.it/"
+        },
+        {
+          "label": "Ritiro CIE",
+          "schedule": [
+            "Lun, mer e ven 08:30–12:30",
+            "Mar e gio 08:30–16:30"
+          ],
+          "sourceUrl": "https://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF27965"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-OJCODY",
+    "address": "Viale Duilio Cambellotti,11",
+    "url": "https://www.comune.roma.it/web/it/rubrica-uffici.page?cpz=anagrafe_stato_civile_elet&mun=municipio_vi",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 06",
+          "value": "protocollo.municipioroma06@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ],
+      "openingHours": [
+        {
+          "label": "Sportelli anagrafici",
+          "schedule": [
+            "Lun, mer e ven 08:30–13:00",
+            "Mar e gio 08:30–17:00"
+          ],
+          "sourceUrl": "https://www.comune.roma.it/web/it/rubrica-uffici.page?cpz=anagrafe_stato_civile_elet&mun=municipio_vi"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-NWG5KL",
+    "address": "Piazza di cinecitta', 11",
+    "url": "https://www.comune.roma.it/web/it/rubrica-uffici.page",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 07",
+          "value": "protocollo.municipioroma07@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-IJEB1Y",
+    "address": "Via Benedetto Croce, 50",
+    "url": "https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS1433585",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 08",
+          "value": "protocollo.municipioroma08@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ],
+      "openingHours": [
+        {
+          "label": "Certificati e atti notori",
+          "schedule": [
+            "Lun–ven, distribuzione dei numeri dalle 08:30"
+          ],
+          "sourceUrl": "https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS1433585"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-B3UBTM",
+    "address": "Viale Ignazio Silone, 100",
+    "url": "https://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF31331",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 09",
+          "value": "protocollo.municipioroma09@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ],
+      "openingHours": [
+        {
+          "label": "Protocollo",
+          "schedule": [
+            "Lun–ven 08:30–12:30",
+            "Mar e gio anche 14:30–16:30"
+          ],
+          "sourceUrl": "https://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF31331"
+        },
+        {
+          "label": "Consegna pratiche di residenza",
+          "schedule": [
+            "Mar 09:00–13:00, fino a esaurimento degli appuntamenti"
+          ],
+          "sourceUrl": "https://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF31331"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-FRZYP6",
+    "address": "Via Claudio, 1",
+    "url": "https://www.comune.roma.it/web/it/rubrica-uffici.page",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 10",
+          "value": "protocollo.municipioroma10@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-QWKK05",
+    "address": "Via Camillo Montalcini 1",
+    "url": "https://www.comune.roma.it/web/it/rubrica-uffici.page",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 11",
+          "value": "protocollo.municipioroma11@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-0P6XPO",
+    "address": "Via Fabiola,14",
+    "url": "https://www.comune.roma.it/web/it/rubrica-uffici.page",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 12",
+          "value": "protocollo.municipioroma12@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-WDFOCJ",
+    "address": "Via Aurelia, 470",
+    "url": "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=UFF28786",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 13",
+          "value": "protocollo.municipioroma13@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "058091",
+    "officeId": "ipa-uo-AOYJGL",
+    "address": "Via Flaminia, 872",
+    "url": "https://www.comune.roma.it/web/it/rubrica-uffici.page",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC del Municipio 15",
+          "value": "protocollo.municipioroma15@pec.comune.roma.it",
+          "sourceUrl": "https://www.comune.roma.it/web-resources/cms/documents/MUNICIPI__INDIRIZZI_e_PEC.pdf"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "010025",
+    "officeId": "ipa-uo-5K23VB",
+    "address": "Piazza MANZONI 1",
+    "url": "https://www.comune.genova.it/servizi/anagrafe-e-stato-civile/certificati-attuali",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Rilascio certificati",
+          "schedule": [
+            "Lun–ven 08:10–12:30",
+            "Lun 14:30–16:30 e gio 14:30–18:00"
+          ],
+          "sourceUrl": "https://www.comune.genova.it/servizi/anagrafe-e-stato-civile/certificati-attuali"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "010025",
+    "officeId": "ipa-uo-S0XECV",
+    "address": "Piazza GAGGERO 2",
+    "url": "https://www.comune.genova.it/servizi/anagrafe-e-stato-civile/certificati-attuali",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Rilascio certificati",
+          "schedule": [
+            "Lun–ven 08:10–12:30",
+            "Lun 14:30–16:30"
+          ],
+          "sourceUrl": "https://www.comune.genova.it/servizi/anagrafe-e-stato-civile/certificati-attuali"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "010025",
+    "officeId": "ipa-uo-LILZOO",
+    "address": "Piazza OLMO 3",
+    "url": "https://www.comune.genova.it/servizi/anagrafe-e-stato-civile/certificati-attuali",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Rilascio certificati",
+          "schedule": [
+            "Lun–ven 08:10–12:30",
+            "Gio 14:30–16:30"
+          ],
+          "sourceUrl": "https://www.comune.genova.it/servizi/anagrafe-e-stato-civile/certificati-attuali"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "010025",
+    "officeId": "ipa-uo-1C6UK8",
+    "address": "Piazza di Santa Fede, 6–7",
+    "url": "https://www.comune.genova.it/servizi/anagrafe-e-stato-civile/certificati-attuali",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Rilascio certificati",
+          "schedule": [
+            "Lun–ven 08:10–12:30",
+            "Lun 14:30–16:30"
+          ],
+          "sourceUrl": "https://www.comune.genova.it/servizi/anagrafe-e-stato-civile/certificati-attuali"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "010025",
+    "officeId": "ipa-uo-AEM90L",
+    "address": "Via SAMPIERDARENA 34",
+    "url": "https://www.comune.genova.it/amministrazione/uffici/ufficio-servizi-demografici-direzione-municipale-ii-centro-ovest",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Sportello demografico",
+          "schedule": [
+            "Lun–ven 08:10–12:30",
+            "Lun 14:30–16:30 e gio 14:30–18:00"
+          ],
+          "sourceUrl": "https://www.comune.genova.it/amministrazione/uffici/ufficio-servizi-demografici-direzione-municipale-ii-centro-ovest"
+        }
+      ],
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono ufficio",
+          "value": "0105578753",
+          "sourceUrl": "https://www.comune.genova.it/amministrazione/uffici/ufficio-servizi-demografici-direzione-municipale-ii-centro-ovest"
+        },
+        {
+          "type": "email",
+          "label": "Email servizi demografici",
+          "value": "demograficisampierdarena@comune.genova.it",
+          "sourceUrl": "https://www.comune.genova.it/amministrazione/uffici/ufficio-servizi-demografici-direzione-municipale-ii-centro-ovest"
+        },
+        {
+          "type": "email",
+          "label": "Email stato civile",
+          "value": "municipio2statocivile@comune.genova.it",
+          "sourceUrl": "https://www.comune.genova.it/amministrazione/uffici/ufficio-servizi-demografici-direzione-municipale-ii-centro-ovest"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "072029",
+    "officeId": "ipa-uo-4VHD32",
+    "address": "Piazza Municipio, 1, Palazzo Giovene",
+    "url": "https://www.comune.molfetta.ba.it/Vivere-il-comune/Luoghi/Anagrafe-ANPR",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Anagrafe",
+          "schedule": [
+            "Lun–ven 10:00–12:00",
+            "Mar e gio anche 15:30–17:30"
+          ],
+          "sourceUrl": "https://www.comune.molfetta.ba.it/Vivere-il-comune/Luoghi/Anagrafe-ANPR"
+        }
+      ],
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono segreteria",
+          "value": "0802446125",
+          "sourceUrl": "https://www.comune.molfetta.ba.it/Vivere-il-comune/Luoghi/Anagrafe-ANPR"
+        },
+        {
+          "type": "pec",
+          "label": "PEC demografia",
+          "value": "demografia@cert.comune.molfetta.ba.it",
+          "sourceUrl": "https://www.comune.molfetta.ba.it/Vivere-il-comune/Luoghi/Anagrafe-ANPR"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "072029",
+    "officeId": "ipa-uo-847L2G",
+    "address": "Piazza Municipio, Palazzo Giovene",
+    "url": "https://www.comune.molfetta.ba.it/Servizi/Ufficio-Relazioni-con-il-Pubblico-Urp",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Sportello URP",
+          "schedule": [
+            "Lun–ven 10:00–12:00",
+            "Mar e gio anche 15:30–17:30"
+          ],
+          "sourceUrl": "https://www.comune.molfetta.ba.it/Servizi/Ufficio-Relazioni-con-il-Pubblico-Urp"
+        }
+      ],
+      "contacts": [
+        {
+          "type": "email",
+          "label": "Email URP",
+          "value": "urp@comune.molfetta.ba.it",
+          "sourceUrl": "https://www.comune.molfetta.ba.it/Servizi/Ufficio-Relazioni-con-il-Pubblico-Urp"
+        }
+      ]
+    },
+    "sameLocationAs": "ipa-c_f284",
+    "declaredAddress": "Via Martiri di Via Fani, Lama Scotella"
+  },
+  {
+    "municipalityCode": "112001",
+    "officeId": "ipa-uo-Q2W41X",
+    "address": "Via Catalogna, 52/58",
+    "url": "https://pagamentipa.comune.alghero.ss.it/en/point-of-interest/734553",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Anagrafe",
+          "schedule": [
+            "Lun, mar, mer e ven 09:00–12:00",
+            "Mar anche 15:30–17:00"
+          ],
+          "sourceUrl": "https://pagamentipa.comune.alghero.ss.it/en/point-of-interest/734553"
+        }
+      ],
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC anagrafe",
+          "value": "anagrafe@pec.comune.alghero.ss.it",
+          "sourceUrl": "https://pagamentipa.comune.alghero.ss.it/en/point-of-interest/734553"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "112001",
+    "officeId": "ipa-c_a192",
+    "address": "Piazza Porta Terra, 9",
+    "url": "https://comune.alghero.ss.it/",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono URP",
+          "value": "0799978512",
+          "sourceUrl": "https://comune.alghero.ss.it/"
+        },
+        {
+          "type": "email",
+          "label": "Email URP",
+          "value": "segnalazioni@comune.alghero.ss.it",
+          "sourceUrl": "https://comune.alghero.ss.it/"
+        },
+        {
+          "type": "pec",
+          "label": "PEC del Comune",
+          "value": "protocollo@pec.comune.alghero.ss.it",
+          "sourceUrl": "https://comune.alghero.ss.it/"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "075035",
+    "officeId": "ipa-uo-5RAFI7",
+    "address": "Vico dei Fedele, 1, Palazzo Carafa",
+    "url": "https://www.comune.lecce.it/aree-tematiche/uffici-comunali/ufficio-relazioni-con-il-pubblico",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Sportello URP",
+          "schedule": [
+            "Lun–ven 09:00–13:00",
+            "Mar e gio anche 15:00–17:00"
+          ],
+          "sourceUrl": "https://www.comune.lecce.it/aree-tematiche/uffici-comunali/ufficio-relazioni-con-il-pubblico"
+        }
+      ],
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Numero verde URP",
+          "value": "800215259",
+          "sourceUrl": "https://www.comune.lecce.it/aree-tematiche/uffici-comunali/ufficio-relazioni-con-il-pubblico"
+        },
+        {
+          "type": "phone",
+          "label": "Telefono URP",
+          "value": "0832682365",
+          "sourceUrl": "https://www.comune.lecce.it/aree-tematiche/uffici-comunali/ufficio-relazioni-con-il-pubblico"
+        },
+        {
+          "type": "email",
+          "label": "Email URP",
+          "value": "urp@comune.lecce.it",
+          "sourceUrl": "https://www.comune.lecce.it/aree-tematiche/uffici-comunali/ufficio-relazioni-con-il-pubblico"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "001086",
+    "officeId": "ipa-uo-KNRV1M",
+    "address": "Via Andrea D’Oria, 14/1, Palazzo Fenoglio",
+    "url": "https://comune.cirie.to.it/it/unita_organizzative/ufficio-servizi-demografici",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono Anagrafe",
+          "value": "0119218115",
+          "sourceUrl": "https://comune.cirie.to.it/it/unita_organizzative/ufficio-servizi-demografici"
+        },
+        {
+          "type": "phone",
+          "label": "Telefono Anagrafe",
+          "value": "0119218140",
+          "sourceUrl": "https://comune.cirie.to.it/it/unita_organizzative/ufficio-servizi-demografici"
+        },
+        {
+          "type": "email",
+          "label": "Email Anagrafe",
+          "value": "anagrafe@comune.cirie.to.it",
+          "sourceUrl": "https://comune.cirie.to.it/it/unita_organizzative/ufficio-servizi-demografici"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "001086",
+    "officeId": "ipa-c_c722",
+    "address": "Corso Martiri Liberta' 33",
+    "url": "https://www.comune.cirie.to.it/",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Centralino del Comune",
+          "value": "0119218111",
+          "sourceUrl": "https://www.comune.cirie.to.it/"
+        },
+        {
+          "type": "email",
+          "label": "Email protocollo",
+          "value": "protocollo@comune.cirie.to.it",
+          "sourceUrl": "https://www.comune.cirie.to.it/"
+        },
+        {
+          "type": "pec",
+          "label": "PEC protocollo",
+          "value": "protocollo@comune.cirie.to.legalmail.it",
+          "sourceUrl": "https://www.comune.cirie.to.it/"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "114023",
+    "officeId": "ipa-uo-3VJHD4",
+    "address": "Corso Umberto Primo, 13",
+    "url": "https://comune.macomer.nu.it/unit%C3%A0-organizzative/1964907/uffici-servizi-demografici",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono Anagrafe e Stato civile",
+          "value": "0785790857",
+          "sourceUrl": "https://comune.macomer.nu.it/unit%C3%A0-organizzative/1964907/uffici-servizi-demografici"
+        },
+        {
+          "type": "phone",
+          "label": "Telefono Anagrafe e Stato civile",
+          "value": "0785790861",
+          "sourceUrl": "https://comune.macomer.nu.it/unit%C3%A0-organizzative/1964907/uffici-servizi-demografici"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "063083",
+    "officeId": "ipa-uo-9BL4RG",
+    "address": "Via Provinciale Schiti, 51",
+    "url": "https://comune.torreannunziata.na.it/amministrazione/unita_organizzativa/ufficio-urp/",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "URP e portierato, sede Schiti",
+          "schedule": [
+            "Lun–gio 07:00–18:00",
+            "Ven 07:00–17:30",
+            "Sab 07:00–13:00"
+          ],
+          "sourceUrl": "https://comune.torreannunziata.na.it/amministrazione/unita_organizzativa/ufficio-urp/"
+        }
+      ],
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono URP, sede Schiti",
+          "value": "0815358736",
+          "sourceUrl": "https://comune.torreannunziata.na.it/amministrazione/unita_organizzativa/ufficio-urp/"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "022052",
+    "officeId": "ipa-uo-O10DTJ",
+    "address": "Piazza San Lorenzo 1",
+    "url": "https://www.comune.cavedago.tn.it/Vivere-il-comune/Luoghi/Sede-Ufficio-Anagrafe-Stato-Civile-ed-Elettorale",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Sportello anagrafe",
+          "schedule": [
+            "Lun–ven 08:30–12:30",
+            "Mer–ven anche 14:00–16:00"
+          ],
+          "sourceUrl": "https://www.comune.cavedago.tn.it/Vivere-il-comune/Luoghi/Sede-Ufficio-Anagrafe-Stato-Civile-ed-Elettorale"
+        }
+      ],
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono dell’ufficio",
+          "value": "0461654213",
+          "sourceUrl": "https://www.comune.cavedago.tn.it/Vivere-il-comune/Luoghi/Sede-Ufficio-Anagrafe-Stato-Civile-ed-Elettorale"
+        },
+        {
+          "type": "email",
+          "label": "Email anagrafe",
+          "value": "anagrafe@comune.cavedago.tn.it",
+          "sourceUrl": "https://www.comune.cavedago.tn.it/Vivere-il-comune/Luoghi/Sede-Ufficio-Anagrafe-Stato-Civile-ed-Elettorale"
+        },
+        {
+          "type": "pec",
+          "label": "PEC del Comune",
+          "value": "comune@pec.comune.cavedago.tn.it",
+          "sourceUrl": "https://www.comune.cavedago.tn.it/Vivere-il-comune/Luoghi/Sede-Ufficio-Anagrafe-Stato-Civile-ed-Elettorale"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "069019",
+    "officeId": "ipa-c_c123",
+    "address": "Largo Duca degli Abruzzi 20",
+    "url": "https://www.comune.castelguidone.ch.it/amministrazione/uffici/ufficio_21.html",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Ufficio amministrativo",
+          "schedule": [
+            "Lun–sab 09:00–13:00"
+          ],
+          "sourceUrl": "https://www.comune.castelguidone.ch.it/amministrazione/uffici/ufficio_21.html"
+        }
+      ],
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Centralino del Comune",
+          "value": "0873977348",
+          "sourceUrl": "https://www.comune.castelguidone.ch.it/amministrazione/uffici/ufficio_21.html"
+        },
+        {
+          "type": "pec",
+          "label": "PEC del Comune",
+          "value": "comunedicastelguidone@pec.it",
+          "sourceUrl": "https://www.comune.castelguidone.ch.it/amministrazione/uffici/ufficio_21.html"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "040008",
+    "officeId": "ipa-uo-RA57WZ",
+    "address": "Via M.Moretti, 4",
+    "url": "https://www.comune.cesenatico.fc.it/servizi/notizie/notizie_fase02.aspx?ID=31197",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono Sportello Facile",
+          "value": "054779200",
+          "sourceUrl": "https://www.comune.cesenatico.fc.it/servizi/notizie/notizie_fase02.aspx?ID=31197"
+        },
+        {
+          "type": "pec",
+          "label": "PEC del Comune",
+          "value": "cesenatico@cert.provincia.fc.it",
+          "sourceUrl": "https://www.comune.cesenatico.fc.it/servizi/notizie/notizie_fase02.aspx?ID=31197"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "040008",
+    "officeId": "ipa-uo-M77VNI",
+    "address": "Via Saffi, 1",
+    "url": "https://www.comune.cesenatico.fc.it/servizi/notizie/notizie_fase02.aspx?ID=31197",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono Sportello Facile",
+          "value": "054779200",
+          "sourceUrl": "https://www.comune.cesenatico.fc.it/servizi/notizie/notizie_fase02.aspx?ID=31197"
+        },
+        {
+          "type": "pec",
+          "label": "PEC del Comune",
+          "value": "cesenatico@cert.provincia.fc.it",
+          "sourceUrl": "https://www.comune.cesenatico.fc.it/servizi/notizie/notizie_fase02.aspx?ID=31197"
+        }
+      ]
+    },
+    "sameLocationAs": "ipa-c_c574",
+    "declaredAddress": "Via Marino Moretti, 4, Palazzo Comunale"
+  },
+  {
+    "municipalityCode": "023003",
+    "officeId": "ipa-uo-70L60P",
+    "address": "Piazza Municipio, 441",
+    "url": "https://www.comune.angiari.vr.it/Novita/Comunicati/Orari-uffici-Comunali",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Ufficio demografico",
+          "schedule": [
+            "Lun, mer e ven 09:00–12:30",
+            "Lun anche 15:00–16:30"
+          ],
+          "sourceUrl": "https://www.comune.angiari.vr.it/Novita/Comunicati/Orari-uffici-Comunali"
+        }
+      ],
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono ufficio",
+          "value": "044297007",
+          "sourceUrl": "https://www.comune.angiari.vr.it/Amministrazione/Uffici/Uffici-Demografici"
+        },
+        {
+          "type": "email",
+          "label": "Email servizi demografici",
+          "value": "demografici@comune.angiari.vr.it",
+          "sourceUrl": "https://www.comune.angiari.vr.it/Amministrazione/Uffici/Uffici-Demografici"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "033034",
+    "officeId": "ipa-uo-P1LLL9",
+    "address": "Piazza dei Tigli, 5",
+    "url": "https://www.comune.piozzano.pc.it/it/page/orari-e-contatti-demografici-e-protocollo",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Sportello anagrafe e stato civile",
+          "schedule": [
+            "Lun–sab 09:00–12:00"
+          ],
+          "sourceUrl": "https://www.comune.piozzano.pc.it/it/page/orari-e-contatti-demografici-e-protocollo"
+        }
+      ],
+      "contacts": [
+        {
+          "type": "email",
+          "label": "Email Anagrafe",
+          "value": "anagrafe@comune.piozzano.pc.it",
+          "sourceUrl": "https://www.comune.piozzano.pc.it/it/page/orari-e-contatti-demografici-e-protocollo"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "049009",
+    "officeId": "ipa-uo-8IE9R4",
+    "address": "Piazza del Municipio, 1",
+    "url": "https://www.comune.livorno.it/it/unita_organizzative/ufficio-urp",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Sportello URP",
+          "schedule": [
+            "Lun–ven 09:00–13:00",
+            "Mar e gio anche 15:30–17:30, escluso agosto"
+          ],
+          "sourceUrl": "https://www.comune.livorno.it/it/unita_organizzative/ufficio-urp"
+        }
+      ],
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono URP",
+          "value": "0586820204",
+          "sourceUrl": "https://www.comune.livorno.it/it/unita_organizzative/ufficio-urp"
+        },
+        {
+          "type": "phone",
+          "label": "Telefono URP",
+          "value": "0586820205",
+          "sourceUrl": "https://www.comune.livorno.it/it/unita_organizzative/ufficio-urp"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "078047",
+    "officeId": "ipa-uo-GJ0C7M",
+    "address": "Via Giuseppe Saragat, 1",
+    "url": "https://comune.crosia.cs.it/amministrazione/unita_organizzativa/ufficio-stato-civile-e-anagrafe/",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "pec",
+          "label": "PEC servizi demografici",
+          "value": "demografico.comunecrosia@asmepec.it",
+          "sourceUrl": "https://comune.crosia.cs.it/amministrazione/unita_organizzativa/ufficio-stato-civile-e-anagrafe/"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "074011",
+    "officeId": "ipa-uo-3MHV63",
+    "address": "Via Epitaffio, 1",
+    "url": "https://comune.oria.br.it/amministrazione/unita_organizzativa/ufficio-anagrafe/",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "contacts": [
+        {
+          "type": "phone",
+          "label": "Telefono ufficio",
+          "value": "0831846540",
+          "sourceUrl": "https://comune.oria.br.it/amministrazione/unita_organizzativa/ufficio-anagrafe/"
+        },
+        {
+          "type": "email",
+          "label": "Email Anagrafe",
+          "value": "ufficioanagrafe@comune.oria.br.it",
+          "sourceUrl": "https://comune.oria.br.it/amministrazione/unita_organizzativa/ufficio-anagrafe/"
+        },
+        {
+          "type": "pec",
+          "label": "PEC Anagrafe",
+          "value": "anagrafe.comune.oria@pec.rupar.puglia.it",
+          "sourceUrl": "https://comune.oria.br.it/amministrazione/unita_organizzativa/ufficio-anagrafe/"
+        }
+      ]
+    }
+  },
+  {
+    "municipalityCode": "108055",
+    "officeId": "ipa-uo-DJXGE1",
+    "address": "Piazza Don Carlo Gnocchi, s.n.c.",
+    "url": "https://www.comune.roncello.mb.it/amministrazione/uffici/ufficio_10.html",
+    "details": {
+      "verifiedOn": "2026-11-29",
+      "openingHours": [
+        {
+          "label": "Sportello demografico",
+          "schedule": [
+            "Lun 15:00–17:00",
+            "Mar 09:00–12:30",
+            "Mer 15:00–18:00",
+            "Gio 09:00–11:00",
+            "Ven 11:00–13:30"
+          ],
+          "sourceUrl": "https://www.comune.roncello.mb.it/amministrazione/uffici/ufficio_10.html",
+          "appointmentRequired": true
+        }
+      ],
+      "contacts": [
+        {
+          "type": "email",
+          "label": "Email Anagrafe",
+          "value": "anagrafe@comune.roncello.mb.it",
+          "sourceUrl": "https://www.comune.roncello.mb.it/amministrazione/uffici/ufficio_10.html"
+        }
+      ]
+    }
+  }
+]

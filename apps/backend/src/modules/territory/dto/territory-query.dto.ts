@@ -9,7 +9,7 @@ function trimString(value: unknown): unknown {
 export class ListComuniQueryDto {
   @ApiPropertyOptional({
     description:
-      'Testo contenuto nella denominazione italiana. Non distingue maiuscole e accenti. Minimo 2 caratteri.',
+      'Denominazione italiana (senza distinzione di maiuscole e accenti), codice ISTAT a 6 cifre o prefisso del codice. Minimo 2 caratteri.',
     example: 'milano',
     minLength: 2,
     maxLength: 100,

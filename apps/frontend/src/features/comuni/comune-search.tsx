@@ -14,6 +14,8 @@ import {
   type ComuniQuery,
 } from '@/lib/comuni-query';
 
+const SEARCH_DELAY = 300;
+
 export function ComuneSearch({
   query,
   regioni,
@@ -30,8 +32,11 @@ export function ComuneSearch({
   const errorId = useId();
   const filtersMenuRef = useRef<HTMLDivElement>(null);
   const filtersTriggerRef = useRef<HTMLButtonElement>(null);
+  const searchTimer = useRef<number | undefined>(undefined);
   const [draft, setDraft] = useState(query);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [composing, setComposing] = useState(false);
+  const [liveHref, setLiveHref] = useState<string | null>(null);
   const [previousQuery, setPreviousQuery] = useState(query);
   const closeFiltersWithoutApply = useCallback(() => {
     setDraft((current) => ({ ...current, regione: query.regione, provincia: query.provincia }));
@@ -45,8 +50,22 @@ export function ComuneSearch({
     query.direction !== previousQuery.direction
   ) {
     setPreviousQuery(query);
-    setDraft(query);
+    if (comuniHref(query) !== liveHref) setDraft(query);
+    setLiveHref(null);
   }
+
+  const error = comuniSearchError(draft.q);
+  const currentHref = comuniHref(query);
+  const searchHref = comuniHref({ ...query, q: draft.q, page: 1 });
+
+  useEffect(() => {
+    if (composing || error || draft.q.trim() === query.q || searchHref === liveHref) return;
+    searchTimer.current = window.setTimeout(() => {
+      setLiveHref(searchHref);
+      router.replace(searchHref, { scroll: false });
+    }, SEARCH_DELAY);
+    return () => window.clearTimeout(searchTimer.current);
+  }, [composing, draft.q, error, liveHref, query.q, router, searchHref]);
 
   useEffect(() => {
     if (!filtersOpen) return;
@@ -75,14 +94,16 @@ export function ComuneSearch({
     };
   }, [closeFiltersWithoutApply, filtersOpen]);
 
-  const error = comuniSearchError(draft.q);
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (composing) return;
     if (error) {
       inputRef.current?.focus();
       return;
     }
-    router.push(comuniHref({ ...draft, pageSize: query.pageSize, page: 1 }));
+    window.clearTimeout(searchTimer.current);
+    const href = comuniHref({ ...draft, pageSize: query.pageSize, page: 1 });
+    if (href !== currentHref && href !== liveHref) router.push(href);
     setFiltersOpen(false);
   }
 
@@ -133,7 +154,9 @@ export function ComuneSearch({
               const q = event.target.value;
               setDraft((current) => ({ ...current, q }));
             }}
-            placeholder="Cerca un comune…"
+            onCompositionStart={() => setComposing(true)}
+            onCompositionEnd={() => setComposing(false)}
+            placeholder="Nome o codice ISTAT"
             autoComplete="off"
             enterKeyHint="search"
             aria-invalid={Boolean(error)}
@@ -141,7 +164,7 @@ export function ComuneSearch({
             className="comune-search-input"
           />
           <p id={hintId} className="comune-search-hint">
-            Da {MIN_QUERY_LENGTH} a {MAX_QUERY_LENGTH} caratteri. Maiuscole e accenti non contano.
+            Da {MIN_QUERY_LENGTH} a {MAX_QUERY_LENGTH} caratteri. Esempio di codice ISTAT: 058091.
           </p>
           <p id={errorId} role="status" className="comune-search-error empty:sr-only">
             {error}
@@ -163,6 +186,7 @@ export function ComuneSearch({
             { value: 'codiceIstat', label: 'Codice ISTAT' },
           ]}
           onChange={(sort) => {
+            window.clearTimeout(searchTimer.current);
             const next = {
               ...draft,
               sort: sort as ComuniQuery['sort'],
@@ -215,6 +239,7 @@ export function ComuneSearch({
                     type="button"
                     className="comune-filters-clear"
                     onClick={() => {
+                      window.clearTimeout(searchTimer.current);
                       const next = { ...draft, regione: '', provincia: '', page: 1 };
                       setDraft(next);
                       router.push(comuniHref({ ...next, pageSize: query.pageSize }));
