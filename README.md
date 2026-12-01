@@ -18,14 +18,16 @@ Monorepo pnpm. Questo bootstrap contiene il backend NestJS (API e worker), Postg
 
 ## Avvio con Docker Compose
 
+Al primo avvio copia `.env.example` in `.env` e sostituisci i segnaposto della password di sviluppo.
+
 ```bash
 docker compose up --build
 curl -sS http://localhost:3001/api/v1/health
 ```
 
-API su `http://localhost:3001`, OpenAPI su `http://localhost:3001/api/docs`. Il worker non espone porte: è un processo separato, stesso codice e stesso database.
+L'API è su `http://localhost:3001` e OpenAPI su `http://localhost:3001/api/docs`. Il worker gira come processo separato, con lo stesso codice e lo stesso database.
 
-PostgreSQL di sviluppo ascolta solo su `127.0.0.1`, con password letta da `.env`. L'applicazione usa il ruolo `csi_app`, che non è superuser. La licenza del codice è AGPL-3.0-only; il file `LICENSE` arriva con la issue #8.
+PostgreSQL di sviluppo ascolta solo su `127.0.0.1`, con password letta da `.env`. L'applicazione usa il ruolo `csi_app`, che non è superuser.
 
 ## Sviluppo locale
 
@@ -61,4 +63,8 @@ pnpm build
 
 ## Contribuire
 
-Un solo branch permanente: `main`. Il lavoro sta su branch `feature|fix|docs|refactor|chore/<issue>-descrizione` e entra tramite pull request. Non fare push su `main`.
+Il flusso di lavoro è in [CONTRIBUTING.md](CONTRIBUTING.md). Per requisiti e stato di avanzamento vedi [visione](docs/VISION.md), [architettura](docs/ARCHITECTURE.md) e [roadmap](docs/ROADMAP.md).
+
+## Licenze
+
+Il codice è distribuito sotto [AGPL-3.0-only](LICENSE). La documentazione e i dati elaborati dal progetto sono distribuiti sotto [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) con attribuzione alle fonti originali, secondo la [decisione del Product Owner](https://github.com/CosaSuccedeInItalia/csi/issues/9#issuecomment-7245287788). Le licenze dei singoli dataset sono indicate nel [censimento delle fonti](docs/DATA_SOURCES.md).
