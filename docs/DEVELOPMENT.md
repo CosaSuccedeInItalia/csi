@@ -135,6 +135,23 @@ pnpm --filter @csi/backend test:integration
 
 Il test del lock lungo dura circa 6 secondi di proposito (`CSI_JOB_LOCK_TASK_MS` la accorcia solo se si accetta di non superare i 5 secondi).
 
+## Import iniziale dei bilanci della Camera
+
+Il worker cerca nuovi documenti dopo che in PostgreSQL è presente il primo snapshot. Su un database appena creato, avvia lo stack come descritto sopra e attendi che l’health dell’API risponda 200. Poi importa il set iniziale incluso nel repository:
+
+```bash
+docker compose cp apps/frontend/src/app/economia/camera-storico.json csi-backend:/tmp/camera-storico.json
+docker compose cp apps/frontend/src/app/economia/camera-consuntivo.json csi-backend:/tmp/camera-consuntivo.json
+docker compose exec -T csi-backend node prisma/import-camera-budget.mjs /tmp/camera-storico.json /tmp/camera-consuntivo.json 2026-11-30T22:25:42+01:00
+curl -fsS http://localhost:3001/api/v1/bilanci/camera
+```
+
+Per questi file usa la data di raccolta indicata nel comando. L’API deve restituire lo snapshot con `collectedAt` pari a `2026-11-30T21:25:42.000Z`, lo storico e il confronto per capitolo con le fonti. Un secondo import con lo stesso timestamp aggiorna la stessa riga. Il worker ritenta la raccolta automaticamente dopo l’import iniziale.
+
+## Changelog e tag
+
+Prima di creare un tag stabile, aggiorna la prima voce di `apps/frontend/src/app/changelog/releases.json` con versione, data della release, titolo e note. La pagina `/changelog` usa il file incluso nella build frontend. Il workflow verifica la corrispondenza tra tag e prima voce prima di costruire e pubblicare le immagini. Pubblica la GitHub Release con le stesse note dopo aver verificato le immagini su GHCR.
+
 ## Layout
 
 ```

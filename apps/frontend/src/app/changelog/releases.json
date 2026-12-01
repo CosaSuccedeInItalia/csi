@@ -1,0 +1,13 @@
+[
+  {
+    "version": "0.1.0",
+    "date": "2026-12-01",
+    "title": "Prima release del portale dei bilanci della Camera",
+    "changes": [
+      "Consulta lo storico dei bilanci della Camera dei deputati, dal confronto annuale tra preventivo e pagamenti al dettaglio per capitolo.",
+      "Esplora il consuntivo 2025, confrontalo con il 2024 e consulta il preventivo 2026 con gli importi previsti.",
+      "Apri Guida e fonti per leggere gli importi, risalire ai documenti ufficiali e vedere quando sono stati raccolti i dati.",
+      "Consulta il numero dei deputati e dei dipendenti dell’Amministrazione separatamente, con fonti e date di riferimento dove disponibili."
+    ]
+  }
+]
