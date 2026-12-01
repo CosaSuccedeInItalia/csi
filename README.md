@@ -2,12 +2,14 @@
 
 Piattaforma nazionale open source per rendere accessibili, comprensibili e interconnesse le informazioni pubbliche sull'Italia.
 
-Monorepo pnpm. Questo bootstrap contiene il backend NestJS (API e worker), PostgreSQL con Prisma e l'ambiente Docker Compose di sviluppo. Il frontend e la CI arrivano con issue separate.
+Il portale presenta lo storico e il dettaglio dei bilanci della Camera dei deputati.
 
 ## Stack
 
 - Node.js 22 LTS, pnpm 10, TypeScript strict
-- NestJS, Prisma, PostgreSQL
+- Frontend Next.js, React, Tailwind CSS e shadcn/ui, con layout Flowly
+- API REST NestJS e worker separato
+- PostgreSQL con Prisma e ambiente locale Docker Compose
 - ESLint (flat config) e Prettier alla radice, estendibili dalle app
 
 ## Prerequisiti
@@ -25,6 +27,8 @@ docker compose up --build
 curl -sS http://localhost:3001/api/v1/health
 ```
 
+Il frontend è su `http://localhost:3000` e la sezione bilanci su `http://localhost:3000/economia`.
+
 L'API è su `http://localhost:3001` e OpenAPI su `http://localhost:3001/api/docs`. Il worker gira come processo separato, con lo stesso codice e lo stesso database.
 
 PostgreSQL di sviluppo ascolta solo su `127.0.0.1`, con password letta da `.env`. L'applicazione usa il ruolo `csi_app`, che non è superuser.
@@ -40,6 +44,12 @@ pnpm typecheck
 pnpm test
 pnpm build
 ```
+
+## CI e release
+
+GitHub Actions esegue lint, formattazione, typecheck, test, migrazioni su PostgreSQL di prova, audit e build sui push a `stage` e `main`. Il merge su uno di questi branch avvia la CI. I push sui branch feature e gli aggiornamenti delle pull request seguono il flusso di verifica locale.
+
+Il workflow di release pubblica le immagini Docker sui tag stabili `vX.Y.Z`.
 
 ## Health check
 
