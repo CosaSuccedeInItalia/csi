@@ -126,35 +126,38 @@ export async function CameraStaff({
       <div className="grid gap-3 md:grid-cols-2">
         <article className="flowly-overview-panel">
           <h3 className="text-sm font-medium text-muted-foreground">Deputati</h3>
-          <p className="mt-1 text-xl font-semibold tabular-nums">{seats}</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {year === 2022
-              ? 'Seggi previsti prima e dopo l’avvio della XIX legislatura, il 13 ottobre 2022'
-              : 'Seggi previsti dalla Costituzione'}
-          </p>
-          <a href={seatsSource} className="mt-1 inline-block text-sm underline underline-offset-4">
-            Fonte ufficiale
-          </a>
-          {inOffice && (
-            <div className="mt-3 border-t border-border pt-3">
-              <p className="text-sm text-muted-foreground">Deputati effettivamente in carica</p>
-              <p className="mt-1 text-xl font-semibold tabular-nums">
-                {number.format(inOffice.count)}
-              </p>
+          <div className={inOffice ? 'grid grid-cols-2 gap-3' : undefined}>
+            <div className="min-w-0">
+              <p className="mt-1 text-xl font-semibold tabular-nums">{seats}</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Al <ReferenceDate value={inOffice.referenceDate} />
+                {year === 2022
+                  ? 'Seggi previsti prima e dopo l’avvio della XIX legislatura, il 13 ottobre 2022'
+                  : 'Seggi previsti dalla Costituzione'}
               </p>
               <a
-                href={inOffice.sourceUrl}
+                href={seatsSource}
                 className="mt-1 inline-block text-sm underline underline-offset-4"
               >
-                Fonte ufficiale · Mandati parlamentari
+                Fonte ufficiale
               </a>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Conteggio dei mandati attivi alla data indicata.
-              </p>
             </div>
-          )}
+            {inOffice && (
+              <div className="min-w-0 border-s border-border ps-3">
+                <p className="mt-1 text-xl font-semibold tabular-nums">
+                  {number.format(inOffice.count)}
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Deputati in carica al <ReferenceDate value={inOffice.referenceDate} />
+                </p>
+                <a
+                  href={inOffice.sourceUrl}
+                  className="mt-1 inline-block text-sm underline underline-offset-4"
+                >
+                  Fonte ufficiale · Mandati parlamentari
+                </a>
+              </div>
+            )}
+          </div>
           {!overview && <Spending entry={entry} chapters={deputies} />}
         </article>
         <article className="flowly-overview-panel">
