@@ -57,7 +57,7 @@ pnpm build
 
 ## Comuni
 
-`GET /api/v1/comuni`, `GET /api/v1/comuni/{codiceIstat}`, `GET /api/v1/regioni`, `GET /api/v1/province`. L'elenco arriva dall'XLSX ISTAT importato dal worker, con attribuzione CC BY 4.0 in ogni risposta. La pagina è `http://localhost:3000/`, la scheda `http://localhost:3000/comuni/{codiceIstat}`. Il comando e le variabili sono in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+`GET /api/v1/comuni`, `GET /api/v1/comuni/{codiceIstat}`, `GET /api/v1/regioni`, `GET /api/v1/province`. L'elenco arriva dall'XLSX ISTAT importato dal worker, con attribuzione CC BY 4.0 in ogni risposta. Il comando e le variabili sono in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Contribuire
 

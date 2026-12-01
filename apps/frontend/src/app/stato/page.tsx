@@ -1,5 +1,4 @@
 import { connection } from 'next/server';
-import Link from 'next/link';
 
 import { HealthStatus } from '@/features/health/health-status';
 import { getBackendHealth } from '@/lib/health';
@@ -23,12 +22,7 @@ export default async function StatoPage() {
           Stato del servizio dati
         </h1>
         <p className="text-lg leading-relaxed text-muted-foreground">
-          Pagina tecnica: dice se il servizio che fornisce i dati risponde. L’elenco dei comuni è
-          nella{' '}
-          <Link href="/" className="font-medium underline underline-offset-4">
-            pagina principale
-          </Link>
-          .
+          Verifica se il servizio dati della piattaforma risponde.
         </p>
       </div>
       <HealthStatus result={result} />
