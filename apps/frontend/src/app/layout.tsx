@@ -24,9 +24,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Link href="/" className="text-lg font-semibold tracking-tight">
               CosaSuccedeInItalia
             </Link>
-            <nav aria-label="Sezioni" className="flex gap-4 text-sm">
+            <nav aria-label="Sezioni" className="flex flex-wrap gap-4 text-sm">
               <Link href="/" className="font-medium underline-offset-4 hover:underline">
                 Comuni
+              </Link>
+              <Link href="/economia" className="font-medium underline-offset-4 hover:underline">
+                Bilancio della Camera
               </Link>
               <Link href="/stato" className="font-medium underline-offset-4 hover:underline">
                 Stato dei servizi
@@ -37,7 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main
           id="contenuto"
           tabIndex={-1}
-          className="mx-auto w-full max-w-3xl flex-1 px-page py-8 outline-none sm:py-12"
+          className="mx-auto w-full max-w-3xl flex-1 px-page py-8 outline-none sm:py-12 has-[.camera-budget]:max-w-7xl"
         >
           {children}
         </main>

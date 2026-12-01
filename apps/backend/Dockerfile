@@ -22,7 +22,7 @@ RUN pnpm --filter @csi/shared build \
 
 FROM base AS runtime
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends openssl ca-certificates \
+  && apt-get install -y --no-install-recommends openssl ca-certificates python3-venv \
   && rm -rf /var/lib/apt/lists/* \
   && groupadd --system --gid 10001 csi \
   && useradd --system --uid 10001 --gid csi --home-dir /tmp --shell /usr/sbin/nologin csi
@@ -36,6 +36,9 @@ RUN pnpm install --frozen-lockfile --prod
 COPY --from=build /app/packages/shared/dist packages/shared/dist
 COPY --from=build /app/apps/backend/dist apps/backend/dist
 COPY --from=build /app/apps/backend/prisma apps/backend/prisma
+RUN python3 -m venv /opt/camera-python \
+  && /opt/camera-python/bin/pip install --no-cache-dir pymupdf==2.2
+ENV PATH="/opt/camera-python/bin:$PATH"
 COPY apps/backend/docker-entrypoint.sh apps/backend/docker-entrypoint.sh
 
 WORKDIR /app/apps/backend
