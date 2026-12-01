@@ -61,7 +61,9 @@ export function MapExplorer({
     [istatCode, offices],
   );
   const selectDeepLinkedOfficeRef = useRef(selectDeepLinkedOffice);
-  selectDeepLinkedOfficeRef.current = selectDeepLinkedOffice;
+  useEffect(() => {
+    selectDeepLinkedOfficeRef.current = selectDeepLinkedOffice;
+  }, [selectDeepLinkedOffice]);
   const dismissSelection = useCallback(() => {
     if (selected) {
       const selectedOffice = offices.find((office) => office.id === selected);
