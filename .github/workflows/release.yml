@@ -29,6 +29,24 @@ jobs:
         if: steps.version.outputs.publish == 'true'
         with:
           persist-credentials: false
+      - name: Verify changelog for the tag
+        if: steps.version.outputs.publish == 'true'
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          node <<'NODE'
+          const [notes] = require('./apps/frontend/src/app/changelog/releases.json');
+          if (
+            notes?.version !== process.env.RELEASE_VERSION ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(notes.date) ||
+            !Number.isFinite(Date.parse(notes.date)) ||
+            new Date(notes.date).toISOString().slice(0, 10) !== notes.date ||
+            !notes.title?.trim() ||
+            !notes.changes?.length
+          ) {
+            throw new Error('The first changelog entry must match the tag and include a valid date, title and changes.');
+          }
+          NODE
       - uses: docker/login-action@v3
         if: steps.version.outputs.publish == 'true'
         with:

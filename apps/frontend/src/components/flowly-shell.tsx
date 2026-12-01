@@ -7,6 +7,7 @@ import { useEffect, useSyncExternalStore, type ReactNode } from 'react';
 const iconPaths = {
   home: 'm3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z',
   wallet: 'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8m0 4h-5v4h5',
+  log: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7',
   pulse: 'M3 12h4l3-7 4 14 3-7h4',
   sun: 'M12 3v2m0 14v2m9-9h-2M5 12H3m15.36 6.36-1.42-1.42M7.05 7.05 5.64 5.64m12.72 0-1.42 1.41M7.05 16.95l-1.41 1.41M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
   moon: 'M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z',
@@ -96,6 +97,7 @@ export function FlowlyShell({
       ? [{ href: '/economia', label: 'Bilancio della Camera', icon: 'wallet' } as const]
       : []),
     { href: '/stato', label: 'Stato dei servizi', icon: 'pulse' },
+    { href: '/changelog', label: 'Changelog', icon: 'log' },
   ] as const;
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
   const activeSection = destinations.find(({ href }) => isActive(href));
@@ -152,7 +154,7 @@ export function FlowlyShell({
               href={activeSection.href}
               aria-current={pathname === activeSection.href ? 'page' : undefined}
             >
-              Panoramica
+              {activeSection.href === '/changelog' ? 'Versioni' : 'Panoramica'}
             </Link>
             {activeSection.href === '/economia' && pathname !== '/economia' && (
               <Link href={pathname} aria-current="page">
