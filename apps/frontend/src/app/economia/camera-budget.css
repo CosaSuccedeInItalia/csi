@@ -1,0 +1,38 @@
+.camera-budget {
+  display: grid;
+  gap: 18px;
+  color: var(--foreground);
+}
+
+.camera-budget-heading {
+  display: grid;
+  gap: 4px;
+}
+
+.camera-budget-heading h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.camera-budget-heading p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.camera-budget-panel {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--card);
+  color: var(--card-foreground);
+  padding: 14px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
+}

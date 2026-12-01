@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#contenuto">
           Vai al contenuto
         </a>
-        <FlowlyShell>{children}</FlowlyShell>
+        <FlowlyShell showBudget>{children}</FlowlyShell>
       </body>
     </html>
   );

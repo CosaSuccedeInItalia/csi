@@ -1,0 +1,68 @@
+{
+  "2016": {
+    "referenceDate": "2016-12-31",
+    "count": 630,
+    "legislature": 17,
+    "sourceUrl": "https://dati.camera.it/sparql?query=PREFIX+ocd%3A+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2F%3E%0ASELECT+%28COUNT%28DISTINCT+%3Fdeputato%29+AS+%3Fin_carica%29+WHERE+%7B%0A++%3Fdeputato+a+ocd%3Adeputato%3B%0A++++ocd%3Arif_leg+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2Flegislatura.rdf%2Frepubblica_17%3E%3B%0A++++ocd%3Arif_mandatoCamera+%3Fmandato.%0A++%3Fmandato+ocd%3AstartDate+%3Finizio.%0A++OPTIONAL+%7B+%3Fmandato+ocd%3AendDate+%3Ffine.+%7D%0A++FILTER%28STR%28%3Finizio%29+%3C%3D+%2220161231%22+%26%26+%28%21BOUND%28%3Ffine%29+%7C%7C+STR%28%3Ffine%29+%3E+%2220161231%22%29%29%0A%7D&format=text%2Fhtml"
+  },
+  "2017": {
+    "referenceDate": "2017-12-31",
+    "count": 630,
+    "legislature": 17,
+    "sourceUrl": "https://dati.camera.it/sparql?query=PREFIX+ocd%3A+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2F%3E%0ASELECT+%28COUNT%28DISTINCT+%3Fdeputato%29+AS+%3Fin_carica%29+WHERE+%7B%0A++%3Fdeputato+a+ocd%3Adeputato%3B%0A++++ocd%3Arif_leg+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2Flegislatura.rdf%2Frepubblica_17%3E%3B%0A++++ocd%3Arif_mandatoCamera+%3Fmandato.%0A++%3Fmandato+ocd%3AstartDate+%3Finizio.%0A++OPTIONAL+%7B+%3Fmandato+ocd%3AendDate+%3Ffine.+%7D%0A++FILTER%28STR%28%3Finizio%29+%3C%3D+%2220171231%22+%26%26+%28%21BOUND%28%3Ffine%29+%7C%7C+STR%28%3Ffine%29+%3E+%2220171231%22%29%29%0A%7D&format=text%2Fhtml"
+  },
+  "2018": {
+    "referenceDate": "2018-12-31",
+    "count": 629,
+    "legislature": 18,
+    "sourceUrl": "https://dati.camera.it/sparql?query=PREFIX+ocd%3A+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2F%3E%0ASELECT+%28COUNT%28DISTINCT+%3Fdeputato%29+AS+%3Fin_carica%29+WHERE+%7B%0A++%3Fdeputato+a+ocd%3Adeputato%3B%0A++++ocd%3Arif_leg+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2Flegislatura.rdf%2Frepubblica_18%3E%3B%0A++++ocd%3Arif_mandatoCamera+%3Fmandato.%0A++%3Fmandato+ocd%3AstartDate+%3Finizio.%0A++OPTIONAL+%7B+%3Fmandato+ocd%3AendDate+%3Ffine.+%7D%0A++FILTER%28STR%28%3Finizio%29+%3C%3D+%2220181231%22+%26%26+%28%21BOUND%28%3Ffine%29+%7C%7C+STR%28%3Ffine%29+%3E+%2220181231%22%29%29%0A%7D&format=text%2Fhtml"
+  },
+  "2019": {
+    "referenceDate": "2019-12-31",
+    "count": 629,
+    "legislature": 18,
+    "sourceUrl": "https://dati.camera.it/sparql?query=PREFIX+ocd%3A+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2F%3E%0ASELECT+%28COUNT%28DISTINCT+%3Fdeputato%29+AS+%3Fin_carica%29+WHERE+%7B%0A++%3Fdeputato+a+ocd%3Adeputato%3B%0A++++ocd%3Arif_leg+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2Flegislatura.rdf%2Frepubblica_18%3E%3B%0A++++ocd%3Arif_mandatoCamera+%3Fmandato.%0A++%3Fmandato+ocd%3AstartDate+%3Finizio.%0A++OPTIONAL+%7B+%3Fmandato+ocd%3AendDate+%3Ffine.+%7D%0A++FILTER%28STR%28%3Finizio%29+%3C%3D+%2220191231%22+%26%26+%28%21BOUND%28%3Ffine%29+%7C%7C+STR%28%3Ffine%29+%3E+%2220191231%22%29%29%0A%7D&format=text%2Fhtml"
+  },
+  "2020": {
+    "referenceDate": "2020-12-31",
+    "count": 629,
+    "legislature": 18,
+    "sourceUrl": "https://dati.camera.it/sparql?query=PREFIX+ocd%3A+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2F%3E%0ASELECT+%28COUNT%28DISTINCT+%3Fdeputato%29+AS+%3Fin_carica%29+WHERE+%7B%0A++%3Fdeputato+a+ocd%3Adeputato%3B%0A++++ocd%3Arif_leg+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2Flegislatura.rdf%2Frepubblica_18%3E%3B%0A++++ocd%3Arif_mandatoCamera+%3Fmandato.%0A++%3Fmandato+ocd%3AstartDate+%3Finizio.%0A++OPTIONAL+%7B+%3Fmandato+ocd%3AendDate+%3Ffine.+%7D%0A++FILTER%28STR%28%3Finizio%29+%3C%3D+%2220201231%22+%26%26+%28%21BOUND%28%3Ffine%29+%7C%7C+STR%28%3Ffine%29+%3E+%2220201231%22%29%29%0A%7D&format=text%2Fhtml"
+  },
+  "2021": {
+    "referenceDate": "2021-12-31",
+    "count": 629,
+    "legislature": 18,
+    "sourceUrl": "https://dati.camera.it/sparql?query=PREFIX+ocd%3A+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2F%3E%0ASELECT+%28COUNT%28DISTINCT+%3Fdeputato%29+AS+%3Fin_carica%29+WHERE+%7B%0A++%3Fdeputato+a+ocd%3Adeputato%3B%0A++++ocd%3Arif_leg+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2Flegislatura.rdf%2Frepubblica_18%3E%3B%0A++++ocd%3Arif_mandatoCamera+%3Fmandato.%0A++%3Fmandato+ocd%3AstartDate+%3Finizio.%0A++OPTIONAL+%7B+%3Fmandato+ocd%3AendDate+%3Ffine.+%7D%0A++FILTER%28STR%28%3Finizio%29+%3C%3D+%2220211231%22+%26%26+%28%21BOUND%28%3Ffine%29+%7C%7C+STR%28%3Ffine%29+%3E+%2220211231%22%29%29%0A%7D&format=text%2Fhtml"
+  },
+  "2022": {
+    "referenceDate": "2022-12-31",
+    "count": 400,
+    "legislature": 19,
+    "sourceUrl": "https://dati.camera.it/sparql?query=PREFIX+ocd%3A+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2F%3E%0ASELECT+%28COUNT%28DISTINCT+%3Fdeputato%29+AS+%3Fin_carica%29+WHERE+%7B%0A++%3Fdeputato+a+ocd%3Adeputato%3B%0A++++ocd%3Arif_leg+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2Flegislatura.rdf%2Frepubblica_19%3E%3B%0A++++ocd%3Arif_mandatoCamera+%3Fmandato.%0A++%3Fmandato+ocd%3AstartDate+%3Finizio.%0A++OPTIONAL+%7B+%3Fmandato+ocd%3AendDate+%3Ffine.+%7D%0A++FILTER%28STR%28%3Finizio%29+%3C%3D+%2220221231%22+%26%26+%28%21BOUND%28%3Ffine%29+%7C%7C+STR%28%3Ffine%29+%3E+%2220221231%22%29%29%0A%7D&format=text%2Fhtml"
+  },
+  "2023": {
+    "referenceDate": "2023-12-31",
+    "count": 400,
+    "legislature": 19,
+    "sourceUrl": "https://dati.camera.it/sparql?query=PREFIX+ocd%3A+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2F%3E%0ASELECT+%28COUNT%28DISTINCT+%3Fdeputato%29+AS+%3Fin_carica%29+WHERE+%7B%0A++%3Fdeputato+a+ocd%3Adeputato%3B%0A++++ocd%3Arif_leg+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2Flegislatura.rdf%2Frepubblica_19%3E%3B%0A++++ocd%3Arif_mandatoCamera+%3Fmandato.%0A++%3Fmandato+ocd%3AstartDate+%3Finizio.%0A++OPTIONAL+%7B+%3Fmandato+ocd%3AendDate+%3Ffine.+%7D%0A++FILTER%28STR%28%3Finizio%29+%3C%3D+%2220231231%22+%26%26+%28%21BOUND%28%3Ffine%29+%7C%7C+STR%28%3Ffine%29+%3E+%2220231231%22%29%29%0A%7D&format=text%2Fhtml"
+  },
+  "2024": {
+    "referenceDate": "2024-12-31",
+    "count": 400,
+    "legislature": 19,
+    "sourceUrl": "https://dati.camera.it/sparql?query=PREFIX+ocd%3A+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2F%3E%0ASELECT+%28COUNT%28DISTINCT+%3Fdeputato%29+AS+%3Fin_carica%29+WHERE+%7B%0A++%3Fdeputato+a+ocd%3Adeputato%3B%0A++++ocd%3Arif_leg+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2Flegislatura.rdf%2Frepubblica_19%3E%3B%0A++++ocd%3Arif_mandatoCamera+%3Fmandato.%0A++%3Fmandato+ocd%3AstartDate+%3Finizio.%0A++OPTIONAL+%7B+%3Fmandato+ocd%3AendDate+%3Ffine.+%7D%0A++FILTER%28STR%28%3Finizio%29+%3C%3D+%2220241231%22+%26%26+%28%21BOUND%28%3Ffine%29+%7C%7C+STR%28%3Ffine%29+%3E+%2220241231%22%29%29%0A%7D&format=text%2Fhtml"
+  },
+  "2025": {
+    "referenceDate": "2025-12-31",
+    "count": 398,
+    "legislature": 19,
+    "sourceUrl": "https://dati.camera.it/sparql?query=PREFIX+ocd%3A+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2F%3E%0ASELECT+%28COUNT%28DISTINCT+%3Fdeputato%29+AS+%3Fin_carica%29+WHERE+%7B%0A++%3Fdeputato+a+ocd%3Adeputato%3B%0A++++ocd%3Arif_leg+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2Flegislatura.rdf%2Frepubblica_19%3E%3B%0A++++ocd%3Arif_mandatoCamera+%3Fmandato.%0A++%3Fmandato+ocd%3AstartDate+%3Finizio.%0A++OPTIONAL+%7B+%3Fmandato+ocd%3AendDate+%3Ffine.+%7D%0A++FILTER%28STR%28%3Finizio%29+%3C%3D+%2220251231%22+%26%26+%28%21BOUND%28%3Ffine%29+%7C%7C+STR%28%3Ffine%29+%3E+%2220251231%22%29%29%0A%7D&format=text%2Fhtml"
+  },
+  "2026": {
+    "referenceDate": "2026-11-30",
+    "count": 398,
+    "legislature": 19,
+    "sourceUrl": "https://dati.camera.it/sparql?query=PREFIX+ocd%3A+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2F%3E%0ASELECT+%28COUNT%28DISTINCT+%3Fdeputato%29+AS+%3Fin_carica%29+WHERE+%7B%0A++%3Fdeputato+a+ocd%3Adeputato%3B%0A++++ocd%3Arif_leg+%3Chttp%3A%2F%2Fdati.camera.it%2Focd%2Flegislatura.rdf%2Frepubblica_19%3E%3B%0A++++ocd%3Arif_mandatoCamera+%3Fmandato.%0A++%3Fmandato+ocd%3AstartDate+%3Finizio.%0A++OPTIONAL+%7B+%3Fmandato+ocd%3AendDate+%3Ffine.+%7D%0A++FILTER%28STR%28%3Finizio%29+%3C%3D+%2220261130%22+%26%26+%28%21BOUND%28%3Ffine%29+%7C%7C+STR%28%3Ffine%29+%3E+%2220261130%22%29%29%0A%7D&format=text%2Fhtml"
+  }
+}
