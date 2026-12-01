@@ -6,10 +6,10 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Comuni italiani · CosaSuccedeInItalia',
+    default: 'CosaSuccedeInItalia',
     template: '%s · CosaSuccedeInItalia',
   },
-  description: 'Cerca i comuni italiani per nome, regione e provincia. Dati ISTAT.',
+  description: 'Portale di informazione pubblica.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -25,9 +25,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               CosaSuccedeInItalia
             </Link>
             <nav aria-label="Sezioni" className="flex gap-4 text-sm">
-              <Link href="/" className="font-medium underline-offset-4 hover:underline">
-                Comuni
-              </Link>
               <Link href="/stato" className="font-medium underline-offset-4 hover:underline">
                 Stato dei servizi
               </Link>
@@ -43,7 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </main>
         <footer className="border-t border-border">
           <div className="mx-auto w-full max-w-3xl px-page py-6 text-sm text-muted-foreground">
-            <p>CosaSuccedeInItalia. La fonte dei dati è indicata nella pagina dei comuni.</p>
+            <p>CosaSuccedeInItalia.</p>
           </div>
         </footer>
       </body>
