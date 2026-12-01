@@ -16,9 +16,7 @@ const areas = [
     topics: 'Entrate, spese e debito',
     icon: 'wallet',
     accent: 'economy',
-    available: true,
-    href: '/economia',
-    linkLabel: 'Bilancio della Camera',
+    available: false,
   },
   {
     title: 'Politica',
@@ -61,8 +59,6 @@ const areas = [
     icon: 'pin',
     accent: 'territory',
     available: true,
-    href: '/comuni',
-    linkLabel: 'Esplora i comuni',
   },
   {
     title: 'Ambiente',
@@ -105,7 +101,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <section className="flowly-overview-areas" aria-labelledby="overview-areas-title">
         <div className="flowly-overview-section-heading">
           <h2 id="overview-areas-title">I pilastri della piattaforma</h2>
-          <p>Consulta il bilancio della Camera e i dati sul territorio.</p>
+          <p>Il territorio è il primo pilastro consultabile.</p>
         </div>
         <div className="flowly-overview-grid">
           {areas.map((area) => (
@@ -124,8 +120,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
               <h3>{area.title}</h3>
               <p>{area.topics}</p>
               {area.available ? (
-                <Link className="flowly-overview-card-link" href={area.href}>
-                  {area.linkLabel} <span aria-hidden="true">→</span>
+                <Link className="flowly-overview-card-link" href="/comuni">
+                  Esplora i comuni <span aria-hidden="true">→</span>
                 </Link>
               ) : null}
             </article>

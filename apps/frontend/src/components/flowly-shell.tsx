@@ -8,7 +8,6 @@ import { comuniHref, parseComuniQuery } from '@/lib/comuni-query';
 
 const destinations = [
   { href: '/', label: 'Home', icon: 'home' },
-  { href: '/economia', label: 'Economia e tasse', icon: 'wallet' },
   { href: '/comuni', label: 'Elenco comuni', icon: 'list' },
   { href: '/stato', label: 'Stato dei servizi', icon: 'pulse' },
   { href: '/changelog', label: 'Changelog', icon: 'changelog' },
@@ -16,7 +15,6 @@ const destinations = [
 
 const iconPaths = {
   home: 'm3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z',
-  wallet: 'M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8m0 4h-5v4h5',
   list: 'M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v6H4zM14 15h6v6h-6z',
   pulse: 'M3 12h4l3-7 4 14 3-7h4',
   changelog: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7',

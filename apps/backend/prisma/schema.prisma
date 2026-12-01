@@ -495,22 +495,3 @@ model TerritoryComuneCodeAlias {
   @@index([sourceDatasetVersionId])
   @@map("territory_comune_code_alias")
 }
-
-model CameraBudgetSnapshot {
-  collectedAt DateTime @id @map("collected_at") @db.Timestamptz(3)
-  history     Json
-  comparison  Json
-  importedAt  DateTime @default(now()) @map("imported_at") @db.Timestamptz(3)
-
-  @@map("camera_budget_snapshot")
-}
-
-model CameraStaffObservation {
-  referenceDate DateTime @map("reference_date") @db.Date
-  scope         String
-  count         Int
-  sourceUrl     String   @map("source_url")
-
-  @@id([referenceDate, scope])
-  @@map("camera_staff_observation")
-}
