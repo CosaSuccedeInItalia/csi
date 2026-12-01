@@ -70,7 +70,6 @@ export function SpendingChart({
   const basis = forecast ? 'Spesa prevista' : 'Spesa pagata';
   const label = activeItem?.name ?? activeGroup?.name ?? basis;
   const ratio = (value: number) => share.format(total === 0 ? 0 : value / total);
-  let angle = 0;
 
   function selectGroup(group: string) {
     const isOpen = expanded === group;
@@ -116,13 +115,16 @@ export function SpendingChart({
                 strokeDasharray={r === 83 ? undefined : '2 4'}
               />
             ))}
-            {slices.map(({ id, color, chapters, amount: groupAmount }) => {
-              const sweep = total === 0 ? 0 : (groupAmount / total) * Math.PI * 2;
-              const start = angle;
-              angle += sweep;
+            {slices.map(({ id, color, chapters, amount: groupAmount }, index) => {
+              const radiansPerEuro = total === 0 ? 0 : (Math.PI * 2) / total;
+              const precedingAmount = slices
+                .slice(0, index)
+                .reduce((sum, slice) => sum + slice.amount, 0);
+              const start = precedingAmount * radiansPerEuro;
+              const sweep = groupAmount * radiansPerEuro;
               const gap = Math.min(0.026, sweep / 5);
               const arcStart = point(start + gap, outer);
-              const arcEnd = point(angle - gap, outer);
+              const arcEnd = point(start + sweep - gap, outer);
               const arc = `M ${arcStart.x} ${arcStart.y} A ${outer} ${outer} 0 ${sweep - 2 * gap > Math.PI ? 1 : 0} 1 ${arcEnd.x} ${arcEnd.y}`;
               const highlighted = !active || active.group === id;
               const bars = chapters.filter((item) => item.amount > 0);
