@@ -1,6 +1,7 @@
 import { ExecutionContext } from '@nestjs/common';
-import { SenatoPreviewGuard } from './senato-budget.module';
-import { validateDocument } from '../../import-senato-preview';
+import { SenatoBudgetController, SenatoPreviewGuard } from './senato-budget.module';
+import { COMPOSITE_SHA256, validateComposite, validateDocument } from '../../import-senato-preview';
+import { PrismaService } from '../../prisma/prisma.service';
 
 describe('anteprima Senato', () => {
   const original = process.env;
@@ -41,5 +42,65 @@ describe('anteprima Senato', () => {
 
   it('rifiuta un documento non approvato prima delle scritture', () => {
     expect(() => validateDocument(Buffer.from('{}'))).toThrow('SHA256 non autorizzato');
+  });
+
+  it('preferisce il composito 2024 anche quando la query temporale restituisce il file base', async () => {
+    const base = { referenceYear: 2024, contentSha256: 'base' };
+    const composite = { referenceYear: 2024, contentSha256: COMPOSITE_SHA256 };
+    const store = {
+      findFirst: jest.fn().mockResolvedValue(base),
+      findUnique: jest.fn().mockResolvedValue(composite),
+    };
+    const controller = new SenatoBudgetController({
+      senatoBudgetSnapshot: store,
+    } as unknown as PrismaService);
+    await expect(controller.latest()).resolves.toEqual(composite);
+    await expect(controller.year(2024)).resolves.toEqual(composite);
+    expect(store.findUnique).toHaveBeenCalledWith({ where: { contentSha256: COMPOSITE_SHA256 } });
+    store.findUnique.mockResolvedValue(null);
+    await expect(controller.year(2024)).resolves.toEqual(base);
+  });
+
+  it('valida struttura e copertura delle due serie senza correggere le discordanze', () => {
+    const annual = Array.from({ length: 10 }, (_, i) => ({
+      esercizio: 2015 + i,
+      consuntivo_spese_titoli_I_II_netto_risparmi_euro: '1.00',
+      fonte_url: 'https://example.test/annual',
+      pagina_pdf: 1,
+    }));
+    const staff = Array.from({ length: 11 }, (_, i) => ({
+      anno: 2015 + i,
+      assistenti: 1,
+      coadiutori: 1,
+      segretari: 1,
+      stenografi: 1,
+      consiglieri: 1,
+      totale_pubblicato: 6,
+      somma_categorie: 5,
+      quadratura: 'discordanza_nella_fonte_da_verificare',
+      data_puntuale: null,
+    }));
+    const data = {
+      serie_annuale: {
+        stato: 'verificata',
+        unita: 'EUR',
+        metodo: 'fonte',
+        consuntivi: annual,
+        preventivo_2025: {},
+        limiti: [],
+      },
+      serie_personale: {
+        fonte_url: 'https://example.test/staff',
+        sha256_html: 'abc',
+        consultato_il: '2026-12-04',
+        serie: staff,
+      },
+    };
+    expect(() => validateComposite(data)).not.toThrow();
+    staff[0].anno = 2016;
+    expect(() => validateComposite(data)).toThrow('Serie Senato non valide');
+    staff[0].anno = 2015;
+    annual.pop();
+    expect(() => validateComposite(data)).toThrow('Serie Senato non valide');
   });
 });

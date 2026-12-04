@@ -16,6 +16,7 @@ import { Request } from 'express';
 import { timingSafeEqual } from 'node:crypto';
 import { PrismaModule } from '../../prisma/prisma.module';
 import { PrismaService } from '../../prisma/prisma.service';
+import { COMPOSITE_SHA256 } from '../../import-senato-preview';
 
 @Injectable()
 export class SenatoPreviewGuard implements CanActivate {
@@ -41,7 +42,7 @@ export class SenatoPreviewGuard implements CanActivate {
 @ApiTags('Bilanci - anteprima locale Senato')
 @UseGuards(SenatoPreviewGuard)
 @Controller('bilanci/senato')
-class SenatoBudgetController {
+export class SenatoBudgetController {
   constructor(private readonly prisma: PrismaService) {}
 
   @Get('storico')
@@ -71,6 +72,12 @@ class SenatoBudgetController {
       orderBy: [{ referenceYear: 'desc' }, { importedAt: 'desc' }, { id: 'desc' }],
     });
     if (!snapshot) throw new NotFoundException('Nessuna raccolta del Senato importata');
+    if (snapshot.referenceYear === 2024) {
+      const composite = await this.prisma.senatoBudgetSnapshot.findUnique({
+        where: { contentSha256: COMPOSITE_SHA256 },
+      });
+      if (composite && composite.referenceYear === 2024) return composite;
+    }
     return snapshot;
   }
 }
