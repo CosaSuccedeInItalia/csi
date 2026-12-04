@@ -19,6 +19,67 @@ export type SenatoPageSource = {
   pagine_pdf?: number[];
 };
 
+export type SenatoHistoricChapter = {
+  direzione: 'entrate' | 'spese';
+  codice: string;
+  titolo_bilancio: number;
+  denominazione: string;
+  denominazione_stato?: string;
+  pagina_pdf?: number;
+  fonte_url?: string;
+  provenienza_riga?: string;
+  esercizio: number;
+  previsione_iniziale_euro?: string | null;
+  previsione_definitiva_euro?: string | null;
+  consuntivo_euro?: string | null;
+  previsioni_stato_verifica?: string;
+  verifica_riga?: string;
+  confronto_automatico_ammesso?: boolean;
+  confronto_consuntivo_riepilogo?: {
+    valore_euro?: string | null;
+    valore_analitico_euro?: string | null;
+    esito?: string;
+  };
+  colonne_literal?: string[];
+  colonne_malformate?: Array<{ indice?: number; testo_originale?: string }>;
+  note?: string | string[];
+  economia_euro?: string | null;
+  prelievo_fondo_riserva_euro?: string | null;
+  conflitto_fonte?: Record<string, string | number | null | undefined>;
+  anomalia_denominazione?: Record<string, string | number | null | undefined>;
+  conflitto_codice?: Record<string, string | number | null | undefined>;
+  fonti_denominazione?: Array<{ url: string; pagina_pdf?: number; tipo?: string }>;
+  [key: string]: unknown;
+};
+
+export type SenatoHistoricExercise = {
+  esercizio: number;
+  capitoli?: number;
+  stati?: Record<string, number>;
+  copertura?: {
+    capitoli_totali?: number;
+    confronti_automatici_ammessi?: number;
+    sospesi?: number;
+    nota?: string;
+  };
+  quadratura_spese?: Record<string, string | number | null | undefined>;
+  quadratura_entrate?: Record<string, string | number | null | undefined>;
+  note?: string[];
+};
+
+export type SenatoHistoricChapters = {
+  titolo?: string;
+  stato?: string;
+  unita?: string;
+  metodo?: string;
+  sottovoci?: string;
+  licenza_pdf?: string;
+  limiti?: string[];
+  capitoli?: SenatoHistoricChapter[];
+  esercizi?: SenatoHistoricExercise[];
+  politica_confronti?: { sospesi_esclusi?: number; misura_valida_per_il_riscontro?: string };
+};
+
 export type SenatoChapter = {
   codice: string;
   denominazione: string;
@@ -215,6 +276,7 @@ export type SenatoDocument = {
     riuso?: { stato?: string };
     limiti?: string[];
   };
+  capitoli_storici?: SenatoHistoricChapters;
   [key: string]: unknown;
 };
 
@@ -227,6 +289,9 @@ export type SenatoSnapshot = {
 };
 
 export type SenatoHistoryEntry = Omit<SenatoSnapshot, 'payload'>;
+export type SenatoAnnualSeriesRecord = NonNullable<
+  NonNullable<SenatoDocument['serie_annuale']>['consuntivi']
+>[number];
 
 const apiBase = () => process.env.CSI_SENATO_BACKEND_URL?.trim() || process.env.BACKEND_URL?.trim();
 const previewToken = () => process.env.CSI_SENATO_PREVIEW_TOKEN?.trim();
@@ -255,6 +320,32 @@ export const loadSenatoHistory = cache(async (): Promise<SenatoHistoryEntry[]> =
   const value = await requestSenato('/storico');
   return value == null ? [] : parseSenatoHistory(value);
 });
+
+export const loadSenatoAnnualSeriesRecord = cache(
+  async (
+    year: number,
+  ): Promise<{
+    snapshot: SenatoSnapshot;
+    record: SenatoAnnualSeriesRecord;
+    previous: SenatoAnnualSeriesRecord | null;
+    records: SenatoAnnualSeriesRecord[];
+    limits: string[];
+  } | null> => {
+    const snapshot = await loadSenatoSnapshot();
+    const records = snapshot?.payload.serie_annuale?.consuntivi;
+    if (!snapshot || !records) return null;
+    const record = records.find((item) => item.esercizio === year);
+    if (!record) return null;
+    const previous = records.find((item) => item.esercizio === year - 1) ?? null;
+    return {
+      snapshot,
+      record,
+      previous,
+      records,
+      limits: snapshot.payload.serie_annuale?.limiti ?? [],
+    };
+  },
+);
 
 export const loadSenatoArchive = cache(async () => {
   const [latest, history] = await Promise.all([loadSenatoSnapshot(), loadSenatoHistory()]);

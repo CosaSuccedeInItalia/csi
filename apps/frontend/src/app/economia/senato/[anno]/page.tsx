@@ -2,8 +2,13 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { SenatoGuide } from '../../senato-guide';
-import { loadSenatoSnapshot } from '../../senato-data';
-import { SenatoDetailContent, SenatoForecast2025Content, SenatoHeader } from '../../senato-views';
+import { loadSenatoAnnualSeriesRecord, loadSenatoSnapshot } from '../../senato-data';
+import {
+  SenatoAnnualSeriesDetail,
+  SenatoDetailContent,
+  SenatoForecast2025Content,
+  SenatoHeader,
+} from '../../senato-views';
 
 type Props = { params: Promise<{ anno: string }> };
 
@@ -18,6 +23,35 @@ export default async function SenatoYearPage({ params }: Props) {
   const { anno } = await params;
   if (!/^\d{4}$/.test(anno)) notFound();
   const year = Number(anno);
+  if (year >= 2015 && year <= 2023) {
+    const annual = await loadSenatoAnnualSeriesRecord(year);
+    if (annual) {
+      return (
+        <div className="camera-budget senato-budget">
+          <SenatoHeader
+            title={`Bilancio ${year} del Senato della Repubblica`}
+            description={`Consuntivo aggregato dell’esercizio ${year}, secondo il totale ufficiale per i titoli I–II. La fonte non riporta il dettaglio per capitolo.`}
+            backHref="/economia/senato"
+            guide={
+              <SenatoGuide
+                importedAt={annual.snapshot.importedAt}
+                contentSha256={annual.snapshot.contentSha256}
+                payload={annual.snapshot.payload}
+              />
+            }
+          />
+          <SenatoAnnualSeriesDetail
+            year={year}
+            document={annual.snapshot.payload}
+            record={annual.record}
+            previous={annual.previous}
+            records={annual.records}
+            limits={annual.limits}
+          />
+        </div>
+      );
+    }
+  }
   const [snapshot, previous] = await Promise.all([
     loadSenatoSnapshot(year),
     year === 2025 ? Promise.resolve(null) : loadSenatoSnapshot(year - 1),

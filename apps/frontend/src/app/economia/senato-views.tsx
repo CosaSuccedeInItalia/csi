@@ -14,6 +14,8 @@ import type {
   SenatoDocument,
   SenatoHistoryEntry,
   SenatoPageSource,
+  SenatoHistoricChapter,
+  SenatoAnnualSeriesRecord,
   SenatoSnapshot,
 } from './senato-data';
 import {
@@ -503,6 +505,376 @@ export function SenatoDetailContent({
   );
 }
 
+export function SenatoAnnualSeriesDetail({
+  year,
+  document,
+  record,
+  previous,
+  records,
+  limits,
+}: {
+  year: number;
+  document: SenatoDocument;
+  record: SenatoAnnualSeriesRecord;
+  previous: SenatoAnnualSeriesRecord | null;
+  records: SenatoAnnualSeriesRecord[];
+  limits: string[];
+}) {
+  const net = parseEuroAmount(record.consuntivo_spese_titoli_I_II_netto_risparmi_euro);
+  const gross = parseEuroAmount(record.consuntivo_spese_titoli_I_II_lordo_risparmi_euro);
+  const savings = parseEuroAmount(record.risparmi_inclusi_nel_lordo_euro);
+  const priorNet = parseEuroAmount(previous?.consuntivo_spese_titoli_I_II_netto_risparmi_euro);
+  const priorGross = parseEuroAmount(previous?.consuntivo_spese_titoli_I_II_lordo_risparmi_euro);
+  const priorSavings = parseEuroAmount(previous?.risparmi_inclusi_nel_lordo_euro);
+  const trend = (
+    field: keyof Pick<
+      SenatoAnnualSeriesRecord,
+      | 'consuntivo_spese_titoli_I_II_netto_risparmi_euro'
+      | 'consuntivo_spese_titoli_I_II_lordo_risparmi_euro'
+      | 'risparmi_inclusi_nel_lordo_euro'
+    >,
+  ) =>
+    records
+      .filter((entry) => entry.esercizio <= year)
+      .flatMap((entry) => {
+        const value = parseEuroAmount(entry[field]);
+        return value == null ? [] : [{ year: entry.esercizio, value }];
+      });
+  const variation = (label: string, value: number | null, prior: number | null) =>
+    previous && value != null && prior != null ? (
+      <AnnualVariation
+        year={year}
+        label={label}
+        current={Math.round(value * 100)}
+        previous={Math.round(prior * 100)}
+      />
+    ) : null;
+  const metricCards = [
+    {
+      label: 'Spese nette · titoli I–II',
+      value: formatEuroAmount(record.consuntivo_spese_titoli_I_II_netto_risparmi_euro),
+      tone: 'violet' as const,
+      icon: 'budget' as const,
+      values: trend('consuntivo_spese_titoli_I_II_netto_risparmi_euro'),
+      caption: 'Al netto dei risparmi da versare allo Stato; al lordo degli accantonamenti.',
+      comparison: variation('Spese nette', net, priorNet),
+    },
+    {
+      label: 'Spese lorde · titoli I–II',
+      value: formatEuroAmount(record.consuntivo_spese_titoli_I_II_lordo_risparmi_euro),
+      tone: 'blue' as const,
+      icon: 'paid' as const,
+      values: trend('consuntivo_spese_titoli_I_II_lordo_risparmi_euro'),
+      caption: 'Prima dei risparmi indicati; al lordo degli accantonamenti.',
+      comparison: variation('Spese lorde', gross, priorGross),
+    },
+    {
+      label: 'Risparmi inclusi nel lordo',
+      value: formatEuroAmount(record.risparmi_inclusi_nel_lordo_euro),
+      tone: 'green' as const,
+      icon: 'change' as const,
+      values: trend('risparmi_inclusi_nel_lordo_euro'),
+      caption:
+        'Differenza dichiarata tra spesa lorda e netta; non è lo scostamento dal preventivo.',
+      comparison: variation('Risparmi inclusi nel lordo', savings, priorSavings),
+    },
+  ];
+  const sourceHref = sourcePageUrl(record.fonte_url, record.pagina_pdf);
+  const historicalChapters = document.capitoli_storici;
+  const yearChapters = historicalChapters?.capitoli?.filter(
+    (chapter) => chapter.esercizio === year,
+  );
+
+  return (
+    <div className="grid gap-4">
+      <PersonnelSeries document={document} year={year} />
+      <div className="grid gap-3 xl:grid-cols-[minmax(14rem,1fr)_minmax(0,4fr)]">
+        <section
+          className="grid gap-3 md:grid-cols-3 xl:grid-cols-1 xl:auto-rows-fr"
+          aria-label={`Riepilogo delle spese del ${year}`}
+        >
+          {metricCards.map((card) => (
+            <BudgetMetricCard
+              key={card.label}
+              label={card.label}
+              value={card.value}
+              tone={card.tone}
+              icon={card.icon}
+              trend={card.values}
+              ratio={null}
+              caption={card.caption}
+            >
+              {card.comparison}
+            </BudgetMetricCard>
+          ))}
+        </section>
+        {yearChapters?.length ? (
+          <SenatoHistoricalChapterGrid
+            historic={historicalChapters!}
+            chapters={yearChapters}
+            year={year}
+          />
+        ) : (
+          <section className="camera-budget-panel" aria-labelledby="senato-no-chapters">
+            <h2 id="senato-no-chapters" className="font-semibold">
+              Dettaglio per capitolo non disponibile
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Per il {year} la serie ufficiale riporta i totali dei titoli I–II, ma non il dettaglio
+              per capitolo né le somme effettivamente erogate. Questi importi non vengono dedotti
+              dai totali aggregati.
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {record.nota ??
+                'I valori annuali sono al lordo degli accantonamenti e non equivalgono necessariamente alle somme effettivamente erogate.'}
+            </p>
+          </section>
+        )}
+      </div>
+      <section className="flex flex-wrap gap-4 text-sm" aria-label={`Fonti del bilancio ${year}`}>
+        {sourceHref ? (
+          <a className="underline underline-offset-4" href={sourceHref}>
+            Consuntivo {year} (PDF)
+          </a>
+        ) : (
+          <p className="text-muted-foreground">Fonte puntuale del consuntivo non disponibile.</p>
+        )}
+      </section>
+      {limits
+        .filter((note) => note.includes(String(year)))
+        .map((note) => (
+          <p key={note} className="text-sm text-muted-foreground">
+            {note}
+          </p>
+        ))}
+    </div>
+  );
+}
+
+function SenatoHistoricalChapterGrid({
+  historic,
+  chapters,
+  year,
+}: {
+  historic: NonNullable<SenatoDocument['capitoli_storici']>;
+  chapters: SenatoHistoricChapter[];
+  year: number;
+}) {
+  const exercises = historic.esercizi?.find((exercise) => exercise.esercizio === year);
+  const titleName = (chapter: SenatoHistoricChapter) => {
+    const direction = chapter.direzione === 'spese' ? 'Spese' : 'Entrate';
+    const expenseTitle: Record<number, string> = {
+      1: 'Titolo I · Spese correnti',
+      2: 'Titolo II · Spese in conto capitale',
+      3: 'Titolo III · Partite di giro',
+    };
+    return chapter.direzione === 'spese'
+      ? (expenseTitle[chapter.titolo_bilancio] ??
+          `${direction} · Titolo ${chapter.titolo_bilancio}`)
+      : `${direction} · Titolo ${chapter.titolo_bilancio}`;
+  };
+  const groups = [
+    ...new Set(chapters.map((chapter) => `${chapter.direzione}-${chapter.titolo_bilancio}`)),
+  ].map((id) => {
+    const rows = chapters.filter(
+      (chapter) => `${chapter.direzione}-${chapter.titolo_bilancio}` === id,
+    );
+    const first = rows[0]!;
+    return {
+      id,
+      label: titleName(first),
+      rows: rows.map((chapter) => {
+        const value = parseEuroAmount(chapter.consuntivo_euro);
+        const verified = chapter.confronto_automatico_ammesso === true;
+        const sourceHref = sourcePageUrl(chapter.fonte_url, chapter.pagina_pdf);
+        const namedSources = chapter.fonti_denominazione ?? [];
+        const sourceLinks = [
+          ...(sourceHref ? [{ label: 'Prospetto analitico', href: sourceHref }] : []),
+          ...namedSources.flatMap((source) => {
+            const href = sourcePageUrl(source.url, source.pagina_pdf);
+            return href
+              ? [{ label: source.tipo === 'riepilogo' ? 'Riepilogo' : 'Denominazione', href }]
+              : [];
+          }),
+        ];
+        const rowNotes = [
+          ...(typeof chapter.note === 'string' ? [chapter.note] : []),
+          ...(Array.isArray(chapter.notes)
+            ? chapter.notes
+            : typeof chapter.notes === 'string'
+              ? [chapter.notes]
+              : []),
+          ...(chapter.conflitto_fonte
+            ? [
+                `Conflitto documentale: analitico ${chapter.conflitto_fonte.prospetto_analitico_euro ?? 'non indicato'}; riepilogo ${chapter.conflitto_fonte.riepilogo_euro ?? 'non indicato'}; ${chapter.conflitto_fonte.risoluzione ?? 'valori conservati senza selezione'}.`,
+              ]
+            : []),
+          ...(chapter.anomalia_denominazione
+            ? [
+                `Denominazioni nelle fonti: riepilogo “${chapter.anomalia_denominazione.riepilogo ?? 'non indicata'}”; analitico “${chapter.anomalia_denominazione.analitico ?? 'non indicata'}”.`,
+              ]
+            : []),
+          ...(chapter.conflitto_codice
+            ? [
+                `Codici non equivalenti: prospetto ${chapter.conflitto_codice.codice_prospetto_analitico ?? 'non indicato'}; riepilogo ${chapter.conflitto_codice.codice_riepilogo ?? 'non indicato'}. ${chapter.conflitto_codice.nota ?? ''}`,
+              ]
+            : []),
+        ].filter((note) => note.trim().length > 0);
+        const rowKey = `${chapter.direzione}-${chapter.titolo_bilancio}-${chapter.codice}`;
+        return {
+          code: rowKey,
+          anchor: `senato-${year}-${rowKey.replace(/[^a-zA-Z0-9]+/g, '-')}`,
+          label: chapter.denominazione,
+          before: null,
+          after: verified ? value : null,
+          displayAmount: value,
+          singleValueStatus: verified ? undefined : 'Confronto sospeso',
+          content: (
+            <ChapterDisclosure>
+              <summary className="cursor-pointer list-none rounded-sm focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                <span className="font-mono text-xs text-muted-foreground">{chapter.codice}</span>{' '}
+                <span>{chapter.denominazione}</span>
+                <span className="ms-2 text-xs text-muted-foreground">Dettagli</span>
+              </summary>
+            </ChapterDisclosure>
+          ),
+          expandedContent: (
+            <div className="grid gap-3 p-3 text-sm">
+              <p className="text-xs text-muted-foreground">
+                {chapter.previsioni_stato_verifica ===
+                'non_verificate_con_riscontro_automatico_consuntivo'
+                  ? 'Le previsioni pubblicate non sono state verificate; il riscontro riguarda solo il consuntivo.'
+                  : 'Le previsioni pubblicate non sono verificate.'}
+              </p>
+              <dl className="grid gap-2 sm:grid-cols-3">
+                <div>
+                  <dt className="text-xs text-muted-foreground">
+                    Previsione iniziale · non verificata
+                  </dt>
+                  <dd className="font-medium tabular-nums">
+                    {formatEuroAmount(chapter.previsione_iniziale_euro)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">
+                    Previsione definitiva · non verificata
+                  </dt>
+                  <dd className="font-medium tabular-nums">
+                    {formatEuroAmount(chapter.previsione_definitiva_euro)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">
+                    Consuntivo riportato nel prospetto
+                  </dt>
+                  <dd className="font-medium tabular-nums">
+                    {formatEuroAmount(chapter.consuntivo_euro)}
+                  </dd>
+                </div>
+              </dl>
+              {chapter.confronto_consuntivo_riepilogo?.esito && (
+                <p className="text-xs text-muted-foreground">
+                  Riscontro col riepilogo:{' '}
+                  {verified
+                    ? 'coincidente'
+                    : `sospeso (${chapter.confronto_consuntivo_riepilogo.esito})`}
+                  . Nessuna differenza viene calcolata.
+                </p>
+              )}
+              {(chapter.economia_euro != null || chapter.prelievo_fondo_riserva_euro != null) && (
+                <dl className="grid gap-2 sm:grid-cols-2">
+                  {chapter.economia_euro != null && (
+                    <div>
+                      <dt className="text-xs text-muted-foreground">Economia riportata</dt>
+                      <dd className="font-medium tabular-nums">
+                        {formatEuroAmount(chapter.economia_euro)}
+                      </dd>
+                    </div>
+                  )}
+                  {chapter.prelievo_fondo_riserva_euro != null && (
+                    <div>
+                      <dt className="text-xs text-muted-foreground">
+                        Prelievo dal fondo di riserva riportato
+                      </dt>
+                      <dd className="font-medium tabular-nums">
+                        {formatEuroAmount(chapter.prelievo_fondo_riserva_euro)}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+              {chapter.colonne_malformate?.length ? (
+                <p className="text-xs text-muted-foreground">
+                  Testo delle colonne con anomalia di lettura conservato:{' '}
+                  {chapter.colonne_malformate
+                    .map((column) => column.testo_originale)
+                    .filter((value): value is string => Boolean(value))
+                    .join(' · ')}
+                </p>
+              ) : null}
+              {rowNotes.length > 0 && (
+                <ul className="list-disc space-y-1 ps-5 text-xs text-muted-foreground">
+                  {rowNotes.map((note, index) => (
+                    <li key={`${chapter.codice}-note-${index}`}>{note}</li>
+                  ))}
+                </ul>
+              )}
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                {sourceLinks.map((source, index) => (
+                  <a
+                    key={`${source.href}-${index}`}
+                    className="underline underline-offset-4"
+                    href={source.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {source.label}
+                  </a>
+                ))}
+                {!sourceLinks.length && (
+                  <span className="text-muted-foreground">Fonte puntuale non disponibile.</span>
+                )}
+              </div>
+            </div>
+          ),
+        };
+      }),
+    };
+  });
+
+  return (
+    <section className="grid gap-3" aria-labelledby="senato-historic-chapters">
+      <div className="camera-budget-panel grid gap-2">
+        <h2 id="senato-historic-chapters" className="font-semibold">
+          Capitoli di entrata e spesa · {year}
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Importi riportati nei prospetti storici. Il riscontro automatico riguarda solo il
+          consuntivo rispetto al riepilogo e non certifica ogni dato del documento.
+        </p>
+        <p className="text-sm font-medium text-amber-800 dark:text-amber-300">
+          Anteprima interna: i PDF storici non sono autorizzati per la pubblicazione.
+        </p>
+        <p className="text-xs text-muted-foreground">
+          {exercises?.copertura?.confronti_automatici_ammessi ?? 0} consuntivi riscontrati ·{' '}
+          {exercises?.copertura?.sospesi ?? 0} confronti sospesi. Le sottovoci candidate sono
+          escluse.
+        </p>
+      </div>
+      <ChapterGrid
+        groups={groups}
+        year={year}
+        beforeLabel=""
+        afterLabel="Consuntivo"
+        singleValueLabel="Consuntivo riportato"
+        caption={`Capitoli storici del Senato ${year}`}
+        groupPrefix={`senato-historical-${year}`}
+        requireCompleteGroup
+      />
+    </section>
+  );
+}
+
 type AnnualSeriesData = NonNullable<SenatoDocument['serie_annuale']>;
 type AnnualConsuntivo = NonNullable<AnnualSeriesData['consuntivi']>[number];
 type AnnualForecast = NonNullable<AnnualSeriesData['preventivo_2025']>;
@@ -579,7 +951,10 @@ function SnapshotHistory({
       </thead>
       <tbody className="divide-y divide-border">
         {orderedRows.map((row) => {
-          const detailAvailable = row.snapshot != null || (row.year === 2025 && forecastDetail);
+          const detailAvailable =
+            row.snapshot != null ||
+            (row.annual != null && row.year >= 2015 && row.year <= 2023) ||
+            (row.year === 2025 && forecastDetail != null);
           const previousRow = rows.get(row.year - 1);
           const netAnnual = row.annual
             ? parseEuroAmount(row.annual.consuntivo_spese_titoli_I_II_netto_risparmi_euro)
@@ -648,12 +1023,12 @@ function SnapshotHistory({
                 )}
                 {sourceHref && (
                   <a
-                    className="ms-1 inline-flex rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
+                    className="ms-1 inline-flex rounded-sm text-xs text-muted-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
                     href={sourceHref}
                     aria-label={`Fonte ufficiale del bilancio ${row.year}`}
                     title={`Fonte ufficiale del bilancio ${row.year}`}
                   >
-                    <span aria-hidden="true">↗</span>
+                    PDF
                   </a>
                 )}
               </th>

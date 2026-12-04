@@ -24,6 +24,8 @@ type Row = {
   label: string;
   before: number | null;
   after: number | null;
+  displayAmount?: number | null;
+  singleValueStatus?: string;
   content: ReactNode;
   expandedContent?: ReactNode;
   breakdown?: {
@@ -286,6 +288,8 @@ export function ChapterGrid({
                       label: chapterLabel,
                       before: base,
                       after: current,
+                      displayAmount,
+                      singleValueStatus,
                       content,
                       breakdown,
                       expandedContent,
@@ -309,7 +313,16 @@ export function ChapterGrid({
                           </th>
                           {singleValueLabel ? (
                             <td className="whitespace-nowrap text-right font-semibold tabular-nums">
-                              {money(current)}
+                              <span className="inline-flex flex-col items-end gap-0.5">
+                                <span>
+                                  {money(displayAmount === undefined ? current : displayAmount)}
+                                </span>
+                                {singleValueStatus && (
+                                  <span className="text-xs font-normal text-amber-700 dark:text-amber-300">
+                                    {singleValueStatus}
+                                  </span>
+                                )}
+                              </span>
                             </td>
                           ) : (
                             <>
