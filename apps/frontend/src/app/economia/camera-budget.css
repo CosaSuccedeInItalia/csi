@@ -36,3 +36,477 @@
   padding: 14px;
   box-shadow: 0 1px 2px rgb(15 23 42 / 3%);
 }
+
+.senato-budget {
+  gap: 20px;
+}
+
+.senato-budget .senato-source-link,
+.senato-budget .senato-year-link,
+.senato-budget .senato-primary-link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.senato-budget .senato-source-link:hover,
+.senato-budget .senato-year-link:hover,
+.senato-budget .senato-primary-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.senato-budget .senato-source-link:focus-visible,
+.senato-budget .senato-year-link:focus-visible,
+.senato-budget .senato-primary-link:focus-visible,
+.senato-budget .senato-disclosure summary:focus-visible,
+.senato-budget .senato-chapter-name summary:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.senato-empty {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 20px;
+}
+
+.senato-empty h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.senato-empty p {
+  margin: 6px 0 0;
+  max-width: 58ch;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.senato-empty-mark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--muted);
+  color: var(--primary);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.senato-content-hash {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--muted);
+  padding: 5px 9px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.senato-totals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 10px;
+}
+
+.senato-total-card {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 13px;
+}
+
+.senato-total-card h3 {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.senato-total-value {
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 23px);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.senato-total-note {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.senato-totals-chart {
+  gap: 15px;
+}
+
+.senato-bar-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.senato-bar-row {
+  display: grid;
+  gap: 5px;
+}
+
+.senato-bar-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 12px;
+}
+
+.senato-bar-copy strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.senato-bar-track,
+.senato-series-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--muted);
+}
+
+.senato-bar-fill,
+.senato-series-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--chart-2);
+}
+
+.senato-bar-fill-final {
+  background: var(--chart-1);
+}
+
+.senato-bar-fill-actual {
+  background: var(--chart-3);
+}
+
+.senato-chart-note {
+  margin: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.senato-table-wrap {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  scrollbar-gutter: stable;
+}
+
+.senato-table-wrap:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.senato-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  color: var(--card-foreground);
+  font-size: 12px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.senato-table th,
+.senato-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.senato-table thead th {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.senato-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.senato-table tbody tr:hover {
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+
+.senato-table tbody th {
+  min-width: 210px;
+  font-weight: 500;
+}
+
+.senato-table tbody td {
+  min-width: 125px;
+}
+
+.senato-chapter-name summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.senato-chapter-name summary::-webkit-details-marker,
+.senato-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.senato-chapter-name summary::before,
+.senato-disclosure summary::before {
+  content: '›';
+  flex: 0 0 auto;
+  color: var(--muted-foreground);
+  transition: transform 120ms ease;
+}
+
+.senato-chapter-name details[open] > summary::before,
+.senato-disclosure[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.senato-code {
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--muted);
+  padding: 1px 4px;
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.senato-chapter-details {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0 0 20px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.senato-chapter-details p {
+  margin: 0;
+}
+
+.senato-disclosure {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 12px;
+}
+
+.senato-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.senato-disclosure > summary span {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.senato-suspended-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.senato-suspended-list li {
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  padding: 10px;
+}
+
+.senato-suspended-list p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.senato-suspended-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.senato-muted-line {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.senato-review-note,
+.senato-forecast-banner {
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--chart-3);
+  border-radius: 10px;
+  background: var(--muted);
+  padding: 12px 14px;
+  color: var(--foreground);
+  font-size: 12px;
+}
+
+.senato-review-note p,
+.senato-forecast-banner p {
+  margin: 0;
+}
+
+.senato-forecast-banner {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.senato-forecast-banner strong {
+  white-space: nowrap;
+}
+
+.senato-annual-series {
+  gap: 14px;
+}
+
+.senato-series-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+  align-items: end;
+  gap: 10px 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.senato-series-item {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  align-content: end;
+}
+
+.senato-series-value {
+  display: grid;
+  gap: 2px;
+  font-size: 10px;
+}
+
+.senato-series-value strong {
+  overflow-wrap: anywhere;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.senato-series-track {
+  height: 72px;
+  display: flex;
+  align-items: end;
+  border-radius: 5px 5px 0 0;
+}
+
+.senato-series-track span {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 5px 5px 0 0;
+  background: var(--chart-2);
+}
+
+.senato-series-forecast .senato-series-track span {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--chart-3),
+    var(--chart-3) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  border: 1px solid var(--chart-3);
+  border-bottom: 0;
+}
+
+.senato-series-delta,
+.senato-series-note {
+  color: var(--muted-foreground);
+  font-size: 9px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.senato-people-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.senato-primary-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--muted);
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .senato-people-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .senato-budget .senato-content-hash {
+    display: none;
+  }
+
+  .senato-forecast-banner {
+    grid-template-columns: 1fr;
+  }
+}

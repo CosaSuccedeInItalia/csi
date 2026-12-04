@@ -354,12 +354,14 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
 }
 
 .flowly-rail-link:hover,
-.flowly-rail-link[aria-current='page'] {
+.flowly-rail-link[aria-current='page'],
+.flowly-rail-link[data-active='true'] {
   color: var(--foreground);
   background: var(--muted);
 }
 
-.flowly-rail-link[aria-current='page']::before {
+.flowly-rail-link[aria-current='page']::before,
+.flowly-rail-link[data-active='true']::before {
   position: absolute;
   left: -5px;
   width: 2px;
