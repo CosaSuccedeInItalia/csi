@@ -22,7 +22,8 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
-    "import:comuni": "node dist/import-comuni.js"
+    "import:comuni": "node dist/import-comuni.js",
+    "import:senato-preview": "node dist/import-senato-preview.js"
   },
   "prisma": {
     "seed": "node prisma/seed/seed.mjs"

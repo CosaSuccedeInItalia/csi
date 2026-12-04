@@ -514,3 +514,15 @@ model CameraStaffObservation {
   @@id([referenceDate, scope])
   @@map("camera_staff_observation")
 }
+
+/// Anteprima locale non pubblicabile: conserva il documento verificato e le sue fonti.
+model SenatoBudgetSnapshot {
+  id            String   @id @default(uuid()) @db.Uuid
+  referenceYear Int      @map("reference_year")
+  contentSha256 String   @unique @map("content_sha256") @db.VarChar(64)
+  importedAt    DateTime @default(now()) @map("imported_at") @db.Timestamptz(3)
+  payload       Json
+
+  @@index([referenceYear, importedAt])
+  @@map("senato_budget_snapshot")
+}
