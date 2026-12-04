@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 import type { ReactNode } from 'react';
 
+import { AnnualVariation } from './annual-variation';
 import { BudgetMetricCard } from './annual-summary';
 import { ChapterDisclosure, ChapterGrid } from './chapter-grid';
 import { BudgetHistoryTable } from './budget-history-table';
@@ -548,7 +550,7 @@ function SnapshotHistory({
   return (
     <BudgetHistoryTable
       title="Spesa anno per anno"
-      description="Consuntivi, previsione e somme erogate nei perimetri pubblicati. Gli importi mancanti restano non disponibili, non sono riportati come zero."
+      description="Spesa netta, spesa lorda e risparmi come riportati nelle fonti annuali. Il dettaglio per capitoli è disponibile negli esercizi acquisiti."
     >
       <caption className="sr-only">Serie annuale del bilancio del Senato dal 2015 al 2025</caption>
       <thead className="border-b border-border bg-muted/50 text-muted-foreground">
@@ -556,57 +558,79 @@ function SnapshotHistory({
           <th scope="col" rowSpan={2} className="text-left">
             Anno
           </th>
-          <th scope="col" colSpan={2} className="border-s border-border text-center">
-            Serie annuale
-          </th>
-          <th scope="col" colSpan={3} className="border-s border-border text-center">
-            Capitoli di spesa I–II
-          </th>
-          <th scope="col" className="border-s border-border text-center">
-            Quadratura
-          </th>
-        </tr>
-        <tr className="border-t border-border text-xs">
-          {[
-            'Spese nette',
-            'Spese lorde',
-            'Previsione iniziale',
-            'Previsione definitiva',
-            'Consuntivo',
-            'Somme erogate',
-          ].map((label, index) => (
-            <th
-              key={label}
-              scope="col"
-              className={`${index === 0 || index === 2 || index === 5 ? 'border-s border-border' : ''} text-right`}
-            >
+          {['Spese nette', 'Spese lorde', 'Risparmi inclusi'].map((label) => (
+            <th key={label} scope="col" colSpan={2} className="border-s border-border text-center">
               {label}
             </th>
+          ))}
+        </tr>
+        <tr className="border-t border-border text-xs">
+          {Array.from({ length: 3 }, (_, index) => (
+            <Fragment key={index}>
+              <th scope="col" className="border-s border-border text-right">
+                <span className="sr-only">Gruppo {index + 1} · </span>Importo
+              </th>
+              <th scope="col" className="text-right">
+                <span className="sr-only">Gruppo {index + 1} · </span>% su anno prec.
+              </th>
+            </Fragment>
           ))}
         </tr>
       </thead>
       <tbody className="divide-y divide-border">
         {orderedRows.map((row) => {
-          const totals = row.snapshot ? getSenatoYearTotals(row.snapshot.payload) : null;
           const detailAvailable = row.snapshot != null || (row.year === 2025 && forecastDetail);
+          const previousRow = rows.get(row.year - 1);
+          const netAnnual = row.annual
+            ? parseEuroAmount(row.annual.consuntivo_spese_titoli_I_II_netto_risparmi_euro)
+            : parseEuroAmount(row.forecast?.spese_nette_euro);
+          const grossAnnual = row.annual
+            ? parseEuroAmount(row.annual.consuntivo_spese_titoli_I_II_lordo_risparmi_euro)
+            : parseEuroAmount(row.forecast?.spese_lorde_euro);
+          const savings =
+            row.annual?.risparmi_inclusi_nel_lordo_euro ?? row.forecast?.risparmi_previsti_euro;
+          const previousNet = row.forecast
+            ? null
+            : parseEuroAmount(
+                previousRow?.annual?.consuntivo_spese_titoli_I_II_netto_risparmi_euro,
+              );
+          const previousGross = row.forecast
+            ? null
+            : parseEuroAmount(
+                previousRow?.annual?.consuntivo_spese_titoli_I_II_lordo_risparmi_euro,
+              );
+          const previousSavings = row.forecast
+            ? null
+            : parseEuroAmount(previousRow?.annual?.risparmi_inclusi_nel_lordo_euro);
+          const partiteNote = row.forecast
+            ? 'Partite di giro non indicate nella serie previsionale.'
+            : row.annual?.partite_di_giro_incluse == null
+              ? 'Inclusione delle partite di giro non documentata per questo esercizio.'
+              : `Partite di giro ${row.annual.partite_di_giro_incluse ? 'incluse' : 'escluse'} dalla serie annuale.`;
           const source =
             row.annual?.fonte_url ||
             row.forecast?.fonte_url ||
             row.snapshot?.payload.fonti?.[0]?.url;
           const page = row.annual?.pagina_pdf ?? row.forecast?.pagina_pdf;
           const sourceHref = sourcePageUrl(source, page);
-          const partite = row.forecast
-            ? 'Partite di giro: non indicate'
-            : row.annual?.partite_di_giro_incluse == null
-              ? 'Partite di giro: non documentate'
-              : `Partite di giro: ${row.annual.partite_di_giro_incluse ? 'incluse' : 'escluse'}`;
-          const measure = row.forecast
-            ? 'Previsione iniziale'
-            : row.annual
-              ? 'Consuntivo'
-              : 'Bilancio acquisito';
-          const savings =
-            row.annual?.risparmi_inclusi_nel_lordo_euro ?? row.forecast?.risparmi_previsti_euro;
+          const annualVariation = (
+            label: string,
+            current: number | null,
+            previous: number | null,
+          ) => (
+            <AnnualVariation
+              year={row.year}
+              label={label}
+              current={current == null ? null : Math.round(current * 100)}
+              previous={previous == null ? null : Math.round(previous * 100)}
+            />
+          );
+          const annualAmount = (value: number | null) =>
+            value == null ? (
+              <span aria-label="Dato non disponibile">—</span>
+            ) : (
+              formatEuroAmount(String(value))
+            );
 
           return (
             <tr key={row.year} className="hover:bg-muted/40">
@@ -622,47 +646,43 @@ function SnapshotHistory({
                 ) : (
                   <span className="font-semibold">{row.year}</span>
                 )}
-                <span className="block text-xs text-muted-foreground">
-                  {detailAvailable ? measure : 'Dettaglio non disponibile'}
-                </span>
                 {sourceHref && (
                   <a
-                    className="mt-1 inline-block text-xs underline underline-offset-4"
+                    className="ms-1 inline-flex rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
                     href={sourceHref}
+                    aria-label={`Fonte ufficiale del bilancio ${row.year}`}
+                    title={`Fonte ufficiale del bilancio ${row.year}`}
                   >
-                    Fonte ufficiale
+                    <span aria-hidden="true">↗</span>
                   </a>
                 )}
               </th>
               <td className="border-s border-border text-right font-medium tabular-nums">
-                {formatEuroAmount(
-                  row.annual?.consuntivo_spese_titoli_I_II_netto_risparmi_euro ??
-                    row.forecast?.spese_nette_euro,
-                )}
+                {annualAmount(netAnnual)}
               </td>
-              <td className="text-right font-medium tabular-nums">
-                {formatEuroAmount(
-                  row.annual?.consuntivo_spese_titoli_I_II_lordo_risparmi_euro ??
-                    row.forecast?.spese_lorde_euro,
-                )}
-                {savings != null && (
-                  <span className="block text-xs font-normal text-muted-foreground">
-                    Risparmi: {formatEuroAmount(savings)}
-                  </span>
-                )}
-                <span className="block text-xs font-normal text-muted-foreground">{partite}</span>
+              <td className="text-right">
+                {annualVariation('Spese nette', netAnnual, previousNet)}
               </td>
               <td className="border-s border-border text-right font-medium tabular-nums">
-                {euroFromCents(totals?.initial)}
+                <span
+                  title={partiteNote}
+                  aria-label={`${annualAmount(grossAnnual)}. ${partiteNote}`}
+                >
+                  {annualAmount(grossAnnual)}
+                </span>
               </td>
-              <td className="text-right font-medium tabular-nums">
-                {euroFromCents(totals?.final)}
-              </td>
-              <td className="text-right font-medium tabular-nums">
-                {euroFromCents(totals?.actual)}
+              <td className="text-right">
+                {annualVariation('Spese lorde', grossAnnual, previousGross)}
               </td>
               <td className="border-s border-border text-right font-medium tabular-nums">
-                {euroFromCents(totals?.paidTotal)}
+                {annualAmount(savings == null ? null : parseEuroAmount(savings))}
+              </td>
+              <td className="text-right">
+                {annualVariation(
+                  'Risparmi inclusi nel lordo',
+                  savings == null ? null : parseEuroAmount(savings),
+                  previousSavings,
+                )}
               </td>
             </tr>
           );
@@ -728,28 +748,22 @@ function PersonnelSeries({ document, year }: { document: SenatoDocument; year?: 
                     : peopleNumber.format(latestSenators.in_carica_totale)}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Senatori in carica al {latestSenators.data ?? latestSenators.anno}
+                  Senatori in carica al{' '}
+                  {latestSenators.data ? formatDate(latestSenators.data) : latestSenators.anno}
                 </p>
               </div>
               <div className="min-w-0 border-s border-border ps-3">
-                <dl className="grid gap-2 text-sm">
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-muted-foreground">A vita inclusi</dt>
-                    <dd className="font-medium tabular-nums">
-                      {latestSenators.senatori_a_vita_inclusi == null
-                        ? '—'
-                        : peopleNumber.format(latestSenators.senatori_a_vita_inclusi)}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-muted-foreground">Altri</dt>
-                    <dd className="font-medium tabular-nums">
-                      {latestSenators.altri_senatori == null
-                        ? '—'
-                        : peopleNumber.format(latestSenators.altri_senatori)}
-                    </dd>
-                  </div>
-                </dl>
+                <p className="mt-1 text-xl font-semibold tabular-nums">
+                  {latestSenators.altri_senatori == null
+                    ? 'Non pubblicato'
+                    : peopleNumber.format(latestSenators.altri_senatori)}
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Altri senatori ·{' '}
+                  {latestSenators.senatori_a_vita_inclusi == null
+                    ? 'dato non pubblicato'
+                    : `${peopleNumber.format(latestSenators.senatori_a_vita_inclusi)} a vita inclusi`}
+                </p>
               </div>
             </div>
           ) : (

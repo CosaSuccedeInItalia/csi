@@ -102,9 +102,19 @@ describe('Senato overview follows the Camera overview structure', () => {
       name: 'Serie annuale del bilancio del Senato dal 2015 al 2025',
     });
     expect(within(table).getAllByRole('row')).toHaveLength(13);
-    expect(within(table).getByRole('link', { name: /2025/ })).toBeTruthy();
-    expect(within(table).getByRole('link', { name: /2024/ })).toBeTruthy();
-    expect(within(table).getAllByText(/Dettaglio non disponibile/).length).toBeGreaterThan(0);
-    expect(within(table).getAllByText(/Partite di giro: escluse/).length).toBeGreaterThan(0);
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(10);
+    expect(
+      within(table).getByRole('link', { name: 'Apri il bilancio del Senato 2025' }),
+    ).toBeTruthy();
+    expect(
+      within(table).getByRole('link', { name: 'Apri il bilancio del Senato 2024' }),
+    ).toBeTruthy();
+    expect(
+      within(table).queryByRole('link', { name: 'Apri il bilancio del Senato 2023' }),
+    ).toBeNull();
+    expect(within(table).getByRole('columnheader', { name: /Spese nette/ })).toBeTruthy();
+    expect(within(table).getByRole('columnheader', { name: /Spese lorde/ })).toBeTruthy();
+    expect(within(table).getByRole('columnheader', { name: /Risparmi inclusi/ })).toBeTruthy();
+    expect(within(table).getAllByLabelText(/Partite di giro/).length).toBeGreaterThan(0);
   });
 });
