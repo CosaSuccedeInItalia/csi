@@ -23,8 +23,8 @@ export default async function SenatoOverviewPage() {
         snapshot={latest}
         title="Come spende il Senato della Repubblica"
         description="Preventivi, consuntivi e fonti ufficiali disponibili per ciascun esercizio."
+        guide={<SenatoGuide importedAt={latest.importedAt} payload={latest.payload} />}
       />
-      <SenatoGuide importedAt={latest.importedAt} payload={latest.payload} />
       <SenatoOverviewContent latest={latest} history={archive.history} years={archive.years} />
     </div>
   );

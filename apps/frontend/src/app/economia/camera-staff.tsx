@@ -49,6 +49,21 @@ const employees = [
   ['1020', 'Oneri accessori'],
 ] as const;
 
+export function BudgetPeopleCard({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <article className="camera-budget-panel">
+      <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
+      {children}
+    </article>
+  );
+}
+
 function Spending({
   entry,
   chapters,
@@ -124,8 +139,7 @@ export async function CameraStaff({
         Deputati e dipendenti della Camera
       </h2>
       <div className="grid gap-3 md:grid-cols-2">
-        <article className="camera-budget-panel">
-          <h3 className="text-sm font-medium text-muted-foreground">Deputati</h3>
+        <BudgetPeopleCard title="Deputati">
           <div className={inOffice ? 'grid grid-cols-2 gap-3' : undefined}>
             <div className="min-w-0">
               <p className="mt-1 text-xl font-semibold tabular-nums">{seats}</p>
@@ -159,11 +173,8 @@ export async function CameraStaff({
             )}
           </div>
           {!overview && <Spending entry={entry} chapters={deputies} />}
-        </article>
-        <article className="camera-budget-panel">
-          <h3 className="text-sm font-medium text-muted-foreground">
-            Dipendenti dell’Amministrazione
-          </h3>
+        </BudgetPeopleCard>
+        <BudgetPeopleCard title="Dipendenti dell’Amministrazione">
           {latest ? (
             <>
               <p className="mt-1 text-xl font-semibold tabular-nums">
@@ -185,7 +196,7 @@ export async function CameraStaff({
             </p>
           )}
           {!overview && <Spending entry={entry} chapters={employees} />}
-        </article>
+        </BudgetPeopleCard>
       </div>
       {observations.length > 1 && (
         <details className="border-t border-border pt-3 text-sm">

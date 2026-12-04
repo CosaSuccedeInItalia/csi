@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { SenatoGuide } from '../../senato-guide';
 import { loadSenatoSnapshot } from '../../senato-data';
-import { formatDate } from '../../senato-model';
-import { SenatoDetailContent, SenatoForecast2025Content } from '../../senato-views';
+import { SenatoDetailContent, SenatoForecast2025Content, SenatoHeader } from '../../senato-views';
 
 type Props = { params: Promise<{ anno: string }> };
 
@@ -20,42 +18,36 @@ export default async function SenatoYearPage({ params }: Props) {
   const { anno } = await params;
   if (!/^\d{4}$/.test(anno)) notFound();
   const year = Number(anno);
-  const snapshot = await loadSenatoSnapshot(year);
+  const [snapshot, previous] = await Promise.all([
+    loadSenatoSnapshot(year),
+    year === 2025 ? Promise.resolve(null) : loadSenatoSnapshot(year - 1),
+  ]);
 
   if (snapshot) {
     if (year === 2025 && snapshot.payload.dettaglio_preventivo_2025) {
       return (
         <div className="camera-budget senato-budget">
-          <header className="camera-budget-heading">
-            <Link href="/economia/senato" className="text-sm underline underline-offset-4">
-              ← Storico Senato
-            </Link>
-            <h1>Preventivo iniziale 2025 del Senato</h1>
-            <p>
-              Documento previsionale. Importato il{' '}
-              <time dateTime={snapshot.importedAt}>{formatDate(snapshot.importedAt)}</time>.
-            </p>
-          </header>
-          <SenatoGuide importedAt={snapshot.importedAt} payload={snapshot.payload} />
+          <SenatoHeader
+            snapshot={snapshot}
+            title="Preventivo iniziale 2025 del Senato"
+            description="Documento previsionale. Consuntivo e pagamenti non sono disponibili in questa scheda."
+            backHref="/economia/senato"
+            guide={<SenatoGuide importedAt={snapshot.importedAt} payload={snapshot.payload} />}
+          />
           <SenatoForecast2025Content snapshot={snapshot} />
         </div>
       );
     }
     return (
       <div className="camera-budget senato-budget">
-        <header className="camera-budget-heading">
-          <Link href="/economia/senato" className="text-sm underline underline-offset-4">
-            ← Storico Senato
-          </Link>
-          <h1>Bilancio {snapshot.referenceYear} del Senato della Repubblica</h1>
-          <p>
-            Importato il{' '}
-            <time dateTime={snapshot.importedAt}>{formatDate(snapshot.importedAt)}</time> ·
-            riferimento {snapshot.referenceYear}.
-          </p>
-        </header>
-        <SenatoGuide importedAt={snapshot.importedAt} payload={snapshot.payload} />
-        <SenatoDetailContent snapshot={snapshot} />
+        <SenatoHeader
+          snapshot={snapshot}
+          title={`Bilancio ${snapshot.referenceYear} del Senato della Repubblica`}
+          description={`Preventivo e consuntivo dell’esercizio ${snapshot.referenceYear}, nei perimetri riportati dalle fonti.`}
+          backHref="/economia/senato"
+          guide={<SenatoGuide importedAt={snapshot.importedAt} payload={snapshot.payload} />}
+        />
+        <SenatoDetailContent snapshot={snapshot} previous={previous} />
       </div>
     );
   }
@@ -65,16 +57,13 @@ export default async function SenatoYearPage({ params }: Props) {
     if (latest?.payload.dettaglio_preventivo_2025) {
       return (
         <div className="camera-budget senato-budget">
-          <header className="camera-budget-heading">
-            <Link href="/economia/senato" className="text-sm underline underline-offset-4">
-              ← Storico Senato
-            </Link>
-            <h1>Preventivo iniziale 2025 del Senato</h1>
-            <p>
-              Documento previsionale importato il{' '}
-              <time dateTime={latest.importedAt}>{formatDate(latest.importedAt)}</time>.
-            </p>
-          </header>
+          <SenatoHeader
+            snapshot={latest}
+            title="Preventivo iniziale 2025 del Senato"
+            description="Documento previsionale. Consuntivo e pagamenti non sono disponibili in questa scheda."
+            backHref="/economia/senato"
+            guide={<SenatoGuide importedAt={latest.importedAt} payload={latest.payload} />}
+          />
           <SenatoForecast2025Content snapshot={latest} />
         </div>
       );

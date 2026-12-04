@@ -17,7 +17,7 @@ const icons = {
   change: 'M3 17h18M5 13l4-4 4 3 6-7m-4 0h4v4',
 };
 
-function MetricCard({
+export function BudgetMetricCard({
   label,
   value,
   tone,
@@ -113,7 +113,7 @@ export function AnnualSummary({
       aria-label="Riepilogo dell’anno"
       className="grid gap-3 md:grid-cols-3 xl:grid-cols-1 xl:auto-rows-fr"
     >
-      <MetricCard
+      <BudgetMetricCard
         label="Preventivato in cassa"
         value={money(planned / 100)}
         tone="violet"
@@ -124,7 +124,7 @@ export function AnnualSummary({
           ratio == null ? 'Previsione di cassa dell’anno' : 'del preventivo rimasto disponibile'
         }
       />
-      <MetricCard
+      <BudgetMetricCard
         label="Effettivamente pagato"
         value={money(paid == null ? null : paid / 100)}
         tone="blue"
@@ -133,7 +133,7 @@ export function AnnualSummary({
         ratio={ratio}
         caption={ratio == null ? 'Pagamenti del consuntivo' : 'del preventivo di cassa pagato'}
       />
-      <MetricCard
+      <BudgetMetricCard
         label="Differenza dal preventivo"
         value={change(diff == null ? null : diff / 100)}
         tone={diff != null && diff > 0 ? 'red' : 'green'}
@@ -158,7 +158,7 @@ export function AnnualSummary({
           previousLabel={`Preventivo ${entry.anno}`}
           currentLabel={`Pagamenti ${entry.anno}`}
         />
-      </MetricCard>
+      </BudgetMetricCard>
     </section>
   );
 }

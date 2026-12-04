@@ -76,8 +76,10 @@ export function ChapterProgress({
   );
 }
 
-function sum(rows: Row[], key: 'before' | 'after') {
-  const values = rows.map((row) => row[key]).filter((value) => value !== null);
+function sum(rows: Row[], key: 'before' | 'after', requireComplete: boolean) {
+  const allValues = rows.map((row) => row[key]);
+  if (requireComplete && allValues.some((value) => value === null)) return null;
+  const values = allValues.filter((value) => value !== null);
   return values.length
     ? values.reduce((total, value) => total + Math.round(value * 100), 0) / 100
     : null;
@@ -90,6 +92,8 @@ export function ChapterGrid({
   year,
   groupPrefix = 'annual-title',
   caption = 'Capitoli di spesa annuali',
+  requireCompleteGroup = false,
+  singleValueLabel,
 }: {
   groups: Group[];
   beforeLabel: string;
@@ -97,11 +101,14 @@ export function ChapterGrid({
   year: number;
   groupPrefix?: string;
   caption?: string;
+  requireCompleteGroup?: boolean;
+  singleValueLabel?: string;
 }) {
   const [filter, setFilter] = useState<(typeof filters)[number][0]>('all');
   const [query, setQuery] = useState('');
   const [collapsed, setCollapsed] = useState(() => groups.map(({ id }) => id));
   const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>({});
+  const columnCount = singleValueLabel ? 2 : 5;
   useEffect(() => {
     function revealLinkedChapter() {
       const anchor = window.location.hash.slice(1);
@@ -131,28 +138,30 @@ export function ChapterGrid({
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border p-2.5">
-        <div className="flex flex-wrap gap-1.5" aria-label="Filtra per scostamento" role="group">
-          {filters.map(([id, label]) => (
-            <button
-              type="button"
-              key={id}
-              onClick={() => {
-                setFilter(id);
-                setExpandedChapters({});
-              }}
-              aria-pressed={filter === id}
-              className={`inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-ring ${filter === id ? 'bg-muted text-foreground' : 'hover:bg-muted/50'}`}
-            >
-              {id !== 'all' && (
-                <span
-                  aria-hidden="true"
-                  className={`size-2 rounded-full ${id === 'over' ? 'bg-red-500' : 'bg-emerald-500'}`}
-                />
-              )}
-              {label}
-            </button>
-          ))}
-        </div>
+        {!singleValueLabel && (
+          <div className="flex flex-wrap gap-1.5" aria-label="Filtra per scostamento" role="group">
+            {filters.map(([id, label]) => (
+              <button
+                type="button"
+                key={id}
+                onClick={() => {
+                  setFilter(id);
+                  setExpandedChapters({});
+                }}
+                aria-pressed={filter === id}
+                className={`inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-ring ${filter === id ? 'bg-muted text-foreground' : 'hover:bg-muted/50'}`}
+              >
+                {id !== 'all' && (
+                  <span
+                    aria-hidden="true"
+                    className={`size-2 rounded-full ${id === 'over' ? 'bg-red-500' : 'bg-emerald-500'}`}
+                  />
+                )}
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <label className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-2.5 py-1.5">
           <span aria-hidden="true" className="text-muted-foreground">
             ⌕
@@ -172,31 +181,41 @@ export function ChapterGrid({
         </label>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[49rem] table-fixed text-sm [&_td]:border-s [&_td]:border-border [&_td]:px-2.5 [&_td]:py-1.5 [&_th]:px-2.5 [&_th]:py-1.5">
+        <table
+          className={`w-full ${singleValueLabel ? 'min-w-[34rem]' : 'min-w-[49rem]'} table-fixed text-sm [&_td]:border-s [&_td]:border-border [&_td]:px-2.5 [&_td]:py-1.5 [&_th]:px-2.5 [&_th]:py-1.5`}
+        >
           <caption className="sr-only">{caption}</caption>
           <thead className="border-b border-border bg-muted/30 text-xs text-muted-foreground">
             <tr>
               <th scope="col" className="text-left">
                 Capitolo
               </th>
-              <th scope="col" className="w-36 border-s border-border text-left">
-                Rapporto al riferimento
-              </th>
-              <th scope="col" className="w-36 border-s border-border text-right">
-                {beforeLabel}
-              </th>
-              <th scope="col" className="w-36 border-s border-border text-right">
-                {afterLabel}
-              </th>
-              <th scope="col" className="w-32 border-s border-border text-right">
-                Scostamento
-              </th>
+              {singleValueLabel ? (
+                <th scope="col" className="w-40 border-s border-border text-right">
+                  {singleValueLabel}
+                </th>
+              ) : (
+                <>
+                  <th scope="col" className="w-36 border-s border-border text-left">
+                    Rapporto al riferimento
+                  </th>
+                  <th scope="col" className="w-36 border-s border-border text-right">
+                    {beforeLabel}
+                  </th>
+                  <th scope="col" className="w-36 border-s border-border text-right">
+                    {afterLabel}
+                  </th>
+                  <th scope="col" className="w-32 border-s border-border text-right">
+                    Scostamento
+                  </th>
+                </>
+              )}
             </tr>
           </thead>
           {visible.map(({ id, label, rows }) => {
             const open = !collapsed.includes(id);
-            const before = sum(rows, 'before');
-            const after = sum(rows, 'after');
+            const before = singleValueLabel ? null : sum(rows, 'before', requireCompleteGroup);
+            const after = sum(rows, 'after', requireCompleteGroup);
             const delta = before == null || after == null ? null : after - before;
             return (
               <tbody
@@ -240,16 +259,24 @@ export function ChapterGrid({
                       </span>
                     </button>
                   </th>
-                  <td>
-                    <ChapterProgress before={before} after={after} />
-                  </td>
-                  <td className="whitespace-nowrap text-right tabular-nums">{money(before)}</td>
-                  <td className="whitespace-nowrap text-right tabular-nums">{money(after)}</td>
-                  <td
-                    className={`whitespace-nowrap text-right tabular-nums ${delta == null || Math.round(delta * 100) === 0 ? '' : delta > 0 ? 'bg-red-500/10 text-red-700 dark:text-red-300' : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'}`}
-                  >
-                    {change(delta)}
-                  </td>
+                  {singleValueLabel ? (
+                    <td className="whitespace-nowrap text-right font-semibold tabular-nums">
+                      {money(after)}
+                    </td>
+                  ) : (
+                    <>
+                      <td>
+                        <ChapterProgress before={before} after={after} />
+                      </td>
+                      <td className="whitespace-nowrap text-right tabular-nums">{money(before)}</td>
+                      <td className="whitespace-nowrap text-right tabular-nums">{money(after)}</td>
+                      <td
+                        className={`whitespace-nowrap text-right tabular-nums ${delta == null || Math.round(delta * 100) === 0 ? '' : delta > 0 ? 'bg-red-500/10 text-red-700 dark:text-red-300' : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'}`}
+                      >
+                        {change(delta)}
+                      </td>
+                    </>
+                  )}
                 </tr>
                 {open &&
                   rows.map(
@@ -280,34 +307,42 @@ export function ChapterGrid({
                               {content}
                             </DisclosureState.Provider>
                           </th>
-                          <td>
-                            <ChapterProgress before={base} after={current} />
-                          </td>
-                          <td className="whitespace-nowrap text-right tabular-nums">
-                            {money(base)}
-                          </td>
-                          <td className="whitespace-nowrap text-right font-semibold tabular-nums">
-                            {money(current)}
-                          </td>
-                          <td
-                            className={`text-right ${base == null || current == null || base === current ? '' : current > base ? 'bg-red-500/10' : 'bg-emerald-500/10'}`}
-                          >
-                            <AnnualVariation
-                              year={year}
-                              label={chapterLabel}
-                              previous={base == null ? null : Math.round(base * 100)}
-                              current={current == null ? null : Math.round(current * 100)}
-                              previousLabel={beforeLabel}
-                              currentLabel={afterLabel}
-                            />
-                          </td>
+                          {singleValueLabel ? (
+                            <td className="whitespace-nowrap text-right font-semibold tabular-nums">
+                              {money(current)}
+                            </td>
+                          ) : (
+                            <>
+                              <td>
+                                <ChapterProgress before={base} after={current} />
+                              </td>
+                              <td className="whitespace-nowrap text-right tabular-nums">
+                                {money(base)}
+                              </td>
+                              <td className="whitespace-nowrap text-right font-semibold tabular-nums">
+                                {money(current)}
+                              </td>
+                              <td
+                                className={`text-right ${base == null || current == null || base === current ? '' : current > base ? 'bg-red-500/10' : 'bg-emerald-500/10'}`}
+                              >
+                                <AnnualVariation
+                                  year={year}
+                                  label={chapterLabel}
+                                  previous={base == null ? null : Math.round(base * 100)}
+                                  current={current == null ? null : Math.round(current * 100)}
+                                  previousLabel={beforeLabel}
+                                  currentLabel={afterLabel}
+                                />
+                              </td>
+                            </>
+                          )}
                         </tr>
                         {breakdown &&
                           expandedChapters[code] &&
                           breakdown.items.map((item) =>
                             'heading' in item ? (
                               <tr key={item.heading} className="bg-muted/45 text-xs font-semibold">
-                                <td colSpan={5} className="!ps-10">
+                                <td colSpan={columnCount} className="!ps-10">
                                   {item.heading}
                                 </td>
                               </tr>
@@ -320,7 +355,7 @@ export function ChapterGrid({
                                   {'description' in item ? item.description : item.name}
                                 </th>
                                 {'amount' in item ? (
-                                  <td colSpan={4}>
+                                  <td colSpan={columnCount - 1}>
                                     <div className="flex items-baseline justify-between gap-3">
                                       <span className="text-muted-foreground">
                                         {breakdown.label}
@@ -364,7 +399,7 @@ export function ChapterGrid({
                           )}
                         {expandedContent && expandedChapters[code] && (
                           <tr className="bg-muted/15">
-                            <td colSpan={5}>{expandedContent}</td>
+                            <td colSpan={columnCount}>{expandedContent}</td>
                           </tr>
                         )}
                       </Fragment>
@@ -376,7 +411,7 @@ export function ChapterGrid({
           {visible.length === 0 && (
             <tbody>
               <tr>
-                <td colSpan={5} className="text-muted-foreground">
+                <td colSpan={columnCount} className="text-muted-foreground">
                   <p role="status" className="py-6 text-center">
                     Nessun capitolo corrisponde ai filtri.
                   </p>
