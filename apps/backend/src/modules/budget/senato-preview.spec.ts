@@ -12,8 +12,23 @@ describe('anteprima Senato', () => {
       switchToHttp: () => ({ getRequest: () => ({ get: () => token }) }),
     }) as unknown as ExecutionContext;
 
-  it('nega senza opt-in, token, o con token errato', () => {
-    process.env = { ...original, CSI_SENATO_PREVIEW_TOKEN: 'a'.repeat(32) };
+  it('nega production anche con opt-in e token valido', () => {
+    process.env = {
+      ...original,
+      NODE_ENV: 'production',
+      CSI_SENATO_PREVIEW: '1',
+      CSI_SENATO_PREVIEW_TOKEN: 'a'.repeat(32),
+    };
+    expect(() => new SenatoPreviewGuard().canActivate(context('a'.repeat(32)))).toThrow();
+  });
+
+  it('nega senza opt-in, token, o con token errato e consente development autorizzato', () => {
+    process.env = {
+      ...original,
+      NODE_ENV: 'development',
+      CSI_SENATO_PREVIEW: '0',
+      CSI_SENATO_PREVIEW_TOKEN: 'a'.repeat(32),
+    };
     const guard = new SenatoPreviewGuard();
     expect(() => guard.canActivate(context('a'.repeat(32)))).toThrow();
     process.env.CSI_SENATO_PREVIEW = '1';

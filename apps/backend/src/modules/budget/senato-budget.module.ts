@@ -26,6 +26,7 @@ export class SenatoPreviewGuard implements CanActivate {
     const expectedBytes = Buffer.from(expected);
     const suppliedBytes = Buffer.from(supplied);
     if (
+      process.env.NODE_ENV !== 'development' ||
       process.env.CSI_SENATO_PREVIEW !== '1' ||
       expectedBytes.length < 32 ||
       expectedBytes.length !== suppliedBytes.length ||
