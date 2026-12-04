@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { GuideDrawer } from './guide-drawer';
 import type { SenatoDocument } from './senato-data';
+import { getSenatoReviewNotes } from './senato-model';
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -45,11 +46,14 @@ function DocumentSources({ payload }: { payload: SenatoDocument }) {
 
 export function SenatoGuide({
   importedAt,
+  contentSha256,
   payload,
 }: {
   importedAt: string;
+  contentSha256: string;
   payload: SenatoDocument;
 }) {
+  const reviewNotes = getSenatoReviewNotes(payload);
   return (
     <GuideDrawer
       collectedAt={importedAt}
@@ -59,9 +63,68 @@ export function SenatoGuide({
       closeLabel="Chiudi guida e fonti del Senato"
     >
       <div className="grid gap-6">
+        {(payload.stato || reviewNotes.length > 0) && (
+          <section className="grid gap-2">
+            <h2 className="font-semibold">Stato e limiti della raccolta</h2>
+            {payload.stato && (
+              <p className="text-sm">Stato della raccolta: {payload.stato.replaceAll('_', ' ')}</p>
+            )}
+            {reviewNotes.length > 0 && (
+              <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
+                {reviewNotes.map((note, index) => (
+                  <li key={`${index}-${note}`}>{note}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+        {(payload.serie_personale || payload.serie_senatori) && (
+          <section className="grid gap-2">
+            <h2 className="font-semibold">Persone e Amministrazione</h2>
+            {payload.serie_personale && (
+              <div className="grid gap-1 text-sm text-muted-foreground">
+                <p>
+                  {payload.serie_personale.nota ??
+                    'La serie riporta i conteggi pubblicati per anno, distinti dal costo del personale.'}
+                </p>
+                {payload.serie_personale.riuso && <p>Riuso: {payload.serie_personale.riuso}</p>}
+                {payload.serie_personale.consultato_il && (
+                  <p>Consultato il {payload.serie_personale.consultato_il}.</p>
+                )}
+              </div>
+            )}
+            {payload.serie_senatori && (
+              <div className="grid gap-1 text-sm text-muted-foreground">
+                {payload.serie_senatori.metodo && <p>{payload.serie_senatori.metodo}</p>}
+                {payload.serie_senatori.consultato_il && (
+                  <p>Consultato il {payload.serie_senatori.consultato_il}.</p>
+                )}
+                {payload.serie_senatori.limitazioni && (
+                  <ul className="list-disc space-y-1 ps-5">
+                    {payload.serie_senatori.limitazioni.map((note, index) => (
+                      <li key={`${index}-${note}`}>{note}</li>
+                    ))}
+                  </ul>
+                )}
+                {payload.serie_senatori.query?.length ? (
+                  <ul className="list-disc space-y-1 ps-5">
+                    {payload.serie_senatori.query.map((query, index) => (
+                      <li key={`${index}-${query}`} className="break-all font-mono text-xs">
+                        {query}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            )}
+          </section>
+        )}
         <section className="grid gap-2">
           <h2 className="font-semibold">Documenti e fonti</h2>
           <DocumentSources payload={payload} />
+          <p className="text-xs text-muted-foreground">
+            Impronta SHA-256 del contenuto: <span className="font-mono">{contentSha256}</span>
+          </p>
         </section>
         {payload.definizioni && (
           <section className="grid gap-2">

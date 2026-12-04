@@ -28,11 +28,16 @@ export default async function SenatoYearPage({ params }: Props) {
       return (
         <div className="camera-budget senato-budget">
           <SenatoHeader
-            snapshot={snapshot}
             title="Preventivo iniziale 2025 del Senato"
             description="Documento previsionale. Consuntivo e pagamenti non sono disponibili in questa scheda."
             backHref="/economia/senato"
-            guide={<SenatoGuide importedAt={snapshot.importedAt} payload={snapshot.payload} />}
+            guide={
+              <SenatoGuide
+                importedAt={snapshot.importedAt}
+                contentSha256={snapshot.contentSha256}
+                payload={snapshot.payload}
+              />
+            }
           />
           <SenatoForecast2025Content snapshot={snapshot} />
         </div>
@@ -41,11 +46,16 @@ export default async function SenatoYearPage({ params }: Props) {
     return (
       <div className="camera-budget senato-budget">
         <SenatoHeader
-          snapshot={snapshot}
           title={`Bilancio ${snapshot.referenceYear} del Senato della Repubblica`}
           description={`Preventivo e consuntivo dell’esercizio ${snapshot.referenceYear}, nei perimetri riportati dalle fonti.`}
           backHref="/economia/senato"
-          guide={<SenatoGuide importedAt={snapshot.importedAt} payload={snapshot.payload} />}
+          guide={
+            <SenatoGuide
+              importedAt={snapshot.importedAt}
+              contentSha256={snapshot.contentSha256}
+              payload={snapshot.payload}
+            />
+          }
         />
         <SenatoDetailContent snapshot={snapshot} previous={previous} />
       </div>
@@ -58,11 +68,16 @@ export default async function SenatoYearPage({ params }: Props) {
       return (
         <div className="camera-budget senato-budget">
           <SenatoHeader
-            snapshot={latest}
             title="Preventivo iniziale 2025 del Senato"
             description="Documento previsionale. Consuntivo e pagamenti non sono disponibili in questa scheda."
             backHref="/economia/senato"
-            guide={<SenatoGuide importedAt={latest.importedAt} payload={latest.payload} />}
+            guide={
+              <SenatoGuide
+                importedAt={latest.importedAt}
+                contentSha256={latest.contentSha256}
+                payload={latest.payload}
+              />
+            }
           />
           <SenatoForecast2025Content snapshot={latest} />
         </div>

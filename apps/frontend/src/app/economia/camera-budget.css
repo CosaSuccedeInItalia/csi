@@ -38,7 +38,7 @@
 }
 
 .senato-budget {
-  gap: 20px;
+  gap: 18px;
 }
 
 .senato-budget .senato-source-link,
@@ -477,13 +477,6 @@
   overflow-wrap: anywhere;
 }
 
-.senato-people-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 12px;
-}
-
 .senato-primary-link {
   display: inline-flex;
   width: fit-content;
@@ -498,10 +491,6 @@
 }
 
 @media (max-width: 760px) {
-  .senato-people-grid {
-    grid-template-columns: 1fr;
-  }
-
   .senato-budget .senato-content-hash {
     display: none;
   }

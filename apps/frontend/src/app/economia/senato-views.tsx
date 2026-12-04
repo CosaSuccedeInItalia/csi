@@ -20,7 +20,6 @@ import {
   euroFromCents,
   formatDate,
   formatEuroAmount,
-  getSenatoReviewNotes,
   getSenatoYearTotals,
   isComparableWithPrevious,
   parseEuroAmount,
@@ -50,7 +49,7 @@ function ExternalSource({
   const href = sourcePageUrl(source?.url, source?.pagina_pdf);
   if (!href) return null;
   return (
-    <a className="senato-source-link" href={href} target="_blank" rel="noreferrer">
+    <a className="underline underline-offset-4" href={href} target="_blank" rel="noreferrer">
       {children} <span aria-hidden="true">↗</span>
     </a>
   );
@@ -104,22 +103,11 @@ export function SenatoYearSummary({
       const value = getSenatoYearTotals(entry.payload)[key];
       return value == null ? [] : [{ year: entry.referenceYear, value }];
     });
-  const paidTone = totals.paidTotal == null ? null : 'green';
-
   return (
-    <section className="grid gap-3" aria-labelledby="senato-year-summary">
-      <div className="grid gap-1">
-        <h2 id="senato-year-summary" className="text-lg font-semibold">
-          Spese {snapshot.referenceYear}
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Le tre misure coprono i capitoli di spesa corrente e in conto capitale; le partite di giro
-          restano distinte.
-        </p>
-      </div>
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(14rem,1fr)_minmax(0,4fr)]">
+    <section className="grid gap-3" aria-label={`Riepilogo dell’anno ${snapshot.referenceYear}`}>
+      <div className="grid gap-3 xl:grid-cols-[minmax(14rem,1fr)_minmax(0,4fr)]">
         <section
-          className="grid gap-3 md:grid-cols-2 xl:grid-cols-1 xl:auto-rows-fr"
+          className="grid gap-3 md:grid-cols-3 xl:grid-cols-1 xl:auto-rows-fr"
           aria-label={`Riepilogo delle spese del ${snapshot.referenceYear}`}
         >
           <BudgetMetricCard
@@ -148,18 +136,13 @@ export function SenatoYearSummary({
             trend={trend('actual')}
             ratio={null}
             caption="Somma dei consuntivi disponibili nello stesso perimetro."
-          />
-          {totals.paidTotal != null && paidTone && (
-            <BudgetMetricCard
-              label="Somme effettivamente erogate"
-              value={euroFromCents(totals.paidTotal)}
-              tone={paidTone}
-              icon="paid"
-              trend={trend('paidTotal')}
-              ratio={null}
-              caption="Quadratura generale pubblicata · perimetro distinto dai titoli I–II."
-            />
-          )}
+          >
+            {totals.paidTotal != null && (
+              <span className="text-xs text-muted-foreground">
+                Somme erogate · quadratura generale: {euroFromCents(totals.paidTotal)}
+              </span>
+            )}
+          </BudgetMetricCard>
         </section>
         {chartItems.length ? (
           <SpendingChart
@@ -449,27 +432,6 @@ function ArticleRow({ article }: { article: SenatoArticle }) {
   );
 }
 
-function SenatoReviewNotes({ payload }: { payload: SenatoDocument }) {
-  const notes = getSenatoReviewNotes(payload);
-  if (!payload.stato && notes.length === 0) return null;
-  return (
-    <section className="senato-review-note" aria-label="Stato e limiti della raccolta">
-      {payload.stato && (
-        <p>
-          <strong>Stato della raccolta:</strong> {payload.stato.replaceAll('_', ' ')}
-        </p>
-      )}
-      {notes.length > 0 && (
-        <ul className="list-disc space-y-1 ps-5">
-          {notes.map((note, index) => (
-            <li key={`${index}-${note}`}>{note}</li>
-          ))}
-        </ul>
-      )}
-    </section>
-  );
-}
-
 export function SenatoDetailContent({
   snapshot,
   previous,
@@ -480,9 +442,8 @@ export function SenatoDetailContent({
   const payload = snapshot.payload;
 
   return (
-    <div className="grid gap-5">
-      <SenatoReviewNotes payload={payload} />
-      <PersonnelSeries document={payload} />
+    <div className="grid gap-4">
+      <PersonnelSeries document={payload} year={snapshot.referenceYear} />
       <SenatoYearSummary
         snapshot={snapshot}
         history={[...(previous ? [previous] : []), snapshot]}
@@ -586,27 +547,45 @@ function SnapshotHistory({
 
   return (
     <BudgetHistoryTable
-      title="Bilanci anno per anno"
-      description="La serie pubblicata riporta consuntivi 2015–2024 e previsione iniziale 2025. I totali della serie e le quadrature dei capitoli restano distinti; il confronto fra anni si apre solo nelle schede con criteri e capitoli verificati."
-      tableClassName="senato-table"
+      title="Spesa anno per anno"
+      description="Consuntivi, previsione e somme erogate nei perimetri pubblicati. Gli importi mancanti restano non disponibili, non sono riportati come zero."
     >
       <caption className="sr-only">Serie annuale del bilancio del Senato dal 2015 al 2025</caption>
-      <thead>
+      <thead className="border-b border-border bg-muted/50 text-muted-foreground">
         <tr>
-          <th scope="col">Esercizio</th>
-          <th scope="col">Misura</th>
-          <th scope="col">Spese nette · serie</th>
-          <th scope="col">Spese lorde · serie</th>
-          <th scope="col">Risparmi</th>
-          <th scope="col">Partite di giro</th>
-          <th scope="col">Previsione iniziale · I–II</th>
-          <th scope="col">Previsione definitiva · I–II</th>
-          <th scope="col">Consuntivo capitoli · I–II</th>
-          <th scope="col">Quadratura · somme erogate</th>
-          <th scope="col">Fonte</th>
+          <th scope="col" rowSpan={2} className="text-left">
+            Anno
+          </th>
+          <th scope="col" colSpan={2} className="border-s border-border text-center">
+            Serie annuale
+          </th>
+          <th scope="col" colSpan={3} className="border-s border-border text-center">
+            Capitoli di spesa I–II
+          </th>
+          <th scope="col" className="border-s border-border text-center">
+            Quadratura
+          </th>
+        </tr>
+        <tr className="border-t border-border text-xs">
+          {[
+            'Spese nette',
+            'Spese lorde',
+            'Previsione iniziale',
+            'Previsione definitiva',
+            'Consuntivo',
+            'Somme erogate',
+          ].map((label, index) => (
+            <th
+              key={label}
+              scope="col"
+              className={`${index === 0 || index === 2 || index === 5 ? 'border-s border-border' : ''} text-right`}
+            >
+              {label}
+            </th>
+          ))}
         </tr>
       </thead>
-      <tbody>
+      <tbody className="divide-y divide-border">
         {orderedRows.map((row) => {
           const totals = row.snapshot ? getSenatoYearTotals(row.snapshot.payload) : null;
           const detailAvailable = row.snapshot != null || (row.year === 2025 && forecastDetail);
@@ -615,61 +594,75 @@ function SnapshotHistory({
             row.forecast?.fonte_url ||
             row.snapshot?.payload.fonti?.[0]?.url;
           const page = row.annual?.pagina_pdf ?? row.forecast?.pagina_pdf;
-          const partite =
-            row.annual?.partite_di_giro_incluse == null
-              ? 'Non documentate'
-              : row.annual.partite_di_giro_incluse
-                ? 'Incluse'
-                : 'Escluse';
+          const sourceHref = sourcePageUrl(source, page);
+          const partite = row.forecast
+            ? 'Partite di giro: non indicate'
+            : row.annual?.partite_di_giro_incluse == null
+              ? 'Partite di giro: non documentate'
+              : `Partite di giro: ${row.annual.partite_di_giro_incluse ? 'incluse' : 'escluse'}`;
+          const measure = row.forecast
+            ? 'Previsione iniziale'
+            : row.annual
+              ? 'Consuntivo'
+              : 'Bilancio acquisito';
+          const savings =
+            row.annual?.risparmi_inclusi_nel_lordo_euro ?? row.forecast?.risparmi_previsti_euro;
 
           return (
-            <tr key={row.year}>
-              <th scope="row">
+            <tr key={row.year} className="hover:bg-muted/40">
+              <th scope="row" className="text-left">
                 {detailAvailable ? (
-                  <Link className="senato-year-link" href={`/economia/senato/${row.year}`}>
+                  <Link
+                    href={`/economia/senato/${row.year}`}
+                    className="inline-flex items-center gap-2 font-semibold underline decoration-border underline-offset-4 hover:decoration-current"
+                    aria-label={`Apri il bilancio del Senato ${row.year}`}
+                  >
                     {row.year} <span aria-hidden="true">↗</span>
                   </Link>
                 ) : (
-                  row.year
+                  <span className="font-semibold">{row.year}</span>
                 )}
-                {!detailAvailable && (
-                  <span className="senato-muted-line">Dettaglio non disponibile</span>
+                <span className="block text-xs text-muted-foreground">
+                  {detailAvailable ? measure : 'Dettaglio non disponibile'}
+                </span>
+                {sourceHref && (
+                  <a
+                    className="mt-1 inline-block text-xs underline underline-offset-4"
+                    href={sourceHref}
+                  >
+                    Fonte ufficiale
+                  </a>
                 )}
               </th>
-              <td>
-                {row.forecast
-                  ? 'Previsione iniziale'
-                  : row.annual
-                    ? 'Consuntivo'
-                    : 'Bilancio acquisito'}
-              </td>
-              <td>
+              <td className="border-s border-border text-right font-medium tabular-nums">
                 {formatEuroAmount(
                   row.annual?.consuntivo_spese_titoli_I_II_netto_risparmi_euro ??
                     row.forecast?.spese_nette_euro,
                 )}
               </td>
-              <td>
+              <td className="text-right font-medium tabular-nums">
                 {formatEuroAmount(
                   row.annual?.consuntivo_spese_titoli_I_II_lordo_risparmi_euro ??
                     row.forecast?.spese_lorde_euro,
                 )}
-              </td>
-              <td>
-                {formatEuroAmount(
-                  row.annual?.risparmi_inclusi_nel_lordo_euro ??
-                    row.forecast?.risparmi_previsti_euro,
+                {savings != null && (
+                  <span className="block text-xs font-normal text-muted-foreground">
+                    Risparmi: {formatEuroAmount(savings)}
+                  </span>
                 )}
+                <span className="block text-xs font-normal text-muted-foreground">{partite}</span>
               </td>
-              <td>{row.forecast ? 'Non indicato' : row.annual ? partite : 'Non disponibile'}</td>
-              <td>{euroFromCents(totals?.initial)}</td>
-              <td>{euroFromCents(totals?.final)}</td>
-              <td>{euroFromCents(totals?.actual)}</td>
-              <td>{euroFromCents(totals?.paidTotal)}</td>
-              <td>
-                <ExternalSource source={source ? { url: source, pagina_pdf: page } : null}>
-                  Apri fonte
-                </ExternalSource>
+              <td className="border-s border-border text-right font-medium tabular-nums">
+                {euroFromCents(totals?.initial)}
+              </td>
+              <td className="text-right font-medium tabular-nums">
+                {euroFromCents(totals?.final)}
+              </td>
+              <td className="text-right font-medium tabular-nums">
+                {euroFromCents(totals?.actual)}
+              </td>
+              <td className="border-s border-border text-right font-medium tabular-nums">
+                {euroFromCents(totals?.paidTotal)}
               </td>
             </tr>
           );
@@ -678,179 +671,163 @@ function SnapshotHistory({
     </BudgetHistoryTable>
   );
 }
-function PersonnelSeries({ document }: { document: SenatoDocument }) {
+function PersonnelSeries({ document, year }: { document: SenatoDocument; year?: number }) {
   const data = document.serie_personale;
   const staff = [...(data?.serie ?? [])].sort((a, b) => a.anno - b.anno);
-  const latestStaff = staff.at(-1);
+  const latestStaff = year ? staff.find((row) => row.anno === year) : staff.at(-1);
   const senatorData = document.serie_senatori;
   const senators = [...(senatorData?.serie ?? [])].sort((a, b) => a.anno - b.anno);
-  const latestSenators = senators.at(-1);
+  const latestSenators = year ? senators.find((row) => row.anno === year) : senators.at(-1);
   const peopleNumber = new Intl.NumberFormat('it-IT');
+  const observations = [
+    ...staff.map((row) => ({
+      key: `staff-${row.anno}`,
+      year: row.anno,
+      label: 'Personale amministrativo',
+      value: row.totale_pubblicato,
+      date: row.data_puntuale ? formatDate(row.data_puntuale) : String(row.anno),
+      sourceUrl: data?.fonte_url,
+      breakdown: [
+        ['Assistenti', row.assistenti],
+        ['Coadiutori', row.coadiutori],
+        ['Segretari', row.segretari],
+        ['Stenografi', row.stenografi],
+        ['Consiglieri', row.consiglieri],
+      ].filter((item): item is [string, number] => typeof item[1] === 'number'),
+    })),
+    ...senators.map((row) => ({
+      key: `senators-${row.anno}`,
+      year: row.anno,
+      label: 'Senatori in carica',
+      value: row.in_carica_totale,
+      date: row.data ?? String(row.anno),
+      sourceUrl:
+        senatorData?.fonte && /^https?:\/\//i.test(senatorData.fonte)
+          ? senatorData.fonte
+          : undefined,
+      breakdown: [
+        ['Senatori a vita inclusi', row.senatori_a_vita_inclusi],
+        ['Altri senatori', row.altri_senatori],
+      ].filter((item): item is [string, number] => typeof item[1] === 'number'),
+    })),
+  ].sort((a, b) => b.year - a.year || a.label.localeCompare(b.label, 'it'));
+
   return (
     <section className="grid gap-3" aria-labelledby="senato-people-title">
-      <div className="grid gap-1">
-        <h2 id="senato-people-title" className="text-lg font-semibold">
-          Persone e Amministrazione
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          I conteggi del personale sono separati dai dati sui senatori e mantengono le date
-          pubblicate.
-        </p>
-      </div>
-      <div className="senato-people-grid">
-        <BudgetPeopleCard title="Personale amministrativo">
-          {staff.length ? (
-            <>
-              <div>
-                <p className="text-xl font-semibold tabular-nums">
-                  {latestStaff?.totale_pubblicato == null
+      <h2 id="senato-people-title" className={year ? 'sr-only' : 'text-base font-semibold'}>
+        Senatori e dipendenti del Senato
+      </h2>
+      <div className="grid gap-3 md:grid-cols-2">
+        <BudgetPeopleCard title="Senatori">
+          {latestSenators ? (
+            <div className="grid grid-cols-2 gap-3">
+              <div className="min-w-0">
+                <p className="mt-1 text-xl font-semibold tabular-nums">
+                  {latestSenators.in_carica_totale == null
                     ? 'Non pubblicato'
-                    : peopleNumber.format(latestStaff.totale_pubblicato)}
+                    : peopleNumber.format(latestSenators.in_carica_totale)}
                 </p>
-                <p className="text-sm text-muted-foreground">
-                  Totale pubblicato · riferimento{' '}
-                  {latestStaff?.data_puntuale
-                    ? formatDate(latestStaff.data_puntuale)
-                    : latestStaff?.anno}
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Senatori in carica al {latestSenators.data ?? latestSenators.anno}
                 </p>
               </div>
-              <details className="senato-disclosure">
-                <summary>Storico delle rilevazioni ({staff.length})</summary>
-                <div className="senato-table-wrap mt-3">
-                  <table className="senato-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Anno</th>
-                        <th scope="col">Data puntuale</th>
-                        <th scope="col">Assistenti</th>
-                        <th scope="col">Coadiutori</th>
-                        <th scope="col">Segretari</th>
-                        <th scope="col">Stenografi</th>
-                        <th scope="col">Consiglieri</th>
-                        <th scope="col">Totale pubblicato</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {staff.map((row) => (
-                        <tr key={row.anno}>
-                          <th scope="row">{row.anno}</th>
-                          <td>
-                            {row.data_puntuale ? formatDate(row.data_puntuale) : 'Non pubblicata'}
-                          </td>
-                          <td>{row.assistenti ?? '—'}</td>
-                          <td>{row.coadiutori ?? '—'}</td>
-                          <td>{row.segretari ?? '—'}</td>
-                          <td>{row.stenografi ?? '—'}</td>
-                          <td>{row.consiglieri ?? '—'}</td>
-                          <td>{row.totale_pubblicato ?? '—'}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </details>
-            </>
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              Conteggi del personale non presenti in questa raccolta.
-            </p>
-          )}
-          {data?.nota && <p className="text-xs text-muted-foreground">{data.nota}</p>}
-          {data?.consultato_il && (
-            <p className="text-xs text-muted-foreground">
-              Consultato il {formatDate(data.consultato_il)}.
-            </p>
-          )}
-          {data?.fonte_url && (
-            <ExternalSource source={{ url: data.fonte_url }}>Fonte del personale</ExternalSource>
-          )}
-        </BudgetPeopleCard>
-        <BudgetPeopleCard title="Senatori">
-          {senators.length ? (
-            <>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <p className="text-xl font-semibold tabular-nums">
-                    {latestSenators?.in_carica_totale == null
-                      ? 'Non pubblicato'
-                      : peopleNumber.format(latestSenators.in_carica_totale)}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    In carica al {latestSenators?.data ?? latestSenators?.anno}
-                  </p>
-                </div>
-                <div className="grid gap-1 text-sm">
-                  <p className="flex justify-between gap-2">
-                    <span className="text-muted-foreground">A vita inclusi</span>
-                    <strong className="font-medium tabular-nums">
-                      {latestSenators?.senatori_a_vita_inclusi == null
+              <div className="min-w-0 border-s border-border ps-3">
+                <dl className="grid gap-2 text-sm">
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-muted-foreground">A vita inclusi</dt>
+                    <dd className="font-medium tabular-nums">
+                      {latestSenators.senatori_a_vita_inclusi == null
                         ? '—'
                         : peopleNumber.format(latestSenators.senatori_a_vita_inclusi)}
-                    </strong>
-                  </p>
-                  <p className="flex justify-between gap-2">
-                    <span className="text-muted-foreground">Altri</span>
-                    <strong className="font-medium tabular-nums">
-                      {latestSenators?.altri_senatori == null
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-muted-foreground">Altri</dt>
+                    <dd className="font-medium tabular-nums">
+                      {latestSenators.altri_senatori == null
                         ? '—'
                         : peopleNumber.format(latestSenators.altri_senatori)}
-                    </strong>
-                  </p>
-                </div>
+                    </dd>
+                  </div>
+                </dl>
               </div>
-              <details className="senato-disclosure">
-                <summary>Storico delle rilevazioni ({senators.length})</summary>
-                <div className="senato-table-wrap mt-3">
-                  <table className="senato-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Anno</th>
-                        <th scope="col">Data di riferimento</th>
-                        <th scope="col">In carica</th>
-                        <th scope="col">Senatori a vita inclusi</th>
-                        <th scope="col">Altri senatori</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {senators.map((row) => (
-                        <tr key={row.anno}>
-                          <th scope="row">{row.anno}</th>
-                          <td>{row.data ?? 'Non indicata'}</td>
-                          <td>{row.in_carica_totale ?? '—'}</td>
-                          <td>{row.senatori_a_vita_inclusi ?? '—'}</td>
-                          <td>{row.altri_senatori ?? '—'}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </details>
-            </>
+            </div>
           ) : (
-            <p className="text-sm text-muted-foreground">
-              Conteggio dei senatori non presente in questa raccolta.
-            </p>
-          )}
-          {senatorData?.metodo && (
-            <p className="text-xs text-muted-foreground">{senatorData.metodo}</p>
-          )}
-          {senatorData?.consultato_il && (
-            <p className="text-xs text-muted-foreground">
-              Consultato il {formatDate(senatorData.consultato_il)}.
+            <p className="mt-1 text-sm text-muted-foreground">
+              Conteggio non disponibile{year ? ` per il ${year}` : ' in questa raccolta'}.
             </p>
           )}
           {senatorData?.fonte && /^https?:\/\//i.test(senatorData.fonte) && (
-            <ExternalSource source={{ url: senatorData.fonte }}>Fonte dei conteggi</ExternalSource>
+            <ExternalSource source={{ url: senatorData.fonte }}>Fonte ufficiale</ExternalSource>
           )}
-          {senatorData?.limitazioni && (
-            <ul className="list-disc space-y-1 ps-5 text-xs text-muted-foreground">
-              {senatorData.limitazioni.map((note, index) => (
-                <li key={`${index}-${note}`}>{note}</li>
-              ))}
-            </ul>
+        </BudgetPeopleCard>
+        <BudgetPeopleCard title="Dipendenti dell’Amministrazione">
+          {latestStaff ? (
+            <>
+              <p className="mt-1 text-xl font-semibold tabular-nums">
+                {latestStaff.totale_pubblicato == null
+                  ? 'Non pubblicato'
+                  : peopleNumber.format(latestStaff.totale_pubblicato)}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Personale dell’Amministrazione al{' '}
+                {latestStaff.data_puntuale
+                  ? formatDate(latestStaff.data_puntuale)
+                  : latestStaff.anno}
+              </p>
+            </>
+          ) : (
+            <p className="mt-1 text-sm text-muted-foreground">
+              Conteggio non disponibile{year ? ` per il ${year}` : ' in questa raccolta'}.
+            </p>
+          )}
+          {data?.fonte_url && (
+            <ExternalSource source={{ url: data.fonte_url }}>Fonte ufficiale</ExternalSource>
           )}
         </BudgetPeopleCard>
       </div>
+      {observations.length > 0 && (
+        <details className="border-t border-border pt-3 text-sm">
+          <summary className="cursor-pointer font-medium">Storico delle rilevazioni</summary>
+          <ul className="mt-2 divide-y divide-border">
+            {observations.map((observation) => (
+              <li
+                key={observation.key}
+                className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2"
+              >
+                <strong className="tabular-nums">
+                  {observation.value == null
+                    ? 'Non pubblicato'
+                    : peopleNumber.format(observation.value)}
+                </strong>
+                <span className="text-muted-foreground">
+                  {observation.label} · {observation.date}
+                </span>
+                {observation.breakdown.length > 0 && (
+                  <details className="basis-full ps-2">
+                    <summary className="cursor-pointer text-xs text-muted-foreground">
+                      Composizione del conteggio
+                    </summary>
+                    <dl className="mt-1 grid max-w-md gap-1 ps-3 text-xs">
+                      {observation.breakdown.map(([label, value]) => (
+                        <div key={label} className="flex justify-between gap-3">
+                          <dt>{label}</dt>
+                          <dd className="tabular-nums">{peopleNumber.format(value)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </details>
+                )}
+                {observation.sourceUrl && (
+                  <a href={observation.sourceUrl} className="underline underline-offset-4">
+                    Fonte
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </section>
   );
 }
@@ -865,13 +842,9 @@ export function SenatoOverviewContent({
   years: SenatoSnapshot[];
 }) {
   return (
-    <div className="grid gap-5">
+    <div className="grid gap-4">
       <PersonnelSeries document={latest.payload} />
       <SnapshotHistory latest={latest} history={history} snapshots={years} />
-      <p className="text-sm text-muted-foreground">
-        Gli importi mancanti non sono riportati come zero. Fonti e dettagli dei capitoli sono
-        disponibili nelle schede annuali collegate.
-      </p>
     </div>
   );
 }
@@ -879,44 +852,81 @@ export function SenatoOverviewContent({
 export function SenatoForecast2025Content({ snapshot }: { snapshot: SenatoSnapshot }) {
   const detail = snapshot.payload.dettaglio_preventivo_2025;
   if (!detail) return null;
+  const forecastItems = (detail.totali_capitolo ?? []).flatMap((row) => {
+    const amount = row.totale_euro == null ? Number.NaN : Number(row.totale_euro);
+    if (row.direzione !== 'spese' || !row.capitolo || !Number.isFinite(amount)) return [];
+    const title = row.capitolo.split('.')[0];
+    return [
+      {
+        code: row.capitolo,
+        name: `Capitolo ${row.capitolo}`,
+        title,
+        amount: Math.round(amount * 100),
+      },
+    ];
+  });
+  const forecastGroups = [...new Set(forecastItems.map(({ title }) => title))].map((id, index) => ({
+    id,
+    name: `Titolo ${id}`,
+    color: ['#09b8a6', '#efac13', '#8581ff'][index % 3],
+  }));
   return (
-    <div className="grid gap-5">
-      <section className="senato-forecast-banner" aria-label="Perimetro della scheda">
-        <strong>Solo previsione</strong>
-        <span>
-          Il documento riguarda il preventivo iniziale 2025. Consuntivo e pagamenti non sono
-          disponibili in questa scheda.
-        </span>
-      </section>
+    <div className="grid gap-4">
+      <PersonnelSeries document={snapshot.payload} year={2025} />
       {detail.controlli && (
-        <section className="grid gap-3 md:grid-cols-3" aria-label="Riepilogo del preventivo 2025">
-          <BudgetMetricCard
-            label="Spese nette previste"
-            value={formatEuroAmount(detail.controlli.spese_nette_euro)}
-            tone="violet"
-            icon="budget"
-            trend={[]}
-            ratio={null}
-            caption="Al netto dei risparmi indicati nel documento."
-          />
-          <BudgetMetricCard
-            label="Spese lorde previste"
-            value={formatEuroAmount(detail.controlli.spese_lorde_euro)}
-            tone="blue"
-            icon="budget"
-            trend={[]}
-            ratio={null}
-            caption="Importo lordo prima dei risparmi."
-          />
-          <BudgetMetricCard
-            label="Risparmi previsti"
-            value={formatEuroAmount(detail.controlli.risparmi_euro)}
-            tone="green"
-            icon="change"
-            trend={[]}
-            ratio={null}
-            caption="Voce distinta del preventivo."
-          />
+        <section
+          className="grid gap-3 xl:grid-cols-[minmax(14rem,1fr)_minmax(0,4fr)]"
+          aria-label="Riepilogo del preventivo 2025"
+        >
+          <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-1 xl:auto-rows-fr">
+            <BudgetMetricCard
+              label="Spese nette previste"
+              value={formatEuroAmount(detail.controlli.spese_nette_euro)}
+              tone="violet"
+              icon="budget"
+              trend={[]}
+              ratio={null}
+              caption="Al netto dei risparmi indicati nel documento."
+            />
+            <BudgetMetricCard
+              label="Spese lorde previste"
+              value={formatEuroAmount(detail.controlli.spese_lorde_euro)}
+              tone="blue"
+              icon="budget"
+              trend={[]}
+              ratio={null}
+              caption="Importo lordo prima dei risparmi."
+            />
+            <BudgetMetricCard
+              label="Risparmi previsti"
+              value={formatEuroAmount(detail.controlli.risparmi_euro)}
+              tone="green"
+              icon="change"
+              trend={[]}
+              ratio={null}
+              caption="Voce distinta del preventivo."
+            />
+          </div>
+          {forecastItems.length > 0 ? (
+            <SpendingChart
+              items={forecastItems}
+              priorItems={[]}
+              forecast
+              year={2025}
+              groups={forecastGroups}
+              title="Ripartizione delle spese"
+              titleId="senato-2025-spending-chart"
+              measureLabel="Previsione iniziale"
+              amountLabel="Totale per capitolo"
+              comparisonNote="Confronto anno su anno non mostrato: una serie omogenea per capitolo non è disponibile."
+              perimeterNote="Totali per capitolo del preventivo iniziale. Le entrate sono escluse da questa ripartizione."
+            />
+          ) : (
+            <p className="camera-budget-panel" role="status">
+              Ripartizione non disponibile: il documento non riporta totali per capitolo
+              utilizzabili.
+            </p>
+          )}
         </section>
       )}
       <section className="grid gap-3" aria-labelledby="senato-2025-articles">
@@ -1047,13 +1057,11 @@ export function SenatoForecast2025Content({ snapshot }: { snapshot: SenatoSnapsh
 }
 
 export function SenatoHeader({
-  snapshot,
   title,
   description,
   backHref,
   guide,
 }: {
-  snapshot: SenatoSnapshot;
   title: string;
   description: string;
   backHref?: string;
@@ -1064,15 +1072,11 @@ export function SenatoHeader({
       <div className="camera-budget-heading">
         {backHref && (
           <Link href={backHref} className="text-sm underline underline-offset-4">
-            ← Storico Senato
+            ← Tutti gli anni
           </Link>
         )}
-        <h1>{title}</h1>
+        <h1 className={backHref ? 'mt-2' : undefined}>{title}</h1>
         <p>{description}</p>
-        <p>
-          Contenuto SHA-256{' '}
-          <span className="font-mono text-xs">{snapshot.contentSha256.slice(0, 12)}…</span>
-        </p>
       </div>
       {guide}
     </header>

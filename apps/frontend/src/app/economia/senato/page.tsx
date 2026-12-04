@@ -20,10 +20,15 @@ export default async function SenatoOverviewPage() {
   return (
     <div className="camera-budget senato-budget">
       <SenatoHeader
-        snapshot={latest}
         title="Come spende il Senato della Repubblica"
         description="Preventivi, consuntivi e fonti ufficiali disponibili per ciascun esercizio."
-        guide={<SenatoGuide importedAt={latest.importedAt} payload={latest.payload} />}
+        guide={
+          <SenatoGuide
+            importedAt={latest.importedAt}
+            contentSha256={latest.contentSha256}
+            payload={latest.payload}
+          />
+        }
       />
       <SenatoOverviewContent latest={latest} history={archive.history} years={archive.years} />
     </div>
