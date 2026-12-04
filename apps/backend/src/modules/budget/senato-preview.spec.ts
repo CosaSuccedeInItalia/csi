@@ -3,8 +3,10 @@ import { SenatoBudgetController, SenatoPreviewGuard } from './senato-budget.modu
 import {
   COMPOSITE_SHA256,
   COMPOSITE_V2_SHA256,
+  COMPOSITE_V3_SHA256,
   validateComposite,
   validateCompositeV2,
+  validateCompositeV3,
   validateDocument,
 } from '../../import-senato-preview';
 import { PrismaService } from '../../prisma/prisma.service';
@@ -54,18 +56,29 @@ describe('anteprima Senato', () => {
     const base = { referenceYear: 2024, contentSha256: 'base' };
     const composite = { referenceYear: 2024, contentSha256: COMPOSITE_SHA256 };
     const v2 = { referenceYear: 2024, contentSha256: COMPOSITE_V2_SHA256 };
+    const v3 = { referenceYear: 2024, contentSha256: COMPOSITE_V3_SHA256 };
     const store = {
       findFirst: jest.fn().mockResolvedValue(base),
       findUnique: jest
         .fn()
         .mockImplementation(({ where }: { where: { contentSha256: string } }) =>
-          Promise.resolve(where.contentSha256 === COMPOSITE_V2_SHA256 ? v2 : composite),
+          Promise.resolve(
+            where.contentSha256 === COMPOSITE_V3_SHA256
+              ? v3
+              : where.contentSha256 === COMPOSITE_V2_SHA256
+                ? v2
+                : composite,
+          ),
         ),
     };
     const controller = new SenatoBudgetController({
       senatoBudgetSnapshot: store,
     } as unknown as PrismaService);
-    await expect(controller.latest()).resolves.toEqual(v2);
+    await expect(controller.latest()).resolves.toEqual(v3);
+    await expect(controller.year(2024)).resolves.toEqual(v3);
+    store.findUnique.mockImplementation(({ where }: { where: { contentSha256: string } }) =>
+      Promise.resolve(where.contentSha256 === COMPOSITE_V2_SHA256 ? v2 : null),
+    );
     await expect(controller.year(2024)).resolves.toEqual(v2);
     store.findUnique.mockImplementation(({ where }: { where: { contentSha256: string } }) =>
       Promise.resolve(where.contentSha256 === COMPOSITE_SHA256 ? composite : null),
@@ -77,6 +90,7 @@ describe('anteprima Senato', () => {
   });
 
   it('rifiuta le sezioni aggiuntive mancanti o incomplete', () => {
+    expect(() => validateCompositeV3({})).toThrow('Capitoli storici Senato non validi');
     expect(() => validateCompositeV2({})).toThrow('Dati senatori o preventivo 2025 non validi');
     expect(() =>
       validateCompositeV2({ serie_senatori: { serie: [] }, dettaglio_preventivo_2025: {} }),

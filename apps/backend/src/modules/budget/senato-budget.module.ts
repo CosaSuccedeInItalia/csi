@@ -16,7 +16,11 @@ import { Request } from 'express';
 import { timingSafeEqual } from 'node:crypto';
 import { PrismaModule } from '../../prisma/prisma.module';
 import { PrismaService } from '../../prisma/prisma.service';
-import { COMPOSITE_SHA256, COMPOSITE_V2_SHA256 } from '../../import-senato-preview';
+import {
+  COMPOSITE_SHA256,
+  COMPOSITE_V2_SHA256,
+  COMPOSITE_V3_SHA256,
+} from '../../import-senato-preview';
 
 @Injectable()
 export class SenatoPreviewGuard implements CanActivate {
@@ -73,7 +77,7 @@ export class SenatoBudgetController {
     });
     if (!snapshot) throw new NotFoundException('Nessuna raccolta del Senato importata');
     if (snapshot.referenceYear === 2024) {
-      for (const hash of [COMPOSITE_V2_SHA256, COMPOSITE_SHA256]) {
+      for (const hash of [COMPOSITE_V3_SHA256, COMPOSITE_V2_SHA256, COMPOSITE_SHA256]) {
         const composite = await this.prisma.senatoBudgetSnapshot.findUnique({
           where: { contentSha256: hash },
         });
