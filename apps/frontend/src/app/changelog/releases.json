@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.2.1",
+    "date": "2026-12-05",
+    "title": "Tabelle dei bilanci corrette su mobile",
+    "changes": [
+      "Su schermi stretti, lo scorrimento orizzontale delle tabelle dei bilanci di Camera e Senato resta all’interno della tabella."
+    ]
+  },
+  {
     "version": "0.2.0",
     "date": "2026-12-05",
     "title": "Bilanci della Camera e anteprima del Senato",
