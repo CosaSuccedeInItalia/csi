@@ -1,13 +1,11 @@
-import type { CameraSnapshot } from './camera-data';
+import type { BudgetYear, CameraSnapshot } from './camera-data';
+import { ClosedBudgetDetails, ClosedChaptersComparison } from './budget-comparison';
+import type { ReactNode } from 'react';
 import explanations from './camera-spiegazioni.json';
 import { change, money } from './amounts';
-import { AnnualVariation } from './annual-variation';
 import { ChapterDisclosure, ChapterGrid } from './chapter-grid';
 import { ExplanationTooltip } from './explanation-tooltip';
 
-const toCents = (value?: number | null) => (value == null ? null : Math.round(value * 100));
-
-const years = ['2024', '2025'] as const;
 const titles = ['I', 'II', 'III', 'IV'] as const;
 type Comparison = CameraSnapshot['comparison'];
 type Chapter = Comparison['capitoli'][number];
@@ -19,7 +17,7 @@ const measures = [
   [
     'stanziamento_definitivo',
     'Stanziamento definitivo',
-    'Risorse disponibili a fine anno',
+    'Somme autorizzate dopo le variazioni dell’anno',
     'È lo stanziamento iniziale dopo le variazioni approvate durante l’anno.',
   ],
   [
@@ -54,8 +52,8 @@ function ExplainedLabel({ label, breve, dettaglio }: Explanation & { label: stri
   );
 }
 
-function ChapterTitle({ chapter }: { chapter: Chapter }) {
-  const description = copy[chapter.codice];
+function ChapterTitle({ code, label, known }: { code: string; label: string; known?: Chapter }) {
+  const description = copy[code];
   return (
     <div className="flex items-start gap-1">
       <ChapterDisclosure>
@@ -67,221 +65,255 @@ function ChapterTitle({ chapter }: { chapter: Chapter }) {
             ›
           </span>
           <span className="mt-0.5 shrink-0 rounded border border-border bg-muted/50 px-1 font-mono text-[11px] text-muted-foreground">
-            {chapter.codice}
+            {code}
           </span>
           <span className="min-w-0">
-            <span className="block wrap-break-word font-medium">{chapter.nome}</span>
+            <span className="block wrap-break-word font-medium">{label}</span>
             <span className="block text-xs text-muted-foreground">
-              {description.breve} · Impegni del capitolo
+              {description ? `${description.breve} · ` : ''}Impegni del capitolo
             </span>
           </span>
         </summary>
       </ChapterDisclosure>
-      <ExplanationTooltip label={chapter.nome} text={chapter.spiegazione} />
+      {known && <ExplanationTooltip label={label} text={known.spiegazione} />}
     </div>
   );
 }
 
-function ChapterDetails({ chapter, data }: { chapter: Chapter; data: Comparison }) {
-  const anomalies = data.scostamenti_sottovoci.filter((entry) => entry.capitolo === chapter.codice);
+const euros = (cents?: number | null) => (cents == null ? null : cents / 100);
 
-  return (
-    <div className="grid gap-3 p-2">
-      {anomalies.map((entry) => (
-        <p key={entry.anno} className="text-xs text-muted-foreground">
-          Nel {entry.anno} la somma delle sottovoci differisce dagli impegni del capitolo di{' '}
-          {change(entry.somma_sottovoci_meno_impegni_capitolo)}. Gli importi sono quelli pubblicati.
-        </p>
-      ))}
-
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
-        {years.map((year) => {
-          const record = chapter[year];
-          if (!record) return <span key={year}>Capitolo assente nel {year}</span>;
-          return (
-            <a
-              key={year}
-              className="underline underline-offset-2"
-              href={`${data.fonti[year].url}#page=${record.pagina_pdf_importi}`}
-            >
-              Consuntivo {year}, pag. {record.pagina_pdf_importi}
-            </a>
-          );
-        })}
-      </div>
-    </div>
+function publishedMeasures(entry?: BudgetYear) {
+  if (!entry?.consuntivo) return [null, null, null, null];
+  const giro = Object.values(entry.capitoli).reduce(
+    (totals, chapter) => {
+      const row = chapter?.consuntivo;
+      if (row?.titolo === 'IV') {
+        totals.impegni += row.impegni;
+        totals.pagato += row.pagato;
+      }
+      return totals;
+    },
+    { impegni: 0, pagato: 0 },
   );
-}
-
-export function Consuntivo2025Summary({ data }: { data: Comparison }) {
-  const totals = data.totali_verificati;
-  const comparable = data.capitoli
-    .filter((chapter) => chapter.titolo !== 'IV' && chapter.confronto)
-    .sort((a, b) => (b.confronto?.delta_impegni ?? 0) - (a.confronto?.delta_impegni ?? 0));
-  const byPercentageMagnitude = (a: Chapter, b: Chapter) => {
-    const magnitude = (chapter: Chapter) => {
-      const base = chapter['2024']?.impegni;
-      return base ? Math.abs((chapter.confronto?.delta_impegni ?? 0) / base) : -1;
-    };
-    return magnitude(b) - magnitude(a);
-  };
-  const largestChanges = [
-    {
-      title: 'Maggiore aumento',
-      rows: comparable
-        .filter((c) => (c.confronto?.delta_impegni ?? 0) > 0)
-        .slice(0, 3)
-        .sort(byPercentageMagnitude),
-    },
-    {
-      title: 'Maggiore calo',
-      rows: comparable
-        .filter((c) => (c.confronto?.delta_impegni ?? 0) < 0)
-        .slice(-3)
-        .sort(byPercentageMagnitude),
-    },
+  const pagamentiComplessivi =
+    entry.chiusura?.pagamentiComplessivi ?? entry.consuntivo.pagato + giro.pagato;
+  return [
+    euros(entry.consuntivo.impegni),
+    euros(giro.impegni),
+    euros(pagamentiComplessivi),
+    euros(pagamentiComplessivi - entry.consuntivo.pagato),
   ];
-  const highlights = [
-    ['Impegni dei titoli I–III', 'impegni_titoli_I_II_III'],
-    ['Impegni delle partite di giro', 'impegni_partite_di_giro'],
-    ['Pagamenti complessivi', 'pagamenti_totali'],
-  ] as const;
-
-  return (
-    <div className="camera-budget">
-      <section aria-label="Riepilogo delle spese" className="grid gap-3 md:grid-cols-3">
-        {highlights.map(([label, key]) => (
-          <article key={key} className="camera-budget-panel min-w-0">
-            <h2 className="text-sm font-medium text-muted-foreground">{label}</h2>
-            <p className="mt-1 text-xl font-semibold tabular-nums">{money(totals['2025'][key])}</p>
-            <p className="mt-2 text-xs text-muted-foreground tabular-nums">
-              2024 {money(totals['2024'][key])}
-            </p>
-            <div className="mt-2">
-              <AnnualVariation
-                year={2025}
-                label={label}
-                previous={toCents(totals['2024'][key])}
-                current={toCents(totals['2025'][key])}
-              />
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <section aria-labelledby="camera-largest-changes" className="grid gap-3">
-        <div>
-          <h2 id="camera-largest-changes" className="text-lg font-semibold">
-            Le variazioni più grandi
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            Maggiori scostamenti in euro negli impegni dei titoli I–III, mostrati in ordine di
-            variazione percentuale.
-          </p>
-        </div>
-        <div className="grid gap-3 md:grid-cols-2">
-          {largestChanges.map(({ title, rows }) => (
-            <article key={title} className="camera-budget-panel min-w-0">
-              <h3 className="text-sm font-semibold">{title}</h3>
-              <ul className="mt-2 divide-y divide-border">
-                {rows.map((chapter) => (
-                  <li
-                    key={chapter.codice}
-                    className="flex flex-wrap items-center justify-between gap-2 py-2"
-                  >
-                    <a
-                      className="text-sm underline decoration-border underline-offset-4 hover:decoration-current"
-                      href={`#capitolo-${chapter.codice}`}
-                    >
-                      {copy[chapter.codice].breve}
-                    </a>
-                    <AnnualVariation
-                      year={2025}
-                      label={chapter.nome}
-                      previous={toCents(chapter['2024']?.impegni)}
-                      current={toCents(chapter['2025']?.impegni)}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
-    </div>
-  );
 }
 
-export function Consuntivo2025({ data }: { data: Comparison }) {
+const detailedYear = (year?: number) => (year === 2024 ? '2024' : year === 2025 ? '2025' : null);
+const metricLabels = [
+  'Impegni dei titoli I–III',
+  'Impegni delle partite di giro',
+  'Pagamenti complessivi (incluse partite di giro)',
+];
+const actualRow = (entry: BudgetYear | undefined, code: string) =>
+  entry?.capitoli[code]?.consuntivo;
+
+export function CameraClosedBudget({
+  entry,
+  previous,
+  data,
+  annual,
+}: {
+  entry: BudgetYear;
+  previous?: BudgetYear;
+  data: Comparison;
+  annual: ReactNode;
+}) {
+  const { anno: year } = entry;
+  const beforeYear = year - 1;
+  const currentDetailYear = detailedYear(year);
+  const previousDetailYear = detailedYear(previous?.anno);
+  const beforeMeasures = publishedMeasures(previous);
+  const afterMeasures = publishedMeasures(entry);
+  const knownChapters = new Map(data.capitoli.map((chapter) => [chapter.codice, chapter]));
+  const codes = [
+    ...new Set([...Object.keys(entry.capitoli), ...Object.keys(previous?.capitoli ?? {})]),
+  ].sort();
+  const chapters = codes.flatMap((code) => {
+    const before = actualRow(previous, code);
+    const after = actualRow(entry, code);
+    const record = after ?? before;
+    if (!record) return [];
+    const known = knownChapters.get(code);
+    const left = previousDetailYear ? known?.[previousDetailYear] : null;
+    const right = currentDetailYear ? known?.[currentDetailYear] : null;
+    const label = right || left ? (known?.nome ?? record.nome) : record.nome;
+    return [{ code, known, label, title: record.titolo, before, after, left, right }];
+  });
+  const title = `Impegni dei consuntivi ${beforeYear} e ${year}`;
+
   return (
-    <div className="grid gap-3">
-      <p className="text-sm text-muted-foreground">
-        La riga del capitolo mostra gli impegni, cioè gli obblighi di spesa registrati nell’anno.
-        Per sapere quanto è stato speso, apri il capitolo e leggi Pagamenti totali.
-      </p>
-      <ChapterGrid
-        year={2025}
-        groupPrefix="titolo"
-        caption="Impegni per capitolo nei consuntivi 2024 e 2025"
-        beforeLabel="2024"
-        afterLabel="2025"
-        groups={titles.map((title) => ({
-          id: title,
-          label: data.titoli[title],
-          rows: data.capitoli
-            .filter((chapter) => chapter.titolo === title)
-            .map((chapter) => ({
-              code: chapter.codice,
-              anchor: `capitolo-${chapter.codice}`,
-              label: chapter.nome,
-              before: chapter['2024']?.impegni ?? null,
-              after: chapter['2025']?.impegni ?? null,
-              breakdown: {
-                label: 'Dettaglio del capitolo',
-                items: [
-                  ...(chapter.sottovoci.length
-                    ? [{ heading: 'Ripartizione degli impegni del capitolo' }]
-                    : []),
-                  ...chapter.sottovoci.map((item) => ({
-                    name: item.nome,
-                    before: item['2024']?.impegni ?? null,
-                    after: item['2025']?.impegni ?? null,
-                    description: (
-                      <ExplainedLabel
-                        label={item.nome}
-                        {...copy[chapter.codice].sottovoci[item.nome]}
-                      />
-                    ),
-                  })),
-                  ...measures.flatMap(([key, label, breve, dettaglio]) => [
-                    ...(key === 'stanziamento_definitivo'
-                      ? [{ heading: 'Budget definitivo · risorse disponibili a fine anno' }]
-                      : []),
-                    ...(key === 'pagamenti_competenza'
-                      ? [
-                          {
-                            heading:
-                              'Pagamenti effettivi · impegni dell’anno + impegni degli anni precedenti',
-                          },
-                        ]
-                      : []),
-                    {
-                      name: label,
-                      total: key === 'pagamenti_totali',
-                      before: chapter['2024']?.[key] ?? null,
-                      after: chapter['2025']?.[key] ?? null,
-                      description: (
-                        <ExplainedLabel label={label} breve={breve} dettaglio={dettaglio} />
-                      ),
-                    },
-                  ]),
-                ],
-              },
-              content: <ChapterTitle chapter={chapter} />,
-              expandedContent: <ChapterDetails chapter={chapter} data={data} />,
-            })),
+    <ClosedBudgetDetails
+      year={year}
+      previousYear={previous?.anno}
+      metrics={metricLabels.map((label, index) => ({
+        label,
+        before: beforeMeasures[index] ?? null,
+        after: afterMeasures[index] ?? null,
+      }))}
+      chapters={chapters
+        .filter(({ title }) => title !== 'IV')
+        .map(({ code, label, before, after }) => ({
+          anchor: `capitolo-${code}`,
+          label: copy[code]?.breve ?? label,
+          before: euros(before?.impegni),
+          after: euros(after?.impegni),
         }))}
-      />
-    </div>
+      measure="negli impegni dei titoli I–III"
+      note={
+        afterMeasures[3] != null && (
+          <>
+            I pagamenti complessivi includono <strong>{money(afterMeasures[3])}</strong> di partite
+            di giro. La card «Entrate e spese» mostra i pagamenti propri della Camera, al netto di
+            questi flussi.
+          </>
+        )
+      }
+      annual={annual}
+      comparison={
+        <ClosedChaptersComparison title={title}>
+          <p className="text-sm text-muted-foreground">
+            La riga del capitolo mostra gli impegni, cioè gli obblighi di spesa registrati
+            nell’anno. Apri un capitolo per leggere i pagamenti totali e consultare le fonti.
+            {!previous &&
+              ` Il dettaglio per capitolo del ${beforeYear} non è disponibile nella serie.`}
+          </p>
+          <ChapterGrid
+            year={year}
+            groupPrefix="titolo"
+            caption={title}
+            beforeLabel={String(beforeYear)}
+            afterLabel={String(year)}
+            requireCompleteGroup
+            showComparableSubtotal
+            groups={titles.map((id) => ({
+              id,
+              label: data.titoli[id],
+              rows: chapters
+                .filter(({ title }) => title === id)
+                .map(({ code, label, known, before, after, left, right }) => {
+                  const subitems = (known?.sottovoci ?? []).flatMap((item) => {
+                    const before =
+                      left && previousDetailYear ? item[previousDetailYear]?.impegni : null;
+                    const after =
+                      right && currentDetailYear ? item[currentDetailYear]?.impegni : null;
+                    if (before == null && after == null) return [];
+                    const explanation = copy[code]?.sottovoci[item.nome];
+                    return [
+                      {
+                        name: item.nome,
+                        before: before ?? null,
+                        after: after ?? null,
+                        description: explanation ? (
+                          <ExplainedLabel label={item.nome} {...explanation} />
+                        ) : (
+                          item.nome
+                        ),
+                      },
+                    ];
+                  });
+                  const rows = measures.flatMap(([key, label, breve, dettaglio]) => {
+                    const leftValue =
+                      left?.[key] ?? (key === 'pagamenti_totali' ? euros(before?.pagato) : null);
+                    const rightValue =
+                      right?.[key] ?? (key === 'pagamenti_totali' ? euros(after?.pagato) : null);
+                    if (leftValue == null && rightValue == null) return [];
+                    return [
+                      ...(key === 'stanziamento_definitivo'
+                        ? [{ heading: 'Budget definitivo · stanziamento dopo le variazioni' }]
+                        : []),
+                      ...(key === (left || right ? 'pagamenti_competenza' : 'pagamenti_totali')
+                        ? [
+                            {
+                              heading:
+                                'Pagamenti effettivi · impegni dell’anno + impegni degli anni precedenti',
+                            },
+                          ]
+                        : []),
+                      {
+                        name: label,
+                        total: key === 'pagamenti_totali',
+                        before: leftValue,
+                        after: rightValue,
+                        description: (
+                          <ExplainedLabel label={label} breve={breve} dettaglio={dettaglio} />
+                        ),
+                      },
+                    ];
+                  });
+                  return {
+                    code,
+                    anchor: `capitolo-${code}`,
+                    label,
+                    comparisonUnavailable:
+                      year === 2022 && code === '4005' && before && after
+                        ? 'Dal 2022 include un altro organo oltre all’Ufficio parlamentare di bilancio.'
+                        : undefined,
+                    before: euros(before?.impegni),
+                    after: euros(after?.impegni),
+                    breakdown: {
+                      label: 'Dettaglio del capitolo',
+                      items: [
+                        ...(subitems.length
+                          ? [{ heading: 'Ripartizione degli impegni del capitolo' }]
+                          : []),
+                        ...subitems,
+                        ...rows,
+                      ],
+                    },
+                    content: <ChapterTitle code={code} label={label} known={known} />,
+                    expandedContent: (
+                      <div className="grid gap-3 p-2">
+                        {data.scostamenti_sottovoci
+                          .filter(
+                            (entry) =>
+                              entry.capitolo === code &&
+                              [beforeYear, year].includes(Number(entry.anno)),
+                          )
+                          .map((entry) => (
+                            <p key={entry.anno} className="text-xs text-muted-foreground">
+                              Nel {entry.anno} la somma delle sottovoci differisce dagli impegni del
+                              capitolo di {change(entry.somma_sottovoci_meno_impegni_capitolo)}. Gli
+                              importi sono quelli pubblicati.
+                            </p>
+                          ))}
+                        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                          {[
+                            { entry: previous, row: before, detail: left },
+                            { entry, row: after, detail: right },
+                          ].map(({ entry, row, detail }) => {
+                            if (!entry) return null;
+                            const page = detail?.pagina_pdf_importi ?? row?.pagina;
+                            if (!entry.fonteConsuntivo || !page) {
+                              return (
+                                <span key={entry.anno}>Capitolo assente nel {entry.anno}</span>
+                              );
+                            }
+                            return (
+                              <a
+                                key={entry.anno}
+                                className="underline underline-offset-2"
+                                href={`${entry.fonteConsuntivo}#page=${page}`}
+                              >
+                                Consuntivo {entry.anno}, pag. {page}
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ),
+                  };
+                }),
+            }))}
+          />
+        </ClosedChaptersComparison>
+      }
+    />
   );
 }

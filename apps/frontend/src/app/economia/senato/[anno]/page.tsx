@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 
 import { SenatoGuide } from '../../senato-guide';
 import { loadSenatoAnnualSeriesRecord, loadSenatoSnapshot } from '../../senato-data';
+import { SenatoImportedForecast } from '../../senato-forecast';
 import {
   SenatoAnnualSeriesDetail,
   SenatoDetailContent,
@@ -30,7 +31,7 @@ export default async function SenatoYearPage({ params }: Props) {
         <div className="camera-budget senato-budget">
           <SenatoHeader
             title={`Bilancio ${year} del Senato della Repubblica`}
-            description={`Consuntivo aggregato dell’esercizio ${year}, secondo il totale ufficiale per i titoli I–II. La fonte non riporta il dettaglio per capitolo.`}
+            description={`Consuntivo ${year} · Totali ufficiali dei titoli I–II e dettaglio dei capitoli disponibili.`}
             backHref="/economia/senato"
             guide={
               <SenatoGuide
@@ -54,34 +55,14 @@ export default async function SenatoYearPage({ params }: Props) {
   }
   const [snapshot, previous] = await Promise.all([
     loadSenatoSnapshot(year),
-    year === 2025 ? Promise.resolve(null) : loadSenatoSnapshot(year - 1),
+    loadSenatoSnapshot(year - 1),
   ]);
-
-  if (snapshot) {
-    if (year === 2025 && snapshot.payload.dettaglio_preventivo_2025) {
-      return (
-        <div className="camera-budget senato-budget">
-          <SenatoHeader
-            title="Preventivo iniziale 2025 del Senato"
-            description="Documento previsionale. Consuntivo e pagamenti non sono disponibili in questa scheda."
-            backHref="/economia/senato"
-            guide={
-              <SenatoGuide
-                importedAt={snapshot.importedAt}
-                contentSha256={snapshot.contentSha256}
-                payload={snapshot.payload}
-              />
-            }
-          />
-          <SenatoForecast2025Content snapshot={snapshot} />
-        </div>
-      );
-    }
+  if (snapshot?.payload.tipo_documento === 'preventivo') {
     return (
       <div className="camera-budget senato-budget">
         <SenatoHeader
-          title={`Bilancio ${snapshot.referenceYear} del Senato della Repubblica`}
-          description={`Preventivo e consuntivo dell’esercizio ${snapshot.referenceYear}, nei perimetri riportati dalle fonti.`}
+          title={`Bilancio ${year} del Senato della Repubblica`}
+          description={`Preventivo ${year} · Spese previste.`}
           backHref="/economia/senato"
           guide={
             <SenatoGuide
@@ -91,32 +72,77 @@ export default async function SenatoYearPage({ params }: Props) {
             />
           }
         />
-        <SenatoDetailContent snapshot={snapshot} previous={previous} />
+        <SenatoImportedForecast snapshot={snapshot} previous={previous} />
       </div>
     );
   }
 
-  if (year === 2025) {
-    const latest = await loadSenatoSnapshot();
-    if (latest?.payload.dettaglio_preventivo_2025) {
-      return (
-        <div className="camera-budget senato-budget">
-          <SenatoHeader
-            title="Preventivo iniziale 2025 del Senato"
-            description="Documento previsionale. Consuntivo e pagamenti non sono disponibili in questa scheda."
-            backHref="/economia/senato"
-            guide={
-              <SenatoGuide
-                importedAt={latest.importedAt}
-                contentSha256={latest.contentSha256}
-                payload={latest.payload}
-              />
-            }
-          />
-          <SenatoForecast2025Content snapshot={latest} />
-        </div>
-      );
-    }
+  const forecast =
+    year === 2025 && snapshot?.payload.tipo_documento !== 'rendiconto'
+      ? (snapshot ?? previous)
+      : null;
+  if (forecast?.payload.dettaglio_preventivo_2025) {
+    return (
+      <div className="camera-budget senato-budget">
+        <SenatoForecast2025Content
+          snapshot={forecast}
+          previous={previous}
+          header={
+            <SenatoHeader
+              title="Bilancio 2025 del Senato della Repubblica"
+              description="Preventivo 2025 · Spese previste. Il catalogo ufficiale non riporta il rendiconto 2025."
+              context="Spese dirette per il mandato parlamentare e per il personale dell’Amministrazione. Le pensioni, i vitalizi e il personale esterno sono contabilizzati separatamente."
+              backHref="/economia/senato"
+              guide={
+                <SenatoGuide
+                  importedAt={forecast.importedAt}
+                  contentSha256={forecast.contentSha256}
+                  payload={forecast.payload}
+                  forecast2025
+                />
+              }
+            />
+          }
+        />
+      </div>
+    );
+  }
+
+  if (snapshot) {
+    const archive = year === 2025 ? previous : snapshot;
+    const initialForecast = archive?.payload.dettaglio_preventivo_2025;
+    const guidePayload =
+      year === 2025 && initialForecast?.fonte_url
+        ? {
+            ...snapshot.payload,
+            fonti: [
+              ...(snapshot.payload.fonti ?? []),
+              {
+                id: 'preventivo',
+                documento: 'Preventivo 2025',
+                url: initialForecast.fonte_url,
+                sha256: initialForecast.pdf_sha256,
+              },
+            ],
+          }
+        : snapshot.payload;
+    return (
+      <div className="camera-budget senato-budget">
+        <SenatoHeader
+          title={`Bilancio ${snapshot.referenceYear} del Senato della Repubblica`}
+          description={`Preventivo e consuntivo ${snapshot.referenceYear} · Spese correnti e in conto capitale nei totali.`}
+          backHref="/economia/senato"
+          guide={
+            <SenatoGuide
+              importedAt={snapshot.importedAt}
+              contentSha256={snapshot.contentSha256}
+              payload={guidePayload}
+            />
+          }
+        />
+        <SenatoDetailContent snapshot={snapshot} previous={previous} archive={archive?.payload} />
+      </div>
+    );
   }
 
   notFound();

@@ -492,11 +492,11 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
 }
 
 .flowly-page-tabs a:hover,
-.flowly-page-tabs a[aria-current='page'] {
+.flowly-page-tabs a:is([aria-current='page'], [aria-current='location']) {
   color: var(--foreground);
 }
 
-.flowly-page-tabs a[aria-current='page']::after {
+.flowly-page-tabs a:is([aria-current='page'], [aria-current='location'])::after {
   position: absolute;
   right: 0;
   bottom: -1px;
@@ -508,6 +508,8 @@ html[data-theme='dark'] .flowly-shell .flowly-topbar {
 }
 
 .flowly-content {
+  /* Keep absolutely positioned table captions and other accessible labels inside the scroller. */
+  position: relative;
   min-height: 0;
   flex: 1 1 auto;
   overflow-y: auto;

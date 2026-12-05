@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 
 import { Difference, money } from './amounts';
-import { AnnualVariation } from './annual-variation';
+import { AnnualVariation, BudgetGapVariation } from './annual-variation';
 import { BudgetGuide } from './budget-guide';
 import { BudgetHistoryTable } from './budget-history-table';
 import { loadCameraSnapshot } from './camera-data';
@@ -37,7 +37,7 @@ export default async function EconomiaPage() {
 
       <BudgetHistoryTable
         title="Spesa anno per anno"
-        description="Funzionamento, investimenti e previdenza. Importi al netto delle partite di giro."
+        description="Funzionamento, investimenti e previdenza, al netto delle partite di giro. La differenza confronta il pagato con la previsione iniziale di cassa, che comprende anche spese di anni precedenti. Il divario confronta la distanza dal preventivo fra due anni, sia sopra sia sotto."
       >
         <thead className="border-b border-border bg-muted/50 text-muted-foreground">
           <tr>
@@ -53,13 +53,14 @@ export default async function EconomiaPage() {
             )}
           </tr>
           <tr className="border-t border-border text-xs">
-            {['Preventivo', 'Pagamenti', 'Differenza dal preventivo'].map((label) => (
+            {['Preventivo', 'Pagamenti', 'Differenza dal preventivo'].map((label, index) => (
               <Fragment key={label}>
                 <th scope="col" className="border-s border-border text-right">
                   <span className="sr-only">{label} · </span>Importo
                 </th>
                 <th scope="col" className="text-right">
-                  <span className="sr-only">{label} · </span>% su anno prec.
+                  <span className="sr-only">{label} · </span>
+                  {index === 2 ? 'Divario vs anno prec.' : '% su anno prec.'}
                 </th>
               </Fragment>
             ))}
@@ -114,15 +115,14 @@ export default async function EconomiaPage() {
                 </td>
                 <td className="text-right">
                   {paid == null ? (
-                    '—'
+                    'N/D'
                   ) : (
                     <Difference budget before={forecast / 100} after={paid / 100} />
                   )}
                 </td>
                 <td className="text-right">
-                  <AnnualVariation
+                  <BudgetGapVariation
                     year={entry.anno}
-                    label="Differenza dal preventivo"
                     current={actualDifference}
                     previous={previousDifference}
                   />

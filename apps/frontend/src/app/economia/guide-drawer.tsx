@@ -21,6 +21,46 @@ function CollectionDate({ collectedAt, label }: { collectedAt: string; label: st
   );
 }
 
+function BudgetComparisonGuide() {
+  return (
+    <section className="mb-5 grid gap-2 border-b border-border pb-5 text-sm">
+      <h2 className="text-base font-semibold">Scostamenti e risparmi</h2>
+      <p className="text-muted-foreground">
+        Lo scostamento misura la differenza dal riferimento indicato nella tabella. Un −10%
+        significa che il valore è del 10% più basso. Passa con il mouse sul badge o raggiungilo con
+        la tastiera per vedere la differenza in euro.
+      </p>
+      <ul className="grid list-disc gap-2 ps-5 text-muted-foreground">
+        <li>
+          <strong>Spese sotto il preventivo.</strong> Se la tabella mostra il pagato, una parte
+          della differenza può dipendere da somme ancora da pagare. Si può parlare di risparmio
+          quando le fonti documentano una spesa effettivamente evitata o ridotta.
+        </li>
+        <li>
+          <strong>Confronto con l’anno precedente.</strong> Un valore negativo indica una riduzione
+          della voce rispetto all’anno prima. Se la cifra è un preventivo, la riduzione è prevista.
+          L’importo effettivo si legge nel consuntivo. Nella panoramica, il divario misura quanto il
+          dato si allontana dal preventivo, in entrambe le direzioni. Il badge grigio indica se
+          quella distanza è aumentata o diminuita rispetto all’anno prima.
+        </li>
+        <li>
+          <strong>Entrate.</strong> Un valore negativo indica entrate sotto il riferimento. Per le
+          entrate, sopra il riferimento è verde e sotto è rosso. Per le spese vale il contrario.
+        </li>
+        <li>
+          <strong>Zero, dati mancanti e percentuali.</strong> 0 indica un valore pubblicato pari a
+          zero. N/D indica un dato assente. «n.c.» indica una percentuale non calcolabile quando il
+          valore di riferimento è zero. I confronti sospesi riportano il motivo quando è noto.
+        </li>
+      </ul>
+      <p className="text-muted-foreground">
+        <strong>Partite di giro.</strong> Flussi di transito e altri movimenti contabili, come le
+        ritenute da riversare. Il riepilogo delle spese proprie le espone separatamente.
+      </p>
+    </section>
+  );
+}
+
 export function GuideDrawer({
   children,
   collectedAt,
@@ -78,6 +118,7 @@ export function GuideDrawer({
             <div className="mb-4">
               <CollectionDate collectedAt={collectedAt} label={dateLabel} />
             </div>
+            <BudgetComparisonGuide />
             {children}
           </div>
         </Dialog.Popup>

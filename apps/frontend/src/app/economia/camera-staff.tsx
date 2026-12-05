@@ -83,24 +83,40 @@ function Spending({
       page: record?.pagina,
     };
   });
+  return (
+    <BudgetPeopleSpending
+      label={`${actual ? 'Spesa pagata' : 'Spesa prevista'} · ${entry.anno}`}
+      rows={rows.map(({ page, ...row }) => ({
+        ...row,
+        href: source && page ? `${source}#page=${page}` : undefined,
+      }))}
+    />
+  );
+}
+
+export function BudgetPeopleSpending({
+  label,
+  rows,
+}: {
+  label: string;
+  rows: { code: string; label: string; amount: number | null; href?: string | null }[];
+}) {
   const total = rows.every(({ amount }) => amount !== null)
     ? rows.reduce((sum, { amount }) => sum + (amount ?? 0), 0)
     : null;
 
   return (
     <div className="mt-4 border-t border-border pt-3">
-      <p className="text-xs text-muted-foreground">
-        {actual ? 'Spesa pagata' : 'Spesa prevista'} · {entry.anno}
-      </p>
+      <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-1 text-lg font-semibold tabular-nums">
         {money(total == null ? null : total / 100)}
       </p>
       <dl className="mt-2 grid gap-1 text-sm">
-        {rows.map(({ code, label, amount, page }) => (
+        {rows.map(({ code, label, amount, href }) => (
           <div key={code} className="flex items-baseline justify-between gap-3">
             <dt className="text-muted-foreground">
-              {source && page ? (
-                <a href={`${source}#page=${page}`} className="underline underline-offset-2">
+              {href ? (
+                <a href={href} className="underline underline-offset-2">
                   {label}
                 </a>
               ) : (

@@ -54,20 +54,26 @@ export function BudgetGuide({ year, snapshot }: { year?: number; snapshot: Camer
               )}
             </dd>
           </div>
-          <div>
-            <dt className="font-semibold">Differenza dal preventivo</dt>
-            <dd className="mt-1 text-muted-foreground">
-              Si sottrae il previsto dal pagato. Per la percentuale, si divide il risultato per il
-              previsto. Il verde indica una diminuzione e il rosso un aumento.
-            </dd>
-          </div>
-          <div>
-            <dt className="font-semibold">Variazione rispetto all’anno precedente</dt>
-            <dd className="mt-1 text-muted-foreground">
-              La percentuale usa come base il valore assoluto dell’anno precedente. Passando sopra
-              un badge trovi gli importi confrontati e la differenza in euro.
-            </dd>
-          </div>
+          {entry?.entrate && (
+            <div>
+              <dt className="font-semibold">Entrate, accertamenti e incassi</dt>
+              <dd className="mt-1 grid gap-2 text-muted-foreground">
+                <p>
+                  <strong>Accertamento.</strong> L’importo che la Camera registra come dovuto
+                  nell’anno. Una parte può restare da riscuotere.
+                </p>
+                <p>
+                  <strong>Incasso.</strong> Quanto è entrato effettivamente in cassa nell’anno,
+                  anche per crediti di anni precedenti.
+                </p>
+                <p>
+                  Il saldo nella card «Entrate e spese» riguarda i titoli I–III. In «Come si è
+                  chiuso l’anno» si aggiunge il saldo delle partite di giro per spiegare di quanto è
+                  cambiato il fondo di cassa.
+                </p>
+              </dd>
+            </div>
+          )}
           {year && (
             <div>
               <dt className="font-semibold">Ripartizione delle spese</dt>
@@ -79,6 +85,17 @@ export function BudgetGuide({ year, snapshot }: { year?: number; snapshot: Camer
               </dd>
             </div>
           )}
+          {entry?.riclassificazioneFunzionale && (
+            <div>
+              <dt className="font-semibold">Spesa per attività</dt>
+              <dd className="mt-1 text-muted-foreground">
+                Il consuntivo riclassifica le spese dei titoli I–III per funzione, per esempio
+                organi istituzionali o previdenza. Il prospetto confronta gli stanziamenti iniziali
+                con gli impegni per attività. I pagamenti si leggono nel grafico e nella tabella per
+                capitolo.
+              </dd>
+            </div>
+          )}
           {year === 2025 && (
             <div>
               <dt className="font-semibold">Confronto 2024–2025</dt>
@@ -86,7 +103,6 @@ export function BudgetGuide({ year, snapshot }: { year?: number; snapshot: Camer
                 <p>{comparison.come_leggere.impegni}</p>
                 <p>{comparison.come_leggere.partite_di_giro}</p>
                 <p>{comparison.come_leggere.copertura}</p>
-                <p>Il trattino indica un dato assente o una variazione non calcolabile.</p>
               </dd>
             </div>
           )}

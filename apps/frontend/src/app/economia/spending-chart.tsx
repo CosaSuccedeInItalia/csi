@@ -33,6 +33,8 @@ const point = (angle: number, radius: number) => ({
 export function SpendingChart({
   items,
   priorItems,
+  comparableGroups,
+  officialTotal,
   forecast,
   year,
   groups = cameraGroups,
@@ -46,6 +48,8 @@ export function SpendingChart({
 }: {
   items: SpendingItem[];
   priorItems: SpendingItem[];
+  comparableGroups?: string[];
+  officialTotal?: number | null;
   forecast: boolean;
   year: number;
   groups?: readonly SpendingGroup[];
@@ -62,7 +66,13 @@ export function SpendingChart({
   const [selected, setSelected] = useState<Target | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const active = hovered ?? focused ?? selected;
-  const total = items.reduce((sum, item) => sum + item.amount, 0);
+  const represented = items.reduce(
+    (sum, item) => (groups.some(({ id }) => id === item.title) ? sum + item.amount : sum),
+    0,
+  );
+  const total = officialTotal ?? represented;
+  const discrepancy = total - represented;
+  const shareBase = Math.max(total, represented);
   const maxAmount = Math.max(1, ...items.map(({ amount }) => amount));
   const slices = groups
     .map((group) => {
@@ -70,9 +80,10 @@ export function SpendingChart({
         .filter(({ title }) => title === group.id)
         .sort((a, b) => b.amount - a.amount);
       const priorChapters = priorItems.filter(({ title }) => title === group.id);
-      const previous = priorChapters.length
-        ? priorChapters.reduce((sum, item) => sum + item.amount, 0)
-        : null;
+      const previous =
+        priorChapters.length && (comparableGroups == null || comparableGroups.includes(group.id))
+          ? priorChapters.reduce((sum, item) => sum + item.amount, 0)
+          : null;
       return {
         ...group,
         chapters,
@@ -86,7 +97,7 @@ export function SpendingChart({
   const amount = activeItem?.amount ?? activeGroup?.amount ?? total;
   const basis = measureLabel ?? (forecast ? 'Spesa prevista' : 'Spesa pagata');
   const label = activeItem?.name ?? activeGroup?.name ?? basis;
-  const ratio = (value: number) => share.format(total === 0 ? 0 : value / total);
+  const ratio = (value: number) => share.format(shareBase === 0 ? 0 : value / shareBase);
 
   function selectGroup(group: string) {
     const isOpen = expanded === group;
@@ -134,7 +145,7 @@ export function SpendingChart({
               />
             ))}
             {slices.map(({ id, color, chapters, amount: groupAmount }, index) => {
-              const radiansPerEuro = total === 0 ? 0 : (Math.PI * 2) / total;
+              const radiansPerEuro = shareBase === 0 ? 0 : (Math.PI * 2) / shareBase;
               const precedingAmount = slices
                 .slice(0, index)
                 .reduce((sum, slice) => sum + slice.amount, 0);
@@ -277,7 +288,7 @@ export function SpendingChart({
                   <AnnualVariation
                     year={year}
                     label={name}
-                    current={groupAmount}
+                    current={discrepancy === 0 ? groupAmount : null}
                     previous={previous}
                   />
                 </div>
@@ -323,8 +334,21 @@ export function SpendingChart({
               )}
             </div>
           ))}
+          {discrepancy > 0 && (
+            <div className="flex justify-between gap-3 border-b border-border px-2 py-3 text-sm text-muted-foreground">
+              <span>Quota senza dettaglio verificato · {ratio(discrepancy)} del totale</span>
+              <span className="shrink-0 tabular-nums">{money(discrepancy / 100)}</span>
+            </div>
+          )}
+          {discrepancy !== 0 && (
+            <p className="px-2 pt-2 text-xs text-muted-foreground">
+              {discrepancy > 0
+                ? `Il dettaglio del grafico copre il ${ratio(represented)} del totale ufficiale.`
+                : `Il dettaglio disponibile somma ${money(represented / 100)}. Le quote si riferiscono a questa somma, in attesa di riconciliazione con il totale ufficiale.`}
+            </p>
+          )}
           <div className="flex items-center justify-between gap-3 px-2 py-3 text-sm font-semibold">
-            <span>Totale</span>
+            <span>{officialTotal == null ? 'Totale' : 'Totale ufficiale'}</span>
             <span className="tabular-nums">{money(total / 100)}</span>
           </div>
           <p className="px-2 text-xs text-muted-foreground">

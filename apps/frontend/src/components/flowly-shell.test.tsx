@@ -34,16 +34,18 @@ describe('Flowly economy navigation', () => {
     ).toBeNull();
   });
 
-  it('marks only the year breadcrumb current on a Senato detail route', () => {
-    renderAt('/economia/senato/2024');
+  it.each([
+    ['/economia/senato/2024', 'Senato'],
+    ['/economia/2025', 'Camera'],
+  ])('keeps only the institution tabs on %s and activates %s', (path, active) => {
+    renderAt(path);
     const section = screen.getByRole('navigation', { name: 'Sezione Bilanci di Camera e Senato' });
-    expect(within(section).getByRole('link', { name: '2024' }).getAttribute('aria-current')).toBe(
-      'page',
+    const tabs = within(section).getAllByRole('link');
+    expect(tabs.map((link) => link.textContent)).toEqual(['Camera', 'Senato']);
+    expect(section.querySelectorAll('[aria-current]')).toHaveLength(1);
+    expect(within(section).getByRole('link', { name: active }).getAttribute('aria-current')).toBe(
+      'location',
     );
-    expect(section.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
-    expect(
-      within(section).getByRole('link', { name: 'Senato' }).getAttribute('aria-current'),
-    ).toBeNull();
   });
 
   it('keeps the existing Camera route and current tab', () => {

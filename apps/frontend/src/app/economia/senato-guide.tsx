@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { GuideDrawer } from './guide-drawer';
 import type { SenatoDocument } from './senato-data';
-import { getSenatoReviewNotes } from './senato-model';
+import { formatEuroAmount, getSenatoReviewNotes } from './senato-model';
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -30,13 +30,10 @@ function DocumentSources({ payload }: { payload: SenatoDocument }) {
           <p className="mt-1 text-sm">
             <ExternalLink href={source.url}>Apri il documento ufficiale</ExternalLink>
           </p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {source.licenza
-              ? `Licenza indicata: ${source.licenza}`
-              : 'La licenza specifica del documento non è indicata nella raccolta.'}
-          </p>
-          {source.note_riuso && (
-            <p className="mt-1 text-xs text-muted-foreground">{source.note_riuso}</p>
+          {source.licenza && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              Licenza indicata · {source.licenza}
+            </p>
           )}
         </li>
       ))}
@@ -48,34 +45,136 @@ export function SenatoGuide({
   importedAt,
   contentSha256,
   payload,
+  forecast2025 = false,
 }: {
   importedAt: string;
   contentSha256: string;
   payload: SenatoDocument;
+  forecast2025?: boolean;
 }) {
-  const reviewNotes = getSenatoReviewNotes(payload);
+  const accountingNote = (note: string) => !/\b(?:licenza|riuso)\b/i.test(note);
+  const reviewNotes = getSenatoReviewNotes(payload).filter(accountingNote);
+  const forecast = forecast2025 ? payload.dettaglio_preventivo_2025 : undefined;
+  const openingCash = forecast?.articoli?.find(({ codice }) => codice === 'E.00.01.01');
+  const forecastNotes = forecast?.limiti?.filter(accountingNote) ?? [];
   return (
     <GuideDrawer
       collectedAt={importedAt}
       dateLabel="Importato il"
-      title="Come leggere il bilancio"
+      title="Come leggere i dati"
       description="Definizioni, provenienza e limiti dei dati del Senato."
       closeLabel="Chiudi guida e fonti del Senato"
     >
       <div className="grid gap-6">
-        {(payload.stato || reviewNotes.length > 0) && (
+        <p className="text-sm text-muted-foreground">
+          Nei bilanci del Senato i «risparmi da riversare allo Stato» sono importi indicati nei
+          documenti ufficiali. Il consuntivo può comprendere accantonamenti. Quando il dato è
+          disponibile, la pagina espone a parte i pagamenti effettivi.
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Il risultato con fondo tiene conto anche della cassa disponibile all’apertura dell’anno.
+          Il Consiglio di Presidenza può destinare l’avanzo approvato a più esercizi, secondo il
+          regolamento di contabilità.
+        </p>
+        <p className="text-sm">
+          <ExternalLink href="https://www.senato.it/istituzione/regolamento-di-amministrazione-e-contabilita-del-senato-della-repubblica/titolo-i">
+            Regolamento di amministrazione e contabilità, articoli 9 e 29
+          </ExternalLink>
+        </p>
+        <p className="text-sm">
+          <ExternalLink href="https://www.senato.it/leggi-e-documenti/attivita-non-legislative/documenti-non-legislativi?flagNumerato=1&tipoDoc=2633&sottoTipoDoc=0">
+            Catalogo ufficiale dei bilanci interni del Senato
+          </ExternalLink>
+        </p>
+        {forecast && (
           <section className="grid gap-2">
-            <h2 className="font-semibold">Stato e limiti della raccolta</h2>
-            {payload.stato && (
-              <p className="text-sm">Stato della raccolta: {payload.stato.replaceAll('_', ' ')}</p>
+            <h2 className="font-semibold">Preventivo 2025</h2>
+            <p className="text-sm text-muted-foreground">
+              Il confronto mostra lo stanziamento iniziale 2025 e il consuntivo 2024. Il consuntivo
+              include gli eventuali accantonamenti dichiarati nel rendiconto.
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Nel confronto gli emolumenti escludono la voce «Risparmi» in entrambi gli anni. Dal
+              2025 la previdenza comprende anche le tre sottovoci che nel rendiconto 2024 erano nel
+              capitolo 1.20.
+            </p>
+            {forecast.fonte_url && (
+              <ExternalLink href={forecast.fonte_url}>Preventivo 2025 (PDF)</ExternalLink>
             )}
-            {reviewNotes.length > 0 && (
-              <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-                {reviewNotes.map((note, index) => (
-                  <li key={`${index}-${note}`}>{note}</li>
-                ))}
-              </ul>
-            )}
+            <details className="rounded-md border border-border p-3">
+              <summary className="cursor-pointer text-sm font-medium">
+                Verifiche e limiti del preventivo 2025
+              </summary>
+              <div className="mt-2 grid gap-2 text-sm text-muted-foreground">
+                {forecast.documento && <p>{forecast.documento}</p>}
+                {openingCash && (
+                  <p>
+                    Fondo iniziale di cassa ·{' '}
+                    {formatEuroAmount(openingCash.previsione_iniziale_euro)}
+                  </p>
+                )}
+                {forecastNotes.length ? (
+                  <ul className="list-disc space-y-1 ps-5">
+                    {forecastNotes.map((note) => (
+                      <li key={note}>{note}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                {forecast.quadrature?.length ? (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs">
+                      <caption className="text-left font-medium">Quadrature dei capitoli</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col" className="text-left">
+                            Direzione
+                          </th>
+                          <th scope="col" className="text-left">
+                            Capitolo
+                          </th>
+                          <th scope="col" className="text-right">
+                            Somma articoli
+                          </th>
+                          <th scope="col" className="text-right">
+                            Totale documento
+                          </th>
+                          <th scope="col" className="text-left">
+                            Esito
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {forecast.quadrature.map((row, index) => (
+                          <tr key={`${row.direzione}-${row.capitolo}-${index}`}>
+                            <th scope="row" className="text-left font-normal">
+                              {row.direzione ?? '—'}
+                            </th>
+                            <td>{row.capitolo ?? '—'}</td>
+                            <td className="whitespace-nowrap text-right">
+                              {formatEuroAmount(row.somma_euro)}
+                            </td>
+                            <td className="whitespace-nowrap text-right">
+                              {formatEuroAmount(row.totale_documento_euro)}
+                            </td>
+                            <td>{row.esito ?? '—'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
+              </div>
+            </details>
+          </section>
+        )}
+        {reviewNotes.length > 0 && (
+          <section className="grid gap-2">
+            <h2 className="font-semibold">Limiti dei dati</h2>
+            <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
+              {reviewNotes.map((note, index) => (
+                <li key={`${index}-${note}`}>{note}</li>
+              ))}
+            </ul>
           </section>
         )}
         {(payload.serie_personale || payload.serie_senatori) && (
@@ -145,44 +244,21 @@ export function SenatoGuide({
             )}
           </section>
         )}
-        {payload.condizioni_riuso && (
-          <section className="grid gap-2">
-            <h2 className="font-semibold">Condizioni di riuso</h2>
-            {payload.condizioni_riuso.nota && (
-              <p className="text-sm text-muted-foreground">{payload.condizioni_riuso.nota}</p>
-            )}
-            {payload.condizioni_riuso.pdf_preventivo?.stato && (
-              <p className="text-sm">
-                Preventivo: {payload.condizioni_riuso.pdf_preventivo.stato.replaceAll('_', ' ')}
-              </p>
-            )}
-            {payload.condizioni_riuso.pdf_rendiconto?.stato && (
-              <p className="text-sm">
-                Rendiconto: {payload.condizioni_riuso.pdf_rendiconto.stato.replaceAll('_', ' ')}
-              </p>
-            )}
-            {payload.condizioni_riuso.pagina_istituzionale?.url && (
-              <ExternalLink href={payload.condizioni_riuso.pagina_istituzionale.url}>
-                Pagina istituzionale su spese e trasparenza
-              </ExternalLink>
-            )}
-            {payload.condizioni_riuso.linked_data?.url && (
-              <ExternalLink href={payload.condizioni_riuso.linked_data.url}>
-                Licenza dei dati collegati
-              </ExternalLink>
-            )}
-          </section>
-        )}
-        {(payload.limiti_fonte?.length ?? 0) > 0 && (
-          <section className="grid gap-2">
-            <h2 className="font-semibold">Limiti documentati</h2>
-            <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-              {payload.limiti_fonte?.map((note, index) => (
-                <li key={`${index}-${note}`}>{note}</li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <section className="grid gap-2">
+          <h2 className="font-semibold">Condizioni di riuso</h2>
+          <p className="text-sm text-muted-foreground">
+            I collegamenti aprono i PDF pubblicati dal Senato. La verifica delle condizioni di riuso
+            dei singoli documenti è ancora aperta.
+          </p>
+          <ExternalLink href="https://www.senato.it/leg18/3567?testo_generico=809">
+            Avviso legale del Senato
+          </ExternalLink>
+          {payload.condizioni_riuso?.linked_data?.url && (
+            <ExternalLink href={payload.condizioni_riuso.linked_data.url}>
+              Licenza dei dati collegati
+            </ExternalLink>
+          )}
+        </section>
       </div>
     </GuideDrawer>
   );

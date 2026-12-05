@@ -1,0 +1,875 @@
+{
+  "2015": {
+    "entrate/3.10": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/935006.pdf#page=18",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=26",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=28",
+      "confronto": [0.0, 4552935.38],
+      "base": "definitiva"
+    },
+    "spese/1.1": {
+      "motivo": "La somma delle sottovoci e lo scostamento danno 41.205.255,13 €, come nel prospetto analitico. Il riepilogo riporta 41.250.255,13 € nella riga del totale.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/935006.pdf#page=19",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=29",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=41",
+      "confronto": [42185000.0, 41205255.13],
+      "base": "iniziale",
+      "riconciliato_da_sottovoci": true
+    },
+    "spese/1.11": {
+      "motivo": "La somma delle sottovoci e lo scostamento danno 52.569,46 €, come nel prospetto analitico. Il riepilogo riporta 52.596,46 € nella riga del totale.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/935006.pdf#page=21",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=32",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=41",
+      "confronto": [290000.0, 52569.46],
+      "base": "iniziale",
+      "riconciliato_da_sottovoci": true
+    },
+    "spese/1.21": {
+      "motivo": "Il riepilogo stampa 4.434,201,56 con due virgole. Il totale analitico coincide esattamente con la previsione meno le economie pubblicate.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/935006.pdf#page=23",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=34",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=42",
+      "confronto": [6286900.0, 4434201.56]
+    },
+    "spese/3.7": {
+      "motivo": "Consuntivo coincidente nelle due tavole. La colonna dei prelievi contiene uno zero senza separatori.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/935006.pdf#page=27",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=39",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=43",
+      "confronto": [22000000.0, 18349080.36]
+    },
+    "spese/3.10": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/935006.pdf#page=27",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=40",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/983153.pdf#page=43",
+      "confronto": [0.0, 4552935.38],
+      "base": "definitiva"
+    }
+  },
+  "2016": {
+    "spese/1.21": {
+      "motivo": "Il riepilogo stampa 5.305,255,19 con due virgole. Il totale analitico coincide esattamente con la previsione meno le economie pubblicate.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/983154.pdf#page=25",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1039757.pdf#page=34",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1039757.pdf#page=41",
+      "confronto": [6286900.0, 5305255.19]
+    },
+    "spese/3.7": {
+      "motivo": "Consuntivo coincidente nelle due tavole. La colonna dei prelievi contiene uno zero senza separatori.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/983154.pdf#page=29",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1039757.pdf#page=39",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1039757.pdf#page=43",
+      "confronto": [22000000.0, 16999044.79]
+    }
+  },
+  "2017": {
+    "entrate/3.5": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1039758.pdf#page=17",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1084084.pdf#page=24",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1084084.pdf#page=28",
+      "confronto": [147350000.0, 174784952.54],
+      "base": "definitiva"
+    },
+    "entrate/3.8": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1039758.pdf#page=18",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1084084.pdf#page=25",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1084084.pdf#page=28",
+      "confronto": [55860313.86, 57766222.56],
+      "base": "definitiva"
+    },
+    "spese/3.5": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1039758.pdf#page=26",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1084084.pdf#page=39",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1084084.pdf#page=43",
+      "confronto": [147350000.0, 174784952.54],
+      "base": "definitiva"
+    },
+    "spese/3.7": {
+      "motivo": "Consuntivo coincidente nelle due tavole. La colonna dei prelievi contiene uno zero senza separatori.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1039758.pdf#page=27",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1084084.pdf#page=39",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1084084.pdf#page=43",
+      "confronto": [22000000.0, 16388350.23]
+    },
+    "spese/3.8": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1039758.pdf#page=27",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1084084.pdf#page=39",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1084084.pdf#page=43",
+      "confronto": [55860313.86, 57766222.56],
+      "base": "definitiva"
+    }
+  },
+  "2018": {
+    "entrate/3.2": {
+      "motivo": "La somma delle sottovoci e lo scostamento danno 4.931.281,17 €, come nel riepilogo. Il prospetto analitico riporta 4.931.298,17 € nella riga del totale.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1084085.pdf#page=15",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1126942.pdf#page=22",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1126942.pdf#page=26",
+      "confronto": [5500000.0, 4931281.17],
+      "base": "iniziale",
+      "riconciliato_da_sottovoci": true
+    },
+    "spese/1.00": {
+      "motivo": "Il preventivo originale e il riepilogo riportano 12 milioni. La virgola in più è nel prospetto analitico del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1084085.pdf#page=17",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1126942.pdf#page=27",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1126942.pdf#page=39",
+      "confronto": [12000000.0, 0.0]
+    },
+    "spese/3.7": {
+      "motivo": "Consuntivo coincidente nelle due tavole. La colonna dei prelievi contiene uno zero senza separatori.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1084085.pdf#page=25",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1126942.pdf#page=37",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1126942.pdf#page=41",
+      "confronto": [20000000.0, 15957861.7]
+    }
+  },
+  "2019": {
+    "entrate/3.8": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1126943.pdf#page=16",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=21",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=24",
+      "confronto": [47548295.86, 41392843.52],
+      "base": "definitiva"
+    },
+    "entrate/3.10": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1126943.pdf#page=16",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=22",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=24",
+      "confronto": [5700000.0, 5139397.78],
+      "base": "definitiva"
+    },
+    "spese/1.00": {
+      "motivo": "Il preventivo originale e il riepilogo riportano 12 milioni. La virgola in più è nel prospetto analitico del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1126943.pdf#page=17",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=25",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=37",
+      "confronto": [12000000.0, 0.0]
+    },
+    "spese/1.9": {
+      "motivo": "La somma delle sottovoci e lo scostamento danno 7.342,99 €, come nel prospetto analitico. Il riepilogo riporta 7.432,99 € nella riga del totale. La relazione al rendiconto conferma lo stesso importo a pagina 11.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1126943.pdf#page=18",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=27",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=37",
+      "verifica_addizionale": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=11",
+      "confronto": [50000.0, 7342.99],
+      "base": "iniziale",
+      "riconciliato_da_sottovoci": true
+    },
+    "spese/3.7": {
+      "motivo": "Consuntivo coincidente nelle due tavole. La colonna dei prelievi contiene uno zero senza separatori.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1126943.pdf#page=24",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=35",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=39",
+      "confronto": [20000000.0, 16098971.37]
+    },
+    "spese/3.8": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1126943.pdf#page=24",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=35",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=39",
+      "confronto": [47548295.86, 41392843.52],
+      "base": "definitiva"
+    },
+    "spese/3.10": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1126943.pdf#page=25",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=36",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187062.pdf#page=39",
+      "confronto": [5700000.0, 5139397.78],
+      "base": "definitiva"
+    }
+  },
+  "2020": {
+    "entrate/3.8": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187063.pdf#page=16",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=21",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=24",
+      "confronto": [47548295.86, 23319673.42],
+      "base": "definitiva"
+    },
+    "entrate/3.10": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187063.pdf#page=16",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=22",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=24",
+      "confronto": [5700000.0, 5440759.28],
+      "base": "definitiva"
+    },
+    "spese/1.00": {
+      "motivo": "Il preventivo originale e il riepilogo riportano 12 milioni. La virgola in più è nel prospetto analitico del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187063.pdf#page=17",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=25",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=37",
+      "confronto": [12000000.0, 0.0]
+    },
+    "spese/1.17": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187063.pdf#page=20",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=29",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=37",
+      "confronto": [6820000.0, 5088513.08],
+      "base": "definitiva"
+    },
+    "spese/1.26": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187063.pdf#page=22",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=31",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=38",
+      "confronto": [71700000.0, 63723952.99],
+      "base": "definitiva"
+    },
+    "spese/3.7": {
+      "motivo": "Consuntivo coincidente nelle due tavole. La colonna dei prelievi contiene uno zero senza separatori.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187063.pdf#page=24",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=35",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=39",
+      "confronto": [20000000.0, 15092619.6]
+    },
+    "spese/3.8": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187063.pdf#page=25",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=35",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=39",
+      "confronto": [47548295.86, 23319673.42],
+      "base": "definitiva"
+    },
+    "spese/3.10": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1187063.pdf#page=25",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=36",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329492.pdf#page=39",
+      "confronto": [5700000.0, 5440759.28],
+      "base": "definitiva"
+    }
+  },
+  "2021": {
+    "entrate/3.1": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=19",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=24",
+      "confronto": [0.0, 0.0]
+    },
+    "entrate/3.2": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=20",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=24",
+      "confronto": [5500000.0, 4914726.37]
+    },
+    "entrate/3.3": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=20",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=24",
+      "confronto": [3950000.0, 3091663.57]
+    },
+    "entrate/3.4": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=20",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=24",
+      "confronto": [12672000.0, 12231975.28]
+    },
+    "entrate/3.5": {
+      "motivo": "La somma delle sottovoci e lo scostamento danno 260.364.238,56 €, come nel riepilogo. Il prospetto analitico riporta 260.346.238,56 € nella riga del totale. La previsione definitiva è esposta nel rendiconto. Il preventivo originale presenta le sole entrate dei titoli I–II.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf#page=14",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=20",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=24",
+      "confronto": [150000000.0, 260364238.56],
+      "base": "definitiva",
+      "riconciliato_da_sottovoci": true
+    },
+    "entrate/3.6": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=21",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=24",
+      "confronto": [43000000.0, 54702589.44]
+    },
+    "entrate/3.7": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=21",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=24",
+      "confronto": [20000000.0, 14357269.9]
+    },
+    "entrate/3.8": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=21",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=24",
+      "confronto": [21295502.54, 38648886.42]
+    },
+    "entrate/3.9": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=21",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=24",
+      "confronto": [3000000.0, 3000000.0]
+    },
+    "entrate/3.10": {
+      "motivo": "La somma delle sottovoci e lo scostamento danno 5.957.054,90 €, come nel riepilogo. Il prospetto analitico riporta 5.597.054,90 € nella riga del totale. La previsione definitiva è esposta nel rendiconto. Il preventivo originale presenta le sole entrate dei titoli I–II.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf#page=14",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=22",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=24",
+      "confronto": [5700000.0, 5957054.9],
+      "base": "definitiva",
+      "riconciliato_da_sottovoci": true
+    },
+    "spese/1.00": {
+      "motivo": "Il preventivo originale e il riepilogo riportano 12 milioni. La virgola in più è nel prospetto analitico del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf#page=15",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=25",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=37",
+      "confronto": [12000000.0, 0.0]
+    },
+    "spese/1.22": {
+      "motivo": "La somma delle sottovoci e lo scostamento danno 955.522,56 €, come nel riepilogo e nella relazione a pagina 11. Il prospetto analitico riporta 955.522,46 € nella riga del totale.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf#page=19",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=30",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=38",
+      "verifica_addizionale": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=11",
+      "confronto": [1405000.0, 955522.56],
+      "base": "iniziale",
+      "riconciliato_da_sottovoci": true
+    },
+    "spese/1.28": {
+      "motivo": "Nel riepilogo la colonna del consuntivo è vuota. Il prospetto analitico riporta esplicitamente zero e il preventivo originale conferma la previsione.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf#page=20",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=32",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=38",
+      "confronto": [1170466.0, 0.0]
+    },
+    "spese/3.1": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=34",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=38",
+      "confronto": [0.0, 0.0]
+    },
+    "spese/3.2": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=34",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=38",
+      "confronto": [5500000.0, 4914726.37]
+    },
+    "spese/3.3": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=34",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=38",
+      "confronto": [3950000.0, 3091663.57]
+    },
+    "spese/3.4": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=34",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=39",
+      "confronto": [12672000.0, 12231975.28]
+    },
+    "spese/3.5": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=35",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=39",
+      "confronto": [150000000.0, 260364238.56]
+    },
+    "spese/3.6": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=35",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=39",
+      "confronto": [43000000.0, 54702589.44]
+    },
+    "spese/3.7": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto. Nel riepilogo lo zero dei prelievi è stampato senza separatori.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=35",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=39",
+      "confronto": [20000000.0, 14357269.9],
+      "base": "definitiva"
+    },
+    "spese/3.8": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=35",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=39",
+      "confronto": [21295502.54, 38648886.42]
+    },
+    "spese/3.9": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=36",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=39",
+      "confronto": [3000000.0, 3000000.0]
+    },
+    "spese/3.10": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1329493.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=36",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358952.pdf#page=39",
+      "confronto": [5700000.0, 5957054.9]
+    }
+  },
+  "2022": {
+    "entrate/3.1": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=9",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=14",
+      "confronto": [0.0, 0.0]
+    },
+    "entrate/3.2": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=10",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=14",
+      "confronto": [5500000.0, 4559219.57]
+    },
+    "entrate/3.3": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=10",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=14",
+      "confronto": [3950000.0, 3309270.97]
+    },
+    "entrate/3.4": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=10",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=14",
+      "confronto": [12672000.0, 12620752.22]
+    },
+    "entrate/3.5": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=10",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=14",
+      "confronto": [150000000.0, 274762110.95]
+    },
+    "entrate/3.6": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=11",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=14",
+      "confronto": [43000000.0, 78628265.62]
+    },
+    "entrate/3.7": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=11",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=14",
+      "confronto": [20000000.0, 14558747.5]
+    },
+    "entrate/3.8": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=11",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=14",
+      "confronto": [47548295.86, 43720904.56]
+    },
+    "entrate/3.9": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=11",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=14",
+      "confronto": [3000000.0, 3000000.0]
+    },
+    "spese/1.28": {
+      "motivo": "Nel riepilogo la colonna del consuntivo è vuota. Il prospetto analitico riporta esplicitamente zero e il preventivo originale conferma la previsione.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf#page=20",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=21",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=28",
+      "confronto": [5396466.0, 0.0]
+    },
+    "spese/3.1": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=24",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=28",
+      "confronto": [0.0, 0.0]
+    },
+    "spese/3.2": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=24",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=28",
+      "confronto": [5500000.0, 4559219.57]
+    },
+    "spese/3.3": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=24",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=28",
+      "confronto": [3950000.0, 3309270.97]
+    },
+    "spese/3.4": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=24",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=29",
+      "confronto": [12672000.0, 12620752.22]
+    },
+    "spese/3.5": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=25",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=29",
+      "confronto": [150000000.0, 274762110.95]
+    },
+    "spese/3.6": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=25",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=29",
+      "confronto": [43000000.0, 78628265.62]
+    },
+    "spese/3.7": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=25",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=29",
+      "confronto": [20000000.0, 14558747.5]
+    },
+    "spese/3.8": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=25",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=29",
+      "confronto": [47548295.86, 43720904.56]
+    },
+    "spese/3.9": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=25",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=29",
+      "confronto": [3000000.0, 3000000.0]
+    },
+    "spese/3.10": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1358953.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=26",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391468.pdf#page=29",
+      "confronto": [5700000.0, 5780566.77]
+    }
+  },
+  "2023": {
+    "entrate/3.1": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=9",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=14",
+      "confronto": [0.0, 0.0]
+    },
+    "entrate/3.2": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=10",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=14",
+      "confronto": [5500000.0, 3175370.98]
+    },
+    "entrate/3.3": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=10",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=14",
+      "confronto": [3950000.0, 4659162.98]
+    },
+    "entrate/3.4": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=10",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=14",
+      "confronto": [12672000.0, 14542903.71]
+    },
+    "entrate/3.5": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=10",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=14",
+      "confronto": [150000000.0, 311283854.36]
+    },
+    "entrate/3.6": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=11",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=14",
+      "confronto": [43000000.0, 71442741.74]
+    },
+    "entrate/3.7": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=11",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=14",
+      "confronto": [20000000.0, 15867124.43]
+    },
+    "entrate/3.8": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=11",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=14",
+      "confronto": [58163739.9, 29277350.59]
+    },
+    "entrate/3.9": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=11",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=14",
+      "confronto": [3000000.0, 3000000.0]
+    },
+    "spese/1.1": {
+      "motivo": "Il riepilogo stampa «Emonumenti». Codice e importi coincidono con il capitolo Emolumenti del prospetto analitico e la previsione coincide con il preventivo originale.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf#page=13",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=15",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=26",
+      "confronto": [199649000.0, 170198045.79]
+    },
+    "spese/1.9": {
+      "motivo": "Previsione definitiva e consuntivo verificati nel prospetto analitico e nel riepilogo del rendiconto.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf#page=16",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=18",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=26",
+      "confronto": [2200000.0, 1549900.01],
+      "base": "definitiva"
+    },
+    "spese/1.21": {
+      "motivo": "Preventivo e analitico usano 1.21. Il riepilogo usa 1.28 per la stessa denominazione e gli stessi 7.250.000 € di previsione ed economia. Il consuntivo è zero nell’analitico.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf#page=18",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=21",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=26",
+      "confronto": [7250000.0, 0.0]
+    },
+    "spese/3.1": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=22",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=27",
+      "confronto": [0.0, 0.0]
+    },
+    "spese/3.2": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=23",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=27",
+      "confronto": [5500000.0, 3175370.98]
+    },
+    "spese/3.3": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=23",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=27",
+      "confronto": [3950000.0, 4659162.98]
+    },
+    "spese/3.4": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=23",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=27",
+      "confronto": [12672000.0, 14542903.71]
+    },
+    "spese/3.5": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=24",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=28",
+      "confronto": [150000000.0, 311283854.36]
+    },
+    "spese/3.6": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=24",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=28",
+      "confronto": [43000000.0, 71450275.68]
+    },
+    "spese/3.7": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=24",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=28",
+      "confronto": [20000000.0, 15975476.46]
+    },
+    "spese/3.8": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=24",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=28",
+      "confronto": [58163739.9, 29277350.59]
+    },
+    "spese/3.9": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=24",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=28",
+      "confronto": [3000000.0, 3000000.0]
+    },
+    "spese/3.10": {
+      "motivo": "Previsione iniziale e consuntivo coincidono tra il prospetto analitico e il riepilogo del rendiconto. Il preventivo separato non espone questo capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1391469.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=25",
+      "riepilogo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435880.pdf#page=28",
+      "confronto": [5700000.0, 5634675.45]
+    }
+  },
+  "2024": {
+    "entrate/3.1": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=9",
+      "confronto": [0.0, 0.0],
+      "base": "definitiva"
+    },
+    "entrate/3.2": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=9",
+      "confronto": [5500000.0, 3168005.18],
+      "base": "definitiva"
+    },
+    "entrate/3.3": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=9",
+      "confronto": [3950000.0, 3354355.8],
+      "base": "definitiva"
+    },
+    "entrate/3.4": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=9",
+      "confronto": [12672000.0, 14170615.69],
+      "base": "definitiva"
+    },
+    "entrate/3.5": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=9",
+      "confronto": [150000000.0, 211472305.31],
+      "base": "definitiva"
+    },
+    "entrate/3.6": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=10",
+      "confronto": [43000000.0, 64590518.05],
+      "base": "definitiva"
+    },
+    "entrate/3.7": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=10",
+      "confronto": [20000000.0, 16378981.85],
+      "base": "definitiva"
+    },
+    "entrate/3.8": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=10",
+      "confronto": [43754126.18, 37517896.52],
+      "base": "definitiva"
+    },
+    "entrate/3.9": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=10",
+      "confronto": [3000000.0, 3000000.0],
+      "base": "definitiva"
+    },
+    "entrate/3.10": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=10",
+      "confronto": [5700000.0, 5706754.78],
+      "base": "definitiva"
+    },
+    "spese/1.21": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo. Il capitolo è soppresso e il prospetto riporta zero in entrambe le colonne.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=17",
+      "confronto": [0.0, 0.0],
+      "base": "definitiva"
+    },
+    "spese/3.1": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=18",
+      "confronto": [0.0, 0.0],
+      "base": "definitiva"
+    },
+    "spese/3.2": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=18",
+      "confronto": [5500000.0, 3168005.18],
+      "base": "definitiva"
+    },
+    "spese/3.3": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=18",
+      "confronto": [3950000.0, 3354355.8],
+      "base": "definitiva"
+    },
+    "spese/3.4": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo. Questo è il totale delle spese del capitolo. Il totale delle entrate ha un importo diverso.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=18",
+      "confronto": [12672000.0, 14411716.51],
+      "base": "definitiva"
+    },
+    "spese/3.5": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=18",
+      "confronto": [150000000.0, 211472305.31],
+      "base": "definitiva"
+    },
+    "spese/3.6": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=19",
+      "confronto": [43000000.0, 64590518.05],
+      "base": "definitiva"
+    },
+    "spese/3.7": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=19",
+      "confronto": [20000000.0, 16378981.85],
+      "base": "definitiva"
+    },
+    "spese/3.8": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=19",
+      "confronto": [43754126.18, 37517896.52],
+      "base": "definitiva"
+    },
+    "spese/3.9": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=19",
+      "confronto": [3000000.0, 3000000.0],
+      "base": "definitiva"
+    },
+    "spese/3.10": {
+      "motivo": "Il rendiconto espone la previsione definitiva e il consuntivo del capitolo.",
+      "preventivo": "https://www.senato.it/service/PDF/PDFServer/BGT/1435882.pdf",
+      "rendiconto": "https://www.senato.it/service/PDF/PDFServer/BGT/1487093.pdf#page=19",
+      "confronto": [5700000.0, 5706754.78],
+      "base": "definitiva"
+    }
+  }
+}

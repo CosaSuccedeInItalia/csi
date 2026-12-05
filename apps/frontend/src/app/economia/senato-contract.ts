@@ -28,6 +28,9 @@ export function parseSenatoSnapshot(value: unknown): SenatoSnapshot {
   const chapters = payload.capitoli;
   if (
     !Number.isInteger(payload.esercizio) ||
+    (payload.tipo_documento !== undefined &&
+      payload.tipo_documento !== 'rendiconto' &&
+      payload.tipo_documento !== 'preventivo') ||
     !isRecord(chapters) ||
     !Array.isArray(chapters.entrate) ||
     !Array.isArray(chapters.spese)

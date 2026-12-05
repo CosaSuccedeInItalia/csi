@@ -100,12 +100,14 @@ export function FlowlyShell({
     { href: '/changelog', label: 'Changelog', icon: 'log' },
   ] as const;
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
+  const senateHref = '/economia/senato';
+  const senateActive = isActive(senateHref);
   const activeSection = destinations.find(({ href }) => isActive(href));
   const activeTitle =
     activeSection?.href === '/'
       ? 'CosaSuccedeInItalia'
       : activeSection?.href === '/economia'
-        ? pathname.startsWith('/economia/senato')
+        ? senateActive
           ? 'Bilancio del Senato'
           : 'Bilancio della Camera'
         : (activeSection?.label ?? 'CosaSuccedeInItalia');
@@ -157,25 +159,22 @@ export function FlowlyShell({
           <nav className="flowly-page-tabs" aria-label={`Sezione ${activeSection.label}`}>
             {activeSection.href === '/economia' ? (
               <>
-                <Link href="/economia" aria-current={pathname === '/economia' ? 'page' : undefined}>
+                <Link
+                  href="/economia"
+                  aria-current={
+                    senateActive ? undefined : pathname === '/economia' ? 'page' : 'location'
+                  }
+                >
                   Camera
                 </Link>
                 <Link
-                  href="/economia/senato"
-                  aria-current={pathname === '/economia/senato' ? 'page' : undefined}
+                  href={senateHref}
+                  aria-current={
+                    senateActive ? (pathname === senateHref ? 'page' : 'location') : undefined
+                  }
                 >
                   Senato
                 </Link>
-                {pathname.startsWith('/economia/senato/') && (
-                  <Link href={pathname} aria-current="page">
-                    {pathname.split('/').at(-1)}
-                  </Link>
-                )}
-                {pathname.startsWith('/economia/') && !pathname.startsWith('/economia/senato') && (
-                  <Link href={pathname} aria-current="page">
-                    {pathname.split('/').at(-1)}
-                  </Link>
-                )}
               </>
             ) : (
               <Link

@@ -38,6 +38,7 @@ export type SenatoHistoricChapter = {
   confronto_consuntivo_riepilogo?: {
     valore_euro?: string | null;
     valore_analitico_euro?: string | null;
+    colonne_testuali?: string[];
     esito?: string;
   };
   colonne_literal?: string[];
@@ -88,6 +89,7 @@ export type SenatoChapter = {
   previsione_definitiva_centesimi?: number | null;
   consuntivo_centesimi?: number | null;
   spiegazione?: string | null;
+  nota_perimetro_preventivo?: string | null;
   fonte?: SenatoPageSource;
   fonti_preventivo?: SenatoPageSource;
 };
@@ -121,6 +123,7 @@ export type SenatoDocument = {
   stato?: string;
   istituzione?: string;
   esercizio: number;
+  tipo_documento?: 'rendiconto' | 'preventivo';
   unita?: string;
   fonti?: SenatoSource[];
   condizioni_riuso?: {
@@ -141,6 +144,7 @@ export type SenatoDocument = {
   capitoli: { entrate: SenatoChapter[]; spese: SenatoChapter[] };
   articoli?: SenatoArticle[];
   quadrature_generali?: Record<string, number | string | null | undefined>;
+  fonti_quadrature?: Record<string, SenatoPageSource | undefined>;
   associazioni_sospese?: SenatoSuspendedAssociation[];
   righe_preventivo_non_associate?: Array<Record<string, unknown>>;
   righe_ambigue_estrazione?: Array<{
@@ -180,6 +184,9 @@ export type SenatoDocument = {
       pagina_pdf?: number;
       url_pagina?: string;
       partite_di_giro_incluse?: boolean | null;
+      accantonamenti_euro?: string | null;
+      effettivamente_erogato_euro?: string | null;
+      fonte_accantonamenti_url?: string;
       nota?: string;
     }>;
     preventivo_2025?: {
@@ -331,7 +338,7 @@ export const loadSenatoAnnualSeriesRecord = cache(
     records: SenatoAnnualSeriesRecord[];
     limits: string[];
   } | null> => {
-    const snapshot = await loadSenatoSnapshot();
+    const snapshot = await loadSenatoSnapshot(2024);
     const records = snapshot?.payload.serie_annuale?.consuntivi;
     if (!snapshot || !records) return null;
     const record = records.find((item) => item.esercizio === year);
