@@ -9,6 +9,7 @@ import {
   SenatoDetailContent,
   SenatoForecast2025Content,
   SenatoHeader,
+  SenatoPersonnelSeries,
 } from '../../senato-views';
 
 type Props = { params: Promise<{ anno: string }> };
@@ -28,28 +29,28 @@ export default async function SenatoYearPage({ params }: Props) {
     const annual = await loadSenatoAnnualSeriesRecord(year);
     if (annual) {
       return (
-        <div className="camera-budget senato-budget">
-          <SenatoHeader
-            title={`Bilancio ${year} del Senato della Repubblica`}
-            description={`Consuntivo ${year} · Totali ufficiali dei titoli I–II e dettaglio dei capitoli disponibili.`}
-            backHref="/economia/senato"
-            guide={
-              <SenatoGuide
-                importedAt={annual.snapshot.importedAt}
-                contentSha256={annual.snapshot.contentSha256}
-                payload={annual.snapshot.payload}
-              />
-            }
-          />
-          <SenatoAnnualSeriesDetail
-            year={year}
-            document={annual.snapshot.payload}
-            record={annual.record}
-            previous={annual.previous}
-            records={annual.records}
-            limits={annual.limits}
-          />
-        </div>
+        <SenatoAnnualSeriesDetail
+          year={year}
+          document={annual.snapshot.payload}
+          record={annual.record}
+          previous={annual.previous}
+          records={annual.records}
+          limits={annual.limits}
+          header={
+            <SenatoHeader
+              title={`Bilancio ${year} del Senato della Repubblica`}
+              description={`Consuntivo ${year} · Totali ufficiali dei titoli I–II e dettaglio dei capitoli disponibili.`}
+              backHref="/economia/senato"
+              guide={
+                <SenatoGuide
+                  importedAt={annual.snapshot.importedAt}
+                  contentSha256={annual.snapshot.contentSha256}
+                  payload={annual.snapshot.payload}
+                />
+              }
+            />
+          }
+        />
       );
     }
   }
@@ -58,22 +59,29 @@ export default async function SenatoYearPage({ params }: Props) {
     loadSenatoSnapshot(year - 1),
   ]);
   if (snapshot?.payload.tipo_documento === 'preventivo') {
+    const archive = year === 2025 ? previous : await loadSenatoSnapshot(2024);
     return (
-      <div className="camera-budget senato-budget">
-        <SenatoHeader
-          title={`Bilancio ${year} del Senato della Repubblica`}
-          description={`Preventivo ${year} · Spese previste.`}
-          backHref="/economia/senato"
-          guide={
-            <SenatoGuide
-              importedAt={snapshot.importedAt}
-              contentSha256={snapshot.contentSha256}
-              payload={snapshot.payload}
-            />
-          }
-        />
-        <SenatoImportedForecast snapshot={snapshot} previous={previous} />
-      </div>
+      <SenatoImportedForecast
+        snapshot={snapshot}
+        people={
+          <SenatoPersonnelSeries document={archive?.payload ?? snapshot.payload} year={year} />
+        }
+        previous={previous}
+        header={
+          <SenatoHeader
+            title={`Bilancio ${year} del Senato della Repubblica`}
+            description={`Preventivo ${year} · Spese previste.`}
+            backHref="/economia/senato"
+            guide={
+              <SenatoGuide
+                importedAt={snapshot.importedAt}
+                contentSha256={snapshot.contentSha256}
+                payload={snapshot.payload}
+              />
+            }
+          />
+        }
+      />
     );
   }
 
@@ -83,28 +91,26 @@ export default async function SenatoYearPage({ params }: Props) {
       : null;
   if (forecast?.payload.dettaglio_preventivo_2025) {
     return (
-      <div className="camera-budget senato-budget">
-        <SenatoForecast2025Content
-          snapshot={forecast}
-          previous={previous}
-          header={
-            <SenatoHeader
-              title="Bilancio 2025 del Senato della Repubblica"
-              description="Preventivo 2025 · Spese previste. Il catalogo ufficiale non riporta il rendiconto 2025."
-              context="Spese dirette per il mandato parlamentare e per il personale dell’Amministrazione. Le pensioni, i vitalizi e il personale esterno sono contabilizzati separatamente."
-              backHref="/economia/senato"
-              guide={
-                <SenatoGuide
-                  importedAt={forecast.importedAt}
-                  contentSha256={forecast.contentSha256}
-                  payload={forecast.payload}
-                  forecast2025
-                />
-              }
-            />
-          }
-        />
-      </div>
+      <SenatoForecast2025Content
+        snapshot={forecast}
+        previous={previous}
+        header={
+          <SenatoHeader
+            title="Bilancio 2025 del Senato della Repubblica"
+            description="Preventivo 2025 · Spese previste. Il catalogo ufficiale non riporta il rendiconto 2025."
+            context="Spese dirette per il mandato parlamentare e per il personale dell’Amministrazione. Le pensioni, i vitalizi e il personale esterno sono contabilizzati separatamente."
+            backHref="/economia/senato"
+            guide={
+              <SenatoGuide
+                importedAt={forecast.importedAt}
+                contentSha256={forecast.contentSha256}
+                payload={forecast.payload}
+                forecast2025
+              />
+            }
+          />
+        }
+      />
     );
   }
 
@@ -127,21 +133,25 @@ export default async function SenatoYearPage({ params }: Props) {
           }
         : snapshot.payload;
     return (
-      <div className="camera-budget senato-budget">
-        <SenatoHeader
-          title={`Bilancio ${snapshot.referenceYear} del Senato della Repubblica`}
-          description={`Preventivo e consuntivo ${snapshot.referenceYear} · Spese correnti e in conto capitale nei totali.`}
-          backHref="/economia/senato"
-          guide={
-            <SenatoGuide
-              importedAt={snapshot.importedAt}
-              contentSha256={snapshot.contentSha256}
-              payload={guidePayload}
-            />
-          }
-        />
-        <SenatoDetailContent snapshot={snapshot} previous={previous} archive={archive?.payload} />
-      </div>
+      <SenatoDetailContent
+        snapshot={snapshot}
+        previous={previous}
+        archive={archive?.payload}
+        header={
+          <SenatoHeader
+            title={`Bilancio ${snapshot.referenceYear} del Senato della Repubblica`}
+            description={`Preventivo e consuntivo ${snapshot.referenceYear} · Spese correnti e in conto capitale nei totali.`}
+            backHref="/economia/senato"
+            guide={
+              <SenatoGuide
+                importedAt={snapshot.importedAt}
+                contentSha256={snapshot.contentSha256}
+                payload={guidePayload}
+              />
+            }
+          />
+        }
+      />
     );
   }
 

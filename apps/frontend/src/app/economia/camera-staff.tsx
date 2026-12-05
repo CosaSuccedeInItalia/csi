@@ -97,16 +97,18 @@ function Spending({
 export function BudgetPeopleSpending({
   label,
   rows,
+  separated = true,
 }: {
   label: string;
   rows: { code: string; label: string; amount: number | null; href?: string | null }[];
+  separated?: boolean;
 }) {
   const total = rows.every(({ amount }) => amount !== null)
     ? rows.reduce((sum, { amount }) => sum + (amount ?? 0), 0)
     : null;
 
   return (
-    <div className="mt-4 border-t border-border pt-3">
+    <div className={separated ? 'mt-4 border-t border-border pt-3' : 'mt-3'}>
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-1 text-lg font-semibold tabular-nums">
         {money(total == null ? null : total / 100)}

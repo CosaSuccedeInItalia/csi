@@ -1,53 +1,31 @@
 import type { ReactNode } from 'react';
 
 import { change, money } from './amounts';
+import { budgetDifference, type BudgetCashFlow } from './standard-budget';
 
-type BudgetTotal = { label: string; cents: number | null; source?: string | null };
-
-export function BudgetFlowCard({
-  income,
-  spending,
-  description,
-  balanceLabel,
-  note,
-}: {
-  income: BudgetTotal;
-  spending: BudgetTotal;
-  description: string;
-  balanceLabel: string;
-  note?: ReactNode;
-}) {
-  const scale =
-    income.cents != null && spending.cents != null ? Math.max(income.cents, spending.cents) : 0;
-  const balance =
-    income.cents == null || spending.cents == null ? null : income.cents - spending.cents;
-  const balanceStatus =
-    balance == null
-      ? null
+function CashFlowRow({ flow, forecast }: { flow: BudgetCashFlow; forecast: boolean }) {
+  const { income, spending } = flow;
+  const scale = Math.max(0, income.cents ?? 0, spending.cents ?? 0);
+  const balance = budgetDifference(income.cents, spending.cents);
+  const suffix = forecast ? 'previsti' : 'effettivi';
+  const tone =
+    balance == null || balance === 0
+      ? 'text-foreground'
       : balance > 0
-        ? {
-            label: 'Positivo',
-            tone: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-          }
-        : balance < 0
-          ? {
-              label: 'Negativo',
-              tone: 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300',
-            }
-          : { label: 'In pareggio', tone: 'border-border bg-muted/50 text-muted-foreground' };
+        ? 'text-emerald-700 dark:text-emerald-300'
+        : 'text-red-700 dark:text-red-300';
 
   return (
-    <section className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
-      <header className="border-b border-border px-4 py-3">
-        <h2 className="text-base font-semibold">Entrate e spese</h2>
-        <p className="text-sm text-muted-foreground">{description}</p>
-      </header>
+    <div className="border-t border-border">
+      <h3 className="border-b border-border bg-muted/40 px-4 py-2 text-sm font-medium">
+        {forecast ? 'Preventivo iniziale di cassa' : 'Consuntivo di cassa'}
+      </h3>
       <dl className="grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
         {[
-          { ...income, stripe: 'bg-teal-500' },
-          { ...spending, stripe: 'bg-blue-500' },
-        ].map(({ label, cents, source, stripe }) => (
-          <div className="grid min-w-0 gap-1 px-4 py-3" key={label}>
+          { ...income, label: `Incassi ${suffix}`, stripe: 'bg-teal-500' },
+          { ...spending, label: `Pagamenti ${suffix}`, stripe: 'bg-blue-500' },
+        ].map(({ label, cents, source, note, stripe }) => (
+          <div className="grid min-w-0 content-start gap-1 px-4 py-3" key={label}>
             <dt className="text-sm font-medium text-muted-foreground">{label}</dt>
             <dd className="text-xl font-semibold tabular-nums sm:text-2xl">
               {cents == null ? (
@@ -64,6 +42,7 @@ export function BudgetFlowCard({
                 />
               </dd>
             )}
+            {note && <dd className="text-xs text-muted-foreground">{note}</dd>}
             {source && (
               <dd className="text-xs">
                 <a
@@ -80,26 +59,43 @@ export function BudgetFlowCard({
           </div>
         ))}
         <div className="grid min-w-0 content-start gap-1 px-4 py-3">
-          <dt className="text-sm font-medium text-muted-foreground">{balanceLabel}</dt>
-          <dd className="text-xl font-semibold tabular-nums sm:text-2xl">
+          <dt className="text-sm font-medium text-muted-foreground">
+            {forecast ? 'Saldo previsto dell’anno' : 'Saldo effettivo dell’anno'}
+          </dt>
+          <dd className={`text-xl font-semibold tabular-nums sm:text-2xl ${tone}`}>
             {balance == null ? (
               <span className="text-sm text-muted-foreground">Dato non disponibile</span>
             ) : (
               change(balance / 100)
             )}
           </dd>
-          {balanceStatus && (
-            <dd className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-              <span
-                className={`rounded-md border px-1.5 py-0.5 font-semibold ${balanceStatus.tone}`}
-              >
-                {balanceStatus.label}
-              </span>
-              <span>Entrate meno spese</span>
-            </dd>
-          )}
+          <dd className="text-xs text-muted-foreground">Incassi meno pagamenti</dd>
         </div>
       </dl>
+    </div>
+  );
+}
+
+export function BudgetFlowCard({
+  forecast,
+  actual,
+  note,
+}: {
+  forecast: BudgetCashFlow;
+  actual: BudgetCashFlow;
+  note?: ReactNode;
+}) {
+  return (
+    <section className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
+      <header className="px-4 py-3">
+        <h2 className="text-base font-semibold">Entrate e spese</h2>
+        <p className="text-sm text-muted-foreground">
+          Incassi e pagamenti dell’anno per le attività dell’istituzione. Liquidità iniziale,
+          partite di giro e somme solo accantonate sono esposte a parte.
+        </p>
+      </header>
+      <CashFlowRow flow={forecast} forecast />
+      <CashFlowRow flow={actual} forecast={false} />
       {note && (
         <div className="grid gap-1 border-t border-border px-4 py-2 text-sm text-muted-foreground">
           {note}

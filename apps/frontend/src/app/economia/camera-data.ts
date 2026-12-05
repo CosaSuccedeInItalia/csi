@@ -83,8 +83,11 @@ export function getCameraStateFunding(entry: BudgetYear) {
   );
 }
 
-export function getCameraIncomeTotal(entry: BudgetYear) {
-  const income = entry.consuntivo ? entry.entrate?.consuntivo : entry.entrate?.preventivo;
+export function getCameraIncomeTotal(
+  entry: BudgetYear,
+  stage: 'actual' | 'forecast' = entry.consuntivo ? 'actual' : 'forecast',
+) {
+  const income = stage === 'actual' ? entry.entrate?.consuntivo : entry.entrate?.preventivo;
   const chapters = Object.values(income ?? {}).flatMap((chapter) =>
     chapter && !chapter.partiteDiGiro ? [chapter] : [],
   );
@@ -94,6 +97,24 @@ export function getCameraIncomeTotal(entry: BudgetYear) {
         0,
       )
     : null;
+}
+
+export function getCameraStandardBudgetYear(entry: BudgetYear) {
+  return {
+    year: entry.anno,
+    href: `/economia/${entry.anno}`,
+    plannedSpending: {
+      cents: entry.preventivo.cassa,
+      source: `${entry.fontePreventivo}#page=${entry.preventivo.pagina}`,
+    },
+    paid: {
+      cents: entry.consuntivo?.pagato ?? null,
+      source:
+        entry.fonteConsuntivo && entry.consuntivo
+          ? `${entry.fonteConsuntivo}#page=${entry.consuntivo.pagina}`
+          : null,
+    },
+  };
 }
 
 const bundled: CameraSnapshot = {

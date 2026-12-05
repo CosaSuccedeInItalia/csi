@@ -3,10 +3,15 @@ import 'reflect-metadata';
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { errorMessage } from './common/sanitize';
-import { SenatoWorkerModule, WorkerModule } from './worker.module';
+import { QuirinaleWorkerModule, SenatoWorkerModule, WorkerModule } from './worker.module';
 
 async function bootstrap(): Promise<void> {
-  const module = process.argv[2] === 'senato' ? SenatoWorkerModule : WorkerModule;
+  const module =
+    process.argv[2] === 'senato'
+      ? SenatoWorkerModule
+      : process.argv[2] === 'quirinale'
+        ? QuirinaleWorkerModule
+        : WorkerModule;
   const app = await NestFactory.createApplicationContext(module);
   app.enableShutdownHooks();
   Logger.log('Worker avviato, in attesa di job di ingestion', 'Bootstrap');

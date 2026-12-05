@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { type ComponentProps, useState } from 'react';
 
 import { AnnualVariation } from './annual-variation';
 import { money } from './amounts';
@@ -30,6 +30,50 @@ const point = (angle: number, radius: number) => ({
   y: center - Math.cos(angle) * radius,
 });
 
+export function StandardBudgetChart({
+  priorItems = [],
+  ...props
+}: Omit<
+  ComponentProps<typeof SpendingChart>,
+  'title' | 'measureLabel' | 'amountLabel' | 'priorItems'
+> & {
+  priorItems?: SpendingItem[];
+}) {
+  if (
+    props.officialTotal == null ||
+    !props.items.some(({ amount }) => amount > 0) ||
+    props.items.some(({ amount }) => !Number.isSafeInteger(amount) || amount < 0)
+  ) {
+    return (
+      <section className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
+        <h2 className="border-b border-border px-4 py-3 text-base font-semibold">
+          Ripartizione delle spese
+        </h2>
+        <p className="px-4 py-3 text-sm text-muted-foreground">
+          Dati di cassa per capitolo non sufficienti per la ripartizione.
+        </p>
+      </section>
+    );
+  }
+  return (
+    <SpendingChart
+      {...props}
+      priorItems={priorItems}
+      comparisonNote={
+        props.comparisonNote ??
+        (priorItems.length === 0
+          ? 'Variazione annua non disponibile per questa ripartizione.'
+          : props.forecast
+            ? 'Variazione rispetto alla previsione iniziale di cassa dell’anno precedente.'
+            : 'Variazione rispetto ai pagamenti effettivi dell’anno precedente.')
+      }
+      title="Ripartizione delle spese"
+      measureLabel={props.forecast ? 'Pagamenti previsti' : 'Pagamenti effettivi'}
+      amountLabel={props.forecast ? 'Previsione iniziale di cassa' : 'Pagamenti effettivi'}
+    />
+  );
+}
+
 export function SpendingChart({
   items,
   priorItems,
@@ -45,6 +89,7 @@ export function SpendingChart({
   perimeterNote,
   titleId = 'annual-spending-chart',
   note,
+  categoryOnly = false,
 }: {
   items: SpendingItem[];
   priorItems: SpendingItem[];
@@ -60,6 +105,7 @@ export function SpendingChart({
   perimeterNote?: string;
   titleId?: string;
   note?: string;
+  categoryOnly?: boolean;
 }) {
   const [hovered, setHovered] = useState<Target | null>(null);
   const [focused, setFocused] = useState<Target | null>(null);
@@ -115,7 +161,7 @@ export function SpendingChart({
           {title}
         </h2>
         <p className="text-sm text-muted-foreground">
-          {basis} nel {year} per categoria e capitolo
+          {basis} nel {year} per {categoryOnly ? 'categoria' : 'categoria e capitolo'}
         </p>
         {note && <p className="text-xs text-muted-foreground">{note}</p>}
       </header>

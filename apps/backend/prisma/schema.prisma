@@ -526,3 +526,31 @@ model SenatoBudgetSnapshot {
   @@index([referenceYear, importedAt])
   @@map("senato_budget_snapshot")
 }
+
+model QuirinaleSnapshot {
+  id            String   @id @default(uuid()) @db.Uuid
+  contentSha256 String   @unique @map("content_sha256") @db.VarChar(64)
+  importedAt    DateTime @default(now()) @map("imported_at") @db.Timestamptz(3)
+  source        Json
+  years         QuirinaleYear[]
+  @@map("quirinale_snapshot")
+}
+
+model QuirinaleYear {
+  snapshotId String @map("snapshot_id") @db.Uuid
+  year       Int
+  summary    Json
+  detail     Json
+  snapshot   QuirinaleSnapshot @relation(fields: [snapshotId], references: [id], onDelete: Cascade)
+  @@id([snapshotId, year])
+  @@map("quirinale_year")
+}
+
+model QuirinaleCatalogCheck {
+  id        String   @id @default(uuid()) @db.Uuid
+  checkedAt DateTime @default(now()) @map("checked_at") @db.Timestamptz(3)
+  status    String
+  result    Json
+  @@index([checkedAt])
+  @@map("quirinale_catalog_check")
+}

@@ -23,6 +23,7 @@ vi.mock('./camera-staff', () => ({
 
 import {
   SenatoAnnualSeriesDetail,
+  SenatoDetailContent,
   SenatoForecast2025Content,
   SenatoOverviewContent,
 } from './senato-views';
@@ -31,6 +32,20 @@ import { SenatoClosedBudget } from './senato-closed-budget';
 import { SenatoYearClosing } from './senato-closing';
 
 afterEach(cleanup);
+
+function openDisclosure(label: string) {
+  const disclosure = screen.getByText(label, { selector: 'summary' }).closest('details')!;
+  expect(disclosure.open).toBe(false);
+  disclosure.open = true;
+  fireEvent(disclosure, new Event('toggle'));
+  return within(disclosure);
+}
+
+function standardHistory() {
+  return within(
+    screen.getByRole('region', { name: 'Spesa anno per anno · tabella scorrevole' }),
+  ).getByRole('table');
+}
 
 it('marks reconstructed 2023 figures in the 2024 cards and uses them in the comparison', () => {
   const { latest } = makeOverviewData();
@@ -134,6 +149,7 @@ it('reconciles the 2025 forecast comparison perimeter and reports the full balan
       { direzione: 'spese', capitolo: '1.1', totale_euro: '215005000.00', pagina_pdf: 13 },
       { direzione: 'spese', capitolo: '1.3', totale_euro: '25657000.00', pagina_pdf: 14 },
       { direzione: 'spese', capitolo: '1.19', totale_euro: '254360000.00', pagina_pdf: 17 },
+      { direzione: 'spese', capitolo: '2.22', totale_euro: '89978000.00', pagina_pdf: 18 },
     ],
     articoli: [
       {
@@ -166,7 +182,18 @@ it('reconciles the 2025 forecast comparison perimeter and reports the full balan
     },
   };
   render(<SenatoForecast2025Content snapshot={latest} previous={latest} header={null} />);
-  const table = screen.getByRole('table', {
+  const cashTable = screen.getByRole('table', { name: 'Capitoli di spesa · 2025' });
+  expect(
+    within(cashTable).getByRole('columnheader', { name: 'Previsione iniziale di cassa' }),
+  ).toBeTruthy();
+  expect(within(cashTable).getByRole('columnheader', { name: 'Pagamenti effettivi' })).toBeTruthy();
+  fireEvent.click(within(cashTable).getByRole('button', { name: /Spese correnti/ }));
+  expect(within(cashTable).queryByText('Risparmi', { exact: true })).toBeNull();
+  const cashChapter = within(cashTable).getByText('Emolumenti', { exact: true }).closest('tr')!;
+  expect(cashChapter.textContent).toMatch(/205\.005\.000,00/);
+  expect(cashChapter.textContent).not.toMatch(/176\.396\.357,19/);
+  const statement = openDisclosure('Stanziamenti lordi e confronto con il 2024');
+  const table = statement.getByRole('table', {
     name: 'Capitoli e sottovoci del preventivo iniziale 2025 del Senato',
   });
   fireEvent.click(within(table).getByRole('button', { name: /Spese correnti/ }));
@@ -187,8 +214,58 @@ it('reconciles the 2025 forecast comparison perimeter and reports the full balan
   const closure = screen.getByRole('region', { name: 'Quadro del preventivo 2025' });
   const chart = screen.getByRole('region', { name: 'Ripartizione delle spese' });
   expect(chart.parentElement?.nextElementSibling).toBe(closure);
+  expect(within(chart).getByText('Totale ufficiale').parentElement?.textContent).toMatch(
+    /575\.000\.000,00/,
+  );
   expect(within(closure).getByText('In pareggio con il fondo iniziale.')).toBeTruthy();
   expect(within(closure).getByText(/505\.360\.500,00/)).toBeTruthy();
+});
+
+it('uses only verified 2024 investment payments in the primary chart and table', () => {
+  const { latest } = makeOverviewData();
+  latest.payload.capitoli.spese = [
+    {
+      tipo: 'spesa_corrente',
+      codice: '1.1',
+      denominazione: 'Emolumenti',
+      previsione_iniziale_centesimi: 20_500_500_000,
+      consuntivo_centesimi: 17_639_635_719,
+    },
+    {
+      tipo: 'spesa_capitale',
+      codice: '2.23',
+      denominazione: 'Acquisto di beni mobili inventariati',
+      previsione_iniziale_centesimi: 84_500_000,
+      consuntivo_centesimi: 77_500_000,
+    },
+  ];
+  latest.payload.articoli = [
+    {
+      codice_rendiconto: 'S.2.23.1',
+      denominazione: 'Acquisti',
+      previsione_iniziale_centesimi: 84_500_000,
+      consuntivo_centesimi: 77_500_000,
+    },
+  ];
+  render(<SenatoDetailContent snapshot={latest} />);
+  const chart = screen.getByRole('region', { name: 'Ripartizione delle spese' });
+  expect(within(chart).getByText('Totale ufficiale').parentElement?.textContent).toMatch(
+    /495\.369\.313,46/,
+  );
+  expect(within(chart).queryByText('Funzionamento', { exact: true })).toBeNull();
+  const table = screen.getByRole('table', { name: 'Capitoli di spesa · 2024' });
+  fireEvent.click(within(table).getByRole('button', { name: /Spese correnti/ }));
+  const current = within(table).getByText('Emolumenti').closest('tr')!;
+  expect(current.textContent).not.toMatch(/176\.396\.357,19/);
+  fireEvent.click(within(table).getByRole('button', { name: /Spese in conto capitale/ }));
+  const chapter = within(table).getByText('Acquisto di beni mobili inventariati');
+  expect(chapter.closest('tr')?.textContent).toMatch(/775\.000,00/);
+  const disclosure = chapter.closest('details')!;
+  disclosure.open = true;
+  fireEvent(disclosure, new Event('toggle'));
+  const article = within(table).getByText('Acquisti').closest('tr')!;
+  expect(article.textContent).toMatch(/845\.000,00/);
+  expect(article.textContent).toMatch(/775\.000,00/);
 });
 
 it('uses the reconciled Senate chapter figure and keeps the printed discrepancy traceable', () => {
@@ -224,7 +301,8 @@ it('uses the reconciled Senate chapter figure and keeps the printed discrepancy 
     />,
   );
 
-  const annual = screen.getByRole('table', { name: 'Capitoli storici del Senato 2021' });
+  const details = openDisclosure('Stanziamenti, rendiconto lordo e confronti');
+  const annual = details.getByRole('table', { name: 'Capitoli storici del Senato 2021' });
   fireEvent.click(within(annual).getByRole('button', { name: /Titolo I · Spese correnti/ }));
   const row = within(annual).getByRole('row', { name: /Importo riconciliato/ });
   expect(within(row).getByText(/955\.522,56/)).toBeTruthy();
@@ -320,36 +398,29 @@ describe('Senato overview follows the Camera overview structure', () => {
     const data = makeOverviewData();
     render(<SenatoOverviewContent {...data} />);
 
-    const table = screen.getByRole('table', {
-      name: 'Serie annuale del bilancio del Senato dal 2015 al 2025',
-    });
+    const table = standardHistory();
     expect(within(table).getAllByRole('row')).toHaveLength(13);
     expect(within(table).getAllByRole('columnheader')).toHaveLength(10);
-    expect(
-      within(table).getByRole('link', { name: 'Apri il bilancio del Senato 2025' }),
-    ).toBeTruthy();
-    expect(
-      within(table).getByRole('link', { name: 'Apri il bilancio del Senato 2024' }),
-    ).toBeTruthy();
+    expect(within(table).getByRole('link', { name: 'Apri il bilancio 2025' })).toBeTruthy();
+    expect(within(table).getByRole('link', { name: 'Apri il bilancio 2024' })).toBeTruthy();
     for (const year of Array.from({ length: 9 }, (_, index) => 2015 + index)) {
-      expect(
-        within(table).getByRole('link', { name: `Apri il bilancio del Senato ${year}` }),
-      ).toBeTruthy();
+      expect(within(table).getByRole('link', { name: `Apri il bilancio ${year}` })).toBeTruthy();
     }
-    expect(within(table).getByRole('columnheader', { name: 'Preventivo iniziale' })).toBeTruthy();
-    expect(within(table).getByRole('columnheader', { name: 'Spesa a rendiconto' })).toBeTruthy();
+    expect(within(table).getByRole('columnheader', { name: 'Preventivato in cassa' })).toBeTruthy();
+    expect(within(table).getByRole('columnheader', { name: 'Effettivamente pagato' })).toBeTruthy();
     expect(
-      within(table).getByRole('columnheader', { name: 'Scostamento dal preventivo' }),
+      within(table).getByRole('columnheader', { name: 'Differenza dal preventivo' }),
     ).toBeTruthy();
     const actual = within(table)
-      .getByRole('link', { name: /Rendiconto 2024, 100,00/ })
+      .getByRole('link', { name: 'Apri il bilancio 2024' })
       .closest('tr')!;
-    expect(within(actual).getByText(/-584\.999\.900,00/)).toBeTruthy();
+    expect(within(actual).getByText(/495\.369\.313,46/)).toBeTruthy();
+    expect(actual.textContent).toMatch(/79\.630\.686,54/);
     const forecast = within(table)
-      .getByRole('link', { name: 'Apri il bilancio del Senato 2025' })
+      .getByRole('link', { name: 'Apri il bilancio 2025' })
       .closest('tr')!;
-    expect(within(forecast).getByText('Preventivo')).toBeTruthy();
-    expect(within(forecast).getByText('Rendiconto atteso')).toBeTruthy();
+    expect(within(forecast).getByText(/575\.000\.000,00/)).toBeTruthy();
+    expect(within(forecast).getByText('Dato non disponibile')).toBeTruthy();
     expect(screen.getByText(/Bilancio interno 2026 e rendiconto 2025/)).toBeTruthy();
   });
 
@@ -394,18 +465,12 @@ describe('Senato overview follows the Camera overview structure', () => {
         years={[...data.years, forecast]}
       />,
     );
-    const table = screen.getByRole('table', {
-      name: 'Serie annuale del bilancio del Senato dal 2015 al 2026',
-    });
-    expect(
-      within(table).getByRole('link', { name: 'Apri il bilancio del Senato 2015' }),
-    ).toBeTruthy();
-    const row = within(table)
-      .getByRole('link', { name: 'Apri il bilancio del Senato 2026' })
-      .closest('tr')!;
-    expect(within(row).getByText('Preventivo')).toBeTruthy();
-    expect(row.querySelector('time')?.dateTime).toBe(forecast.importedAt);
-    expect(within(row).queryByRole('button', { name: /Spesa a rendiconto/ })).toBeNull();
+    const table = standardHistory();
+    expect(within(table).getByRole('link', { name: 'Apri il bilancio 2015' })).toBeTruthy();
+    const row = within(table).getByRole('link', { name: 'Apri il bilancio 2026' }).closest('tr')!;
+    expect(within(row).getByText(/Importato il/)).toBeTruthy();
+    expect(within(row).getByText(/150,00/)).toBeTruthy();
+    expect(within(row).getByText('Dato non disponibile')).toBeTruthy();
     expect(screen.getByText(/Rendiconto 2025 in attesa/)).toBeTruthy();
     expect(screen.getAllByText('608')).toHaveLength(2);
   });
@@ -421,17 +486,14 @@ describe('Senato overview follows the Camera overview structure', () => {
         years={[...data.years, actual, forecast]}
       />,
     );
-    const table = screen.getByRole('table', {
-      name: 'Serie annuale del bilancio del Senato dal 2015 al 2026',
-    });
-    const row = within(table)
-      .getByRole('link', { name: 'Apri il bilancio del Senato 2025' })
-      .closest('tr')!;
-    expect(within(row).queryByText('Preventivo')).toBeNull();
+    const table = standardHistory();
+    const row = within(table).getByRole('link', { name: 'Apri il bilancio 2025' }).closest('tr')!;
+    expect(within(row).getByText(/Importato il/)).toBeTruthy();
     expect(
-      within(row).getByRole('button', { name: /Spesa a rendiconto.*Rendiconto 2024/ }),
+      within(row).getByRole('button', { name: /Pagamenti, variazione rispetto al 2024/ }),
     ).toBeTruthy();
-    expect(within(table).getByRole('link', { name: /Rendiconto 2025, 120,00/ })).toBeTruthy();
+    expect(within(row).getByText(/100,00/)).toBeTruthy();
+    expect(within(row).queryByText(/120,00/)).toBeNull();
     expect(screen.queryByText(/in attesa dei documenti ufficiali/)).toBeNull();
   });
 });
@@ -467,7 +529,12 @@ function importedSnapshot(year: number, kind: 'rendiconto' | 'preventivo'): Sena
             preventivo_iniziale_spese_titoli_1_2_centesimi: 15000,
             preventivo_netto_spese_titoli_1_2_centesimi: 15000,
           }
-        : { consuntivo_spese_titoli_1_2_centesimi: 12000, spese_nette_risparmi_centesimi: 12000 },
+        : {
+            consuntivo_spese_titoli_1_2_centesimi: 12000,
+            spese_nette_risparmi_centesimi: 12000,
+            somme_effettivamente_erogate_centesimi: 10000,
+            accantonamenti_centesimi: 2000,
+          },
     },
   };
 }
@@ -481,12 +548,14 @@ it('keeps unmatched chapters outside the 2026 forecast comparison', () => {
     denominazione: 'Capitolo nuovo',
     previsione_iniziale_centesimi: 500,
   });
+  forecast.payload.quadrature_generali!.preventivo_netto_spese_titoli_1_2_centesimi = 15500;
   render(<SenatoImportedForecast snapshot={forecast} previous={actual} />);
   const chart = screen.getByRole('region', { name: 'Ripartizione delle spese' });
   expect(chart.parentElement?.nextElementSibling).toBe(
     screen.getByRole('region', { name: 'Quadro del preventivo 2026' }),
   );
-  const table = screen.getByRole('table', {
+  const details = openDisclosure('Stanziamenti lordi e confronto con il 2025');
+  const table = details.getByRole('table', {
     name: 'Stanziamenti 2026 e consuntivo 2025 per capitolo',
   });
   expect(within(table).getByRole('columnheader', { name: 'Consuntivo 2025' })).toBeTruthy();
@@ -550,7 +619,10 @@ describe('Senato annual aggregate detail', () => {
       />,
     );
 
-    expect(screen.getByText('Spese nette · titoli I–II')).toBeTruthy();
+    const chart = screen
+      .getByRole('heading', { name: 'Ripartizione delle spese' })
+      .closest('section')!;
+    expect(within(chart).getByText(/Dati di cassa per capitolo non sufficienti/)).toBeTruthy();
     const closure = screen.getByRole('region', { name: 'Chiusura dell’esercizio 2016' });
     const net = within(closure).getByRole('heading', { name: 'Spese nette a rendiconto' });
     expect(within(net.parentElement!).getByText(/492\.058\.195,27/)).toBeTruthy();
@@ -560,12 +632,15 @@ describe('Senato annual aggregate detail', () => {
     expect(split.querySelector('[style*="width"]')).toBeNull();
     expect(screen.getAllByText('315')).toHaveLength(2);
     expect(screen.getAllByText('775')).toHaveLength(2);
+    const summary = screen.getByRole('region', { name: 'Riepilogo dell’anno' });
     expect(
-      screen.getByRole('button', { name: /Spese nette, variazione rispetto al 2015/ }),
-    ).toBeTruthy();
-    expect(
-      screen.getByRole('heading', { name: 'Dettaglio per capitolo non disponibile' }),
-    ).toBeTruthy();
+      within(summary).getByRole('heading', { name: 'Effettivamente pagato' }).closest('article')
+        ?.textContent,
+    ).toMatch(/N\/D/);
+    for (const name of ['Capitoli di spesa', 'Capitoli di entrata']) {
+      const section = screen.getByRole('region', { name });
+      expect(within(section).getByText('Dettaglio per capitolo non disponibile.')).toBeTruthy();
+    }
     expect(screen.getByRole('link', { name: 'Consuntivo 2016 (PDF)' }).getAttribute('href')).toBe(
       'https://senato.example/consuntivo-2016.pdf#page=37',
     );
@@ -650,8 +725,11 @@ describe('Senato annual aggregate detail', () => {
     );
 
     expect(screen.queryByText(/i PDF storici non sono autorizzati/)).toBeNull();
-    expect(screen.getByText(/Verifica dei documenti originali/)).toBeTruthy();
-    const chart = screen.getByRole('region', { name: 'Ripartizione delle spese' });
+    const details = openDisclosure('Stanziamenti, rendiconto lordo e confronti');
+    expect(details.getByText(/Verifica dei documenti originali/)).toBeTruthy();
+    const chart = screen
+      .getByRole('heading', { name: 'Ripartizione delle spese' })
+      .closest('section')!;
     expect(chart.parentElement?.nextElementSibling).toBe(
       screen.getByRole('region', { name: 'Chiusura dell’esercizio 2016' }),
     );
@@ -662,10 +740,10 @@ describe('Senato annual aggregate detail', () => {
     const comparison = screen.getByRole('table', { name: 'Spese a rendiconto 2015 e 2016' });
     expect(within(annual).getByRole('columnheader', { name: 'Scostamento' })).toBeTruthy();
     expect(within(comparison).getByRole('columnheader', { name: 'Scostamento' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /Titolo I · Spese correnti/ }));
-    expect(screen.getByText('Confronto sospeso')).toBeTruthy();
-    expect(screen.getByText(/−6,67%|-6,67%/)).toBeTruthy();
-    const disclosure = screen
+    fireEvent.click(within(annual).getByRole('button', { name: /Titolo I · Spese correnti/ }));
+    expect(within(annual).getByText('Confronto sospeso')).toBeTruthy();
+    expect(within(annual).getByText(/−6,67%|-6,67%/)).toBeTruthy();
+    const disclosure = within(annual)
       .getByText('Capitolo verificato', { selector: 'summary span' })
       .closest('details')!;
     disclosure.open = true;

@@ -79,7 +79,7 @@ export function BudgetGuide({ year, snapshot }: { year?: number; snapshot: Camer
               <dt className="font-semibold">Ripartizione delle spese</dt>
               <dd className="mt-1 text-muted-foreground">
                 {entry?.consuntivo === null
-                  ? `Il grafico mostra gli stanziamenti ${year} per le spese dell’anno. Nel dettaglio per capitolo sono confrontati con gli impegni del consuntivo precedente.`
+                  ? `Il grafico mostra i pagamenti previsti nel ${year}. Quando disponibile, il confronto usa la previsione iniziale di cassa dell’anno precedente. Gli stanziamenti e gli impegni restano nel prospetto di competenza.`
                   : 'Il grafico mostra i pagamenti effettivi. Gli archi rappresentano le quote per categoria e le barre i singoli capitoli.'}{' '}
                 Il totale copre funzionamento, investimenti e previdenza.
               </dd>

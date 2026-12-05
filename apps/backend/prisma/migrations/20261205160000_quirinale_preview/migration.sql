@@ -1,0 +1,5 @@
+CREATE TABLE "quirinale_snapshot" ("id" UUID NOT NULL, "content_sha256" VARCHAR(64) NOT NULL, "imported_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "source" JSONB NOT NULL, CONSTRAINT "quirinale_snapshot_pkey" PRIMARY KEY ("id"));
+CREATE UNIQUE INDEX "quirinale_snapshot_content_sha256_key" ON "quirinale_snapshot"("content_sha256");
+CREATE TABLE "quirinale_year" ("snapshot_id" UUID NOT NULL, "year" INTEGER NOT NULL, "summary" JSONB NOT NULL, "detail" JSONB NOT NULL, CONSTRAINT "quirinale_year_pkey" PRIMARY KEY ("snapshot_id", "year"), CONSTRAINT "quirinale_year_snapshot_id_fkey" FOREIGN KEY ("snapshot_id") REFERENCES "quirinale_snapshot"("id") ON DELETE CASCADE ON UPDATE CASCADE);
+CREATE TABLE "quirinale_catalog_check" ("id" UUID NOT NULL, "checked_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "status" TEXT NOT NULL, "result" JSONB NOT NULL, CONSTRAINT "quirinale_catalog_check_pkey" PRIMARY KEY ("id"));
+CREATE INDEX "quirinale_catalog_check_checked_at_idx" ON "quirinale_catalog_check"("checked_at");

@@ -150,6 +150,19 @@ Per questi file usa la data di raccolta indicata nel comando. L’API deve resti
 
 Lo storico include le entrate per capitolo, i fondi di cassa iniziali dei preventivi e gli impegni dell’anno ancora da pagare per i titoli I–III. La chiusura del consuntivo contiene avanzo, risultato di competenza, economie, cassa finale, residui e relative pagine dei PDF ufficiali. Le economie sugli stanziamenti riguardano i titoli I–III. La cassa finale e i residui generali includono le partite di giro. Il prospetto «Spesa per attività» conserva la riclassificazione funzionale, gli stanziamenti iniziali e gli impegni dei titoli I–III, in euro interi come nel PDF. Le fonti conservano la pagina del prospetto. Il worker verifica le quadrature, incluse le differenze di arrotondamento del prospetto funzionale, prima di riportare i valori in un nuovo snapshot. Eventuali prospetti da riprovare sono segnalati nei log.
 
+## Anteprima del bilancio del Quirinale
+
+La sezione del Quirinale è disponibile solo quando l’anteprima è abilitata a runtime nel processo
+frontend. Configurare `CSI_QUIRINALE_PREVIEW=1`, un `CSI_QUIRINALE_PREVIEW_TOKEN` di almeno 32
+caratteri e, se l’API Quirinale è separata, `CSI_QUIRINALE_BACKEND_URL`. Quest’ultimo prevale su
+`BACKEND_URL` solo per le richieste Quirinale; Camera e Senato continuano a usare la configurazione
+esistente. Il token è inviato esclusivamente dal server nell’header `X-CSI-Quirinale-Token`: non
+usare una variabile `NEXT_PUBLIC_*`.
+
+Con l’opt-in spento le route Quirinale restituiscono 404 e il relativo tab non viene renderizzato.
+Le route e la navigazione leggono il flag a runtime; non serve includerlo nella build. L’API preview
+separata usa il proprio ambiente di sviluppo e la propria configurazione PostgreSQL.
+
 ## Changelog e tag
 
 Prima di creare un tag stabile, aggiorna la prima voce di `apps/frontend/src/app/changelog/releases.json` con versione, data della release, titolo e note. La pagina `/changelog` usa il file incluso nella build frontend. Il workflow verifica la corrispondenza tra tag e prima voce prima di costruire e pubblicare le immagini. Pubblica la GitHub Release con le stesse note dopo aver verificato le immagini su GHCR.

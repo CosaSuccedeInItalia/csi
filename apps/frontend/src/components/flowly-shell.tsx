@@ -85,31 +85,45 @@ function ThemeControl() {
 export function FlowlyShell({
   children,
   showBudget = false,
+  showQuirinale = false,
 }: {
   children: ReactNode;
   showBudget?: boolean;
+  showQuirinale?: boolean;
 }) {
   const pathname = usePathname();
   const theme = useThemePreference();
   const destinations = [
     { href: '/', label: 'Home', icon: 'home' },
     ...(showBudget
-      ? [{ href: '/economia', label: 'Bilanci di Camera e Senato', icon: 'wallet' } as const]
+      ? [
+          {
+            href: '/economia',
+            label: showQuirinale
+              ? 'Bilanci di Camera, Senato e Quirinale'
+              : 'Bilanci di Camera e Senato',
+            icon: 'wallet',
+          } as const,
+        ]
       : []),
     { href: '/stato', label: 'Stato dei servizi', icon: 'pulse' },
     { href: '/changelog', label: 'Changelog', icon: 'log' },
   ] as const;
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
   const senateHref = '/economia/senato';
+  const quirinaleHref = '/economia/quirinale';
   const senateActive = isActive(senateHref);
+  const quirinaleActive = isActive(quirinaleHref);
   const activeSection = destinations.find(({ href }) => isActive(href));
   const activeTitle =
     activeSection?.href === '/'
       ? 'CosaSuccedeInItalia'
       : activeSection?.href === '/economia'
-        ? senateActive
-          ? 'Bilancio del Senato'
-          : 'Bilancio della Camera'
+        ? quirinaleActive
+          ? 'Bilancio del Quirinale'
+          : senateActive
+            ? 'Bilancio del Senato'
+            : 'Bilancio della Camera'
         : (activeSection?.label ?? 'CosaSuccedeInItalia');
 
   useEffect(() => {
@@ -162,7 +176,11 @@ export function FlowlyShell({
                 <Link
                   href="/economia"
                   aria-current={
-                    senateActive ? undefined : pathname === '/economia' ? 'page' : 'location'
+                    senateActive || quirinaleActive
+                      ? undefined
+                      : pathname === '/economia'
+                        ? 'page'
+                        : 'location'
                   }
                 >
                   Camera
@@ -175,6 +193,20 @@ export function FlowlyShell({
                 >
                   Senato
                 </Link>
+                {showQuirinale && (
+                  <Link
+                    href={quirinaleHref}
+                    aria-current={
+                      quirinaleActive
+                        ? pathname === quirinaleHref
+                          ? 'page'
+                          : 'location'
+                        : undefined
+                    }
+                  >
+                    Quirinale
+                  </Link>
+                )}
               </>
             ) : (
               <Link

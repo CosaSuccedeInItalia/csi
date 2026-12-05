@@ -34,6 +34,42 @@ describe('Flowly economy navigation', () => {
     ).toBeNull();
   });
 
+  it('shows the Quirinale tab only when its runtime preview is enabled', () => {
+    pathname.value = '/economia/quirinale';
+    const { rerender } = render(<FlowlyShell showBudget>content</FlowlyShell>);
+    const section = screen.getByRole('navigation', { name: 'Sezione Bilanci di Camera e Senato' });
+    expect(within(section).queryByRole('link', { name: 'Quirinale' })).toBeNull();
+    rerender(
+      <FlowlyShell showBudget showQuirinale>
+        content
+      </FlowlyShell>,
+    );
+    const enabledSection = screen.getByRole('navigation', {
+      name: 'Sezione Bilanci di Camera, Senato e Quirinale',
+    });
+    expect(
+      within(enabledSection).getByRole('link', { name: 'Quirinale' }).getAttribute('aria-current'),
+    ).toBe('page');
+    expect(enabledSection.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
+    expect(screen.getByText('Bilancio del Quirinale')).toBeTruthy();
+  });
+
+  it('marks the Quirinale section as the current location on annual detail routes', () => {
+    pathname.value = '/economia/quirinale/2024';
+    render(
+      <FlowlyShell showBudget showQuirinale>
+        content
+      </FlowlyShell>,
+    );
+    const section = screen.getByRole('navigation', {
+      name: 'Sezione Bilanci di Camera, Senato e Quirinale',
+    });
+    expect(
+      within(section).getByRole('link', { name: 'Quirinale' }).getAttribute('aria-current'),
+    ).toBe('location');
+    expect(section.querySelectorAll('[aria-current]')).toHaveLength(1);
+  });
+
   it.each([
     ['/economia/senato/2024', 'Senato'],
     ['/economia/2025', 'Camera'],
