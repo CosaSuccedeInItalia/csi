@@ -2,8 +2,13 @@ import { createHash } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 
 export const QUIRINALE_SHA256 = 'e3d26c4242a077e1baa71f7a6e0c99e1ace8ac9826fa0d51b6755a21544777d0';
+export const QUIRINALE_V10_SHA256 =
+  'a2c1d6e3c8a57d48e9f64fed0651af4f358643462d0735c0a84e14fa0e1fedef';
 // In ordine di preferenza crescente; aggiungere nuove revisioni solo dopo verifica e approvazione.
-export const APPROVED_QUIRINALE_REVISIONS: readonly string[] = [QUIRINALE_SHA256];
+export const APPROVED_QUIRINALE_REVISIONS: readonly string[] = [
+  QUIRINALE_SHA256,
+  QUIRINALE_V10_SHA256,
+];
 type Obj = Record<string, unknown>;
 const object = (v: unknown): Obj => {
   if (!v || typeof v !== 'object' || Array.isArray(v))
