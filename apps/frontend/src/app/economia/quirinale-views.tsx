@@ -248,8 +248,8 @@ export function QuirinaleUnavailable() {
 
 function QuirinaleYearClosing({ snapshot }: { snapshot: QuirinaleYearDetail }) {
   const { payload } = snapshot;
-  const outsideMetrics = (payload.outsideChapterItems ?? []).map((item, index) => ({
-    label: `${item.direction === 'spese' ? 'Spesa' : 'Entrata'} fuori capitolo · ${item.title}${index ? ` · ${index + 1}` : ''}`,
+  const outsideMetrics = (payload.outsideChapterItems ?? []).map((item) => ({
+    label: `${item.direction === 'spese' ? 'Spesa' : 'Entrata'} fuori capitolo · ${item.title}`,
     cents: item.amountCents,
     status: item.amountCents === null ? 'Competenza non disponibile' : undefined,
     description: [
@@ -282,8 +282,8 @@ function QuirinaleYearClosing({ snapshot }: { snapshot: QuirinaleYearDetail }) {
 
   return (
     <BudgetClosing
-      title="Risorse e poste di chiusura"
-      description={`Quadro distinto dalle previsioni dell’esercizio ${payload.year}.`}
+      title={`Quadro del preventivo ${payload.year}`}
+      description="Risorse riportate e altre poste che il preventivo espone fuori capitolo."
       metrics={metrics}
       note={
         <>
