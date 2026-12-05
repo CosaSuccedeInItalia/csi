@@ -49,10 +49,12 @@ describe('Quirinale chapter grid', () => {
     expect(screen.getByRole('columnheader', { name: 'Cassa' })).toBeTruthy();
     expect(screen.getByRole('columnheader', { name: 'Residui' })).toBeTruthy();
     expect(
-      screen.getByRole('button', { name: /Spese · Altri capitoli/ }).getAttribute('aria-expanded'),
+      screen
+        .getByRole('button', { name: /Spese · Titolo non documentato/ })
+        .getAttribute('aria-expanded'),
     ).toBe('false');
 
-    fireEvent.click(screen.getByRole('button', { name: /Spese · Altri capitoli/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Spese · Titolo non documentato/ }));
     await waitFor(() => {
       expect(screen.getByText('Voce X.1')).toBeTruthy();
     });
@@ -62,7 +64,7 @@ describe('Quirinale chapter grid', () => {
 
   it('shows blank subitem names neutrally and preserves evidence, sources, zeros and missing amounts', async () => {
     render(<QuirinaleChapterGrid year={2026} chapters={[chapter('X.1', 1)]} />);
-    fireEvent.click(screen.getByRole('button', { name: /Titolo 1 · Categoria 1/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Spese correnti/ }));
     await waitFor(() => expect(screen.getByText('Voce X.1')).toBeTruthy());
     fireEvent.click(screen.getByText('Voce X.1'));
 
@@ -79,7 +81,7 @@ describe('Quirinale chapter grid', () => {
     render(
       <QuirinaleChapterGrid year={2026} chapters={[{ ...chapter('X.2', 1), subitems: [] }]} />,
     );
-    fireEvent.click(screen.getByRole('button', { name: /Titolo 1 · Categoria 1/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Spese correnti/ }));
     await waitFor(() => expect(screen.getByText('Voce X.2')).toBeTruthy());
     fireEvent.click(screen.getByText('Voce X.2'));
     expect(await screen.findByText('Sottovoci non disponibili.')).toBeTruthy();

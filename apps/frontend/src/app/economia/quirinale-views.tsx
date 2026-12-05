@@ -8,7 +8,7 @@ import { BudgetHistoryTable } from './budget-history-table';
 import { BudgetPageHeader } from './budget-comparison';
 import { BudgetPeopleCard } from './camera-staff';
 import { AnnualBudgetOverview, BudgetMetricCard } from './annual-summary';
-import { QuirinaleChapterGrid } from './quirinale-chapters';
+import { QuirinaleChapterGrid, quirinaleChapterGroup } from './quirinale-chapters';
 import { QuirinaleGuide, QuirinaleSourceLink } from './quirinale-guide';
 import { SpendingChart, type SpendingGroup, type SpendingItem } from './spending-chart';
 import type { QuirinaleHistoryEntry, QuirinaleYearDetail } from './quirinale-contract';
@@ -270,21 +270,14 @@ export function QuirinaleAnnualDetail({ snapshot }: { snapshot: QuirinaleYearDet
   const outsideSpending = (payload.outsideChapterItems ?? []).filter(
     ({ direction }) => direction === 'spese',
   );
-  const groupKey = (chapter: (typeof spending)[number]) =>
-    chapter.titleNumber === null || chapter.categoryNumber === null
-      ? 'other'
-      : `title-${chapter.titleNumber}-category-${chapter.categoryNumber}`;
   const palette = ['#09b8a6', '#efac13', '#8581ff', '#64748b', '#e879a8', '#38a3e1'];
   const keyedGroups = new Map<string, SpendingGroup>();
   spending.forEach((chapter) => {
-    const id = groupKey(chapter);
+    const { id, label } = quirinaleChapterGroup(chapter);
     if (!keyedGroups.has(id)) {
       keyedGroups.set(id, {
         id,
-        name:
-          id === 'other'
-            ? 'Altri capitoli'
-            : `Titolo ${chapter.titleNumber} · categoria ${chapter.categoryNumber}`,
+        name: label,
         color: palette[keyedGroups.size % palette.length],
       });
     }
@@ -301,7 +294,7 @@ export function QuirinaleAnnualDetail({ snapshot }: { snapshot: QuirinaleYearDet
     ...spending.map((chapter) => ({
       code: chapter.code,
       name: chapter.shortTitle,
-      title: groupKey(chapter),
+      title: quirinaleChapterGroup(chapter).id,
       amount: chapter.plannedAccrualCents,
     })),
     ...outsideSpending.map((item, index) => ({

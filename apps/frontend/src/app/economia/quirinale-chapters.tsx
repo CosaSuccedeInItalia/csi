@@ -28,19 +28,32 @@ function sourceDetails(source: QuirinaleSource, description?: string) {
   );
 }
 
-function chapterGroupId(chapter: QuirinaleChapter) {
-  if (chapter.titleNumber === null || chapter.categoryNumber === null) {
-    return `${chapter.direction}-other`;
-  }
-  return `${chapter.direction}-title-${chapter.titleNumber}-category-${chapter.categoryNumber}`;
-}
+const titleNames: Record<QuirinaleChapter['direction'], Record<number, string>> = {
+  spese: {
+    1: 'Spese correnti',
+    2: 'Spese in conto capitale',
+    3: 'Partite di giro · Spese',
+    4: 'Anticipazione di fondi',
+  },
+  entrate: {
+    1: 'Trasferimenti dello Stato',
+    2: 'Entrate integrative',
+    3: 'Partite di giro · Entrate',
+    4: 'Restituzione di fondi',
+  },
+};
+const titleBadges: Record<number, string> = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' };
 
-function chapterGroupLabel(chapter: QuirinaleChapter) {
-  const direction = chapter.direction === 'spese' ? 'Spese' : 'Entrate';
-  if (chapter.titleNumber === null || chapter.categoryNumber === null) {
-    return `${direction} · Altri capitoli`;
-  }
-  return `${direction} · Titolo ${chapter.titleNumber} · Categoria ${chapter.categoryNumber}`;
+export function quirinaleChapterGroup({ direction, titleNumber }: QuirinaleChapter) {
+  const label = direction === 'spese' ? 'Spese' : 'Entrate';
+  return {
+    id: `${direction}-title-${titleNumber ?? 'other'}`,
+    label:
+      titleNumber === null
+        ? `${label} · Titolo non documentato`
+        : (titleNames[direction][titleNumber] ?? `${label} · Titolo ${titleNumber}`),
+    badge: titleNumber === null ? undefined : (titleBadges[titleNumber] ?? String(titleNumber)),
+  };
 }
 
 function chapterRow(chapter: QuirinaleChapter, year: number, index: number) {
@@ -80,6 +93,9 @@ function chapterRow(chapter: QuirinaleChapter, year: number, index: number) {
     ),
     expandedContent: (
       <div className="grid gap-3">
+        {chapter.categoryNumber !== null && (
+          <p className="text-xs text-muted-foreground">Categoria {chapter.categoryNumber}</p>
+        )}
         {sourceDetails(chapter.source, chapter.description)}
         {chapter.subitems.length === 0 && (
           <p className="text-sm text-muted-foreground">Sottovoci non disponibili.</p>
@@ -101,7 +117,7 @@ function chapterRow(chapter: QuirinaleChapter, year: number, index: number) {
               description: (
                 <div className="grid gap-1">
                   <span>{subitem.title.trim() || 'Sottovoce senza denominazione nella fonte'}</span>
-                  {subitem.evidence && (
+                  {subitem.evidence && subitem.evidence !== 'fonte_istituzionale' && (
                     <span className="text-xs text-muted-foreground">
                       Evidenza della sottovoce: {subitem.evidence}
                       {/(?:MEF|trasferiment)/i.test(subitem.evidence) &&
@@ -167,18 +183,12 @@ export function QuirinaleChapterGrid({
     const records = chapters.filter((chapter) => chapter.direction === direction);
     const grouped = new Map<string, QuirinaleChapter[]>();
     for (const chapter of records) {
-      const id = chapterGroupId(chapter);
+      const { id } = quirinaleChapterGroup(chapter);
       grouped.set(id, [...(grouped.get(id) ?? []), chapter]);
     }
-    for (const [id, rows] of grouped) {
-      const first = rows[0];
+    for (const rows of grouped.values()) {
       groups.push({
-        id,
-        label: chapterGroupLabel(first),
-        badge:
-          first.titleNumber === null || first.categoryNumber === null
-            ? '—'
-            : `${first.titleNumber}.${first.categoryNumber}`,
+        ...quirinaleChapterGroup(rows[0]),
         income: direction === 'entrate',
         rows: rows.map((chapter, index) => chapterRow(chapter, year, index)),
       });
