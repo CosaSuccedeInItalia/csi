@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { FlowlyShell } from '@/components/flowly-shell';
+import { isQuirinalePreviewEnabled } from './economia/quirinale-data';
 
 import './globals.css';
 
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
   description: 'Portale di informazione pubblica.',
 };
 
+export const dynamic = 'force-dynamic';
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="it" className="h-full" data-theme="system">
@@ -20,7 +23,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#contenuto">
           Vai al contenuto
         </a>
-        <FlowlyShell showBudget>{children}</FlowlyShell>
+        <FlowlyShell showBudget showQuirinale={isQuirinalePreviewEnabled()}>
+          {children}
+        </FlowlyShell>
       </body>
     </html>
   );
