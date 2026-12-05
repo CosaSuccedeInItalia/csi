@@ -223,7 +223,7 @@ export function ChapterGrid({
         </label>
       </div>
       <div
-        className="overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="relative overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
         role="region"
         aria-label={`${caption} · tabella scorrevole`}
         tabIndex={0}
