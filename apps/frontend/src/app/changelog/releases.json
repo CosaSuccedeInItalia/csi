@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.2.0",
+    "date": "2026-12-05",
+    "title": "Bilanci della Camera e anteprima del Senato",
+    "changes": [
+      "Consulta le pagine annuali di Camera e Senato con lo stesso layout, le fonti accanto ai valori e una distinzione più chiara tra preventivi, impegni e pagamenti.",
+      "Esplora la spesa per attività della Camera nei consuntivi dal 2016 al 2025 e segui il raccordo tra il saldo dell’anno e la variazione del fondo di cassa.",
+      "In anteprima locale, consulta lo storico del Senato dal 2015, con capitoli e sottovoci dove disponibili, dotazione statale e pagamenti separati dagli accantonamenti quando le fonti lo consentono.",
+      "La raccolta del Senato controlla il catalogo ufficiale per il rendiconto 2025 e il preventivo 2026 e conserva in PostgreSQL le fonti e la data di acquisizione."
+    ]
+  },
+  {
     "version": "0.1.0",
     "date": "2026-12-01",
     "title": "Prima release del portale dei bilanci della Camera",
