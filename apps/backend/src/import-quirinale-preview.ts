@@ -1,18 +1,18 @@
 import { readFile } from 'node:fs/promises';
 import { Prisma, PrismaClient } from '@prisma/client';
-import { prepareQuirinale, QUIRINALE_SHA256 } from './quirinale-preview-data';
+import { prepareQuirinale } from './quirinale-preview-data';
 
 export async function importQuirinale(prisma: PrismaClient, raw: Buffer) {
   const parsed = prepareQuirinale(raw);
   try {
     return await prisma.$transaction(async (tx) => {
       const current = await tx.quirinaleSnapshot.findUnique({
-        where: { contentSha256: QUIRINALE_SHA256 },
+        where: { contentSha256: parsed.contentSha256 },
       });
       if (current) return { id: current.id, importedAt: current.importedAt, status: 'unchanged' };
       const snapshot = await tx.quirinaleSnapshot.create({
         data: {
-          contentSha256: QUIRINALE_SHA256,
+          contentSha256: parsed.contentSha256,
           source: parsed.source,
           years: { create: parsed.years },
         },
@@ -23,7 +23,7 @@ export async function importQuirinale(prisma: PrismaClient, raw: Buffer) {
     if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002')
       throw error;
     const snapshot = await prisma.quirinaleSnapshot.findUnique({
-      where: { contentSha256: QUIRINALE_SHA256 },
+      where: { contentSha256: parsed.contentSha256 },
     });
     if (!snapshot) throw error;
     return { id: snapshot.id, importedAt: snapshot.importedAt, status: 'unchanged' };

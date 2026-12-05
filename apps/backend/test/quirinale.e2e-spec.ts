@@ -21,7 +21,7 @@ describe('quirinale preview contract', () => {
       .useValue({
         onModuleInit: jest.fn(),
         onModuleDestroy: jest.fn(),
-        quirinaleSnapshot: { findFirst: jest.fn().mockResolvedValue(snapshot) },
+        quirinaleSnapshot: { findUnique: jest.fn().mockResolvedValue(snapshot) },
         quirinaleYear: {
           findMany: jest
             .fn()

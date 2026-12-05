@@ -16,6 +16,7 @@ import { timingSafeEqual } from 'node:crypto';
 import type { Request } from 'express';
 import { PrismaModule } from '../../prisma/prisma.module';
 import { PrismaService } from '../../prisma/prisma.service';
+import { APPROVED_QUIRINALE_REVISIONS } from '../../quirinale-preview-data';
 
 @Injectable()
 export class QuirinaleGuard implements CanActivate {
@@ -41,12 +42,14 @@ export class QuirinaleGuard implements CanActivate {
 export class QuirinaleBudgetController {
   constructor(private readonly prisma: PrismaService) {}
   private async latest() {
-    const snapshot = await this.prisma.quirinaleSnapshot.findFirst({
-      orderBy: [{ importedAt: 'desc' }, { id: 'desc' }],
-      select: { id: true, importedAt: true },
-    });
-    if (!snapshot) throw new NotFoundException('Anteprima Quirinale assente');
-    return snapshot;
+    for (const hash of [...APPROVED_QUIRINALE_REVISIONS].reverse()) {
+      const snapshot = await this.prisma.quirinaleSnapshot.findUnique({
+        where: { contentSha256: hash },
+        select: { id: true, importedAt: true },
+      });
+      if (snapshot) return snapshot;
+    }
+    throw new NotFoundException('Anteprima Quirinale assente');
   }
   @Get('storico')
   @Header('Cache-Control', 'no-store')

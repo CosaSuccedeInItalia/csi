@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 
 export const QUIRINALE_SHA256 = 'e3d26c4242a077e1baa71f7a6e0c99e1ace8ac9826fa0d51b6755a21544777d0';
+// In ordine di preferenza crescente; aggiungere nuove revisioni solo dopo verifica e approvazione.
+export const APPROVED_QUIRINALE_REVISIONS: readonly string[] = [QUIRINALE_SHA256];
 type Obj = Record<string, unknown>;
 const object = (v: unknown): Obj => {
   if (!v || typeof v !== 'object' || Array.isArray(v))
@@ -40,7 +42,7 @@ const source = (v: unknown, page: unknown, label: string) => {
   return { label, url, page: optionalIndex(page ?? fragmentPage) };
 };
 
-function chapter(
+export function chapter(
   value: unknown,
   forcedDirection?: string,
   additional?: unknown[],
@@ -65,6 +67,13 @@ function chapter(
     description: text(c.spiegazione_storica ?? c.spiegazione ?? title),
     titleNumber: optionalIndex(c.titolo_numero ?? c.titolo),
     categoryNumber: optionalIndex(c.categoria_numero ?? c.categoria),
+    classificationSource: c.classificazione_fonte
+      ? source(
+          object(c.classificazione_fonte).url,
+          object(c.classificazione_fonte).pagina_pdf,
+          'Classificazione capitolo',
+        )
+      : null,
     plannedAccrualCents: amount(money.competenza ?? c.competenza_centesimi),
     plannedCashCents: optionalAmount(money.cassa ?? c.cassa_centesimi),
     plannedResidualCents: optionalAmount(money.residui ?? c.residui_centesimi),
@@ -95,7 +104,9 @@ function chapter(
         ),
         evidence: additional
           ? additionalEvidence
-          : (s.nota ?? c.sottovoci_stato ?? 'fonte_istituzionale'),
+          : (s.stato ?? s.nota ?? c.sottovoci_stato ?? 'fonte_istituzionale'),
+        sourceMethod: sp.metodo ?? null,
+        sourceSymbols: s.simboli_fonte ?? null,
       };
     }),
     evidence: c.sottovoci_stato ?? c.stato ?? null,
@@ -103,7 +114,8 @@ function chapter(
 }
 
 export function prepareQuirinale(raw: Buffer) {
-  if (createHash('sha256').update(raw).digest('hex') !== QUIRINALE_SHA256)
+  const contentSha256 = createHash('sha256').update(raw).digest('hex');
+  if (!APPROVED_QUIRINALE_REVISIONS.includes(contentSha256))
     throw new Error('SHA256 Quirinale non autorizzato');
   const root = object(JSON.parse(raw.toString('utf8')) as unknown);
   if (
@@ -245,10 +257,12 @@ export function prepareQuirinale(raw: Buffer) {
                 plannedCashCents: optionalAmount(amounts.cassa),
                 plannedResidualCents: optionalAmount(amounts.residui),
                 source: source(provenance.url, provenance.pagina_pdf, 'Bilancio di previsione'),
+                evidence: entry.stato ?? null,
+                sourceMethod: provenance.metodo ?? null,
               };
             }),
           )
-        : [];
+        : historicalOutsideChapterItems(p);
     const detail = {
       ...sum,
       sources,
@@ -273,5 +287,68 @@ export function prepareQuirinale(raw: Buffer) {
     };
   });
   if (count !== 627) throw new Error('Copertura capitoli non valida');
-  return { source: root as Prisma.InputJsonObject, years };
+  return { contentSha256, source: root as Prisma.InputJsonObject, years };
+}
+
+export function historicalOutsideChapterItems(p: Obj) {
+  if (p.altre_poste) {
+    const groups = object(p.altre_poste);
+    return ['entrate', 'spese'].flatMap((direction) =>
+      array(groups[direction]).map((value) => {
+        const entry = object(value);
+        const amounts = object(entry.valori_centesimi);
+        const provenance = object(entry.fonte);
+        return {
+          direction,
+          title: text(entry.denominazione),
+          amountCents: optionalAmount(amounts.competenza),
+          plannedCashCents: optionalAmount(amounts.cassa),
+          plannedResidualCents: optionalAmount(amounts.residui),
+          source: source(provenance.url, provenance.pagina_pdf, 'Bilancio di previsione'),
+          evidence: text(entry.stato),
+          sourceMethod: provenance.metodo ?? null,
+          sourceSymbols: entry.simboli_fonte ?? null,
+        };
+      }),
+    );
+  }
+  const input = p.triennale_competenza ?? p.annuale_ricostruito ?? p.fonte_annuale_sottovoci;
+  if (!input) return [];
+  const doc = object(input);
+  const summary = object(doc.riepilogo);
+  const url = doc.fonte_pdf ?? doc.url;
+  return ['entrate', 'spese'].flatMap((direction) => {
+    const side = object(summary[direction]);
+    if (side.poste_fuori_capitoli_centesimi) {
+      const amounts = object(side.poste_fuori_capitoli_centesimi);
+      return [
+        {
+          direction,
+          title: 'Totale poste fuori capitolo',
+          amountCents: amount(amounts.competenza),
+          plannedCashCents: optionalAmount(amounts.cassa),
+          plannedResidualCents: optionalAmount(amounts.residui),
+          source: source(url, null, 'Bilancio di previsione'),
+          evidence: 'totale_aggregato_non_dettagliato',
+        },
+      ];
+    }
+    return array(side.poste_fuori_capitoli ?? []).map((value) => {
+      const entry = array(value);
+      if (entry.length !== 3) throw new Error('Posta fuori capitolo non valida');
+      const figures = entry[2];
+      const amounts = Array.isArray(figures)
+        ? { competenza: figures[0], cassa: null, residui: null }
+        : object(figures);
+      return {
+        direction,
+        title: text(entry[1]),
+        amountCents: amount(amounts.competenza),
+        plannedCashCents: optionalAmount(amounts.cassa),
+        plannedResidualCents: optionalAmount(amounts.residui),
+        source: source(url, entry[0], 'Bilancio di previsione'),
+        evidence: Array.isArray(figures) ? 'preventivo_triennale_primo_anno' : 'preventivo_annuale',
+      };
+    });
+  });
 }

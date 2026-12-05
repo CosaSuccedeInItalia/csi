@@ -1,7 +1,16 @@
 import { ExecutionContext } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { SchedulerService } from '../../ingestion/scheduler/scheduler.service';
-import { prepareQuirinale } from '../../quirinale-preview-data';
+import {
+  APPROVED_QUIRINALE_REVISIONS,
+  chapter,
+  historicalOutsideChapterItems,
+  prepareQuirinale,
+  QUIRINALE_SHA256,
+} from '../../quirinale-preview-data';
+import * as previewData from '../../quirinale-preview-data';
+import { importQuirinale } from '../../import-quirinale-preview';
+import { PrismaClient } from '@prisma/client';
 import { QuirinaleBudgetController, QuirinaleGuard } from './quirinale-budget.module';
 import { extractCatalog, QuirinaleCatalogService } from './quirinale-catalog.service';
 
@@ -46,7 +55,7 @@ describe('anteprima Quirinale', () => {
   it('risponde con metadati e dettagli dello stesso snapshot', async () => {
     const db = {
       quirinaleSnapshot: {
-        findFirst: jest.fn().mockResolvedValue({ id: 's', importedAt: new Date('2026-01-01') }),
+        findUnique: jest.fn().mockResolvedValue({ id: 's', importedAt: new Date('2026-01-01') }),
       },
       quirinaleYear: {
         findMany: jest.fn().mockResolvedValue([{ year: 2016, summary: { year: 2016 } }]),
@@ -63,6 +72,106 @@ describe('anteprima Quirinale', () => {
       payload: { year: 2016, chapters: [] },
     });
   });
+  it('conserva competenza nulla e zero distinti nelle poste documentate', () => {
+    const row = (competenza: number | null) => ({
+      denominazione: 'Fondo',
+      valori_centesimi: { residui: null, competenza, cassa: 100 },
+      fonte: {
+        url: 'https://www.quirinale.it/bilancio.pdf#page=2',
+        pagina_pdf: 2,
+        metodo: 'lettura',
+      },
+      stato: 'verificato',
+      simboli_fonte: { competenza: competenza === 0 ? '=' : null },
+    });
+    const result = historicalOutsideChapterItems({
+      altre_poste: { entrate: [row(null), row(0)], spese: [] },
+    });
+    expect(result.map((x) => x.amountCents)).toEqual([null, 0]);
+    expect(result[0].source.page).toBe(2);
+    expect(result[1]).toEqual(expect.objectContaining({ sourceSymbols: { competenza: '=' } }));
+  });
+
+  it('preferisce la revisione ammessa più recente anche se quella precedente è stata reimportata', async () => {
+    const revisions = APPROVED_QUIRINALE_REVISIONS as string[];
+    const candidate = 'f'.repeat(64);
+    revisions.push(candidate);
+    try {
+      const findUnique = jest
+        .fn()
+        .mockImplementation(({ where }: { where: { contentSha256: string } }) =>
+          Promise.resolve({ id: where.contentSha256, importedAt: new Date('2026-01-01') }),
+        );
+
+      const c = new QuirinaleBudgetController({
+        quirinaleSnapshot: { findUnique },
+        quirinaleYear: { findMany: jest.fn().mockResolvedValue([]) },
+      } as unknown as PrismaService);
+      await c.history();
+      expect(findUnique).toHaveBeenCalledTimes(1);
+      expect(findUnique).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { contentSha256: candidate } }),
+      );
+    } finally {
+      revisions.pop();
+    }
+  });
+
+  it('conserva classificazione e fonte delle sottovoci verificate', () => {
+    const url = 'https://www.quirinale.it/bilancio.pdf#page=6';
+    const result = chapter({
+      direzione: 'spese',
+      codice: '10',
+      denominazione: 'Personale',
+      titolo_numero: '1',
+      categoria_numero: '1',
+      preventivo_centesimi: { competenza: 10 },
+      fonte: { url, pagina_pdf: 6 },
+      classificazione_fonte: { url, pagina_pdf: 6, metodo: 'lettura_visuale_pdf_originale' },
+      sottovoci_stato: 'verificate_visivamente_e_quadrate',
+      sottovoci: [
+        {
+          denominazione: 'Personale di ruolo',
+          preventivo_centesimi: { competenza: 10 },
+          fonte: { url, pagina_pdf: 6, metodo: 'lettura_visuale_pdf_originale' },
+          stato: 'verificato_visivamente',
+        },
+      ],
+    });
+    expect(result.titleNumber).toBe(1);
+    expect(result.categoryNumber).toBe(1);
+    expect(result.classificationSource?.page).toBe(6);
+    expect(result.subitems[0]).toEqual(
+      expect.objectContaining({
+        evidence: 'verificato_visivamente',
+        sourceMethod: 'lettura_visuale_pdf_originale',
+      }),
+    );
+  });
+
+  it('usa lo SHA validato per insert e reimport senza aggiornare data o payload', async () => {
+    const parsed = { contentSha256: QUIRINALE_SHA256, source: {}, years: [] };
+    jest.spyOn(previewData, 'prepareQuirinale').mockReturnValue(parsed);
+    const saved = { id: 's', importedAt: new Date('2026-01-01') };
+    const findUnique = jest.fn().mockResolvedValueOnce(null).mockResolvedValueOnce(saved);
+    const create = jest.fn().mockResolvedValue(saved);
+    const prisma = {
+      $transaction: async (cb: (tx: unknown) => Promise<unknown>) =>
+        cb({ quirinaleSnapshot: { findUnique, create } }),
+    };
+    const first = await importQuirinale(prisma as unknown as PrismaClient, Buffer.from('fake'));
+    const second = await importQuirinale(prisma as unknown as PrismaClient, Buffer.from('fake'));
+    expect(first.status).toBe('imported');
+    expect(second.status).toBe('unchanged');
+    expect(second.importedAt).toEqual(first.importedAt);
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ contentSha256: QUIRINALE_SHA256 }),
+      }),
+    );
+  });
+
   it('registra HTTP 403 senza modificare gli snapshot', async () => {
     const create = jest.fn().mockResolvedValue({});
     const db = {
@@ -80,6 +189,7 @@ describe('anteprima Quirinale', () => {
       db as unknown as PrismaService,
       scheduler as unknown as SchedulerService,
     );
+
     await service.check();
     service.onModuleDestroy();
     expect(create).toHaveBeenCalledWith({
