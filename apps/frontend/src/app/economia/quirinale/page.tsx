@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { isQuirinalePreviewEnabled, loadQuirinaleHistory } from '../quirinale-data';
+import {
+  isQuirinalePreviewEnabled,
+  loadQuirinaleHistory,
+  loadQuirinaleYear,
+} from '../quirinale-data';
 import type { QuirinaleHistoryEntry } from '../quirinale-contract';
 import { QuirinaleOverview, QuirinaleUnavailable } from '../quirinale-views';
 
@@ -27,5 +31,15 @@ export default async function QuirinaleOverviewPage() {
       </section>
     );
   }
-  return history ? <QuirinaleOverview history={history} /> : <QuirinaleUnavailable />;
+  if (!history) return <QuirinaleUnavailable />;
+  const latest = [...history].sort((a, b) => b.referenceYear - a.referenceYear)[0];
+  let latestDetail = null;
+  if (latest) {
+    try {
+      latestDetail = await loadQuirinaleYear(latest.referenceYear);
+    } catch {
+      // The history remains useful if its latest detailed document is temporarily unavailable.
+    }
+  }
+  return <QuirinaleOverview history={history} latestDetail={latestDetail} />;
 }

@@ -51,7 +51,7 @@ export type QuirinaleChapter = {
 export type QuirinaleOutsideChapterItem = {
   direction: 'entrate' | 'spese';
   title: string;
-  amountCents: number;
+  amountCents: number | null;
   plannedCashCents?: number | null;
   plannedResidualCents?: number | null;
   source: QuirinaleSource;
@@ -245,7 +245,7 @@ function outsideItem(value: unknown, index: number): QuirinaleOutsideChapterItem
   return {
     direction,
     title: text(item.title, `${label}.title`),
-    amountCents: amount(item.amountCents, `${label}.amountCents`),
+    amountCents: nullableAmount(item.amountCents, `${label}.amountCents`),
     ...(item.plannedCashCents !== undefined
       ? { plannedCashCents: nullableAmount(item.plannedCashCents, `${label}.plannedCashCents`) }
       : {}),

@@ -97,6 +97,25 @@ describe('Quirinale API contract', () => {
     });
   });
 
+  it('accepts a cash-only out-of-chapter item without rendering competence as zero', () => {
+    const value = structuredClone(detail()) as unknown as { payload: Record<string, unknown> };
+    value.payload.outsideChapterItems = [
+      {
+        direction: 'spese',
+        title: 'Fondo iniziale di cassa',
+        amountCents: null,
+        plannedCashCents: 500,
+        plannedResidualCents: null,
+        source,
+      },
+    ];
+    const parsed = parseQuirinaleDetail(value, 2024);
+    expect(parsed.payload.outsideChapterItems?.[0]).toMatchObject({
+      amountCents: null,
+      plannedCashCents: 500,
+    });
+  });
+
   it('rejects actuals and non-HTTPS provenance', () => {
     const badActuals = detail();
     (badActuals.payload.chapters[0] as unknown as { paidCents: number }).paidCents = 0;

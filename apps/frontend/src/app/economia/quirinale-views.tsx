@@ -1,15 +1,16 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 
 import { AnnualVariation } from './annual-variation';
 import { money } from './amounts';
-import { BudgetDocumentLinks } from './budget-comparison';
+import { BudgetClosing, BudgetClosingSection } from './budget-closing';
+import { BudgetDocumentLinks, BudgetPageHeader, ForecastBudgetSummary } from './budget-comparison';
+import { BudgetFlowCard } from './budget-flow-card';
 import { BudgetHistoryTable } from './budget-history-table';
-import { BudgetPageHeader } from './budget-comparison';
-import { BudgetPeopleCard } from './camera-staff';
-import { AnnualBudgetOverview, BudgetMetricCard } from './annual-summary';
+import { BudgetPeopleCard, BudgetPeopleSpending } from './camera-staff';
+import { AnnualBudgetOverview } from './annual-summary';
 import { QuirinaleChapterGrid, quirinaleChapterGroup } from './quirinale-chapters';
-import { QuirinaleGuide, QuirinaleSourceLink, quirinaleSourceHref } from './quirinale-guide';
+import { QuirinaleGuide, quirinaleSourceHref } from './quirinale-guide';
+import { quirinaleStaffSpending } from './quirinale-staff';
 import { SpendingChart, type SpendingGroup, type SpendingItem } from './spending-chart';
 import type { QuirinaleHistoryEntry, QuirinaleYearDetail } from './quirinale-contract';
 
@@ -36,41 +37,25 @@ function OverviewGuide({ latest }: { latest: QuirinaleHistoryEntry }) {
   );
 }
 
-function OverviewMetrics({ latest }: { latest: QuirinaleHistoryEntry }) {
-  const { payload } = latest;
+function QuirinalePeopleSection({
+  snapshot,
+  year,
+}: {
+  snapshot: QuirinaleYearDetail | null;
+  year: number;
+}) {
+  const { personnel, pensions } = quirinaleStaffSpending(snapshot);
   return (
-    <section aria-labelledby="quirinale-budget-summary" className="grid gap-3">
-      <h2 id="quirinale-budget-summary" className="text-base font-semibold">
-        Riepilogo del preventivo {payload.year}
+    <section aria-labelledby="quirinale-people-title" className="grid gap-3">
+      <h2 id="quirinale-people-title" className="text-base font-semibold">
+        Spese per il personale e trattamenti di quiescenza
       </h2>
       <div className="grid gap-3 md:grid-cols-2">
-        <BudgetPeopleCard title="Entrate previste · competenza">
-          <p className="mt-1 text-xl font-semibold tabular-nums">
-            {euro(payload.plannedRevenueCents)}
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Fonte consultata il {displayDate(payload.sourceRetrievedAt)}
-          </p>
-          <Link
-            className="mt-1 inline-block text-sm underline underline-offset-4"
-            href={`/economia/quirinale/${payload.year}`}
-          >
-            Dettaglio annuale
-          </Link>
+        <BudgetPeopleCard title="Personale">
+          <BudgetPeopleSpending label={`Stanziamenti di competenza · ${year}`} rows={personnel} />
         </BudgetPeopleCard>
-        <BudgetPeopleCard title="Spese previste · competenza">
-          <p className="mt-1 text-xl font-semibold tabular-nums">
-            {euro(payload.plannedExpenseCents)}
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Fonte consultata il {displayDate(payload.sourceRetrievedAt)}
-          </p>
-          <Link
-            className="mt-1 inline-block text-sm underline underline-offset-4"
-            href={`/economia/quirinale/${payload.year}`}
-          >
-            Dettaglio annuale
-          </Link>
+        <BudgetPeopleCard title="Trattamenti di quiescenza">
+          <BudgetPeopleSpending label={`Stanziamento di competenza · ${year}`} rows={pensions} />
         </BudgetPeopleCard>
       </div>
     </section>
@@ -82,7 +67,7 @@ function History({ entries }: { entries: QuirinaleHistoryEntry[] }) {
   return (
     <BudgetHistoryTable
       title="Bilancio anno per anno"
-      description="Previsioni pubblicate per competenza e cassa. Il confronto delle spese usa solo gli importi preventivi esplicitamente confrontabili; consuntivi e pagamenti non sono disponibili."
+      description="Previsioni pubblicate per competenza e cassa. Il consuntivo interno, gli incassi e i pagamenti non sono disponibili; il confronto mostra soltanto il perimetro di spesa preventivato come confrontabile."
     >
       <thead className="border-b border-border bg-muted/50 text-muted-foreground">
         <tr>
@@ -93,17 +78,14 @@ function History({ entries }: { entries: QuirinaleHistoryEntry[] }) {
             Previsione in competenza
           </th>
           <th scope="col" colSpan={2} className="border-s border-border text-center">
-            Spesa confrontabile
-          </th>
-          <th scope="col" colSpan={2} className="border-s border-border text-center">
             Previsione di cassa
           </th>
-          <th scope="col" rowSpan={2} className="border-s border-border text-right">
-            Avanzo definitivo
+          <th scope="col" colSpan={2} className="border-s border-border text-center">
+            Spesa confrontabile
           </th>
         </tr>
         <tr className="border-t border-border text-xs">
-          {['Entrate', 'Spese', 'Importo', '% su anno prec.', 'Entrate', 'Spese'].map(
+          {['Entrate', 'Spese', 'Entrate', 'Spese', 'Importo', '% su anno prec.'].map(
             (label, index) => (
               <th
                 key={`${label}-${index}`}
@@ -142,6 +124,10 @@ function History({ entries }: { entries: QuirinaleHistoryEntry[] }) {
                 {euro(entry.payload.plannedExpenseCents)}
               </td>
               <td className="whitespace-nowrap text-right font-medium tabular-nums">
+                {euro(entry.payload.plannedRevenueCashCents)}
+              </td>
+              <td className="text-right">{euro(entry.payload.plannedExpenseCashCents)}</td>
+              <td className="whitespace-nowrap text-right font-medium tabular-nums">
                 {euro(entry.payload.comparablePlannedExpenseCents)}
               </td>
               <td className="text-right">
@@ -152,15 +138,6 @@ function History({ entries }: { entries: QuirinaleHistoryEntry[] }) {
                   previous={previous?.payload.comparablePlannedExpenseCents ?? null}
                 />
               </td>
-              <td className="whitespace-nowrap text-right tabular-nums">
-                {euro(entry.payload.plannedRevenueCashCents)}
-              </td>
-              <td className="whitespace-nowrap text-right tabular-nums">
-                {euro(entry.payload.plannedExpenseCashCents)}
-              </td>
-              <td className="whitespace-nowrap text-right tabular-nums">
-                {euro(entry.payload.finalSurplusCents)}
-              </td>
             </tr>
           );
         })}
@@ -169,7 +146,13 @@ function History({ entries }: { entries: QuirinaleHistoryEntry[] }) {
   );
 }
 
-export function QuirinaleOverview({ history }: { history: QuirinaleHistoryEntry[] }) {
+export function QuirinaleOverview({
+  history,
+  latestDetail,
+}: {
+  history: QuirinaleHistoryEntry[];
+  latestDetail: QuirinaleYearDetail | null;
+}) {
   const latest = [...history].sort((a, b) => b.referenceYear - a.referenceYear)[0];
   if (!latest) return <QuirinaleUnavailable />;
   return (
@@ -179,7 +162,7 @@ export function QuirinaleOverview({ history }: { history: QuirinaleHistoryEntry[
         description="Preventivi ufficiali, fonti e dettaglio annuale disponibile."
         guide={<OverviewGuide latest={latest} />}
       />
-      <OverviewMetrics latest={latest} />
+      <QuirinalePeopleSection snapshot={latestDetail} year={latest.referenceYear} />
       {history.length > 1 && (
         <details className="border-t border-border pt-3 text-sm">
           <summary className="cursor-pointer font-semibold">Storico delle rilevazioni</summary>
@@ -213,6 +196,41 @@ export function QuirinaleOverview({ history }: { history: QuirinaleHistoryEntry[
         </details>
       )}
       <History entries={history} />
+      {history.some(({ payload }) => payload.finalSurplusCents !== null) && (
+        <BudgetClosingSection
+          id="quirinale-history-surpluses"
+          title="Avanzi definitivi citati nelle fonti"
+          description="Misure riportate separatamente dalle previsioni annuali. Apri il dettaglio per consultare la fonte puntuale."
+        >
+          <dl className="grid gap-px bg-border sm:grid-cols-2 xl:grid-cols-3">
+            {[...history]
+              .sort((a, b) => b.referenceYear - a.referenceYear)
+              .filter(({ payload }) => payload.finalSurplusCents !== null)
+              .map((entry) => (
+                <div
+                  key={entry.referenceYear}
+                  className="grid content-start gap-1 bg-card px-4 py-3"
+                >
+                  <dt className="text-sm font-medium">Avanzo definitivo · {entry.referenceYear}</dt>
+                  <dd className="text-lg font-semibold tabular-nums">
+                    {euro(entry.payload.finalSurplusCents)}
+                  </dd>
+                  <dd className="text-sm text-muted-foreground">
+                    Valore citato; non sommato al preventivo.
+                  </dd>
+                  <dd>
+                    <Link
+                      href={`/economia/quirinale/${entry.referenceYear}`}
+                      className="text-xs underline underline-offset-4"
+                    >
+                      Dettaglio e fonte
+                    </Link>
+                  </dd>
+                </div>
+              ))}
+          </dl>
+        </BudgetClosingSection>
+      )}
     </div>
   );
 }
@@ -228,34 +246,64 @@ export function QuirinaleUnavailable() {
   );
 }
 
-function DetailMetric({
-  title,
-  amount,
-  description,
-  tone,
-  icon,
-  children,
-}: {
-  title: string;
-  amount: number | null;
-  description: string;
-  tone: 'violet' | 'blue' | 'green';
-  icon: 'budget' | 'paid' | 'change';
-  children?: ReactNode;
-}) {
+function QuirinaleYearClosing({ snapshot }: { snapshot: QuirinaleYearDetail }) {
+  const { payload } = snapshot;
+  const outsideMetrics = (payload.outsideChapterItems ?? []).map((item, index) => ({
+    label: `${item.direction === 'spese' ? 'Spesa' : 'Entrata'} fuori capitolo · ${item.title}${index ? ` · ${index + 1}` : ''}`,
+    cents: item.amountCents,
+    status: item.amountCents === null ? 'Competenza non disponibile' : undefined,
+    description: [
+      'Posta documentata al di fuori della codifica per capitolo.',
+      item.plannedCashCents == null ? null : `Cassa prevista ${euro(item.plannedCashCents)}.`,
+      item.plannedResidualCents == null
+        ? null
+        : `Residui previsti ${euro(item.plannedResidualCents)}.`,
+      'La competenza non viene sostituita da cassa o residui.',
+    ]
+      .filter(Boolean)
+      .join(' '),
+    source: quirinaleSourceHref(item.source),
+  }));
+  const metrics = [
+    {
+      label: 'Avanzo definitivo citato',
+      cents: payload.finalSurplusCents,
+      status:
+        payload.finalSurplusCents === null
+          ? 'Dato non disponibile nelle fonti acquisite'
+          : undefined,
+      description: 'Misura definitiva citata separatamente dal preventivo dell’esercizio.',
+      source: payload.finalSurplusSource
+        ? quirinaleSourceHref(payload.finalSurplusSource)
+        : undefined,
+    },
+    ...outsideMetrics,
+  ];
+
   return (
-    <BudgetMetricCard
-      label={title}
-      value={euro(amount)}
-      tone={tone}
-      icon={icon}
-      trend={[]}
-      ratio={null}
-      caption={description}
-    >
-      {children}
-    </BudgetMetricCard>
+    <BudgetClosing
+      title="Risorse e poste di chiusura"
+      description={`Quadro distinto dalle previsioni dell’esercizio ${payload.year}.`}
+      metrics={metrics}
+      note={
+        <>
+          <p>
+            Le poste fuori capitolo restano separate e non vengono sommate una seconda volta. Se la
+            competenza manca, gli importi di cassa e residui restano nelle rispettive colonne.
+          </p>
+          <p>
+            Consuntivo interno, incassi e pagamenti effettivi non sono disponibili; non viene
+            calcolato uno scostamento dal consuntivo.
+          </p>
+        </>
+      }
+    />
   );
+}
+
+function sourceHrefFor(sources: QuirinaleYearDetail['payload']['sources'], pattern: RegExp) {
+  const source = sources.find(({ label }) => pattern.test(label));
+  return source ? quirinaleSourceHref(source) : null;
 }
 
 export function QuirinaleAnnualDetail({ snapshot }: { snapshot: QuirinaleYearDetail }) {
@@ -268,7 +316,7 @@ export function QuirinaleAnnualDetail({ snapshot }: { snapshot: QuirinaleYearDet
     sources.push(payload.finalSurplusSource);
   const spending = payload.chapters.filter(({ direction }) => direction === 'spese');
   const outsideSpending = (payload.outsideChapterItems ?? []).filter(
-    ({ direction }) => direction === 'spese',
+    ({ direction, amountCents }) => direction === 'spese' && amountCents !== null,
   );
   const palette = ['#09b8a6', '#efac13', '#8581ff', '#64748b', '#e879a8', '#38a3e1'];
   const keyedGroups = new Map<string, SpendingGroup>();
@@ -301,7 +349,7 @@ export function QuirinaleAnnualDetail({ snapshot }: { snapshot: QuirinaleYearDet
       code: `outside-${index}`,
       name: item.title,
       title: 'outside',
-      amount: item.amountCents,
+      amount: item.amountCents!,
     })),
   ];
   const representedSpendingCents = spendingItems.reduce((sum, item) => sum + item.amount, 0);
@@ -325,55 +373,51 @@ export function QuirinaleAnnualDetail({ snapshot }: { snapshot: QuirinaleYearDet
           />
         }
       />
+      <QuirinalePeopleSection snapshot={snapshot} year={payload.year} />
+      <BudgetFlowCard
+        description="Previsione di cassa. Il saldo è la differenza aritmetica tra entrate e spese previste, non un consuntivo."
+        balanceLabel="Saldo di cassa previsto"
+        income={{
+          label: 'Entrate previste in cassa',
+          cents: payload.plannedRevenueCashCents,
+          source: sourceHrefFor(sources, /cassa.*entrate|entrate.*cassa/i),
+        }}
+        spending={{
+          label: 'Pagamenti previsti',
+          cents: payload.plannedExpenseCashCents,
+          source: sourceHrefFor(sources, /cassa.*spese|spese.*cassa/i),
+        }}
+        note={
+          <>
+            <p>
+              Previsione di competenza: entrate {euro(payload.plannedRevenueCents)} · spese{' '}
+              {euro(payload.plannedExpenseCents)}.
+            </p>
+            <p>
+              La previsione delle entrate in cassa include il fondo iniziale quando è documentato
+              nella fonte.
+            </p>
+            <p>
+              Spesa confrontabile nel perimetro indicato:{' '}
+              {euro(payload.comparablePlannedExpenseCents)}. Questo importo è distinto dal totale
+              generale e non è usato per calcolare uno scostamento.
+            </p>
+          </>
+        }
+      />
       <AnnualBudgetOverview
         summary={
-          <section
-            aria-label={`Riepilogo del bilancio ${payload.year}`}
-            className="grid gap-3 md:grid-cols-3 xl:grid-cols-1 xl:auto-rows-fr"
-          >
-            <DetailMetric
-              title="Entrate previste · competenza"
-              amount={payload.plannedRevenueCents}
-              description="Importo pubblicato nel preventivo."
-              tone="violet"
-              icon="budget"
-            >
-              <span className="text-xs text-muted-foreground">
-                Cassa · {euro(payload.plannedRevenueCashCents)}
-              </span>
-            </DetailMetric>
-            <DetailMetric
-              title="Spese previste · competenza"
-              amount={payload.plannedExpenseCents}
-              description="Importo pubblicato nel preventivo."
-              tone="blue"
-              icon="budget"
-            >
-              <div className="grid gap-1 text-xs text-muted-foreground">
-                <span>Cassa · {euro(payload.plannedExpenseCashCents)}</span>
-                <span>Confrontabile · {euro(payload.comparablePlannedExpenseCents)}</span>
-              </div>
-            </DetailMetric>
-            <DetailMetric
-              title="Avanzo definitivo"
-              amount={payload.finalSurplusCents}
-              description="Misura separata, non sommata al preventivo."
-              tone="green"
-              icon="paid"
-            >
-              {payload.finalSurplusSource ? (
-                <span className="text-xs">
-                  <QuirinaleSourceLink source={payload.finalSurplusSource}>
-                    Fonte dell’avanzo
-                  </QuirinaleSourceLink>
-                </span>
-              ) : payload.finalSurplusCents !== null ? (
-                <span className="text-xs text-muted-foreground">
-                  Fonte puntuale non disponibile
-                </span>
-              ) : null}
-            </DetailMetric>
-          </section>
+          <ForecastBudgetSummary
+            year={payload.year}
+            before={null}
+            after={payload.plannedExpenseCents / 100}
+            reference={
+              payload.comparablePlannedExpenseCents === null
+                ? 'Perimetro di spesa confrontabile non disponibile.'
+                : `Spesa confrontabile riportata nel preventivo: ${euro(payload.comparablePlannedExpenseCents)}.`
+            }
+            description="La previsione complessiva non viene confrontata con un consuntivo: i dati interni di consuntivo e pagamento non sono disponibili."
+          />
         }
         chart={
           canRenderSpendingChart ? (
@@ -383,12 +427,12 @@ export function QuirinaleAnnualDetail({ snapshot }: { snapshot: QuirinaleYearDet
               forecast
               year={payload.year}
               groups={spendingGroups}
-              title="Ripartizione delle spese previste"
-              measureLabel="Spesa prevista per competenza"
-              amountLabel="Importo"
-              comparisonNote="Confronti consuntivi non disponibili"
-              perimeterNote="Il grafico usa esclusivamente i capitoli e le voci fuori capitolo documentati nella tabella."
-              note={`Totale rappresentato: ${euro(representedSpendingCents)}. Totale ufficiale di competenza: ${euro(payload.plannedExpenseCents)}. Eventuali differenze non sono attribuite a capitoli non documentati.`}
+              title="Ripartizione delle spese"
+              measureLabel="Stanziamenti per le spese dell’anno"
+              amountLabel="Stanziamento di competenza"
+              comparisonNote="Consuntivi interni e pagamenti effettivi non disponibili"
+              perimeterNote="Il grafico include i capitoli di spesa documentati e le poste fuori capitolo con competenza disponibile. Le partite di giro restano nel titolo dedicato; il perimetro confrontabile mostrato nella card è distinto dal totale del grafico."
+              note={`Totale rappresentato: ${euro(representedSpendingCents)}. Totale ufficiale di competenza: ${euro(payload.plannedExpenseCents)}. Le differenze restano non attribuite.`}
             />
           ) : (
             <section className="camera-budget-panel" role="status">
@@ -401,15 +445,7 @@ export function QuirinaleAnnualDetail({ snapshot }: { snapshot: QuirinaleYearDet
             </section>
           )
         }
-        closing={
-          <section className="camera-budget-panel" role="note">
-            <h2 className="text-base font-semibold">Disponibilità dei dati</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              I consuntivi interni, gli incassi e le somme effettivamente pagate non sono stati
-              trovati. Non vengono calcolati scostamenti tra preventivo e consuntivo.
-            </p>
-          </section>
-        }
+        closing={<QuirinaleYearClosing snapshot={snapshot} />}
       />
       {sources.length > 0 && (
         <BudgetDocumentLinks

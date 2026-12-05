@@ -44,17 +44,16 @@ describe('Quirinale chapter grid', () => {
   it('uses the shared collapsed chapter groups and separate accounting columns', async () => {
     render(<QuirinaleChapterGrid year={2026} chapters={[chapter('X.1', null)]} />);
 
-    expect(screen.getByRole('heading', { name: 'Preventivo 2026 per capitolo' })).toBeTruthy();
-    expect(screen.getByRole('columnheader', { name: 'Competenza' })).toBeTruthy();
-    expect(screen.getByRole('columnheader', { name: 'Cassa' })).toBeTruthy();
-    expect(screen.getByRole('columnheader', { name: 'Residui' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Spese previste per capitolo' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Entrate previste per capitolo' })).toBeTruthy();
+    expect(screen.getAllByRole('columnheader', { name: 'Competenza' })).toHaveLength(2);
+    expect(screen.getAllByRole('columnheader', { name: 'Cassa' })).toHaveLength(2);
+    expect(screen.getAllByRole('columnheader', { name: 'Residui' })).toHaveLength(2);
     expect(
-      screen
-        .getByRole('button', { name: /Spese · Titolo non documentato/ })
-        .getAttribute('aria-expanded'),
+      screen.getByRole('button', { name: /Spese · Altri capitoli/ }).getAttribute('aria-expanded'),
     ).toBe('false');
 
-    fireEvent.click(screen.getByRole('button', { name: /Spese · Titolo non documentato/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Spese · Altri capitoli/ }));
     await waitFor(() => {
       expect(screen.getByText('Voce X.1')).toBeTruthy();
     });
@@ -101,5 +100,23 @@ describe('Quirinale chapter grid', () => {
     fireEvent.click(screen.getByRole('button', { name: /Poste documentate fuori capitolo/ }));
     await waitFor(() => expect(screen.getByText('Posta di cassa iniziale')).toBeTruthy());
     expect(screen.getByText('Fuori capitolo')).toBeTruthy();
+  });
+
+  it('keeps cash-only out-of-chapter items missing in competence instead of rendering zero', async () => {
+    const extra: QuirinaleOutsideChapterItem = {
+      direction: 'spese',
+      title: 'Fondo iniziale di cassa',
+      amountCents: null,
+      plannedCashCents: 50000,
+      plannedResidualCents: null,
+      source,
+    };
+    render(<QuirinaleChapterGrid year={2017} chapters={[]} outsideChapterItems={[extra]} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Poste documentate fuori capitolo/ }));
+    await waitFor(() => expect(screen.getByText('Fondo iniziale di cassa')).toBeTruthy());
+    expect(screen.getAllByText('—').length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/500,00/)).toHaveLength(2);
+    expect(screen.queryByText('0,00 €')).toBeNull();
   });
 });

@@ -50,7 +50,7 @@ export function quirinaleChapterGroup({ direction, titleNumber }: QuirinaleChapt
     id: `${direction}-title-${titleNumber ?? 'other'}`,
     label:
       titleNumber === null
-        ? `${label} · Titolo non documentato`
+        ? `${label} · Altri capitoli`
         : (titleNames[direction][titleNumber] ?? `${label} · Titolo ${titleNumber}`),
     badge: titleNumber === null ? undefined : (titleBadges[titleNumber] ?? String(titleNumber)),
   };
@@ -178,53 +178,61 @@ export function QuirinaleChapterGrid({
   chapters: QuirinaleChapter[];
   outsideChapterItems?: QuirinaleOutsideChapterItem[];
 }) {
-  const groups = [];
-  for (const direction of ['spese', 'entrate'] as const) {
-    const records = chapters.filter((chapter) => chapter.direction === direction);
-    const grouped = new Map<string, QuirinaleChapter[]>();
-    for (const chapter of records) {
-      const { id } = quirinaleChapterGroup(chapter);
-      grouped.set(id, [...(grouped.get(id) ?? []), chapter]);
-    }
-    for (const rows of grouped.values()) {
-      groups.push({
-        ...quirinaleChapterGroup(rows[0]),
-        income: direction === 'entrate',
-        rows: rows.map((chapter, index) => chapterRow(chapter, year, index)),
-      });
-    }
-    const outside = outsideChapterItems.filter((item) => item.direction === direction);
-    if (outside.length > 0) {
-      groups.push({
-        id: `${direction}-outside-items`,
-        label: `${direction === 'spese' ? 'Spese' : 'Entrate'} · Poste documentate fuori capitolo`,
-        badge: 'Extra',
-        income: direction === 'entrate',
-        rows: outside.map((item, index) => outsideRow(item, direction, index)),
-      });
-    }
-  }
-
+  const directions = ['spese', 'entrate'] as const;
   return (
-    <section className="grid gap-3" aria-labelledby="quirinale-chapters-heading">
-      <div className="grid gap-1">
-        <h2 id="quirinale-chapters-heading" className="text-lg font-semibold">
-          Preventivo {year} per capitolo
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Competenza, cassa e residui sono affiancati per ogni voce e sottovoce. Le voci fuori
-          capitolo restano in gruppi separati. Consuntivi interni, incassi e pagato non disponibili.
-        </p>
-      </div>
-      <ChapterGrid
-        groups={groups}
-        year={year}
-        beforeLabel="Riferimento"
-        afterLabel="Importo"
-        accountingColumns={accountingColumns}
-        groupPrefix={`quirinale-${year}`}
-        caption={`Preventivo Quirinale ${year} per entrate, spese, competenza, cassa e residui`}
-      />
+    <section className="grid gap-6" aria-label={`Dettaglio preventivo Quirinale ${year}`}>
+      {directions.map((direction) => {
+        const records = chapters.filter((chapter) => chapter.direction === direction);
+        const grouped = new Map<string, QuirinaleChapter[]>();
+        for (const chapter of records) {
+          const { id } = quirinaleChapterGroup(chapter);
+          grouped.set(id, [...(grouped.get(id) ?? []), chapter]);
+        }
+        const groups = [...grouped.values()].map((rows) => ({
+          ...quirinaleChapterGroup(rows[0]!),
+          income: direction === 'entrate',
+          rows: rows.map((chapter, index) => chapterRow(chapter, year, index)),
+        }));
+        const outside = outsideChapterItems.filter((item) => item.direction === direction);
+        if (outside.length > 0) {
+          groups.push({
+            id: `${direction}-outside-items`,
+            label: `${direction === 'spese' ? 'Spese' : 'Entrate'} · Poste documentate fuori capitolo`,
+            badge: 'Extra',
+            income: direction === 'entrate',
+            rows: outside.map((item, index) => outsideRow(item, direction, index)),
+          });
+        }
+
+        const title = direction === 'spese' ? 'Spese previste' : 'Entrate previste';
+        return (
+          <section
+            key={direction}
+            className="grid gap-3"
+            aria-labelledby={`quirinale-${direction}`}
+          >
+            <div className="grid gap-1">
+              <h2 id={`quirinale-${direction}`} className="text-lg font-semibold">
+                {title} per capitolo
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Competenza, cassa e residui per ogni voce e sottovoce. Il consuntivo interno e i
+                pagamenti non sono disponibili; le poste fuori capitolo sono mantenute in un gruppo
+                separato.
+              </p>
+            </div>
+            <ChapterGrid
+              groups={groups}
+              year={year}
+              beforeLabel="Riferimento"
+              afterLabel="Importo"
+              accountingColumns={accountingColumns}
+              groupPrefix={`quirinale-${year}-${direction}`}
+              caption={`${title} Quirinale ${year} per capitolo, competenza, cassa e residui`}
+            />
+          </section>
+        );
+      })}
     </section>
   );
 }
