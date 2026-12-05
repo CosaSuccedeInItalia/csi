@@ -5,3 +5,4 @@ packages:
 overrides:
   '@prisma/config>deepmerge-ts': 8.0.0
   '@prisma/config>effect': 3.22.1
+  'cross-spawn@>=7.0.0 <7.1.2': 7.1.2
