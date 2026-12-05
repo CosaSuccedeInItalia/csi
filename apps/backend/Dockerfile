@@ -22,7 +22,7 @@ RUN pnpm --filter @csi/shared build \
 
 FROM base AS runtime
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends openssl ca-certificates python3-venv \
+  && apt-get install -y --no-install-recommends openssl ca-certificates curl python3-venv \
   && rm -rf /var/lib/apt/lists/* \
   && groupadd --system --gid 10001 csi \
   && useradd --system --uid 10001 --gid csi --home-dir /tmp --shell /usr/sbin/nologin csi

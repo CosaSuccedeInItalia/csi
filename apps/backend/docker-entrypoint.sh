@@ -9,7 +9,7 @@ fi
 
 if [ "${1:-api}" = "worker" ]; then
   echo "Starting worker"
-  exec node dist/worker.js
+  exec node dist/worker.js "${2:-}"
 fi
 
 if [ "${1:-api}" = "import:comuni" ]; then
