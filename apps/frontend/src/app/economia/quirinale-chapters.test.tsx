@@ -1,45 +1,103 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import type { QuirinaleChapter } from './quirinale-contract';
-import { QuirinaleChapterExplorer } from './quirinale-chapters';
+import type { QuirinaleChapter, QuirinaleOutsideChapterItem } from './quirinale-contract';
+import { QuirinaleChapterGrid } from './quirinale-chapters';
 
 afterEach(cleanup);
 
 const source = { label: 'Fonte', url: 'https://example.test/a.pdf', page: null };
 
-function chapter(code: string, titleNumber: number | null): QuirinaleChapter {
+function chapter(
+  code: string,
+  titleNumber: number | null,
+  categoryNumber: number | null = titleNumber,
+): QuirinaleChapter {
   return {
     direction: 'spese',
     code,
-    title: `Capitolo ${code}`,
+    title: `Denominazione completa ${code}`,
     shortTitle: `Voce ${code}`,
-    description: 'Descrizione verificata',
+    description: 'Descrizione documentata',
     titleNumber,
-    categoryNumber: titleNumber,
+    categoryNumber,
     plannedAccrualCents: 5000,
     plannedCashCents: null,
-    plannedResidualCents: null,
+    plannedResidualCents: 0,
     consuntivoCents: null,
     paidCents: null,
     source,
-    subitems: [],
+    subitems: [
+      {
+        title: '',
+        evidence: 'Lettura diretta',
+        plannedAccrualCents: 0,
+        plannedCashCents: null,
+        plannedResidualCents: 0,
+        source,
+      },
+    ],
   };
 }
 
-describe('Quirinale chapter view', () => {
-  it('labels unnumbered chapters neutrally and uses the represented subtotal for the bars', () => {
-    render(<QuirinaleChapterExplorer chapters={[chapter('X.1', null), chapter('I.1', 1)]} />);
-    expect(screen.getAllByText('Altri capitoli').length).toBeGreaterThan(0);
+describe('Quirinale chapter grid', () => {
+  it('uses the shared collapsed chapter groups and separate accounting columns', async () => {
+    render(<QuirinaleChapterGrid year={2026} chapters={[chapter('X.1', null)]} />);
+
+    expect(screen.getByRole('heading', { name: 'Preventivo 2026 per capitolo' })).toBeTruthy();
+    expect(screen.getByRole('columnheader', { name: 'Competenza' })).toBeTruthy();
+    expect(screen.getByRole('columnheader', { name: 'Cassa' })).toBeTruthy();
+    expect(screen.getByRole('columnheader', { name: 'Residui' })).toBeTruthy();
     expect(
-      screen.getByText(/Totale delle righe documentate e rappresentate qui: 100,00 €/),
-    ).toBeTruthy();
-    expect(screen.getByText(/Le barre usano questo stesso perimetro/)).toBeTruthy();
+      screen.getByRole('button', { name: /Spese · Altri capitoli/ }).getAttribute('aria-expanded'),
+    ).toBe('false');
+
+    fireEvent.click(screen.getByRole('button', { name: /Spese · Altri capitoli/ }));
+    await waitFor(() => {
+      expect(screen.getByText('Voce X.1')).toBeTruthy();
+    });
+    fireEvent.click(screen.getByText('Voce X.1'));
+    expect(screen.getByRole('button', { name: 'Spiegazione di Voce X.1' })).toBeTruthy();
   });
 
-  it('shows missing cash as absent and never changes it to zero', () => {
-    render(<QuirinaleChapterExplorer chapters={[chapter('X.1', null)]} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Entrate' }));
-    expect(screen.getByText(/Capitoli non disponibili per questa direzione/)).toBeTruthy();
+  it('shows blank subitem names neutrally and preserves evidence, sources, zeros and missing amounts', async () => {
+    render(<QuirinaleChapterGrid year={2026} chapters={[chapter('X.1', 1)]} />);
+    fireEvent.click(screen.getByRole('button', { name: /Titolo 1 · Categoria 1/ }));
+    await waitFor(() => expect(screen.getByText('Voce X.1')).toBeTruthy());
+    fireEvent.click(screen.getByText('Voce X.1'));
+
+    expect(await screen.findByText('Sottovoce senza denominazione nella fonte')).toBeTruthy();
+    expect(await screen.findByText(/Evidenza della sottovoce: Lettura diretta/)).toBeTruthy();
+    expect(screen.getAllByRole('link', { name: /Fonte della sottovoce/ }).length).toBeGreaterThan(
+      0,
+    );
+    expect(screen.getAllByText(/0,00/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('—').length).toBeGreaterThan(0);
+  });
+
+  it('states when an expanded chapter has no available subitems', async () => {
+    render(
+      <QuirinaleChapterGrid year={2026} chapters={[{ ...chapter('X.2', 1), subitems: [] }]} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Titolo 1 · Categoria 1/ }));
+    await waitFor(() => expect(screen.getByText('Voce X.2')).toBeTruthy());
+    fireEvent.click(screen.getByText('Voce X.2'));
+    expect(await screen.findByText('Sottovoci non disponibili.')).toBeTruthy();
+  });
+
+  it('keeps documented extra-budget items outside chapter groups with cash and residual values', async () => {
+    const extra: QuirinaleOutsideChapterItem = {
+      direction: 'spese',
+      title: 'Posta di cassa iniziale',
+      amountCents: 10000,
+      plannedCashCents: 9000,
+      plannedResidualCents: null,
+      source,
+    };
+    render(<QuirinaleChapterGrid year={2026} chapters={[]} outsideChapterItems={[extra]} />);
+    expect(screen.getByRole('button', { name: /Poste documentate fuori capitolo/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Poste documentate fuori capitolo/ }));
+    await waitFor(() => expect(screen.getByText('Posta di cassa iniziale')).toBeTruthy());
+    expect(screen.getByText('Fuori capitolo')).toBeTruthy();
   });
 });

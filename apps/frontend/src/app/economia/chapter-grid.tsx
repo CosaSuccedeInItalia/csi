@@ -29,6 +29,7 @@ type Row = {
   groupReference?: { amount: number; label: string };
   displayAmount?: number | null;
   singleValueStatus?: string;
+  accountingValues?: Record<string, number | null>;
   content: ReactNode;
   expandedContent?: ReactNode;
   breakdown?: {
@@ -43,10 +44,18 @@ type Row = {
           description: ReactNode;
           total?: boolean;
         }
+      | {
+          name: string;
+          values: Record<string, number | null>;
+          description?: ReactNode;
+          total?: boolean;
+          key?: string;
+        }
     )[];
   };
 };
 type Group = { id: string; label: string; badge?: string; income?: boolean; rows: Row[] };
+type AccountingColumn = { key: string; label: string };
 const filters = [
   ['all', 'Tutti'],
   ['over', 'Sopra riferimento'],
@@ -121,6 +130,17 @@ function sum(rows: Row[], key: 'before' | 'after', requireComplete: boolean) {
     : null;
 }
 
+function sumAccountingValues(rows: Row[], key: string) {
+  const values = rows.flatMap((row) => {
+    const value = row.accountingValues?.[key];
+    return value == null ? [] : [Math.round(value * 100)];
+  });
+  return {
+    amount: values.length ? values.reduce((total, value) => total + value, 0) / 100 : null,
+    count: values.length,
+  };
+}
+
 export function ChapterGrid({
   groups,
   beforeLabel,
@@ -131,6 +151,7 @@ export function ChapterGrid({
   requireCompleteGroup = false,
   showComparableSubtotal = false,
   singleValueLabel,
+  accountingColumns,
 }: {
   groups: Group[];
   beforeLabel: string;
@@ -141,12 +162,18 @@ export function ChapterGrid({
   requireCompleteGroup?: boolean;
   showComparableSubtotal?: boolean;
   singleValueLabel?: string;
+  accountingColumns?: AccountingColumn[];
 }) {
   const [filter, setFilter] = useState<(typeof filters)[number][0]>('all');
   const [query, setQuery] = useState('');
   const [collapsed, setCollapsed] = useState(() => groups.map(({ id }) => id));
   const [expandedChapters, setExpandedChapters] = useState<Record<string, boolean>>({});
-  const columnCount = singleValueLabel ? 2 : 5;
+  const compactValues = Boolean(singleValueLabel || accountingColumns?.length);
+  const columnCount = accountingColumns?.length
+    ? 1 + accountingColumns.length
+    : singleValueLabel
+      ? 2
+      : 5;
   const hasIncome = groups.some(({ income }) => income);
   const mixedDirections = hasIncome && groups.some(({ income }) => !income);
   useEffect(() => {
@@ -180,7 +207,7 @@ export function ChapterGrid({
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border p-2.5">
-        {!singleValueLabel && (
+        {!compactValues && (
           <div className="flex flex-wrap gap-1.5" aria-label="Filtra per scostamento" role="group">
             {filters.map(([id, label]) => (
               <button
@@ -229,7 +256,7 @@ export function ChapterGrid({
         tabIndex={0}
       >
         <table
-          className={`w-full ${singleValueLabel ? 'min-w-[34rem]' : 'min-w-[49rem]'} table-fixed text-sm [&_td]:border-s [&_td]:border-border [&_td]:px-2.5 [&_td]:py-1.5 [&_th]:px-2.5 [&_th]:py-1.5`}
+          className={`w-full ${singleValueLabel && !accountingColumns?.length ? 'min-w-[34rem]' : 'min-w-[49rem]'} table-fixed text-sm [&_td]:border-s [&_td]:border-border [&_td]:px-2.5 [&_td]:py-1.5 [&_th]:px-2.5 [&_th]:py-1.5`}
         >
           <caption className="sr-only">{caption}</caption>
           <thead className="border-b border-border bg-muted/30 text-xs text-muted-foreground">
@@ -237,7 +264,17 @@ export function ChapterGrid({
               <th scope="col" className="text-left">
                 Capitolo
               </th>
-              {singleValueLabel ? (
+              {accountingColumns?.length ? (
+                accountingColumns.map((column) => (
+                  <th
+                    key={column.key}
+                    scope="col"
+                    className="w-36 border-s border-border text-right"
+                  >
+                    {column.label}
+                  </th>
+                ))
+              ) : singleValueLabel ? (
                 <th scope="col" className="w-40 border-s border-border text-right">
                   {singleValueLabel}
                 </th>
@@ -332,7 +369,24 @@ export function ChapterGrid({
                       </span>
                     </button>
                   </th>
-                  {singleValueLabel ? (
+                  {accountingColumns?.length ? (
+                    accountingColumns.map((column) => {
+                      const total = sumAccountingValues(rows, column.key);
+                      return (
+                        <td
+                          key={column.key}
+                          className="whitespace-nowrap border-s border-border text-right font-semibold tabular-nums"
+                        >
+                          {money(total.amount)}
+                          {total.count > 0 && total.count < rows.length && (
+                            <span className="block text-xs font-normal text-muted-foreground">
+                              {total.count}/{rows.length} dati disponibili
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })
+                  ) : singleValueLabel ? (
                     <td className="whitespace-nowrap text-right font-semibold tabular-nums">
                       {money(after)}
                     </td>
@@ -385,6 +439,7 @@ export function ChapterGrid({
                       content,
                       breakdown,
                       expandedContent,
+                      accountingValues,
                     }) => (
                       <Fragment key={`${code}-${filter}-${needle}`}>
                         <tr
@@ -403,7 +458,16 @@ export function ChapterGrid({
                               {content}
                             </DisclosureState.Provider>
                           </th>
-                          {singleValueLabel ? (
+                          {accountingColumns?.length ? (
+                            accountingColumns.map((column) => (
+                              <td
+                                key={column.key}
+                                className="whitespace-nowrap text-right tabular-nums"
+                              >
+                                {money(accountingValues?.[column.key] ?? null)}
+                              </td>
+                            ))
+                          ) : singleValueLabel ? (
                             <td className="whitespace-nowrap text-right font-semibold tabular-nums">
                               <span className="inline-flex flex-col items-end gap-0.5">
                                 <span>
@@ -474,6 +538,23 @@ export function ChapterGrid({
                                 <td colSpan={columnCount} className="!ps-10">
                                   {item.heading}
                                 </td>
+                              </tr>
+                            ) : 'values' in item ? (
+                              <tr
+                                key={item.key ?? item.name}
+                                className={`text-xs ${item.total ? 'bg-muted/60 font-semibold' : 'bg-muted/25'}`}
+                              >
+                                <th scope="row" className="!ps-10 text-left font-normal">
+                                  {item.description ?? item.name}
+                                </th>
+                                {accountingColumns?.map((column) => (
+                                  <td
+                                    key={column.key}
+                                    className="whitespace-nowrap text-right tabular-nums"
+                                  >
+                                    {money(item.values[column.key] ?? null)}
+                                  </td>
+                                ))}
                               </tr>
                             ) : (
                               <tr

@@ -3,11 +3,12 @@ import type { ReactNode } from 'react';
 
 import { AnnualVariation } from './annual-variation';
 import { money } from './amounts';
+import { BudgetDocumentLinks } from './budget-comparison';
 import { BudgetHistoryTable } from './budget-history-table';
 import { BudgetPageHeader } from './budget-comparison';
 import { BudgetPeopleCard } from './camera-staff';
 import { AnnualBudgetOverview, BudgetMetricCard } from './annual-summary';
-import { QuirinaleChapterExplorer } from './quirinale-chapters';
+import { QuirinaleChapterGrid } from './quirinale-chapters';
 import { QuirinaleGuide, QuirinaleSourceLink } from './quirinale-guide';
 import { SpendingChart, type SpendingGroup, type SpendingItem } from './spending-chart';
 import type { QuirinaleHistoryEntry, QuirinaleYearDetail } from './quirinale-contract';
@@ -407,43 +408,29 @@ export function QuirinaleAnnualDetail({ snapshot }: { snapshot: QuirinaleYearDet
             </section>
           )
         }
-        closing={null}
+        closing={
+          <section className="camera-budget-panel" role="note">
+            <h2 className="text-base font-semibold">Disponibilità dei dati</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              I consuntivi interni, gli incassi e le somme effettivamente pagate non sono stati
+              trovati. Non vengono calcolati scostamenti tra preventivo e consuntivo.
+            </p>
+          </section>
+        }
       />
-      <section className="camera-budget-panel" role="note">
-        <h2 className="text-base font-semibold">Disponibilità dei dati</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          I consuntivi interni, gli incassi e le somme effettivamente pagate non sono stati trovati.
-          Non vengono calcolati scostamenti tra preventivo e consuntivo.
-        </p>
-        {payload.finalSurplusCents !== null && payload.finalSurplusSource && (
-          <p className="mt-2 text-sm">
-            Fonte dell’avanzo definitivo:{' '}
-            <QuirinaleSourceLink source={payload.finalSurplusSource} />
-          </p>
-        )}
-      </section>
-      <QuirinaleChapterExplorer
+      {sources.length > 0 && (
+        <BudgetDocumentLinks
+          sources={sources.map((source) => ({
+            label: `${source.label}${source.page === null ? '' : ` · pagina ${source.page}`}`,
+            href: new URL(source.url).toString(),
+          }))}
+        />
+      )}
+      <QuirinaleChapterGrid
+        year={payload.year}
         chapters={payload.chapters}
         outsideChapterItems={payload.outsideChapterItems}
       />
-      {sources.length > 0 && (
-        <section className="grid gap-2">
-          <h2 className="text-lg font-semibold">Fonti del bilancio</h2>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {sources.map((source) => (
-              <li
-                key={`${source.url}-${source.page ?? ''}`}
-                className="camera-budget-panel text-sm"
-              >
-                <QuirinaleSourceLink source={source} />
-                {source.page !== null && (
-                  <span className="ms-2 text-muted-foreground">Pagina {source.page}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </div>
   );
 }
