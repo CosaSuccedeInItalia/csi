@@ -3,6 +3,12 @@ import type { ReactNode } from 'react';
 import { GuideDrawer } from './guide-drawer';
 import type { QuirinaleSource } from './quirinale-contract';
 
+export function quirinaleSourceHref(source: QuirinaleSource) {
+  const href = new URL(source.url);
+  if (source.page !== null) href.hash = `page=${source.page}`;
+  return href.toString();
+}
+
 export function QuirinaleSourceLink({
   source,
   children,
@@ -10,12 +16,10 @@ export function QuirinaleSourceLink({
   source: QuirinaleSource;
   children?: ReactNode;
 }) {
-  const href = new URL(source.url);
-  if (source.page !== null) href.hash = `page=${source.page}`;
   return (
     <a
       className="underline underline-offset-4"
-      href={href.toString()}
+      href={quirinaleSourceHref(source)}
       target="_blank"
       rel="noreferrer"
     >

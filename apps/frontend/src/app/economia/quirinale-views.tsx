@@ -9,7 +9,7 @@ import { BudgetPageHeader } from './budget-comparison';
 import { BudgetPeopleCard } from './camera-staff';
 import { AnnualBudgetOverview, BudgetMetricCard } from './annual-summary';
 import { QuirinaleChapterGrid, quirinaleChapterGroup } from './quirinale-chapters';
-import { QuirinaleGuide, QuirinaleSourceLink } from './quirinale-guide';
+import { QuirinaleGuide, QuirinaleSourceLink, quirinaleSourceHref } from './quirinale-guide';
 import { SpendingChart, type SpendingGroup, type SpendingItem } from './spending-chart';
 import type { QuirinaleHistoryEntry, QuirinaleYearDetail } from './quirinale-contract';
 
@@ -415,7 +415,7 @@ export function QuirinaleAnnualDetail({ snapshot }: { snapshot: QuirinaleYearDet
         <BudgetDocumentLinks
           sources={sources.map((source) => ({
             label: `${source.label}${source.page === null ? '' : ` · pagina ${source.page}`}`,
-            href: new URL(source.url).toString(),
+            href: quirinaleSourceHref(source),
           }))}
         />
       )}
