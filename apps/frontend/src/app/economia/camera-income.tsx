@@ -1,7 +1,8 @@
 import { money } from './amounts';
 import { BudgetDocumentLinks } from './budget-comparison';
 import { getCameraIncomeTotal, type BudgetYear } from './camera-data';
-import { ChapterDisclosure, ChapterGrid } from './chapter-grid';
+import { ChapterDisclosure } from './chapter-grid';
+import { StandardBudgetChapters } from './standard-budget-chapters';
 
 const titles = {
   I: 'Trasferimenti dallo Stato',
@@ -9,11 +10,9 @@ const titles = {
   III: 'Entrate previdenziali',
   IV: 'Partite di giro in entrata',
 };
-const normalizedName = (name: string) =>
-  name.toLocaleLowerCase('it-IT').replace(/[^\p{L}\p{N}]+/gu, '');
 const inEuros = (cents?: number | null) => (cents == null ? null : cents / 100);
 
-export function CameraIncome({ entry, previous }: { entry: BudgetYear; previous?: BudgetYear }) {
+export function CameraIncome({ entry }: { entry: BudgetYear }) {
   const { anno: year, entrate } = entry;
   const titleLabels =
     year === 2015
@@ -21,8 +20,7 @@ export function CameraIncome({ entry, previous }: { entry: BudgetYear; previous?
       : titles;
   const forecast = entrate?.preventivo;
   const forecastOnly = entry.consuntivo === null;
-  const actualYear = forecastOnly ? previous : entry;
-  const actual = actualYear?.entrate?.consuntivo;
+  const actual = entrate?.consuntivo;
   const codes = Object.keys({ ...forecast, ...(forecastOnly ? {} : actual) });
   if (!codes.length) return null;
 
@@ -35,18 +33,10 @@ export function CameraIncome({ entry, previous }: { entry: BudgetYear; previous?
       planned &&
       received &&
       received.titolo === planned.titolo &&
-      received.partiteDiGiro === planned.partiteDiGiro &&
-      (!forecastOnly || normalizedName(received.nome) === normalizedName(planned.nome));
-    const showActual = received && actualYear && (!forecastOnly || sameChapter);
+      received.partiteDiGiro === planned.partiteDiGiro;
+    const showActual = received && !forecastOnly;
     const plannedCash = inEuros(planned?.cassa);
     const actualCash = inEuros(received?.incassato);
-    const before = forecastOnly
-      ? sameChapter
-        ? actualCash
-        : null
-      : !received || sameChapter
-        ? plannedCash
-        : null;
     const detail = [
       ...(planned
         ? [
@@ -56,7 +46,7 @@ export function CameraIncome({ entry, previous }: { entry: BudgetYear; previous?
         : []),
       ...(showActual
         ? [
-            { heading: `Consuntivo ${actualYear.anno}` },
+            { heading: `Consuntivo ${year}` },
             ...(received.previsioneDefinitiva == null
               ? []
               : [
@@ -92,11 +82,10 @@ export function CameraIncome({ entry, previous }: { entry: BudgetYear; previous?
         code,
         anchor: `camera-entrata-${year}-${code}`,
         label: chapter.nome,
-        before,
-        after: forecastOnly ? plannedCash : actualCash,
-        displayAmount: forecastOnly || received ? undefined : plannedCash,
-        singleValueStatus:
-          !forecastOnly && !received && planned ? 'Previsione di cassa' : undefined,
+        before: plannedCash,
+        after: actualCash,
+        comparisonUnavailable:
+          planned && received && !sameChapter ? 'Perimetro diverso' : undefined,
         breakdown: detail.length ? { label: '', items: detail } : undefined,
         content: (
           <ChapterDisclosure>
@@ -119,10 +108,10 @@ export function CameraIncome({ entry, previous }: { entry: BudgetYear; previous?
                   href: planned ? `${entry.fontePreventivo}#page=${planned.pagina}` : null,
                 },
                 {
-                  label: `Consuntivo ${actualYear?.anno ?? year}`,
+                  label: `Consuntivo ${year}`,
                   href:
-                    showActual && actualYear.fonteConsuntivo
-                      ? `${actualYear.fonteConsuntivo}#page=${received.pagina}`
+                    showActual && entry.fonteConsuntivo
+                      ? `${entry.fonteConsuntivo}#page=${received.pagina}`
                       : null,
                 },
               ]}
@@ -133,49 +122,26 @@ export function CameraIncome({ entry, previous }: { entry: BudgetYear; previous?
     ];
   });
 
-  const hasComparison = rows.some(({ before, after }) => before != null && after != null);
-  const afterLabel = forecastOnly ? `Previsione di cassa ${year}` : 'Incassato';
-  const title = `Entrate ${year} per capitolo`;
   const total = getCameraIncomeTotal(entry);
   return (
-    <section className="grid scroll-mt-24 gap-4" aria-labelledby="camera-entrate">
-      <div>
-        <h2 id="camera-entrate" className="text-lg font-semibold">
-          {title}
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          {forecastOnly
-            ? hasComparison
-              ? `La previsione di cassa ${year} è confrontata con gli incassi ${previous?.anno} per i capitoli corrispondenti.`
-              : `Importi che la Camera prevede di incassare nel ${year}.`
-            : 'Il preventivo di cassa indica quanto si prevedeva di incassare. Il consuntivo mostra gli incassi dell’anno, compresi quelli per crediti di anni precedenti.'}{' '}
-          Le partite di giro sono flussi contabili esposti a parte.
-        </p>
-        {total != null && (
+    <StandardBudgetChapters
+      direction="entrate"
+      year={year}
+      groupPrefix={`camera-entrate-${year}`}
+      note={
+        total != null && (
           <p className="mt-1 text-sm tabular-nums">
             {forecastOnly ? 'Incassi previsti' : 'Totale incassato'} ·{' '}
             {year === 2015 ? 'titoli I–II' : 'titoli I–III'} <strong>{money(total / 100)}</strong>
           </p>
-        )}
-      </div>
-      <ChapterGrid
-        year={year}
-        caption={title}
-        groupPrefix={`camera-entrate-${year}`}
-        groups={Object.entries(titleLabels).map(([id, label]) => ({
-          id,
-          label,
-          income: true,
-          rows: rows.filter((row) => row.title === id),
-        }))}
-        beforeLabel={
-          forecastOnly ? `Incassato ${previous?.anno ?? year - 1}` : 'Preventivo in cassa'
-        }
-        afterLabel={afterLabel}
-        singleValueLabel={hasComparison ? undefined : forecastOnly ? afterLabel : 'Importo'}
-        showComparableSubtotal={hasComparison}
-        requireCompleteGroup
-      />
-    </section>
+        )
+      }
+      groups={Object.entries(titleLabels).map(([id, label]) => ({
+        id,
+        label,
+        income: true,
+        rows: rows.filter((row) => row.title === id),
+      }))}
+    />
   );
 }

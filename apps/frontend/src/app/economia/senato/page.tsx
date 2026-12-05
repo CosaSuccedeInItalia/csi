@@ -18,19 +18,23 @@ export default async function SenatoOverviewPage() {
   if (!latest) return <SenatoUnavailable />;
 
   return (
-    <div className="camera-budget senato-budget">
-      <SenatoHeader
-        title="Come spende il Senato della Repubblica"
-        description="Preventivi, consuntivi e fonti ufficiali disponibili per ciascun esercizio."
-        guide={
-          <SenatoGuide
-            importedAt={latest.importedAt}
-            contentSha256={latest.contentSha256}
-            payload={latest.payload}
-          />
-        }
-      />
-      <SenatoOverviewContent latest={latest} history={archive.history} years={archive.years} />
-    </div>
+    <SenatoOverviewContent
+      latest={latest}
+      history={archive.history}
+      years={archive.years}
+      header={
+        <SenatoHeader
+          title="Come spende il Senato della Repubblica"
+          description="Preventivi, consuntivi e fonti ufficiali disponibili per ciascun esercizio."
+          guide={
+            <SenatoGuide
+              importedAt={latest.importedAt}
+              contentSha256={latest.contentSha256}
+              payload={latest.payload}
+            />
+          }
+        />
+      }
+    />
   );
 }

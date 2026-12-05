@@ -4,10 +4,15 @@ import { Prisma } from '@prisma/client';
 export const QUIRINALE_SHA256 = 'e3d26c4242a077e1baa71f7a6e0c99e1ace8ac9826fa0d51b6755a21544777d0';
 export const QUIRINALE_V10_SHA256 =
   'a2c1d6e3c8a57d48e9f64fed0651af4f358643462d0735c0a84e14fa0e1fedef';
+export const QUIRINALE_V11_SHA256 =
+  'f1d2b176ff7234782c2c58450d6ddfd758c704b99cbe4999e3f8685d02e2c176';
+const QUIRINALE_V12_SHA256 = 'c7c0df80cf4dd482431618e3e16aa61fb3076b8752ff0b9d3c23cf1124a90246';
 // In ordine di preferenza crescente; aggiungere nuove revisioni solo dopo verifica e approvazione.
 export const APPROVED_QUIRINALE_REVISIONS: readonly string[] = [
   QUIRINALE_SHA256,
   QUIRINALE_V10_SHA256,
+  QUIRINALE_V11_SHA256,
+  QUIRINALE_V12_SHA256,
 ];
 type Obj = Record<string, unknown>;
 const object = (v: unknown): Obj => {
@@ -45,6 +50,14 @@ const source = (v: unknown, page: unknown, label: string) => {
     throw new Error('Fonte non istituzionale');
   const fragmentPage = /^#page=(\d+)$/.exec(parsed.hash)?.[1];
   return { label, url, page: optionalIndex(page ?? fragmentPage) };
+};
+
+const cashSource = (value: unknown) => {
+  if (value == null) return {};
+  const document = object(value);
+  return {
+    cashSource: source(document.url, document.pagina_pdf, 'Cassa e residui del preventivo'),
+  };
 };
 
 export function chapter(
@@ -85,6 +98,7 @@ export function chapter(
     consuntivoCents: null,
     paidCents: null,
     source: src,
+    ...cashSource(c.fonte_cassa_e_residui),
     subitems: sub.map((value) => {
       const s = object(value);
       const sm =
@@ -107,6 +121,7 @@ export function chapter(
           s.pagina_pdf ?? sp.pagina_pdf ?? page,
           'Bilancio di previsione',
         ),
+        ...cashSource(s.fonte_cassa_e_residui),
         evidence: additional
           ? additionalEvidence
           : (s.stato ?? s.nota ?? c.sottovoci_stato ?? 'fonte_istituzionale'),

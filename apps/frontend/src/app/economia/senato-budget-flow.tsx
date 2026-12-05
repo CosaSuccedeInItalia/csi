@@ -1,122 +1,152 @@
 import { money } from './amounts';
 import { BudgetFlowCard } from './budget-flow-card';
+import { senatoAnnualBudgets } from './senato-annual-budgets';
 import type { SenatoAnnualSeriesRecord, SenatoDocument } from './senato-data';
 import {
   getSenatoActualIncome,
   getSenatoOrdinaryEndowment,
-  getSenatoYearTotals,
-  parseEuroAmount,
   senatoImportedActual,
   sourcePageUrl,
 } from './senato-model';
 import { getSenatoPaymentSplit } from './senato-payments';
+import type { StandardBudgetYear } from './standard-budget';
 
-const euroCents = (value: string | null | undefined) => {
-  const amount = parseEuroAmount(value);
-  return amount == null ? null : Math.round(amount * 100);
-};
+const storedCents = (value: unknown) =>
+  typeof value === 'number' && Number.isSafeInteger(value) ? value : null;
+const pdf = (id: number, page: number) =>
+  `https://www.senato.it/service/PDF/PDFServer/BGT/${id}.pdf#page=${page}`;
+
+function getSenatoAnnualFlows(
+  document: SenatoDocument,
+  year: number,
+  record?: SenatoAnnualSeriesRecord,
+) {
+  const importedForecast = document.esercizio === year && document.tipo_documento === 'preventivo';
+  const budget = senatoAnnualBudgets[year];
+  const proposal = importedForecast
+    ? document.fonti?.find(({ id }) => id === 'preventivo')?.url
+    : null;
+  const forecastSpending = budget
+    ? budget.net * 100
+    : importedForecast
+      ? storedCents(document.quadrature_generali?.preventivo_netto_spese_titoli_1_2_centesimi)
+      : null;
+  const forecastIncome = importedForecast
+    ? storedCents(document.quadrature_generali?.preventivo_iniziale_entrate_effettive_centesimi)
+    : budget
+      ? (budget.gross - budget.openingCash) * 100
+      : null;
+  const amountSource = (key: string) => {
+    const source = document.fonti_quadrature?.[key];
+    return sourcePageUrl(source?.url, source?.pagina_pdf ?? source?.pagine_pdf?.[0]) ?? proposal;
+  };
+  const actual =
+    record ??
+    (document.esercizio === year ? senatoImportedActual(document) : null) ??
+    document.serie_annuale?.consuntivi?.find(({ esercizio }) => esercizio === year);
+  const income = getSenatoActualIncome(document, year);
+  const split = getSenatoPaymentSplit(year, actual);
+  return {
+    forecast: {
+      income: {
+        cents: forecastIncome,
+        source: budget
+          ? pdf(budget.pdf, budget.incomePage)
+          : amountSource('preventivo_iniziale_entrate_effettive_centesimi'),
+        note: 'Entrate correnti e in conto capitale (titoli I–II). Fondo iniziale di cassa a parte.',
+      },
+      spending: {
+        cents: forecastSpending,
+        source: budget
+          ? pdf(budget.pdf, budget.page)
+          : amountSource('preventivo_netto_spese_titoli_1_2_centesimi'),
+        note:
+          year === 2022
+            ? 'Titoli I–II al netto dei fondi già contabilizzati.'
+            : 'Previsione dei titoli I–II al netto della voce dei risparmi separati.',
+      },
+    },
+    actual: {
+      income: {
+        cents: income.amount,
+        source: income.source,
+        note:
+          income.note ?? 'Entrate a rendiconto dei titoli I–II. Fondo iniziale di cassa a parte.',
+      },
+      spending: {
+        cents: split?.paid ?? null,
+        source: split?.source,
+        note:
+          split?.note ??
+          (split?.paid == null
+            ? actual
+              ? 'Il rendiconto non espone separatamente le somme erogate.'
+              : 'Rendiconto non disponibile.'
+            : 'Somme effettivamente erogate dei titoli I–II, al netto degli accantonamenti e dei risparmi.'),
+      },
+    },
+  };
+}
+
+export function getSenatoStandardBudgetYear(
+  document: SenatoDocument,
+  year: number,
+): StandardBudgetYear {
+  const { forecast, actual } = getSenatoAnnualFlows(document, year);
+  return {
+    year,
+    href: `/economia/senato/${year}`,
+    plannedSpending: {
+      ...forecast.spending,
+      note: year === 2022 ? 'Al netto dei fondi già contabilizzati.' : undefined,
+    },
+    paid: {
+      ...actual.spending,
+      note: year === 2023 && actual.spending.cents != null ? 'Importo ricostruito.' : undefined,
+    },
+  };
+}
+
+export function getSenatoStandardBudgetRows(
+  document: SenatoDocument,
+  year: number,
+  previous?: SenatoDocument | null,
+) {
+  const firstYear = Math.max(2015, year - 7);
+  return Array.from({ length: year - firstYear + 1 }, (_, index) => {
+    const target = firstYear + index;
+    const source = target === year ? document : (previous ?? document);
+    return getSenatoStandardBudgetYear(source, target);
+  });
+}
 
 export function SenatoBudgetFlow({
   document,
   historical,
-  archivedForecast = false,
+  year = historical?.esercizio ?? document.esercizio,
 }: {
   document: SenatoDocument;
   historical?: SenatoAnnualSeriesRecord;
-  archivedForecast?: boolean;
+  year?: number;
 }) {
-  const isForecast = archivedForecast || document.tipo_documento === 'preventivo';
-  const year = historical?.esercizio ?? document.esercizio;
-  const documentUrl = document.fonti?.find(
-    ({ id }) => id === (isForecast ? 'preventivo' : 'rendiconto'),
-  )?.url;
-  const actualIncome = isForecast ? null : getSenatoActualIncome(document, year);
-  const endowment = isForecast ? null : getSenatoOrdinaryEndowment(document, year);
-  const reportedIncome =
-    document.quadrature_generali?.preventivo_iniziale_entrate_effettive_centesimi;
-  const totals = getSenatoYearTotals(document);
-  let income =
-    actualIncome?.amount ??
-    (isForecast && typeof reportedIncome === 'number' && Number.isSafeInteger(reportedIncome)
-      ? reportedIncome
-      : null);
-  let spending = isForecast ? totals.initial : totals.actual;
-  let incomeSource = actualIncome?.source ?? sourcePageUrl(documentUrl, undefined);
-  let spendingSource = sourcePageUrl(
-    documentUrl,
-    !isForecast && document.esercizio === 2024 ? 17 : undefined,
-  );
-  let note = actualIncome?.note;
-  let forecastResourcesIncludeCash = false;
-
-  if (historical) {
-    spending = euroCents(historical.consuntivo_spese_titoli_I_II_lordo_risparmi_euro);
-    spendingSource = sourcePageUrl(historical.fonte_url, historical.pagina_pdf);
-  } else if (archivedForecast) {
-    const forecast = document.dettaglio_preventivo_2025;
-    const withOpeningCash = euroCents(forecast?.controlli?.entrate_comprese_fondo_euro);
-    const openingCash = euroCents(
-      forecast?.articoli?.find(({ codice }) => codice === 'E.00.01.01')?.previsione_iniziale_euro,
-    );
-    forecastResourcesIncludeCash = withOpeningCash != null && openingCash != null;
-    income = forecastResourcesIncludeCash ? withOpeningCash : null;
-    spending = euroCents(forecast?.controlli?.spese_lorde_euro);
-    incomeSource = sourcePageUrl(forecast?.fonte_url, 12);
-    spendingSource = sourcePageUrl(forecast?.fonte_url, 18);
-    if (openingCash != null) {
-      note = `Le risorse previste comprendono ${money(openingCash / 100)} di fondo iniziale di cassa.`;
-    }
-  } else if (isForecast) {
-    const resources = document.quadrature_generali?.entrate_con_fondo_centesimi;
-    if (typeof resources === 'number' && Number.isSafeInteger(resources)) {
-      income = resources;
-      forecastResourcesIncludeCash = true;
-    }
-  }
-
-  const split = isForecast
-    ? undefined
-    : getSenatoPaymentSplit(year, historical ?? senatoImportedActual(document));
-
+  const { forecast, actual } = getSenatoAnnualFlows(document, year, historical);
+  const isForecast =
+    document.tipo_documento === 'preventivo' || (year === 2025 && document.esercizio === 2024);
+  const endowment = getSenatoOrdinaryEndowment(document, year);
   return (
     <BudgetFlowCard
-      description={`${isForecast ? 'Preventivo' : 'Consuntivo'} · titoli I–II, partite di giro escluse, fondo iniziale ${forecastResourcesIncludeCash ? 'incluso' : 'escluso'}`}
-      balanceLabel={
-        forecastResourcesIncludeCash ? 'Saldo previsto incluso il fondo' : 'Saldo prima del fondo'
-      }
-      income={{
-        label: forecastResourcesIncludeCash
-          ? 'Entrate previste e fondo iniziale'
-          : isForecast
-            ? 'Entrate previste'
-            : 'Entrate a rendiconto',
-        cents: income,
-        source: incomeSource,
-      }}
-      spending={{
-        label: isForecast ? 'Spese lorde previste' : 'Spese lorde a rendiconto',
-        cents: spending,
-        source: spendingSource,
-      }}
+      forecast={forecast}
+      actual={actual}
       note={
-        isForecast ? (
-          <>
-            {note && <p>{note}</p>}
-            <p>
-              <a className="underline underline-offset-4" href="#quadro-preventivo">
-                Vai al quadro del preventivo
-              </a>
-            </p>
-          </>
-        ) : (
-          <>
+        <>
+          {!isForecast && (
             <p>
               Dotazione ordinaria dello Stato ·{' '}
               <strong className="text-foreground">
-                {endowment?.amount == null ? 'Dato non disponibile' : money(endowment.amount / 100)}
+                {endowment.amount == null ? 'Dato non disponibile' : money(endowment.amount / 100)}
               </strong>
-              {endowment?.amount != null && ' · quota già inclusa nelle entrate a rendiconto'}
-              {endowment?.source && (
+              {endowment.amount != null && ' · quota già inclusa nelle entrate a rendiconto'}
+              {endowment.source && (
                 <>
                   {' · '}
                   <a
@@ -131,26 +161,18 @@ export function SenatoBudgetFlow({
                 </>
               )}
             </p>
-            <p>
-              Il saldo prima del fondo sottrae le spese lorde a rendiconto dalle entrate dei titoli
-              I–II. La chiusura dell’esercizio riporta il risultato che comprende anche il fondo
-              iniziale.
-            </p>
-            {split?.reserved != null && (
-              <p>
-                <strong className="text-foreground">{money(split.reserved / 100)}</strong> di
-                accantonamenti già inclusi nelle spese mostrate
-                {split.reservedComputed ? ', ricostruiti dai documenti ufficiali' : ''}.
-              </p>
-            )}
-            {note && <p>{note}</p>}
-            <p>
-              <a className="underline underline-offset-4" href="#chiusura-anno">
-                Vai alla chiusura dell’esercizio
-              </a>
-            </p>
-          </>
-        )
+          )}
+          <p>
+            I flussi coprono i titoli I–II. Fondo iniziale di cassa e partite di giro sono esposti a
+            parte.{' '}
+            <a
+              className="underline underline-offset-4"
+              href={isForecast ? '#quadro-preventivo' : '#chiusura-anno'}
+            >
+              {isForecast ? 'Vai al quadro del preventivo' : 'Vai alla chiusura dell’esercizio'}
+            </a>
+          </p>
+        </>
       }
     />
   );

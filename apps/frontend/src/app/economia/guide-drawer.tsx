@@ -26,6 +26,11 @@ function BudgetComparisonGuide() {
     <section className="mb-5 grid gap-2 border-b border-border pb-5 text-sm">
       <h2 className="text-base font-semibold">Scostamenti e risparmi</h2>
       <p className="text-muted-foreground">
+        Nella card «Entrate e spese», il saldo è la differenza tra incassi e pagamenti dello stesso
+        anno. Il preventivo indica gli importi previsti e il consuntivo quelli effettivi. La
+        liquidità iniziale e le somme accantonate sono esposte a parte.
+      </p>
+      <p className="text-muted-foreground">
         Lo scostamento misura la differenza dal riferimento indicato nella tabella. Un −10%
         significa che il valore è del 10% più basso. Passa con il mouse sul badge o raggiungilo con
         la tastiera per vedere la differenza in euro.
@@ -64,7 +69,6 @@ function BudgetComparisonGuide() {
 export function GuideDrawer({
   children,
   collectedAt,
-  showBudgetComparisonGuide = true,
   dateLabel = 'Dati raccolti il',
   title = 'Come leggere i dati',
   description = 'Bilancio interno della Camera dei deputati',
@@ -72,7 +76,6 @@ export function GuideDrawer({
 }: {
   children: ReactNode;
   collectedAt: string;
-  showBudgetComparisonGuide?: boolean;
   dateLabel?: string;
   title?: string;
   description?: string;
@@ -120,7 +123,7 @@ export function GuideDrawer({
             <div className="mb-4">
               <CollectionDate collectedAt={collectedAt} label={dateLabel} />
             </div>
-            {showBudgetComparisonGuide && <BudgetComparisonGuide />}
+            <BudgetComparisonGuide />
             {children}
           </div>
         </Dialog.Popup>

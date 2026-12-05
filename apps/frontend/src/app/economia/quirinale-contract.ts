@@ -13,6 +13,12 @@ export type QuirinaleYearSummary = {
   comparablePlannedExpenseCents: number | null;
   plannedRevenueCashCents: number | null;
   plannedExpenseCashCents: number | null;
+  operatingCashRevenueCents?: number | null;
+  operatingCashExpenseCents?: number | null;
+  operatingCashRevenueSource?: QuirinaleSource;
+  operatingCashExpenseSource?: QuirinaleSource;
+  operatingCashRevenueTitles?: { I: number; II: number };
+  operatingCashSpendingTitles?: { I: number; II: number };
   finalSurplusCents: number | null;
 };
 
@@ -29,6 +35,7 @@ export type QuirinaleSubitem = {
   plannedCashCents: number | null;
   plannedResidualCents: number | null;
   source: QuirinaleSource;
+  cashSource?: QuirinaleSource;
 };
 
 export type QuirinaleChapter = {
@@ -45,6 +52,7 @@ export type QuirinaleChapter = {
   consuntivoCents: null;
   paidCents: null;
   source: QuirinaleSource;
+  cashSource?: QuirinaleSource;
   subitems: QuirinaleSubitem[];
 };
 
@@ -129,6 +137,14 @@ function yearSummary(value: unknown): QuirinaleYearSummary {
   const year = amount(item.year, 'payload.year');
   if (year < 2016 || year > 2026) throw new Error('Anno Quirinale fuori dall’intervallo 2016–2026');
   if (item.context !== 'internal_preview') throw new Error('Contesto Quirinale non autorizzato');
+  const spendingTitles =
+    item.operatingCashSpendingTitles == null
+      ? null
+      : record(item.operatingCashSpendingTitles, 'payload.operatingCashSpendingTitles');
+  const revenueTitles =
+    item.operatingCashRevenueTitles == null
+      ? null
+      : record(item.operatingCashRevenueTitles, 'payload.operatingCashRevenueTitles');
   return {
     year,
     context: 'internal_preview',
@@ -147,6 +163,42 @@ function yearSummary(value: unknown): QuirinaleYearSummary {
       item.plannedExpenseCashCents,
       'payload.plannedExpenseCashCents',
     ),
+    ...(item.operatingCashRevenueCents !== undefined && {
+      operatingCashRevenueCents: nullableAmount(
+        item.operatingCashRevenueCents,
+        'payload.operatingCashRevenueCents',
+      ),
+    }),
+    ...(item.operatingCashExpenseCents !== undefined && {
+      operatingCashExpenseCents: nullableAmount(
+        item.operatingCashExpenseCents,
+        'payload.operatingCashExpenseCents',
+      ),
+    }),
+    ...(item.operatingCashRevenueSource != null && {
+      operatingCashRevenueSource: source(
+        item.operatingCashRevenueSource,
+        'payload.operatingCashRevenueSource',
+      ),
+    }),
+    ...(item.operatingCashExpenseSource != null && {
+      operatingCashExpenseSource: source(
+        item.operatingCashExpenseSource,
+        'payload.operatingCashExpenseSource',
+      ),
+    }),
+    ...(spendingTitles && {
+      operatingCashSpendingTitles: {
+        I: amount(spendingTitles.I, 'operatingCashSpendingTitles.I'),
+        II: amount(spendingTitles.II, 'operatingCashSpendingTitles.II'),
+      },
+    }),
+    ...(revenueTitles && {
+      operatingCashRevenueTitles: {
+        I: amount(revenueTitles.I, 'operatingCashRevenueTitles.I'),
+        II: amount(revenueTitles.II, 'operatingCashRevenueTitles.II'),
+      },
+    }),
     finalSurplusCents: nullableAmount(item.finalSurplusCents, 'payload.finalSurplusCents'),
   };
 }
@@ -194,6 +246,7 @@ function subitem(value: unknown, label: string): QuirinaleSubitem {
       `${label}.plannedResidualCents`,
     ),
     source: source(item.source, `${label}.source`),
+    ...(item.cashSource != null && { cashSource: source(item.cashSource, `${label}.cashSource`) }),
   };
 }
 
@@ -229,6 +282,7 @@ function chapter(value: unknown, index: number): QuirinaleChapter {
     consuntivoCents: null,
     paidCents: null,
     source: source(item.source, `${label}.source`),
+    ...(item.cashSource != null && { cashSource: source(item.cashSource, `${label}.cashSource`) }),
     subitems: item.subitems.map((entry, subIndex) =>
       subitem(entry, `${label}.subitems[${subIndex}]`),
     ),

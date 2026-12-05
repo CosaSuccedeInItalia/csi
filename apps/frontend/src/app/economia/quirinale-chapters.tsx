@@ -1,20 +1,30 @@
-import { ChapterDisclosure, ChapterGrid } from './chapter-grid';
+import { money } from './amounts';
+import { ChapterDisclosure } from './chapter-grid';
 import { ExplanationTooltip } from './explanation-tooltip';
 import { QuirinaleSourceLink } from './quirinale-guide';
+import { StandardBudgetChapters } from './standard-budget-chapters';
 import type {
   QuirinaleChapter,
   QuirinaleOutsideChapterItem,
   QuirinaleSource,
 } from './quirinale-contract';
 
-const accountingColumns = [
-  { key: 'competence', label: 'Competenza' },
-  { key: 'cash', label: 'Cassa' },
-  { key: 'residual', label: 'Residui' },
-];
-
 function amount(value: number | null) {
   return value === null ? null : value / 100;
+}
+
+function OtherMeasures({
+  competence,
+  residual,
+}: {
+  competence: number | null;
+  residual: number | null;
+}) {
+  return (
+    <span className="text-xs text-muted-foreground">
+      Competenza prevista {money(amount(competence))} · Residui previsti {money(amount(residual))}
+    </span>
+  );
 }
 
 function sourceDetails(source: QuirinaleSource, description?: string) {
@@ -65,13 +75,8 @@ function chapterRow(chapter: QuirinaleChapter, year: number, index: number) {
     code: rowCode,
     label: searchableLabel,
     anchor: `quirinale-${year}-${chapter.direction}-${slug}-${index}`,
-    before: null,
+    before: amount(chapter.plannedCashCents),
     after: null,
-    accountingValues: {
-      competence: amount(chapter.plannedAccrualCents),
-      cash: amount(chapter.plannedCashCents),
-      residual: amount(chapter.plannedResidualCents),
-    },
     content: (
       <div className="flex min-w-0 items-start gap-1">
         <ChapterDisclosure>
@@ -97,6 +102,15 @@ function chapterRow(chapter: QuirinaleChapter, year: number, index: number) {
           <p className="text-xs text-muted-foreground">Categoria {chapter.categoryNumber}</p>
         )}
         {sourceDetails(chapter.source, chapter.description)}
+        {chapter.cashSource && (
+          <QuirinaleSourceLink source={chapter.cashSource}>
+            Fonte di cassa e residui
+          </QuirinaleSourceLink>
+        )}
+        <OtherMeasures
+          competence={chapter.plannedAccrualCents}
+          residual={chapter.plannedResidualCents}
+        />
         {chapter.subitems.length === 0 && (
           <p className="text-sm text-muted-foreground">Sottovoci non disponibili.</p>
         )}
@@ -106,14 +120,10 @@ function chapterRow(chapter: QuirinaleChapter, year: number, index: number) {
       ? {
           breakdown: {
             label: 'Importi documentati delle sottovoci',
-            items: chapter.subitems.map((subitem, subIndex) => ({
-              key: `${rowCode}-subitem-${subIndex}`,
+            items: chapter.subitems.map((subitem) => ({
               name: subitem.title.trim() || 'Sottovoce senza denominazione nella fonte',
-              values: {
-                competence: amount(subitem.plannedAccrualCents),
-                cash: amount(subitem.plannedCashCents),
-                residual: amount(subitem.plannedResidualCents),
-              },
+              before: amount(subitem.plannedCashCents),
+              after: null,
               description: (
                 <div className="grid gap-1">
                   <span>{subitem.title.trim() || 'Sottovoce senza denominazione nella fonte'}</span>
@@ -127,6 +137,15 @@ function chapterRow(chapter: QuirinaleChapter, year: number, index: number) {
                   <QuirinaleSourceLink source={subitem.source}>
                     Fonte della sottovoce
                   </QuirinaleSourceLink>
+                  {subitem.cashSource && (
+                    <QuirinaleSourceLink source={subitem.cashSource}>
+                      Fonte di cassa della sottovoce
+                    </QuirinaleSourceLink>
+                  )}
+                  <OtherMeasures
+                    competence={subitem.plannedAccrualCents}
+                    residual={subitem.plannedResidualCents}
+                  />
                 </div>
               ),
             })),
@@ -147,13 +166,8 @@ function outsideRow(
     code,
     label,
     anchor: `quirinale-${direction}-${code}`,
-    before: null,
+    before: amount(item.plannedCashCents ?? null),
     after: null,
-    accountingValues: {
-      competence: amount(item.amountCents),
-      cash: amount(item.plannedCashCents ?? null),
-      residual: amount(item.plannedResidualCents ?? null),
-    },
     content: (
       <ChapterDisclosure>
         <summary className="flex cursor-pointer items-start gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-ring">
@@ -162,77 +176,63 @@ function outsideRow(
         </summary>
       </ChapterDisclosure>
     ),
-    expandedContent: sourceDetails(
-      item.source,
-      'Posta documentata al di fuori della codifica per capitolo.',
+    expandedContent: (
+      <>
+        {sourceDetails(item.source, 'Posta documentata al di fuori della codifica per capitolo.')}
+        <OtherMeasures competence={item.amountCents} residual={item.plannedResidualCents ?? null} />
+      </>
     ),
   };
 }
 
 export function QuirinaleChapterGrid({
+  direction,
   year,
   chapters,
   outsideChapterItems = [],
+  publishedTitles,
 }: {
+  direction: 'spese' | 'entrate';
   year: number;
   chapters: QuirinaleChapter[];
   outsideChapterItems?: QuirinaleOutsideChapterItem[];
+  publishedTitles?: { I: number; II: number };
 }) {
-  const directions = ['spese', 'entrate'] as const;
-  return (
-    <section className="grid gap-6" aria-label={`Dettaglio preventivo Quirinale ${year}`}>
-      {directions.map((direction) => {
-        const records = chapters.filter((chapter) => chapter.direction === direction);
-        const grouped = new Map<string, QuirinaleChapter[]>();
-        for (const chapter of records) {
-          const { id } = quirinaleChapterGroup(chapter);
-          grouped.set(id, [...(grouped.get(id) ?? []), chapter]);
-        }
-        const groups = [...grouped.values()].map((rows) => ({
-          ...quirinaleChapterGroup(rows[0]!),
-          income: direction === 'entrate',
-          rows: rows.map((chapter, index) => chapterRow(chapter, year, index)),
-        }));
-        const outside = outsideChapterItems.filter((item) => item.direction === direction);
-        if (outside.length > 0) {
-          groups.push({
-            id: `${direction}-outside-items`,
-            label: `${direction === 'spese' ? 'Spese' : 'Entrate'} · Poste documentate fuori capitolo`,
-            badge: 'Extra',
-            income: direction === 'entrate',
-            rows: outside.map((item, index) => outsideRow(item, direction, index)),
-          });
-        }
+  const records = chapters.filter((chapter) => chapter.direction === direction);
+  const grouped = new Map<string, QuirinaleChapter[]>();
+  for (const chapter of records) {
+    const { id } = quirinaleChapterGroup(chapter);
+    grouped.set(id, [...(grouped.get(id) ?? []), chapter]);
+  }
+  const groups = [...grouped.values()].map((rows) => {
+    const { titleNumber } = rows[0]!;
+    const total =
+      titleNumber === 1 ? publishedTitles?.I : titleNumber === 2 ? publishedTitles?.II : undefined;
+    return {
+      ...quirinaleChapterGroup(rows[0]!),
+      income: direction === 'entrate',
+      publishedBefore: total === undefined ? undefined : total / 100,
+      rows: rows.map((chapter, index) => chapterRow(chapter, year, index)),
+    };
+  });
+  const outside = outsideChapterItems.filter((item) => item.direction === direction);
+  if (outside.length > 0) {
+    groups.push({
+      id: `${direction}-outside-items`,
+      label: `${direction === 'spese' ? 'Spese' : 'Entrate'} · Poste documentate fuori capitolo`,
+      badge: 'Extra',
+      publishedBefore: undefined,
+      income: direction === 'entrate',
+      rows: outside.map((item, index) => outsideRow(item, direction, index)),
+    });
+  }
 
-        const title = direction === 'spese' ? 'Spese previste' : 'Entrate previste';
-        return (
-          <section
-            key={direction}
-            className="grid gap-3"
-            aria-labelledby={`quirinale-${direction}`}
-          >
-            <div className="grid gap-1">
-              <h2 id={`quirinale-${direction}`} className="text-lg font-semibold">
-                {title} per capitolo
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                Competenza, cassa e residui per ogni voce e sottovoce. Il consuntivo interno e i
-                pagamenti non sono disponibili; le poste fuori capitolo sono mantenute in un gruppo
-                separato.
-              </p>
-            </div>
-            <ChapterGrid
-              groups={groups}
-              year={year}
-              beforeLabel="Riferimento"
-              afterLabel="Importo"
-              accountingColumns={accountingColumns}
-              groupPrefix={`quirinale-${year}-${direction}`}
-              caption={`${title} Quirinale ${year} per capitolo, competenza, cassa e residui`}
-            />
-          </section>
-        );
-      })}
-    </section>
+  return (
+    <StandardBudgetChapters
+      direction={direction}
+      groups={groups}
+      year={year}
+      groupPrefix={`quirinale-${year}-${direction}`}
+    />
   );
 }

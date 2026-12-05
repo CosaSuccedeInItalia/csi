@@ -346,7 +346,7 @@ export function CameraClosing({ entry }: { entry: BudgetYear }) {
             label: 'Stanziamenti per le spese dell’anno',
             cents: competenza,
             description:
-              'Risorse previste per assumere impegni nell’anno. È il totale mostrato dal grafico.',
+              'Risorse previste per assumere impegni nell’anno. Il grafico usa la previsione di cassa, che comprende anche pagamenti per impegni precedenti.',
             source: `${entry.fontePreventivo}#page=${pagina}`,
           },
           {

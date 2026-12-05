@@ -288,31 +288,3 @@ export function BudgetPageHeader({
     </header>
   );
 }
-
-export function ForecastBudgetSummary({
-  year,
-  before,
-  after,
-  reference,
-  description,
-}: {
-  year: number;
-  before: number | null;
-  after: number | null;
-  reference: ReactNode;
-  description: ReactNode;
-}) {
-  return (
-    <section className="camera-budget-panel grid gap-2">
-      <h2 className="text-base font-semibold">Spese previste per il {year}</h2>
-      <p className="text-2xl font-semibold tabular-nums">{money(after)}</p>
-      <p className="text-sm text-muted-foreground">{reference}</p>
-      {before != null && after != null && (
-        <div>
-          <Difference before={before} after={after} />
-        </div>
-      )}
-      <p className="text-sm text-muted-foreground">{description}</p>
-    </section>
-  );
-}

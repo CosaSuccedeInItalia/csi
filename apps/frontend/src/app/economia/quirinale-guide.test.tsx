@@ -12,7 +12,7 @@ describe('Quirinale sources guide', () => {
     expect(quirinaleSourceHref({ ...source, page: null })).toBe(url);
   });
 
-  it('uses the institutional catalog and omits the Camera-only comparison guide', () => {
+  it('uses the institutional catalog and the common comparison guide', () => {
     render(
       <QuirinaleGuide
         importedAt="2026-12-05T10:00:00Z"
@@ -27,6 +27,6 @@ describe('Quirinale sources guide', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'Guida e fonti' }));
     expect(screen.getByRole('link', { name: /Archivio ufficiale/ })).toBeTruthy();
-    expect(screen.queryByText('Scostamenti e risparmi')).toBeNull();
+    expect(screen.getByText('Scostamenti e risparmi')).toBeTruthy();
   });
 });

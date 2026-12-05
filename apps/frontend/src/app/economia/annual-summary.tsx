@@ -1,9 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { AnnualVariation } from './annual-variation';
-import { change, money } from './amounts';
-import type { BudgetYear } from './camera-data';
-
 const percent = new Intl.NumberFormat('it-IT', { style: 'percent', maximumFractionDigits: 1 });
 const tones = {
   violet: 'border-violet-500/30 bg-violet-500/[0.07] text-violet-700 dark:text-violet-300',
@@ -107,80 +103,5 @@ export function BudgetMetricCard({
         {caption}
       </p>
     </article>
-  );
-}
-
-export function AnnualSummary({
-  entry,
-  history,
-}: {
-  entry: BudgetYear;
-  history: readonly BudgetYear[];
-}) {
-  const planned = entry.preventivo.cassa;
-  const paid = entry.consuntivo?.pagato ?? null;
-  const diff = paid == null ? null : paid - planned;
-  const ratio = paid == null || planned <= 0 ? null : paid / planned;
-  const years = history.filter(({ anno }) => anno <= entry.anno).slice(-8);
-  const closed = years.flatMap((year) =>
-    year.consuntivo
-      ? [{ year: year.anno, value: year.consuntivo.pagato, planned: year.preventivo.cassa }]
-      : [],
-  );
-
-  return (
-    <section
-      aria-label="Riepilogo dell’anno"
-      className="grid gap-3 md:grid-cols-3 xl:grid-cols-1 xl:auto-rows-fr"
-    >
-      <BudgetMetricCard
-        label="Previsione iniziale di cassa"
-        value={money(planned / 100)}
-        tone="violet"
-        icon="budget"
-        trend={years.map((year) => ({ year: year.anno, value: year.preventivo.cassa }))}
-        ratio={ratio == null ? null : Math.max(0, 1 - ratio)}
-        caption={
-          ratio == null
-            ? 'Pagamenti previsti, anche per impegni di anni precedenti'
-            : 'della previsione di cassa non utilizzata nell’anno'
-        }
-      />
-      <BudgetMetricCard
-        label="Effettivamente pagato"
-        value={money(paid == null ? null : paid / 100)}
-        tone="blue"
-        icon="paid"
-        trend={closed}
-        ratio={ratio}
-        caption={ratio == null ? 'Pagamenti del consuntivo' : 'del preventivo di cassa pagato'}
-      />
-      <BudgetMetricCard
-        label="Differenza dal preventivo"
-        value={change(diff == null ? null : diff / 100)}
-        tone={diff != null && diff > 0 ? 'red' : 'green'}
-        icon="change"
-        trend={closed.map((item) => ({ year: item.year, value: item.value - item.planned }))}
-        ratio={ratio == null ? null : Math.abs(ratio - 1)}
-        caption={
-          diff == null
-            ? 'Scostamento non disponibile'
-            : diff > 0
-              ? 'oltre la previsione di cassa'
-              : diff < 0
-                ? 'sotto la previsione di cassa. Può includere spese ancora da pagare.'
-                : 'scostamento dalla previsione di cassa'
-        }
-      >
-        <AnnualVariation
-          year={entry.anno}
-          label="Differenza dal preventivo"
-          previous={planned}
-          current={paid}
-          previousLabel={`Preventivo ${entry.anno}`}
-          currentLabel={`Pagamenti ${entry.anno}`}
-        />
-      </BudgetMetricCard>
-    </section>
   );
 }

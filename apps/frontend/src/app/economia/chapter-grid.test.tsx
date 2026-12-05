@@ -5,6 +5,98 @@ import { ChapterDisclosure, ChapterGrid } from './chapter-grid';
 
 afterEach(cleanup);
 
+it('keeps the published forecast on the group row without inventing a variance', () => {
+  render(
+    <ChapterGrid
+      year={2026}
+      beforeLabel="Previsione iniziale di cassa"
+      afterLabel="Pagamenti effettivi"
+      requireCompleteGroup
+      showComparableSubtotal
+      groups={[
+        {
+          id: 'corrente',
+          label: 'Spese correnti',
+          rows: [
+            {
+              code: '10',
+              label: 'Stipendi',
+              anchor: 'stipendi',
+              before: 150,
+              after: null,
+              content: 'Stipendi',
+            },
+          ],
+        },
+        {
+          id: 'capitale',
+          label: 'Spese in conto capitale',
+          publishedBefore: 250,
+          rows: [
+            {
+              code: '30',
+              label: 'Investimenti',
+              anchor: 'investimenti',
+              before: null,
+              after: null,
+              content: 'Investimenti',
+            },
+          ],
+        },
+      ]}
+    />,
+  );
+  const amounts = (label: RegExp) =>
+    Array.from(
+      screen.getByRole('button', { name: label }).closest('tr')!.querySelectorAll('td'),
+    ).map((cell) => cell.textContent);
+  expect(amounts(/Spese correnti/)).toEqual([
+    'N/D',
+    expect.stringContaining('150,00'),
+    'N/D',
+    'N/D',
+  ]);
+  expect(amounts(/Spese in conto capitale/)).toEqual([
+    'N/D',
+    expect.stringContaining('250,00'),
+    'N/D',
+    'N/D',
+  ]);
+});
+
+it('allows a verified comparison of group totals when chapter payments are unavailable', () => {
+  render(
+    <ChapterGrid
+      year={2024}
+      beforeLabel="Previsione iniziale di cassa"
+      afterLabel="Pagamenti effettivi"
+      requireCompleteGroup
+      showComparableSubtotal
+      groups={[
+        {
+          id: 'corrente',
+          label: 'Spese correnti',
+          publishedBefore: 100,
+          publishedAfter: 80,
+          rows: [
+            {
+              code: '10',
+              label: 'Stipendi',
+              anchor: 'stipendi',
+              before: 100,
+              after: null,
+              content: 'Stipendi',
+            },
+          ],
+        },
+      ]}
+    />,
+  );
+  expect(screen.getByText(/^-20,00/)).toBeTruthy();
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Stipendi' } });
+  expect(screen.queryByText(/^-20,00/)).toBeNull();
+});
+
 describe('ChapterGrid single-value mode', () => {
   it('renders forecast values without comparison columns or deviation filters', () => {
     render(

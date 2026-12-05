@@ -73,7 +73,12 @@ describe('quirinale preview contract', () => {
       {
         referenceYear: 2016,
         importedAt: '2026-12-05T00:00:00.000Z',
-        payload: { year: 2016, context: 'internal_preview' },
+        payload: {
+          year: 2016,
+          context: 'internal_preview',
+          operatingCashRevenueCents: null,
+          operatingCashExpenseCents: null,
+        },
       },
     ]);
     const detail = await request(app.getHttpServer())
@@ -82,7 +87,12 @@ describe('quirinale preview contract', () => {
     expect(detail.body).toEqual({
       referenceYear: 2016,
       importedAt: '2026-12-05T00:00:00.000Z',
-      payload: { year: 2016, chapters: [] },
+      payload: {
+        year: 2016,
+        chapters: [],
+        operatingCashRevenueCents: null,
+        operatingCashExpenseCents: null,
+      },
     });
     expect(
       (

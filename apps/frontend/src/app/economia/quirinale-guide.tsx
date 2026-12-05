@@ -44,7 +44,6 @@ export function QuirinaleGuide({
   return (
     <GuideDrawer
       collectedAt={importedAt}
-      showBudgetComparisonGuide={false}
       dateLabel="Importato il"
       title="Come leggere i dati"
       description="Definizioni, provenienza e limiti del bilancio del Quirinale."
@@ -54,15 +53,13 @@ export function QuirinaleGuide({
         <section className="grid gap-2">
           <h2 className="font-semibold">Perimetro e disponibilità</h2>
           <p className="text-sm text-muted-foreground">
-            I valori si riferiscono agli stanziamenti pubblicati per competenza. Le disponibilità di
-            cassa e residui sono mostrate solo quando presenti nella fonte. I consuntivi interni, le
-            somme effettivamente pagate e gli incassi non sono stati trovati: non vengono stimati.
-            Un valore pari a zero è distinto da un dato assente.
+            Le previsioni di cassa usano i titoli I–II. Partite di giro, anticipazioni, fondo
+            iniziale e quote per esercizi successivi sono nelle fonti e nei prospetti di dettaglio.
+            Consuntivi interni, pagamenti e incassi effettivi risultano indisponibili.
           </p>
           <p className="text-sm text-muted-foreground">
-            Il confronto storico è limitato agli importi di spesa preventivati che la fonte indica
-            come confrontabili. L’eventuale avanzo definitivo è una misura separata, non sommata al
-            preventivo.
+            Lo storico confronta i preventivi di cassa iniziali. Competenza, residui e avanzo
+            definitivo citato sono esposti nelle sezioni di dettaglio con la relativa fonte.
           </p>
           {evidence && <p className="text-sm text-muted-foreground">{evidence}</p>}
           {notes.length > 0 && (

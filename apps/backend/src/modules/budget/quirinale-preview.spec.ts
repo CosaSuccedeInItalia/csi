@@ -53,23 +53,57 @@ describe('anteprima Quirinale', () => {
     expect(() => extractCatalog('<h1>403</h1>')).toThrow();
   });
   it('risponde con metadati e dettagli dello stesso snapshot', async () => {
+    const summary = {
+      year: 2017,
+      plannedRevenueCashCents: 500,
+      plannedExpenseCashCents: 500,
+    };
+    const detail = {
+      ...summary,
+      chapters: [
+        { direction: 'entrate', titleNumber: 1, plannedCashCents: 300 },
+        { direction: 'entrate', titleNumber: 2, plannedCashCents: 10 },
+        { direction: 'entrate', titleNumber: 3, plannedCashCents: 20 },
+        { direction: 'entrate', titleNumber: 4, plannedCashCents: 30 },
+        { direction: 'spese', titleNumber: 1, plannedCashCents: 390 },
+        { direction: 'spese', titleNumber: 2, plannedCashCents: 10 },
+        { direction: 'spese', titleNumber: 3, plannedCashCents: 20 },
+        { direction: 'spese', titleNumber: 4, plannedCashCents: 30 },
+      ],
+      outsideChapterItems: [
+        { direction: 'entrate', plannedCashCents: 140 },
+        { direction: 'entrate', plannedCashCents: null },
+        { direction: 'spese', plannedCashCents: 50 },
+      ],
+    };
+    const operating = {
+      operatingCashRevenueCents: 310,
+      operatingCashExpenseCents: 400,
+      operatingCashRevenueTitles: { I: 300, II: 10 },
+      operatingCashSpendingTitles: { I: 390, II: 10 },
+    };
     const db = {
       quirinaleSnapshot: {
         findUnique: jest.fn().mockResolvedValue({ id: 's', importedAt: new Date('2026-01-01') }),
       },
       quirinaleYear: {
-        findMany: jest.fn().mockResolvedValue([{ year: 2016, summary: { year: 2016 } }]),
-        findUnique: jest.fn().mockResolvedValue({ detail: { year: 2016, chapters: [] } }),
+        findMany: jest.fn().mockResolvedValue([{ year: 2017, summary, detail }]),
+        findUnique: jest.fn().mockResolvedValue({ detail }),
       },
     };
     const c = new QuirinaleBudgetController(db as unknown as PrismaService);
     expect(await c.history()).toEqual([
-      { referenceYear: 2016, importedAt: new Date('2026-01-01'), payload: { year: 2016 } },
+      {
+        referenceYear: 2017,
+        importedAt: new Date('2026-01-01'),
+        payload: { ...summary, ...operating },
+      },
     ]);
-    expect(await c.detail(2016)).toEqual({
-      referenceYear: 2016,
+    expect(db.quirinaleYear.findMany).toHaveBeenCalledTimes(1);
+    expect(await c.detail(2017)).toEqual({
+      referenceYear: 2017,
       importedAt: new Date('2026-01-01'),
-      payload: { year: 2016, chapters: [] },
+      payload: { ...detail, ...operating },
     });
   });
   it('conserva competenza nulla e zero distinti nelle poste documentate', () => {

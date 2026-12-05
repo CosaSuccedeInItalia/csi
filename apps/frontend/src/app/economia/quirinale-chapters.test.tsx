@@ -41,14 +41,15 @@ function chapter(
 }
 
 describe('Quirinale chapter grid', () => {
-  it('uses the shared collapsed chapter groups and separate accounting columns', async () => {
-    render(<QuirinaleChapterGrid year={2026} chapters={[chapter('X.1', null)]} />);
+  it('uses the shared collapsed chapter groups and standard cash columns', async () => {
+    render(
+      <QuirinaleChapterGrid direction="spese" year={2026} chapters={[chapter('X.1', null)]} />,
+    );
 
-    expect(screen.getByRole('heading', { name: 'Spese previste per capitolo' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'Entrate previste per capitolo' })).toBeTruthy();
-    expect(screen.getAllByRole('columnheader', { name: 'Competenza' })).toHaveLength(2);
-    expect(screen.getAllByRole('columnheader', { name: 'Cassa' })).toHaveLength(2);
-    expect(screen.getAllByRole('columnheader', { name: 'Residui' })).toHaveLength(2);
+    expect(screen.getByRole('heading', { name: 'Capitoli di spesa' })).toBeTruthy();
+    expect(screen.getByRole('columnheader', { name: 'Previsione iniziale di cassa' })).toBeTruthy();
+    expect(screen.getByRole('columnheader', { name: 'Pagamenti effettivi' })).toBeTruthy();
+    expect(screen.getByRole('columnheader', { name: 'Scostamento' })).toBeTruthy();
     expect(
       screen.getByRole('button', { name: /Spese · Altri capitoli/ }).getAttribute('aria-expanded'),
     ).toBe('false');
@@ -62,7 +63,7 @@ describe('Quirinale chapter grid', () => {
   });
 
   it('shows blank subitem names neutrally and preserves evidence, sources, zeros and missing amounts', async () => {
-    render(<QuirinaleChapterGrid year={2026} chapters={[chapter('X.1', 1)]} />);
+    render(<QuirinaleChapterGrid direction="spese" year={2026} chapters={[chapter('X.1', 1)]} />);
     fireEvent.click(screen.getByRole('button', { name: /Spese correnti/ }));
     await waitFor(() => expect(screen.getByText('Voce X.1')).toBeTruthy());
     fireEvent.click(screen.getByText('Voce X.1'));
@@ -78,7 +79,11 @@ describe('Quirinale chapter grid', () => {
 
   it('states when an expanded chapter has no available subitems', async () => {
     render(
-      <QuirinaleChapterGrid year={2026} chapters={[{ ...chapter('X.2', 1), subitems: [] }]} />,
+      <QuirinaleChapterGrid
+        direction="spese"
+        year={2026}
+        chapters={[{ ...chapter('X.2', 1), subitems: [] }]}
+      />,
     );
     fireEvent.click(screen.getByRole('button', { name: /Spese correnti/ }));
     await waitFor(() => expect(screen.getByText('Voce X.2')).toBeTruthy());
@@ -95,7 +100,14 @@ describe('Quirinale chapter grid', () => {
       plannedResidualCents: null,
       source,
     };
-    render(<QuirinaleChapterGrid year={2026} chapters={[]} outsideChapterItems={[extra]} />);
+    render(
+      <QuirinaleChapterGrid
+        direction="spese"
+        year={2026}
+        chapters={[]}
+        outsideChapterItems={[extra]}
+      />,
+    );
     expect(screen.getByRole('button', { name: /Poste documentate fuori capitolo/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Poste documentate fuori capitolo/ }));
     await waitFor(() => expect(screen.getByText('Posta di cassa iniziale')).toBeTruthy());
@@ -111,12 +123,20 @@ describe('Quirinale chapter grid', () => {
       plannedResidualCents: null,
       source,
     };
-    render(<QuirinaleChapterGrid year={2017} chapters={[]} outsideChapterItems={[extra]} />);
+    render(
+      <QuirinaleChapterGrid
+        direction="spese"
+        year={2017}
+        chapters={[]}
+        outsideChapterItems={[extra]}
+      />,
+    );
 
     fireEvent.click(screen.getByRole('button', { name: /Poste documentate fuori capitolo/ }));
     await waitFor(() => expect(screen.getByText('Fondo iniziale di cassa')).toBeTruthy());
-    expect(screen.getAllByText('—').length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/500,00/)).toHaveLength(2);
+    fireEvent.click(screen.getByText('Fondo iniziale di cassa'));
+    expect(await screen.findByText(/Competenza prevista —/)).toBeTruthy();
+    expect(screen.getAllByText(/500,00/).length).toBeGreaterThan(0);
     expect(screen.queryByText('0,00 €')).toBeNull();
   });
 });

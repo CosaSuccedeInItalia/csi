@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { isQuirinalePreviewEnabled, loadQuirinaleYear } from '../../quirinale-data';
+import {
+  isQuirinalePreviewEnabled,
+  loadQuirinaleHistory,
+  loadQuirinaleYear,
+} from '../../quirinale-data';
 import type { QuirinaleYearDetail } from '../../quirinale-contract';
 import { QuirinaleAnnualDetail } from '../../quirinale-views';
 
@@ -19,6 +23,7 @@ export default async function QuirinaleYearPage({ params }: Props) {
   const { anno } = await params;
   if (!/^20(?:1[6-9]|2[0-6])$/.test(anno)) notFound();
   let snapshot: QuirinaleYearDetail | null;
+  const history = loadQuirinaleHistory().catch(() => null);
   try {
     snapshot = await loadQuirinaleYear(Number(anno));
   } catch {
@@ -32,5 +37,5 @@ export default async function QuirinaleYearPage({ params }: Props) {
     );
   }
   if (!snapshot) notFound();
-  return <QuirinaleAnnualDetail snapshot={snapshot} />;
+  return <QuirinaleAnnualDetail snapshot={snapshot} history={(await history) ?? []} />;
 }

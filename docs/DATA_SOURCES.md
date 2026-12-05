@@ -1,5 +1,18 @@
 # CosaSuccedeInItalia.it — Censimento preliminare delle fonti dati
 
+## Standard di confronto dei bilanci istituzionali
+
+Camera, Senato e Quirinale usano lo stesso schema per panoramica, scheda annuale e dettaglio per capitolo. Gli importi sono in centesimi e conservano la provenienza del documento e della pagina quando disponibile.
+
+- **Preventivo iniziale di cassa** e **consuntivo di cassa** mostrano separatamente incassi, pagamenti e relativo saldo. Il saldo è `incassi − pagamenti` dell’esercizio. Si escludono fondo iniziale, partite di giro, anticipazioni/restituzioni per conto terzi e quote accantonate o riportate che non sono pagamenti.
+- **Differenza dal preventivo** è `pagamenti effettivi − pagamenti previsti in cassa nello stesso anno`. Le variazioni anno su anno confrontano la stessa misura con l’anno precedente. Una previsione definitiva, un totale di competenza o il lordo di rendiconto restano disponibili nei prospetti di origine.
+- Il perimetro corrisponde ai titoli I–III della Camera e ai titoli I–II di Senato e Quirinale. Nel Senato si escludono le poste di risparmio separate dal preventivo e si usa il pagato quando le somme effettivamente erogate sono distinte dagli accantonamenti.
+- Una misura assente resta `null`. Il grafico usa i pagamenti documentati o la previsione iniziale dello stesso anno con etichetta esplicita. Un totale verificato può essere rappresentato per titolo anche quando il dettaglio di cassa per capitolo manca. Eventuali quote non attribuite restano visibili.
+
+Per il Quirinale, le serie di cassa derivano dai quadri I–II dei preventivi annuali. La nota illustrativa e le poste di avanzo documentano il pareggio formale del preventivo generale. I prospetti pubblicati finora acquisiti non forniscono incassi e pagamenti interni a consuntivo. [Archivio ufficiale](https://www.quirinale.it/it/pagine/archivio-bilanci-10)
+
+Per il 2018, 2019 e 2021–2023 il preventivo annuale fornisce anche la cassa e i residui previsti per ogni capitolo. Le somme dei capitoli quadrano al centesimo con i quadri ufficiali dei titoli I–IV, per entrate e spese. Ogni capitolo rimanda alla pagina del prospetto da cui provengono i valori.
+
 - **Autore**: CSI - Data (Data Engineer / Researcher)
 - **Data verifiche**: 2026-11-28 (Europe/Rome)
 - **Stato**: censimento preliminare per l'issue #5, già pubblicato in `docs/DATA_SOURCES.md`. **Deroga documentata alle direttive §28** (CSI - Data, 28/11/2026): §28 prevede questo file con sole fonti verificate; il censimento include anche fonti `[ipotesi]` e `[non verificata]`, marcate come tali. Nessuna fonte `[ipotesi]` o `[non verificata]` è abilitabile all'integrazione finché non è verificata.

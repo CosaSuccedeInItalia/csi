@@ -1,28 +1,40 @@
-import Link from 'next/link';
-import { Fragment } from 'react';
 import type { ReactNode } from 'react';
 
 export { BudgetPageHeader as SenatoHeader } from './budget-comparison';
 
-import { Difference } from './amounts';
-import { AnnualVariation, BudgetGapVariation } from './annual-variation';
-import { AnnualBudgetOverview, BudgetMetricCard } from './annual-summary';
 import { ChapterDisclosure, ChapterGrid } from './chapter-grid';
 import { BudgetHistoryTable } from './budget-history-table';
-import {
-  BudgetDocumentLinks,
-  ForecastBudgetSummary,
-  ForecastChapterHighlights,
-} from './budget-comparison';
+import { BudgetDocumentLinks, ForecastChapterHighlights } from './budget-comparison';
 import { BudgetPeopleCard, BudgetPeopleSpending } from './camera-staff';
 import { senatoAnnualBudgets } from './senato-annual-budgets';
-import { SenatoBudgetFlow } from './senato-budget-flow';
+import {
+  getSenatoStandardBudgetRows,
+  getSenatoStandardBudgetYear,
+  SenatoBudgetFlow,
+} from './senato-budget-flow';
+import {
+  BudgetAnnualPageLayout,
+  BudgetInstitutionOverviewLayout,
+} from './budget-annual-page-layout';
+import { StandardBudgetHistory, StandardBudgetSummary } from './standard-budget';
+import { StandardBudgetChapters } from './standard-budget-chapters';
+import {
+  senatoCashChapterInScope,
+  senatoCashChapterRow,
+  senatoCashForecastItems,
+  senatoCurrentCash2024,
+} from './senato-cash-chapters';
 import { SenatoForecastClosing, SenatoYearClosing } from './senato-closing';
 import chapterAudit from './senato-chapter-audit.json';
-import { getSenatoPaymentSources, getSenatoPaymentSplit, SenatoPayments } from './senato-payments';
+import { SenatoPayments } from './senato-payments';
 import { SenatoClosedBudget } from './senato-closed-budget';
 import { ExplanationTooltip } from './explanation-tooltip';
-import { SpendingChart, type SpendingGroup, type SpendingItem } from './spending-chart';
+import {
+  SpendingChart,
+  StandardBudgetChart,
+  type SpendingGroup,
+  type SpendingItem,
+} from './spending-chart';
 import type {
   SenatoArticle,
   SenatoChapter,
@@ -61,6 +73,24 @@ type ChapterAudit = {
 };
 
 const auditByYear: Record<string, Record<string, ChapterAudit>> = chapterAudit;
+
+function readSummaryAmount(amount: string | undefined) {
+  return amount && /^-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2}$/.test(amount)
+    ? parseEuroAmount(amount.replaceAll('.', '').replace(',', '.'))
+    : null;
+}
+
+function senatoHistoricalInitial(chapter: SenatoHistoricChapter, audit?: ChapterAudit) {
+  if (audit?.base === 'iniziale') return audit.confronto?.[0] ?? null;
+  const initial = parseEuroAmount(chapter.previsione_iniziale_euro);
+  if (audit?.base == null && audit?.confronto?.[0] === initial) return initial;
+  const columns = chapter.confronto_consuntivo_riepilogo?.colonne_testuali;
+  const verified =
+    chapter.confronto_automatico_ammesso &&
+    columns?.length === 5 &&
+    readSummaryAmount(columns[0]) === initial;
+  return verified ? initial : null;
+}
 
 function ChapterAuditDetail({ audit }: { audit: ChapterAudit }) {
   return (
@@ -128,6 +158,8 @@ const senatoChartGroups: SpendingGroup[] = [
   { id: 'R', name: 'Risparmi da riversare', color: '#64748b' },
 ];
 
+const senatoCashChartGroups = senatoChartGroups.filter(({ id }) => id !== 'R');
+
 function senatoChartCategory(year: number, code: string, capital: boolean) {
   if (capital) return 'II';
   if (chapterCode(code) === '1.0') return 'R';
@@ -147,34 +179,40 @@ function senatoChartName(name: string) {
 }
 
 function spendingItems(snapshot: SenatoSnapshot, measure: 'final' | 'actual'): SpendingItem[] {
-  return snapshot.payload.capitoli.spese.flatMap((chapter) => {
+  return spendingChapterItems(
+    snapshot.payload.capitoli.spese,
+    snapshot.referenceYear,
+    measure === 'actual' ? 'consuntivo_centesimi' : 'previsione_definitiva_centesimi',
+  );
+}
+
+function spendingChapterItems(
+  chapters: SenatoChapter[],
+  year: number,
+  measure:
+    'consuntivo_centesimi' | 'previsione_definitiva_centesimi' | 'previsione_iniziale_centesimi',
+): SpendingItem[] {
+  return chapters.flatMap((chapter) => {
     if (chapter.tipo !== 'spesa_corrente' && chapter.tipo !== 'spesa_capitale') return [];
-    const cents =
-      measure === 'actual' ? chapter.consuntivo_centesimi : chapter.previsione_definitiva_centesimi;
+    const cents = chapter[measure];
     return cents == null
       ? []
       : [
           {
             code: chapter.codice,
             name: senatoChartName(chapter.denominazione),
-            title: senatoChartCategory(
-              snapshot.referenceYear,
-              chapter.codice,
-              chapter.tipo === 'spesa_capitale',
-            ),
+            title: senatoChartCategory(year, chapter.codice, chapter.tipo === 'spesa_capitale'),
             amount: cents,
           },
         ];
   });
 }
 
-function SenatoYearSummary({
+function SenatoYearSpendingChart({
   snapshot,
-  history = [snapshot],
   previous,
 }: {
   snapshot: SenatoSnapshot;
-  history?: SenatoSnapshot[];
   previous?: SenatoSnapshot | null;
 }) {
   const totals = getSenatoYearTotals(snapshot.payload);
@@ -195,100 +233,36 @@ function SenatoYearSummary({
       ? spendingItems(comparablePrevious, measure)
       : [];
   const comparableGroups = isImportedActual ? [] : undefined;
-  const observations = [...history]
-    .filter((entry) => entry.referenceYear <= snapshot.referenceYear)
-    .sort((a, b) => a.referenceYear - b.referenceYear);
-  const trend = (key: 'initial' | 'final' | 'actual' | 'paidTotal') =>
-    observations.flatMap((entry) => {
-      const value = getSenatoYearTotals(entry.payload)[key];
-      return value == null ? [] : [{ year: entry.referenceYear, value }];
-    });
-  return (
-    <>
-      <SenatoBudgetFlow document={snapshot.payload} />
-      <AnnualBudgetOverview
-        summary={
-          <section
-            className="grid gap-3 md:grid-cols-3 xl:grid-cols-1 xl:auto-rows-fr"
-            aria-label={`Riepilogo delle spese del ${snapshot.referenceYear}`}
-          >
-            <BudgetMetricCard
-              label="Previsione iniziale · titoli I–II"
-              value={euroFromCents(totals.initial)}
-              tone="violet"
-              icon="budget"
-              trend={trend('initial')}
-              ratio={null}
-              caption="Capitoli di spesa corrente e in conto capitale."
-            />
-            <BudgetMetricCard
-              label="Previsione definitiva · titoli I–II"
-              value={euroFromCents(totals.final)}
-              tone="blue"
-              icon="budget"
-              trend={trend('final')}
-              ratio={null}
-              caption="Capitoli di spesa corrente e in conto capitale."
-            />
-            <BudgetMetricCard
-              label="Consuntivo · titoli I–II"
-              value={euroFromCents(totals.actual)}
-              tone="green"
-              icon="paid"
-              trend={trend('actual')}
-              ratio={null}
-              caption="Somma dei consuntivi disponibili nello stesso perimetro."
-            >
-              {totals.paidTotal != null && (
-                <span className="text-xs text-muted-foreground">
-                  Somme erogate · quadratura generale: {euroFromCents(totals.paidTotal)}
-                </span>
-              )}
-            </BudgetMetricCard>
-          </section>
-        }
-        chart={
-          chartItems.length ? (
-            <SpendingChart
-              items={chartItems}
-              priorItems={priorItems}
-              groups={senatoChartGroups}
-              officialTotal={measure === 'actual' ? totals.actual : totals.final}
-              comparableGroups={comparableGroups}
-              forecast={measure === 'final'}
-              year={snapshot.referenceYear}
-              titleId={`senato-spending-chart-${snapshot.referenceYear}`}
-              measureLabel={measure === 'actual' ? 'Consuntivo' : 'Previsione definitiva'}
-              amountLabel={measure === 'actual' ? 'Importo consuntivo' : 'Previsione definitiva'}
-              comparisonNote={
-                isImportedActual && priorItems.length
-                  ? `Variazione rispetto al ${snapshot.referenceYear - 1} per i capitoli corrispondenti.`
-                  : comparablePrevious
-                    ? `Confronto con il ${comparablePrevious.referenceYear}: criteri e capitoli risultano confrontabili.`
-                    : 'Confronto anno su anno non mostrato: manca un anno precedente omogeneo con criteri, capitoli e importi disponibili.'
-              }
-              perimeterNote="Totale lordo dei titoli I–II. Risparmi da riversare separati, se presenti; partite di giro escluse."
-            />
-          ) : (
-            <p className="camera-budget-panel" role="status">
-              Ripartizione non disponibile: la raccolta non riporta importi per i capitoli di spesa.
-            </p>
-          )
-        }
-        closing={
-          <SenatoYearClosing
-            document={snapshot.payload}
-            record={
-              senatoImportedActual(snapshot.payload) ??
-              snapshot.payload.serie_annuale?.consuntivi?.find(
-                ({ esercizio }) => esercizio === snapshot.referenceYear,
-              )
-            }
-            year={snapshot.referenceYear}
-          />
-        }
-      />
-    </>
+  return chartItems.length ? (
+    <SpendingChart
+      items={chartItems}
+      priorItems={priorItems}
+      groups={senatoChartGroups}
+      officialTotal={measure === 'actual' ? totals.actual : totals.final}
+      comparableGroups={comparableGroups}
+      forecast={measure === 'final'}
+      year={snapshot.referenceYear}
+      title={
+        measure === 'actual'
+          ? 'Ripartizione lorda a rendiconto'
+          : 'Ripartizione della previsione definitiva'
+      }
+      titleId={`senato-gross-spending-chart-${snapshot.referenceYear}`}
+      measureLabel={measure === 'actual' ? 'Consuntivo' : 'Previsione definitiva'}
+      amountLabel={measure === 'actual' ? 'Importo consuntivo' : 'Previsione definitiva'}
+      comparisonNote={
+        isImportedActual && priorItems.length
+          ? `Variazione rispetto al ${snapshot.referenceYear - 1} per i capitoli corrispondenti.`
+          : comparablePrevious
+            ? `Confronto con il ${comparablePrevious.referenceYear}: criteri e capitoli risultano confrontabili.`
+            : 'Confronto anno su anno non mostrato: manca un anno precedente omogeneo con criteri, capitoli e importi disponibili.'
+      }
+      perimeterNote="Totale lordo dei titoli I–II. Risparmi da riversare separati, se presenti; partite di giro escluse."
+    />
+  ) : (
+    <p className="camera-budget-panel" role="status">
+      Ripartizione non disponibile: la raccolta non riporta importi per i capitoli di spesa.
+    </p>
   );
 }
 
@@ -421,7 +395,20 @@ function chapterRow(
   };
 }
 
-function SenatoChapterGrid({ snapshot }: { snapshot: SenatoSnapshot }) {
+function SenatoChapterGrid({
+  snapshot,
+  direction = 'spese',
+  cash = false,
+  archivedForecast = [],
+}: {
+  snapshot: SenatoSnapshot;
+  direction?: 'entrate' | 'spese';
+  cash?: boolean;
+  archivedForecast?: SenatoChapter[];
+}) {
+  const year = snapshot.referenceYear;
+  const income = direction === 'entrate';
+  const heading = income ? 'senato-income' : 'senato-expenses';
   const { entrate, spese } = snapshot.payload.capitoli;
   const articlesByChapter = new Map<string, SenatoArticle[]>();
   for (const article of snapshot.payload.articoli ?? []) {
@@ -446,13 +433,59 @@ function SenatoChapterGrid({ snapshot }: { snapshot: SenatoSnapshot }) {
     { id: 'altre-spese', badge: '—', label: 'Altre spese', chapters: other },
     { id: 'giro', badge: 'III', label: 'Partite di giro', chapters: giro },
     { id: 'entrate', badge: 'E', label: 'Entrate', chapters: entrate },
-  ].filter(({ chapters }) => chapters.length > 0);
+  ]
+    .filter(({ id }) => (id === 'entrate') === income)
+    .map(({ id, label, badge, chapters }) => ({
+      id,
+      badge,
+      label,
+      income,
+      ...(cash && year === 2024 && id === 'corrente' ? senatoCurrentCash2024 : {}),
+      rows: chapters
+        .filter((chapter) => !cash || senatoCashChapterInScope(chapter.codice, year, income))
+        .map((chapter) => {
+          const articles =
+            articlesByChapter.get(`${income ? 'E' : 'S'}.${chapterCode(chapter.codice)}`) ?? [];
+          if (!cash) return chapterRow(chapter, year, direction, articles);
+          const initial = matchSenatoChapter(chapter, archivedForecast);
+          const cashChapter = {
+            ...chapter,
+            previsione_iniziale_centesimi:
+              initial?.previsione_iniziale_centesimi ?? chapter.previsione_iniziale_centesimi,
+            fonti_preventivo: initial?.fonti_preventivo ?? chapter.fonti_preventivo,
+          };
+          const row = chapterRow(cashChapter, year, direction, articles);
+          // The 2024 rendiconto allocates all I–II accruals to current spending.
+          const verifiedPayments = year === 2024 && chapter.tipo === 'spesa_capitale';
+          return senatoCashChapterRow(
+            row,
+            centsToEuros(cashChapter.previsione_iniziale_centesimi),
+            income || verifiedPayments ? row.after : null,
+            { actualVerified: income || verifiedPayments },
+          );
+        }),
+    }))
+    .filter(({ rows }) => rows.length > 0);
+  if (cash) {
+    return (
+      <StandardBudgetChapters
+        direction={direction}
+        groups={groups}
+        year={year}
+        groupPrefix={`senato-cassa-${direction}-${year}`}
+        note={!income && <SenatoCashPaymentNote year={year} />}
+      />
+    );
+  }
+  if (!groups.length) return null;
 
   return (
-    <section className="grid gap-4" aria-labelledby="senato-expenses">
+    <section className="grid gap-4" aria-labelledby={heading}>
       <div className="grid gap-1">
-        <h2 id="senato-expenses" className="text-lg font-semibold">
-          Preventivo e consuntivo {snapshot.referenceYear} per capitolo
+        <h2 id={heading} className="text-lg font-semibold">
+          {income
+            ? `Entrate ${snapshot.referenceYear} per capitolo`
+            : `Preventivo e consuntivo ${snapshot.referenceYear} per capitolo`}
         </h2>
         <p className="text-sm text-muted-foreground">
           La tabella confronta la previsione con il consuntivo. La previsione definitiva, quando
@@ -464,25 +497,14 @@ function SenatoChapterGrid({ snapshot }: { snapshot: SenatoSnapshot }) {
         beforeLabel="Previsione"
         afterLabel="Consuntivo"
         showComparableSubtotal
-        groupPrefix={`senato-${snapshot.referenceYear}`}
-        caption={`Previsione e consuntivo per capitolo, Senato ${snapshot.referenceYear}`}
+        groupPrefix={`senato-${direction}-${snapshot.referenceYear}`}
+        caption={
+          income
+            ? `Entrate per capitolo, Senato ${snapshot.referenceYear}`
+            : `Previsione e consuntivo per capitolo, Senato ${snapshot.referenceYear}`
+        }
         requireCompleteGroup
-        groups={groups.map(({ id, label, badge, chapters }) => ({
-          id,
-          badge,
-          label,
-          income: id === 'entrate',
-          rows: chapters.map((chapter) =>
-            chapterRow(
-              chapter,
-              snapshot.referenceYear,
-              id === 'entrate' ? 'entrate' : 'spese',
-              articlesByChapter.get(
-                `${id === 'entrate' ? 'E' : 'S'}.${chapterCode(chapter.codice)}`,
-              ) ?? [],
-            ),
-          ),
-        }))}
+        groups={groups}
       />
     </section>
   );
@@ -570,121 +592,208 @@ function ArticlesSection({ payload }: { payload: SenatoDocument }) {
   );
 }
 
+function SenatoCashPaymentNote({ year }: { year: number }) {
+  return (
+    <p className="text-sm text-muted-foreground">
+      {year === 2024
+        ? 'Il preventivo delle spese correnti è il totale netto di 575 milioni meno i 6,255 milioni degli investimenti. Il rendiconto riporta il pagato per entrambi i titoli e il dettaglio dei pagamenti è verificato per gli investimenti.'
+        : 'Il rendiconto disponibile non separa i pagamenti dagli accantonamenti per capitolo.'}
+    </p>
+  );
+}
+
 export function SenatoDetailContent({
   snapshot,
   previous,
   archive,
+  header,
 }: {
   snapshot: SenatoSnapshot;
   previous?: SenatoSnapshot | null;
   archive?: SenatoDocument;
+  header?: ReactNode;
 }) {
   const payload = snapshot.payload;
   const year = snapshot.referenceYear;
-
-  return (
-    <div className="grid gap-4">
-      <PersonnelSeries document={archive ?? payload} year={year} />
-      <SenatoYearSummary
-        snapshot={snapshot}
-        history={[...(previous ? [previous] : []), snapshot]}
-        previous={previous}
-      />
-      <BudgetDocumentLinks
-        sources={[
-          {
-            label: `Preventivo ${year} (PDF)`,
-            href:
-              payload.fonti?.find(({ id }) => id === 'preventivo')?.url ??
-              (year === 2025 ? archive?.dettaglio_preventivo_2025?.fonte_url : null),
-          },
-          {
-            label: `Consuntivo ${year} (PDF)`,
-            href: payload.fonti?.find(({ id }) => id === 'rendiconto')?.url,
-          },
-        ]}
-      />
-      <SettlementLink year={year} />
-      <SenatoClosedBudget
-        year={year}
-        document={payload}
-        archive={archive}
-        annual={<SenatoChapterGrid snapshot={snapshot} />}
-      />
-      <details className="camera-budget-panel">
-        <summary className="cursor-pointer text-sm font-semibold">
-          Pagamenti, accantonamenti e verifiche documentali
-        </summary>
-        <div className="mt-4 grid gap-4">
-          <SenatoPayments document={payload} year={year} />
-          <section className="grid gap-3" aria-labelledby="senato-articles">
-            <div className="grid gap-1">
-              <h2 id="senato-articles" className="text-lg font-semibold">
-                Verifiche sulle sottovoci
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                Le associazioni non dimostrate sono separate; non generano differenze automatiche.
-              </p>
-            </div>
-            <ArticlesSection payload={payload} />
-          </section>
-          {payload.impegni_residui_al_2023 && (
-            <section className="camera-budget-panel">
-              <h2 className="font-semibold">
-                Impegni e residui al{' '}
-                {payload.impegni_residui_al_2023.data_riferimento ?? 'riferimento pubblicato'}
-              </h2>
-              {payload.impegni_residui_al_2023.limite && (
-                <p className="text-sm text-muted-foreground">
-                  {payload.impegni_residui_al_2023.limite}
-                </p>
-              )}
-              {payload.impegni_residui_al_2023.quadratura && (
-                <p className="text-sm">Quadratura: {payload.impegni_residui_al_2023.quadratura}</p>
-              )}
-              {payload.impegni_residui_al_2023.verifica && (
-                <p className="text-sm text-muted-foreground">
-                  {payload.impegni_residui_al_2023.verifica}
-                </p>
-              )}
-              <ul className="divide-y divide-border">
-                {payload.impegni_residui_al_2023.voci?.map((row, index) => (
-                  <li
-                    key={`${row.codice_originale ?? 'voce'}-${index}`}
-                    className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"
-                  >
-                    <span>
-                      <span className="senato-code">{row.codice_originale}</span> {row.descrizione}
-                    </span>
-                    <span className="font-medium tabular-nums">
-                      {euroFromCents(row.importo_centesimi)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </div>
-      </details>
-      {senatoAnnualBudgets[year] && (
-        <details className="camera-budget-panel">
-          <summary className="cursor-pointer text-sm font-semibold">
-            Quadro del preventivo iniziale
-          </summary>
-          <div className="mt-4">
-            <SenatoForecastClosing document={archive ?? payload} year={year} />
-          </div>
-        </details>
-      )}
-    </div>
+  const standard = getSenatoStandardBudgetYear(payload, year);
+  const archivedForecast = year === 2025 ? senatoArchivedForecast(archive) : [];
+  const cashForecastItems = senatoCashForecastItems(
+    spendingChapterItems(archivedForecast, year, 'previsione_iniziale_centesimi'),
+    standard.plannedSpending.cents,
   );
-}
+  const capitalPaymentItems =
+    year === 2024 ? spendingItems(snapshot, 'actual').filter(({ title }) => title === 'II') : [];
+  const currentPayments = Math.round(senatoCurrentCash2024.publishedAfter * 100);
+  const hasCurrentPaymentTotal =
+    year === 2024 &&
+    currentPayments + capitalPaymentItems.reduce((sum, item) => sum + item.amount, 0) ===
+      standard.paid.cents;
+  const cashPaymentItems = hasCurrentPaymentTotal
+    ? [
+        { code: 'I-totale', name: 'Totale del titolo', title: 'I', amount: currentPayments },
+        ...capitalPaymentItems,
+      ]
+    : capitalPaymentItems;
 
-function SettlementLink({ year }: { year: number }) {
   return (
-    <a className="w-fit text-sm underline underline-offset-4" href="#confronto-consuntivi">
-      Confronto {year - 1}–{year} per capitolo
-    </a>
+    <BudgetAnnualPageLayout
+      className="senato-budget"
+      header={header}
+      people={<SenatoPersonnelSeries document={archive ?? payload} year={year} />}
+      flows={<SenatoBudgetFlow document={payload} />}
+      summary={
+        <StandardBudgetSummary
+          year={year}
+          rows={getSenatoStandardBudgetRows(payload, year, archive)}
+        />
+      }
+      chart={
+        <StandardBudgetChart
+          items={cashPaymentItems.length ? cashPaymentItems : cashForecastItems}
+          officialTotal={
+            cashPaymentItems.length ? standard.paid.cents : standard.plannedSpending.cents
+          }
+          groups={
+            cashPaymentItems.length
+              ? [
+                  ...(hasCurrentPaymentTotal
+                    ? [{ id: 'I', name: 'Spese correnti', color: '#09b8a6' }]
+                    : []),
+                  ...senatoChartGroups.filter(({ id }) => id === 'II'),
+                ]
+              : senatoCashChartGroups
+          }
+          year={year}
+          forecast={!cashPaymentItems.length}
+          perimeterNote={
+            cashPaymentItems.length
+              ? hasCurrentPaymentTotal
+                ? 'Il titolo I mostra il totale documentato. Per il titolo II sono disponibili anche i singoli capitoli.'
+                : 'Pagamenti attribuibili ai capitoli degli investimenti. Il valore di riferimento include le somme effettivamente erogate per tutti i titoli I–II.'
+              : 'Previsione iniziale dei titoli I–II. La ripartizione dei pagamenti effettivi per capitolo non è documentata.'
+          }
+        />
+      }
+      closing={
+        <SenatoYearClosing
+          document={payload}
+          record={
+            senatoImportedActual(payload) ??
+            payload.serie_annuale?.consuntivi?.find(({ esercizio }) => esercizio === year)
+          }
+          year={year}
+        />
+      }
+      sources={
+        <BudgetDocumentLinks
+          sources={[
+            {
+              label: `Preventivo ${year} (PDF)`,
+              href:
+                payload.fonti?.find(({ id }) => id === 'preventivo')?.url ??
+                (year === 2025 ? archive?.dettaglio_preventivo_2025?.fonte_url : null),
+            },
+            {
+              label: `Consuntivo ${year} (PDF)`,
+              href: payload.fonti?.find(({ id }) => id === 'rendiconto')?.url,
+            },
+          ]}
+        />
+      }
+      expenses={<SenatoChapterGrid snapshot={snapshot} cash archivedForecast={archivedForecast} />}
+      income={
+        <SenatoChapterGrid
+          snapshot={snapshot}
+          direction="entrate"
+          cash
+          archivedForecast={archivedForecast}
+        />
+      }
+      details={
+        <>
+          <details className="camera-budget-panel">
+            <summary className="cursor-pointer text-sm font-semibold">
+              Stanziamenti, rendiconto lordo e confronto con il {year - 1}
+            </summary>
+            <div className="mt-4 grid gap-4">
+              <SenatoYearSpendingChart snapshot={snapshot} previous={previous} />
+              <SenatoChapterGrid snapshot={snapshot} />
+              <SenatoChapterGrid snapshot={snapshot} direction="entrate" />
+              <SenatoClosedBudget year={year} document={payload} archive={archive} annual={null} />
+            </div>
+          </details>
+          <details className="camera-budget-panel">
+            <summary className="cursor-pointer text-sm font-semibold">
+              Pagamenti, accantonamenti e verifiche documentali
+            </summary>
+            <div className="mt-4 grid gap-4">
+              <SenatoPayments document={payload} year={year} />
+              <section className="grid gap-3" aria-labelledby="senato-articles">
+                <div className="grid gap-1">
+                  <h2 id="senato-articles" className="text-lg font-semibold">
+                    Verifiche sulle sottovoci
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    Le associazioni non dimostrate sono separate; non generano differenze
+                    automatiche.
+                  </p>
+                </div>
+                <ArticlesSection payload={payload} />
+              </section>
+              {payload.impegni_residui_al_2023 && (
+                <section className="camera-budget-panel">
+                  <h2 className="font-semibold">
+                    Impegni e residui al{' '}
+                    {payload.impegni_residui_al_2023.data_riferimento ?? 'riferimento pubblicato'}
+                  </h2>
+                  {payload.impegni_residui_al_2023.limite && (
+                    <p className="text-sm text-muted-foreground">
+                      {payload.impegni_residui_al_2023.limite}
+                    </p>
+                  )}
+                  {payload.impegni_residui_al_2023.quadratura && (
+                    <p className="text-sm">
+                      Quadratura: {payload.impegni_residui_al_2023.quadratura}
+                    </p>
+                  )}
+                  {payload.impegni_residui_al_2023.verifica && (
+                    <p className="text-sm text-muted-foreground">
+                      {payload.impegni_residui_al_2023.verifica}
+                    </p>
+                  )}
+                  <ul className="divide-y divide-border">
+                    {payload.impegni_residui_al_2023.voci?.map((row, index) => (
+                      <li
+                        key={`${row.codice_originale ?? 'voce'}-${index}`}
+                        className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"
+                      >
+                        <span>
+                          <span className="senato-code">{row.codice_originale}</span>{' '}
+                          {row.descrizione}
+                        </span>
+                        <span className="font-medium tabular-nums">
+                          {euroFromCents(row.importo_centesimi)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+          </details>
+          {senatoAnnualBudgets[year] && (
+            <details className="camera-budget-panel">
+              <summary className="cursor-pointer text-sm font-semibold">
+                Quadro del preventivo iniziale
+              </summary>
+              <div className="mt-4">
+                <SenatoForecastClosing document={archive ?? payload} year={year} />
+              </div>
+            </details>
+          )}
+        </>
+      }
+    />
   );
 }
 
@@ -692,9 +801,8 @@ export function SenatoAnnualSeriesDetail({
   year,
   document,
   record,
-  previous,
-  records,
   limits,
+  header,
 }: {
   year: number;
   document: SenatoDocument;
@@ -702,66 +810,9 @@ export function SenatoAnnualSeriesDetail({
   previous: SenatoAnnualSeriesRecord | null;
   records: SenatoAnnualSeriesRecord[];
   limits: string[];
+  header?: ReactNode;
 }) {
-  const net = parseEuroAmount(record.consuntivo_spese_titoli_I_II_netto_risparmi_euro);
   const gross = parseEuroAmount(record.consuntivo_spese_titoli_I_II_lordo_risparmi_euro);
-  const savings = parseEuroAmount(record.risparmi_inclusi_nel_lordo_euro);
-  const priorNet = parseEuroAmount(previous?.consuntivo_spese_titoli_I_II_netto_risparmi_euro);
-  const priorGross = parseEuroAmount(previous?.consuntivo_spese_titoli_I_II_lordo_risparmi_euro);
-  const priorSavings = parseEuroAmount(previous?.risparmi_inclusi_nel_lordo_euro);
-  const trend = (
-    field: keyof Pick<
-      SenatoAnnualSeriesRecord,
-      | 'consuntivo_spese_titoli_I_II_netto_risparmi_euro'
-      | 'consuntivo_spese_titoli_I_II_lordo_risparmi_euro'
-      | 'risparmi_inclusi_nel_lordo_euro'
-    >,
-  ) =>
-    records
-      .filter((entry) => entry.esercizio <= year)
-      .flatMap((entry) => {
-        const value = parseEuroAmount(entry[field]);
-        return value == null ? [] : [{ year: entry.esercizio, value }];
-      });
-  const variation = (label: string, value: number | null, prior: number | null) =>
-    previous && value != null && prior != null ? (
-      <AnnualVariation
-        year={year}
-        label={label}
-        current={Math.round(value * 100)}
-        previous={Math.round(prior * 100)}
-      />
-    ) : null;
-  const metricCards = [
-    {
-      label: 'Spese nette · titoli I–II',
-      value: formatEuroAmount(record.consuntivo_spese_titoli_I_II_netto_risparmi_euro),
-      tone: 'violet' as const,
-      icon: 'budget' as const,
-      values: trend('consuntivo_spese_titoli_I_II_netto_risparmi_euro'),
-      caption: 'Al netto dei risparmi da versare allo Stato; al lordo degli accantonamenti.',
-      comparison: variation('Spese nette', net, priorNet),
-    },
-    {
-      label: 'Spese lorde · titoli I–II',
-      value: formatEuroAmount(record.consuntivo_spese_titoli_I_II_lordo_risparmi_euro),
-      tone: 'blue' as const,
-      icon: 'paid' as const,
-      values: trend('consuntivo_spese_titoli_I_II_lordo_risparmi_euro'),
-      caption: 'Prima dei risparmi indicati; al lordo degli accantonamenti.',
-      comparison: variation('Spese lorde', gross, priorGross),
-    },
-    {
-      label: 'Risparmi inclusi nel lordo',
-      value: formatEuroAmount(record.risparmi_inclusi_nel_lordo_euro),
-      tone: 'green' as const,
-      icon: 'change' as const,
-      values: trend('risparmi_inclusi_nel_lordo_euro'),
-      caption:
-        'Differenza dichiarata tra spesa lorda e netta; non è lo scostamento dal preventivo.',
-      comparison: variation('Risparmi inclusi nel lordo', savings, priorSavings),
-    },
-  ];
   const sourceHref = sourcePageUrl(record.fonte_url, record.pagina_pdf);
   const historicalChapters = document.capitoli_storici;
   const yearChapters = historicalChapters?.capitoli?.filter(
@@ -792,108 +843,145 @@ export function SenatoAnnualSeriesDetail({
     ];
   });
 
+  const forecastTotal = getSenatoStandardBudgetYear(document, year).plannedSpending.cents;
+  const forecastItems = senatoCashForecastItems(
+    (yearChapters ?? []).flatMap((chapter) => {
+      if (chapter.direzione !== 'spese' || !senatoCashChapterInScope(chapter.codice, year, false))
+        return [];
+      const audit = auditByYear[year]?.[`${chapter.direzione}/${chapter.codice}`];
+      const amount = senatoHistoricalInitial(chapter, audit);
+      return amount == null
+        ? []
+        : [
+            {
+              code: chapter.codice,
+              name: senatoChartName(chapter.denominazione),
+              title: senatoChartCategory(year, chapter.codice, chapter.titolo_bilancio === 2),
+              amount: Math.round(amount * 100),
+            },
+          ];
+    }),
+    forecastTotal,
+  );
+
   return (
-    <div className="grid gap-4">
-      <PersonnelSeries document={document} year={year} />
-      <SenatoBudgetFlow document={document} historical={record} />
-      <AnnualBudgetOverview
-        summary={
-          <section
-            className="grid gap-3 md:grid-cols-3 xl:grid-cols-1 xl:auto-rows-fr"
-            aria-label={`Riepilogo delle spese del ${year}`}
-          >
-            {metricCards.map((card) => (
-              <BudgetMetricCard
-                key={card.label}
-                label={card.label}
-                value={card.value}
-                tone={card.tone}
-                icon={card.icon}
-                trend={card.values}
-                ratio={null}
-                caption={card.caption}
-              >
-                {card.comparison}
-              </BudgetMetricCard>
-            ))}
-          </section>
-        }
-        chart={
-          chartItems.length ? (
-            <SpendingChart
-              items={chartItems}
-              priorItems={[]}
-              groups={senatoChartGroups}
-              officialTotal={gross == null ? null : Math.round(gross * 100)}
-              forecast={false}
-              year={year}
-              measureLabel="Consuntivo"
-              amountLabel="Importo consuntivo"
-              comparisonNote="Confronto per capitolo non disponibile."
-              perimeterNote="Totale lordo dei titoli I–II. Risparmi da riversare separati, se presenti; partite di giro escluse."
-            />
-          ) : (
-            <p className="camera-budget-panel" role="status">
-              Ripartizione non disponibile per il {year}.
-            </p>
-          )
-        }
-        closing={<SenatoYearClosing document={document} record={record} year={year} />}
-      />
-      <BudgetDocumentLinks sources={[{ label: `Consuntivo ${year} (PDF)`, href: sourceHref }]} />
-      {year > 2015 && <SettlementLink year={year} />}
-      <SenatoClosedBudget
-        year={year}
-        document={document}
-        annual={
-          historicalChapters && yearChapters?.length ? (
-            <SenatoHistoricalChapterGrid chapters={yearChapters} year={year} />
-          ) : (
-            <section className="camera-budget-panel" aria-labelledby="senato-no-chapters">
-              <h2 id="senato-no-chapters" className="font-semibold">
-                Dettaglio per capitolo non disponibile
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                La serie ufficiale del {year} riporta i totali dei titoli I–II.
+    <BudgetAnnualPageLayout
+      className="senato-budget"
+      header={header}
+      people={<SenatoPersonnelSeries document={document} year={year} />}
+      flows={<SenatoBudgetFlow document={document} historical={record} />}
+      summary={
+        <StandardBudgetSummary year={year} rows={getSenatoStandardBudgetRows(document, year)} />
+      }
+      chart={
+        <StandardBudgetChart
+          items={forecastItems}
+          officialTotal={forecastTotal}
+          groups={senatoCashChartGroups}
+          year={year}
+          forecast
+          perimeterNote="Previsione iniziale dei titoli I–II. La ripartizione dei pagamenti effettivi per capitolo non è documentata."
+        />
+      }
+      closing={<SenatoYearClosing document={document} record={record} year={year} />}
+      sources={
+        <BudgetDocumentLinks sources={[{ label: `Consuntivo ${year} (PDF)`, href: sourceHref }]} />
+      }
+      expenses={<SenatoHistoricalChapterGrid chapters={yearChapters ?? []} year={year} cash />}
+      income={
+        <SenatoHistoricalChapterGrid
+          chapters={yearChapters ?? []}
+          year={year}
+          direction="entrate"
+          cash
+        />
+      }
+      details={
+        <>
+          <details className="camera-budget-panel">
+            <summary className="cursor-pointer text-sm font-semibold">
+              Stanziamenti, rendiconto lordo e confronti
+            </summary>
+            <div className="mt-4 grid gap-4">
+              {chartItems.length ? (
+                <SpendingChart
+                  items={chartItems}
+                  priorItems={[]}
+                  groups={senatoChartGroups}
+                  officialTotal={gross == null ? null : Math.round(gross * 100)}
+                  title="Ripartizione lorda a rendiconto"
+                  titleId={`senato-gross-spending-chart-${year}`}
+                  forecast={false}
+                  year={year}
+                  measureLabel="Consuntivo"
+                  amountLabel="Importo consuntivo"
+                  comparisonNote="Confronto per capitolo non disponibile."
+                  perimeterNote="Totale lordo dei titoli I–II. Risparmi da riversare separati, se presenti; partite di giro escluse."
+                />
+              ) : (
+                <p className="camera-budget-panel" role="status">
+                  Ripartizione non disponibile per il {year}.
+                </p>
+              )}
+              {yearChapters?.some(({ direzione }) => direzione === 'spese') && (
+                <SenatoHistoricalChapterGrid chapters={yearChapters} year={year} />
+              )}
+              {yearChapters?.some(({ direzione }) => direzione === 'entrate') && (
+                <SenatoHistoricalChapterGrid
+                  chapters={yearChapters}
+                  year={year}
+                  direction="entrate"
+                />
+              )}
+              <SenatoClosedBudget year={year} document={document} annual={null} />
+            </div>
+          </details>
+          <details className="camera-budget-panel">
+            <summary className="cursor-pointer text-sm font-semibold">
+              Pagamenti effettivi e accantonamenti
+            </summary>
+            <div className="mt-4">
+              <SenatoPayments document={document} year={year} />
+            </div>
+          </details>
+          {limits
+            .filter((note) => note.includes(String(year)))
+            .map((note) => (
+              <p key={note} className="text-sm text-muted-foreground">
+                {note}
               </p>
-            </section>
-          )
-        }
-      />
-      <details className="camera-budget-panel">
-        <summary className="cursor-pointer text-sm font-semibold">
-          Pagamenti effettivi e accantonamenti
-        </summary>
-        <div className="mt-4">
-          <SenatoPayments document={document} year={year} />
-        </div>
-      </details>
-      {limits
-        .filter((note) => note.includes(String(year)))
-        .map((note) => (
-          <p key={note} className="text-sm text-muted-foreground">
-            {note}
-          </p>
-        ))}
-      <details className="camera-budget-panel">
-        <summary className="cursor-pointer text-sm font-semibold">
-          Quadro del preventivo iniziale
-        </summary>
-        <div className="mt-4">
-          <SenatoForecastClosing document={document} year={year} />
-        </div>
-      </details>
-    </div>
+            ))}
+          <details className="camera-budget-panel">
+            <summary className="cursor-pointer text-sm font-semibold">
+              Quadro del preventivo iniziale
+            </summary>
+            <div className="mt-4">
+              <SenatoForecastClosing document={document} year={year} />
+            </div>
+          </details>
+        </>
+      }
+    />
   );
 }
 
 function SenatoHistoricalChapterGrid({
-  chapters,
+  chapters: allChapters,
   year,
+  direction = 'spese',
+  cash = false,
 }: {
   chapters: SenatoHistoricChapter[];
   year: number;
+  direction?: 'entrate' | 'spese';
+  cash?: boolean;
 }) {
+  const income = direction === 'entrate';
+  const chapters = allChapters.filter(
+    ({ direzione, codice }) =>
+      direzione === direction && (!cash || senatoCashChapterInScope(codice, year, income)),
+  );
+  const heading = income ? 'senato-historic-income' : 'senato-historic-chapters';
   const findings = chapters.flatMap((chapter) => {
     const finding = auditByYear[year]?.[`${chapter.direzione}/${chapter.codice}`];
     return finding ? [finding] : [];
@@ -931,10 +1019,6 @@ function SenatoHistoricalChapterGrid({
         const initial = parseEuroAmount(chapter.previsione_iniziale_euro);
         const summaryColumns = chapter.confronto_consuntivo_riepilogo?.colonne_testuali;
         const summaryInitial = summaryColumns?.length === 5 ? summaryColumns[0] : undefined;
-        const readSummaryAmount = (amount: string | undefined) =>
-          amount && /^-?(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2}$/.test(amount)
-            ? parseEuroAmount(amount.replaceAll('.', '').replace(',', '.'))
-            : null;
         const confirmedInitial = verified ? readSummaryAmount(summaryInitial) : null;
         const comparable = initial != null && initial === confirmedInitial && value != null;
         const audit = auditByYear[year]?.[`${chapter.direzione}/${chapter.codice}`];
@@ -1014,7 +1098,7 @@ function SenatoHistoricalChapterGrid({
           : !comparable
             ? 'Confronto sospeso'
             : undefined;
-        return {
+        const row = {
           code: rowKey,
           anchor: `senato-${year}-${rowKey.replace(/[^a-zA-Z0-9]+/g, '-')}`,
           label: chapter.denominazione,
@@ -1097,15 +1181,32 @@ function SenatoHistoricalChapterGrid({
             </div>
           ),
         };
+        if (!cash) return row;
+        return senatoCashChapterRow(
+          row,
+          senatoHistoricalInitial(chapter, audit),
+          income ? row.after : null,
+        );
       }),
     };
   });
 
+  if (cash) {
+    return (
+      <StandardBudgetChapters
+        direction={direction}
+        groups={groups}
+        year={year}
+        groupPrefix={`senato-cassa-storico-${direction}-${year}`}
+        note={!income && <SenatoCashPaymentNote year={year} />}
+      />
+    );
+  }
   return (
-    <section className="grid gap-3" aria-labelledby="senato-historic-chapters">
+    <section className="grid gap-3" aria-labelledby={heading}>
       <div className="grid gap-1">
-        <h2 id="senato-historic-chapters" className="text-lg font-semibold">
-          Preventivo e consuntivo {year} per capitolo
+        <h2 id={heading} className="text-lg font-semibold">
+          {income ? `Entrate ${year} per capitolo` : `Preventivo e consuntivo ${year} per capitolo`}
         </h2>
         <p className="text-sm text-muted-foreground">
           Lo scostamento confronta la previsione con il consuntivo dello stesso anno quando gli
@@ -1122,8 +1223,12 @@ function SenatoHistoricalChapterGrid({
         beforeLabel="Previsione"
         afterLabel="Consuntivo"
         showComparableSubtotal
-        caption={`Capitoli storici del Senato ${year}`}
-        groupPrefix={`senato-historical-${year}`}
+        caption={
+          income
+            ? `Capitoli storici delle entrate del Senato ${year}`
+            : `Capitoli storici del Senato ${year}`
+        }
+        groupPrefix={`senato-historical-${direction}-${year}`}
         requireCompleteGroup
       />
     </section>
@@ -1196,15 +1301,11 @@ function savingsBudget(row: SenatoHistoryRow, historical: SenatoDocument) {
   };
 }
 
-function SnapshotHistory({
-  historical,
-  history,
-  snapshots,
-}: {
-  historical: SenatoSnapshot;
-  history: SenatoHistoryEntry[];
-  snapshots: SenatoSnapshot[];
-}) {
+function getSenatoHistoryRows(
+  historical: SenatoSnapshot,
+  history: SenatoHistoryEntry[],
+  snapshots: SenatoSnapshot[],
+) {
   const rows = new Map<number, SenatoHistoryRow>();
   const series = historical.payload.serie_annuale;
   for (const row of series?.consuntivi ?? []) {
@@ -1234,49 +1335,16 @@ function SnapshotHistory({
     if (!rows.has(entry.referenceYear))
       rows.set(entry.referenceYear, { year: entry.referenceYear });
   }
-  const orderedRows = [...rows.values()].sort((a, b) => b.year - a.year);
-  if (!orderedRows.length) return null;
-  const firstYear = orderedRows[orderedRows.length - 1]!.year;
-  const lastYear = orderedRows[0]!.year;
+  return [...rows.values()].sort((a, b) => b.year - a.year);
+}
 
-  const forecastDetail =
-    snapshots.find(({ referenceYear }) => referenceYear === 2025)?.payload
-      .dettaglio_preventivo_2025 ?? historical.payload.dettaglio_preventivo_2025;
-
-  const spend = orderedRows.map((row) => {
-    const budget = senatoAnnualBudgets[row.year];
-    const planned = parseEuroAmount(row.forecast?.spese_lorde_euro) ?? budget?.gross ?? null;
-    const plannedNet = parseEuroAmount(row.forecast?.spese_nette_euro) ?? budget?.net ?? null;
-    const actual = parseEuroAmount(row.annual?.consuntivo_spese_titoli_I_II_lordo_risparmi_euro);
-    const actualNet = parseEuroAmount(row.annual?.consuntivo_spese_titoli_I_II_netto_risparmi_euro);
-    const split = getSenatoPaymentSplit(row.year, row.annual);
-    const paid = centsToEuros(split?.paid);
-    const actualHref = sourcePageUrl(row.annual?.fonte_url, row.annual?.pagina_pdf);
-    return {
-      row,
-      planned,
-      plannedNet,
-      actual,
-      actualNet,
-      paid: paid != null && (actualNet == null || paid <= actualNet) ? paid : null,
-      paidHref: split?.source ?? actualHref,
-      paidComputed: split?.paidComputed,
-      paidSources: split?.paidComputed ? getSenatoPaymentSources(split) : [],
-      difference:
-        planned == null || actual == null
-          ? null
-          : Math.round(actual * 100) - Math.round(planned * 100),
-      plannedHref:
-        sourcePageUrl(row.forecast?.fonte_url, row.forecast?.pagina_pdf) ??
-        (budget
-          ? `https://www.senato.it/service/PDF/PDFServer/BGT/${budget.pdf}.pdf#page=${budget.grossPage ?? budget.page}`
-          : null),
-      actualHref,
-    };
-  });
-  const previousByYear = new Map(spend.map((entry) => [entry.row.year, entry]));
-  const labels = ['Preventivo iniziale', 'Spesa a rendiconto', 'Scostamento dal preventivo'];
-
+function SavingsHistory({
+  historical,
+  rows,
+}: {
+  historical: SenatoDocument;
+  rows: SenatoHistoryRow[];
+}) {
   function amount(value: number | null, href: string | null, label: string) {
     if (value == null) return <span aria-label="Dato non disponibile">N/D</span>;
     const formatted = formatEuroAmount(String(value));
@@ -1294,255 +1362,61 @@ function SnapshotHistory({
   }
 
   return (
-    <>
-      <BudgetHistoryTable
-        title="Spesa anno per anno"
-        description="Valori lordi dei titoli I–II. I pagamenti effettivi e i valori netti sono indicati a parte. Lo scostamento confronta preventivo e rendiconto dello stesso anno. Il divario confronta la distanza dal preventivo fra due anni, sia sopra sia sotto."
-      >
-        <caption className="sr-only">
-          Serie annuale del bilancio del Senato dal {firstYear} al {lastYear}
-        </caption>
-        <thead className="border-b border-border bg-muted/50 text-muted-foreground">
-          <tr>
-            <th scope="col" rowSpan={2} className="text-left">
-              Anno
-            </th>
-            {labels.map((label) => (
-              <th
-                key={label}
-                scope="colgroup"
-                colSpan={2}
-                className="border-s border-border text-center"
-              >
-                {label}
+    <details className="camera-budget-panel">
+      <summary className="cursor-pointer text-sm font-semibold">
+        Risparmi da riversare allo Stato
+      </summary>
+      <div className="mt-4">
+        <BudgetHistoryTable
+          title="Voce «Risparmi»"
+          description="Stanziamento iniziale e importo a rendiconto della voce da riversare allo Stato, con rimando alle pagine ufficiali."
+          compact
+        >
+          <thead className="border-b border-border bg-muted/50 text-muted-foreground">
+            <tr>
+              <th scope="col" className="text-left">
+                Anno
               </th>
-            ))}
-          </tr>
-          <tr className="border-t border-border text-xs">
-            {labels.map((label, index) => (
-              <Fragment key={label}>
-                <th scope="col" className="border-s border-border text-right">
-                  <span className="sr-only">{label} · </span>Importo
-                </th>
-                <th scope="col" className="text-right">
-                  <span className="sr-only">{label} · </span>
-                  {index === 2 ? 'Divario vs anno prec.' : '% su anno prec.'}
-                </th>
-              </Fragment>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-border">
-          {spend.map(
-            ({
-              row,
-              planned,
-              plannedNet,
-              actual,
-              actualNet,
-              paid,
-              paidComputed,
-              paidSources,
-              difference,
-              plannedHref,
-              actualHref,
-              paidHref,
-            }) => {
-              const { year } = row;
-              const prior = previousByYear.get(year - 1);
-              const detailAvailable =
-                row.snapshot != null ||
-                (row.annual != null && year >= 2015 && year <= 2023) ||
-                (year === 2025 && forecastDetail != null);
-              const toCents = (value: number | null | undefined) =>
-                value == null ? null : Math.round(value * 100);
-              const previousYear = year - 1;
+              <th scope="col" className="text-right">
+                Stanziamento iniziale
+              </th>
+              <th scope="col" className="text-right">
+                A consuntivo
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {rows.map((row) => {
+              const { amount: forecast, plannedHref, actualHref } = savingsBudget(row, historical);
+              const actual = parseEuroAmount(row.annual?.risparmi_inclusi_nel_lordo_euro);
               return (
-                <tr key={year} className="hover:bg-muted/40">
+                <tr key={row.year}>
                   <th scope="row" className="text-left">
-                    {detailAvailable ? (
-                      <Link
-                        href={`/economia/senato/${year}`}
-                        className="inline-flex items-center gap-2 font-semibold underline decoration-border underline-offset-4 hover:decoration-current"
-                        aria-label={`Apri il bilancio del Senato ${year}`}
-                      >
-                        {year} <span aria-hidden="true">↗</span>
-                      </Link>
-                    ) : (
-                      <span className="font-semibold">{year}</span>
-                    )}
-                    {!row.annual && row.forecast && (
-                      <span className="block text-xs font-normal text-muted-foreground">
-                        Preventivo
-                      </span>
-                    )}
-                    {row.snapshot?.payload.tipo_documento && (
-                      <time
-                        className="block text-xs font-normal text-muted-foreground"
-                        dateTime={row.snapshot.importedAt}
-                      >
-                        Importato il {formatSenatoImportDate(row.snapshot.importedAt)}
-                      </time>
-                    )}
+                    {row.year}
                   </th>
-                  <td className="border-s border-border text-right font-medium tabular-nums">
-                    {amount(planned, plannedHref, `Preventivo ${year}`)}
-                    {plannedNet != null && plannedNet !== planned && (
-                      <span className="block text-xs font-normal text-muted-foreground">
-                        {year === 2022
-                          ? 'Al netto dei fondi già contabilizzati'
-                          : 'Al netto dei risparmi'}{' '}
-                        {formatEuroAmount(String(plannedNet))}
-                      </span>
-                    )}
+                  <td className="text-right tabular-nums">
+                    {amount(forecast, plannedHref, `Stanziamento iniziale risparmi ${row.year}`)}
                   </td>
-                  <td className="text-right">
-                    <AnnualVariation
-                      year={year}
-                      label="Preventivo"
-                      current={toCents(planned)}
-                      previous={toCents(prior?.planned)}
-                      previousLabel={`Preventivo ${previousYear}`}
-                      currentLabel={`Preventivo ${year}`}
-                    />
-                  </td>
-                  <td className="border-s border-border text-right font-semibold tabular-nums">
-                    {!row.annual && row.forecast ? (
-                      <span className="text-xs font-normal text-muted-foreground">
-                        Rendiconto atteso
-                      </span>
-                    ) : (
-                      amount(actual, actualHref, `Rendiconto ${year}`)
-                    )}
-                    {actualNet != null && actualNet !== actual && (
-                      <span className="block text-xs font-normal text-muted-foreground">
-                        Al netto dei risparmi {formatEuroAmount(String(actualNet))}
-                      </span>
-                    )}
-                    {paid != null && (
-                      <span className="block text-xs font-normal text-muted-foreground">
-                        {paidComputed ? 'Pagato (ricostruito)' : 'Pagato'}{' '}
-                        {amount(
-                          paid,
-                          paidComputed ? null : paidHref,
-                          `Pagamenti effettivi ${year}`,
-                        )}
-                        {paidSources.map(
-                          ({ href, label }) =>
-                            href && (
-                              <a
-                                key={href}
-                                href={href}
-                                className="block underline decoration-border underline-offset-4 hover:decoration-current"
-                              >
-                                {label}
-                              </a>
-                            ),
-                        )}
-                      </span>
-                    )}
-                    {row.annual && paid == null && (
-                      <span className="block text-xs font-normal text-muted-foreground">
-                        Pagato non separato
-                      </span>
-                    )}
-                  </td>
-                  <td className="text-right">
-                    <AnnualVariation
-                      year={year}
-                      label="Spesa a rendiconto"
-                      current={toCents(actual)}
-                      previous={toCents(prior?.actual)}
-                      previousLabel={`Rendiconto ${previousYear}`}
-                      currentLabel={`Rendiconto ${year}`}
-                    />
-                    {paid != null && (
-                      <div className="mt-1 flex justify-end gap-1">
-                        <span className="text-xs text-muted-foreground">Pagato</span>
-                        <AnnualVariation
-                          year={year}
-                          label="Pagamenti effettivi"
-                          current={toCents(paid)}
-                          previous={toCents(prior?.paid)}
-                          previousLabel={`Pagato ${previousYear}`}
-                          currentLabel={`Pagato ${year}`}
-                        />
-                      </div>
-                    )}
-                  </td>
-                  <td className="border-s border-border text-right">
-                    {difference == null ? (
-                      <span aria-label="Dato non disponibile">N/D</span>
-                    ) : (
-                      <Difference before={planned} after={actual} budget />
-                    )}
-                  </td>
-                  <td className="text-right">
-                    <BudgetGapVariation
-                      year={year}
-                      current={difference}
-                      previous={prior?.difference ?? null}
-                    />
+                  <td className="text-right tabular-nums">
+                    {amount(actual, actualHref, `Risparmi a consuntivo ${row.year}`)}
                   </td>
                 </tr>
               );
-            },
-          )}
-        </tbody>
-      </BudgetHistoryTable>
-      <details className="camera-budget-panel">
-        <summary className="cursor-pointer text-sm font-semibold">
-          Risparmi da riversare allo Stato
-        </summary>
-        <div className="mt-4">
-          <BudgetHistoryTable
-            title="Voce «Risparmi»"
-            description="Stanziamento iniziale e importo a rendiconto della voce da riversare allo Stato, con rimando alle pagine ufficiali."
-            compact
-          >
-            <thead className="border-b border-border bg-muted/50 text-muted-foreground">
-              <tr>
-                <th scope="col" className="text-left">
-                  Anno
-                </th>
-                <th scope="col" className="text-right">
-                  Stanziamento iniziale
-                </th>
-                <th scope="col" className="text-right">
-                  A consuntivo
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {orderedRows.map((row) => {
-                const {
-                  amount: forecast,
-                  plannedHref,
-                  actualHref,
-                } = savingsBudget(row, historical.payload);
-                const actual = parseEuroAmount(row.annual?.risparmi_inclusi_nel_lordo_euro);
-                return (
-                  <tr key={row.year}>
-                    <th scope="row" className="text-left">
-                      {row.year}
-                    </th>
-                    <td className="text-right tabular-nums">
-                      {amount(forecast, plannedHref, `Stanziamento iniziale risparmi ${row.year}`)}
-                    </td>
-                    <td className="text-right tabular-nums">
-                      {amount(actual, actualHref, `Risparmi a consuntivo ${row.year}`)}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </BudgetHistoryTable>
-        </div>
-      </details>
-    </>
+            })}
+          </tbody>
+        </BudgetHistoryTable>
+      </div>
+    </details>
   );
 }
-function PersonnelSeries({ document, year }: { document: SenatoDocument; year?: number }) {
+
+export function SenatoPersonnelSeries({
+  document,
+  year,
+}: {
+  document: SenatoDocument;
+  year?: number;
+}) {
   const forecast = year === 2025 ? document.dettaglio_preventivo_2025 : undefined;
   const forecastArticles = new Map(forecast?.articoli?.map((row) => [row.codice, row]) ?? []);
   function spendingRows(items: readonly (readonly [string, string])[]) {
@@ -1778,10 +1652,12 @@ export function SenatoOverviewContent({
   latest,
   history,
   years,
+  header,
 }: {
   latest: SenatoSnapshot;
   history: SenatoHistoryEntry[];
   years: SenatoSnapshot[];
+  header?: ReactNode;
 }) {
   const historical = years.find(({ referenceYear }) => referenceYear === 2024) ?? latest;
   const actual = years.find(
@@ -1800,23 +1676,54 @@ export function SenatoOverviewContent({
         : !forecast
           ? 'Bilancio interno 2026'
           : null;
+  const historyRows = getSenatoHistoryRows(historical, history, years);
+  const rows = historyRows.map((entry) => {
+    const row = getSenatoStandardBudgetYear(
+      entry.snapshot?.payload ?? historical.payload,
+      entry.year,
+    );
+    const detailAvailable =
+      entry.snapshot != null ||
+      (entry.annual != null && entry.year >= 2015 && entry.year <= 2023) ||
+      (entry.year === 2025 && historical.payload.dettaglio_preventivo_2025 != null);
+    if (entry.snapshot?.payload.tipo_documento) {
+      const metric =
+        entry.snapshot.payload.tipo_documento === 'preventivo' ? row.plannedSpending : row.paid;
+      metric.note = [
+        metric.note,
+        `Importato il ${formatSenatoImportDate(entry.snapshot.importedAt)}.`,
+      ]
+        .filter(Boolean)
+        .join(' ');
+    }
+    return detailAvailable ? row : { ...row, href: undefined };
+  });
   return (
-    <div className="grid gap-4">
-      <PersonnelSeries document={historical.payload} />
-      {awaiting && (
-        <p className="text-sm text-muted-foreground">
-          {awaiting} in attesa dei documenti ufficiali.{' '}
-          <a
-            className="underline underline-offset-4"
-            href="https://www.senato.it/leggi-e-documenti/attivita-non-legislative/documenti-non-legislativi?flagNumerato=1&tipoDoc=2633&sottoTipoDoc=0"
-          >
-            Catalogo del Senato
-          </a>
-        </p>
-      )}
-      <SnapshotHistory historical={historical} history={history} snapshots={years} />
-      <SenatoPayments document={historical.payload} latestActual={actual?.payload} />
-    </div>
+    <BudgetInstitutionOverviewLayout
+      className="senato-budget"
+      header={header}
+      people={<SenatoPersonnelSeries document={historical.payload} />}
+      notices={
+        awaiting && (
+          <p className="text-sm text-muted-foreground">
+            {awaiting} in attesa dei documenti ufficiali.{' '}
+            <a
+              className="underline underline-offset-4"
+              href="https://www.senato.it/leggi-e-documenti/attivita-non-legislative/documenti-non-legislativi?flagNumerato=1&tipoDoc=2633&sottoTipoDoc=0"
+            >
+              Catalogo del Senato
+            </a>
+          </p>
+        )
+      }
+      table={<StandardBudgetHistory rows={rows} />}
+      details={
+        <>
+          <SavingsHistory historical={historical.payload} rows={historyRows} />
+          <SenatoPayments document={historical.payload} latestActual={actual?.payload} />
+        </>
+      }
+    />
   );
 }
 
@@ -1859,6 +1766,46 @@ const forecastRevenueNames: Record<string, string> = {
   '2.8': 'Entrate diverse',
 };
 
+function getSenatoForecastSavings(
+  detail: NonNullable<SenatoDocument['dettaglio_preventivo_2025']>,
+) {
+  const article = detail.articoli?.find(({ codice }) => codice === 'S.01.01.00');
+  const amount = parseEuroAmount(article?.previsione_iniziale_euro);
+  return article && amount != null && amount === parseEuroAmount(detail.controlli?.risparmi_euro)
+    ? { article, amount }
+    : null;
+}
+
+function senatoArchivedForecast(document?: SenatoDocument): SenatoChapter[] {
+  const detail = document?.dettaglio_preventivo_2025;
+  if (!detail) return [];
+  const savings = getSenatoForecastSavings(detail)?.amount;
+  return (detail.totali_capitolo ?? []).flatMap((chapter) => {
+    if (!chapter.capitolo) return [];
+    const income = chapter.direzione === 'entrate';
+    const code = chapterCode(chapter.capitolo);
+    if (!senatoCashChapterInScope(code, 2025, income)) return [];
+    const label = (income ? forecastRevenueNames : forecastChapterNames)[code];
+    const raw = parseEuroAmount(chapter.totale_euro);
+    const url = chapter.fonte_url ?? detail.fonte_url;
+    if (!label || raw == null || !url || (!income && code === '1.1' && savings == null)) return [];
+    const amount = !income && code === '1.1' ? raw - (savings ?? 0) : raw;
+    return [
+      {
+        codice: code,
+        denominazione: label,
+        tipo: income
+          ? 'entrata_effettiva'
+          : code.startsWith('2.')
+            ? 'spesa_capitale'
+            : 'spesa_corrente',
+        previsione_iniziale_centesimi: Math.round(amount * 100),
+        fonti_preventivo: { url, pagina_pdf: chapter.pagina_pdf },
+      },
+    ];
+  });
+}
+
 export function SenatoForecast2025Content({
   snapshot,
   previous,
@@ -1870,12 +1817,10 @@ export function SenatoForecast2025Content({
 }) {
   const detail = snapshot.payload.dettaglio_preventivo_2025;
   if (!detail) return null;
-  const savingsArticle = detail.articoli?.find(({ codice }) => codice === 'S.01.01.00');
-  const savings = parseEuroAmount(savingsArticle?.previsione_iniziale_euro);
-  const splitSavings =
-    savingsArticle != null &&
-    savings != null &&
-    savings === parseEuroAmount(detail.controlli?.risparmi_euro);
+  const verifiedSavings = getSenatoForecastSavings(detail);
+  const savingsArticle = verifiedSavings?.article;
+  const savings = verifiedSavings?.amount ?? 0;
+  const splitSavings = savingsArticle != null;
   const totals = [
     ...(detail.totali_capitolo ?? []),
     ...(splitSavings
@@ -2139,88 +2084,133 @@ export function SenatoForecast2025Content({
       );
     });
   const forecastTotal = parseEuroAmount(detail.controlli?.spese_lorde_euro);
-  const previousTotal = parseEuroAmount(
-    referenceRecord?.consuntivo_spese_titoli_I_II_lordo_risparmi_euro,
+  const cashTotal = getSenatoStandardBudgetYear(snapshot.payload, 2025).plannedSpending.cents;
+  const cashItems = senatoCashForecastItems(
+    forecastItems.filter(({ code }) => senatoCashChapterInScope(code, 2025, false)),
+    cashTotal,
   );
-
+  const cashGroups = forecastGroups.map(({ income, rows, ...group }) => ({
+    ...group,
+    income,
+    rows: rows
+      .filter(({ code }) => senatoCashChapterInScope(code.slice(2), 2025, income))
+      .map((row) => senatoCashChapterRow(row, row.after, null, { originalForecastIsAfter: true })),
+  }));
+  const chapterProps = {
+    year: 2025,
+    beforeLabel: 'Consuntivo 2024',
+    afterLabel: 'Stanziamento 2025',
+    showComparableSubtotal: true,
+    requireCompleteGroup: true,
+  };
   return (
-    <>
-      <div className="grid gap-2">
-        {header}
-        <PersonnelSeries document={snapshot.payload} year={2025} />
-      </div>
-      <SenatoBudgetFlow document={snapshot.payload} archivedForecast />
-      <AnnualBudgetOverview
-        summary={
-          <ForecastBudgetSummary
-            year={2025}
-            before={previousTotal}
-            after={forecastTotal}
-            reference={
-              previousTotal == null
-                ? 'Il consuntivo 2024 dei titoli I–II non è disponibile nella raccolta.'
-                : `Spesa nel consuntivo 2024 ${euroFromCents(Math.round(previousTotal * 100))}. Entrambi i totali coprono i titoli I–II.`
-            }
-            description={`Il preventivo include ${formatEuroAmount(detail.controlli?.risparmi_euro)} di risparmi da riversare allo Stato. Le spese nette previste sono ${formatEuroAmount(detail.controlli?.spese_nette_euro)}.`}
-          />
-        }
-        chart={
-          forecastItems.length > 0 ? (
-            <SpendingChart
-              items={forecastItems}
-              priorItems={priorItems}
-              groups={senatoChartGroups}
-              officialTotal={forecastTotal == null ? null : Math.round(forecastTotal * 100)}
-              comparableGroups={comparableGroups}
-              forecast
-              year={2025}
-              title="Ripartizione delle spese"
-              titleId="senato-2025-spending-chart"
-              comparisonNote="Variazione rispetto al consuntivo 2024 per i capitoli e le categorie confrontabili."
-              perimeterNote="Totale iniziale lordo dei titoli I–II. Risparmi da riversare separati dagli emolumenti; la previdenza è mostrata a parte."
-            />
-          ) : (
-            <p className="camera-budget-panel" role="status">
-              Ripartizione non disponibile: il documento non riporta totali per capitolo
-              utilizzabili.
-            </p>
-          )
-        }
-        closing={<SenatoForecastClosing document={snapshot.payload} year={2025} />}
-      />
-      <BudgetDocumentLinks
-        id="senato-2025-fonti"
-        sources={[
-          { label: 'Preventivo 2025 (PDF)', href: forecastUrl },
-          { label: 'Consuntivo 2024 (PDF)', href: referenceUrl },
-        ]}
-      />
-      <section className="grid gap-4" aria-labelledby="senato-2025-articles">
-        <div>
-          <h2 id="senato-2025-articles" className="text-lg font-semibold">
-            Stanziamenti 2025 e consuntivo 2024 per capitolo
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            La differenza indica quanto il preventivo 2025 si discosta dal consuntivo 2024 per i
-            capitoli confrontabili.
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Il preventivo stima le entrate e le spese. Il consuntivo del Senato può includere somme
-            accantonate, cioè messe da parte per spese future.
-          </p>
-        </div>
-        <ForecastChapterHighlights chapters={comparableRows} />
-        <ChapterGrid
+    <BudgetAnnualPageLayout
+      className="senato-budget"
+      header={header}
+      people={<SenatoPersonnelSeries document={snapshot.payload} year={2025} />}
+      flows={<SenatoBudgetFlow document={snapshot.payload} year={2025} />}
+      summary={
+        <StandardBudgetSummary
           year={2025}
-          beforeLabel="Consuntivo 2024"
-          afterLabel="Stanziamento 2025"
-          showComparableSubtotal
-          groupPrefix="senato-2025-capitoli"
-          caption="Capitoli e sottovoci del preventivo iniziale 2025 del Senato"
-          requireCompleteGroup
-          groups={forecastGroups}
+          rows={getSenatoStandardBudgetRows(snapshot.payload, 2025, previous?.payload)}
         />
-      </section>
-    </>
+      }
+      chart={
+        <StandardBudgetChart
+          items={cashItems}
+          officialTotal={cashTotal}
+          groups={senatoCashChartGroups}
+          year={2025}
+          forecast
+          perimeterNote="Previsione iniziale dei titoli I–II. La voce separata dei risparmi da riversare è esposta nel prospetto lordo."
+        />
+      }
+      closing={<SenatoForecastClosing document={snapshot.payload} year={2025} />}
+      sources={
+        <BudgetDocumentLinks
+          id="senato-2025-fonti"
+          sources={[
+            { label: 'Preventivo 2025 (PDF)', href: forecastUrl },
+            { label: 'Consuntivo 2024 (PDF)', href: referenceUrl },
+          ]}
+        />
+      }
+      expenses={
+        <StandardBudgetChapters
+          direction="spese"
+          groups={cashGroups.filter(({ income }) => !income)}
+          groupPrefix="senato-2025-cassa-spese"
+          year={2025}
+        />
+      }
+      income={
+        <StandardBudgetChapters
+          direction="entrate"
+          groups={cashGroups.filter(({ income }) => income)}
+          groupPrefix="senato-2025-cassa-entrate"
+          year={2025}
+        />
+      }
+      details={
+        <details className="camera-budget-panel">
+          <summary className="cursor-pointer text-sm font-semibold">
+            Stanziamenti lordi e confronto con il 2024
+          </summary>
+          <div className="mt-4 grid gap-4">
+            {forecastItems.length > 0 ? (
+              <SpendingChart
+                items={forecastItems}
+                priorItems={priorItems}
+                groups={senatoChartGroups}
+                officialTotal={forecastTotal == null ? null : Math.round(forecastTotal * 100)}
+                comparableGroups={comparableGroups}
+                forecast
+                year={2025}
+                title="Ripartizione lorda del preventivo"
+                titleId="senato-2025-gross-spending-chart"
+                comparisonNote="Variazione rispetto al consuntivo 2024 per i capitoli e le categorie confrontabili."
+                perimeterNote="Totale iniziale lordo dei titoli I–II. Risparmi da riversare separati dagli emolumenti; la previdenza è mostrata a parte."
+              />
+            ) : (
+              <p className="camera-budget-panel" role="status">
+                Ripartizione non disponibile: il documento non riporta totali per capitolo
+                utilizzabili.
+              </p>
+            )}
+            <ForecastChapterHighlights chapters={comparableRows} />
+            <section className="grid gap-4" aria-labelledby="senato-2025-articles">
+              <div>
+                <h2 id="senato-2025-articles" className="text-lg font-semibold">
+                  Stanziamenti 2025 e consuntivo 2024 per capitolo
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  Il prospetto confronta gli stanziamenti iniziali con la spesa a rendiconto del
+                  2024, che include gli accantonamenti. I pagamenti effettivi sono esposti a parte.
+                </p>
+              </div>
+              <ChapterGrid
+                {...chapterProps}
+                groupPrefix="senato-2025-capitoli"
+                caption="Capitoli e sottovoci del preventivo iniziale 2025 del Senato"
+                groups={forecastGroups.filter(({ income }) => !income)}
+              />
+            </section>
+            {forecastGroups.some(({ income, rows }) => income && rows.length > 0) && (
+              <section className="grid gap-4" aria-labelledby="senato-2025-income">
+                <h2 id="senato-2025-income" className="text-lg font-semibold">
+                  Entrate 2025 per capitolo
+                </h2>
+                <ChapterGrid
+                  {...chapterProps}
+                  groupPrefix="senato-2025-entrate"
+                  caption="Capitoli delle entrate del preventivo iniziale 2025 del Senato"
+                  groups={forecastGroups.filter(({ income }) => income)}
+                />
+              </section>
+            )}
+          </div>
+        </details>
+      }
+    />
   );
 }

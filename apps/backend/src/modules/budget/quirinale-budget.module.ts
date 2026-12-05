@@ -12,11 +12,13 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
+import type { Prisma } from '@prisma/client';
 import { timingSafeEqual } from 'node:crypto';
 import type { Request } from 'express';
 import { PrismaModule } from '../../prisma/prisma.module';
 import { PrismaService } from '../../prisma/prisma.service';
 import { APPROVED_QUIRINALE_REVISIONS } from '../../quirinale-preview-data';
+import { getQuirinaleOperatingCash } from './quirinale-operating-cash';
 
 @Injectable()
 export class QuirinaleGuard implements CanActivate {
@@ -58,12 +60,12 @@ export class QuirinaleBudgetController {
     const years = await this.prisma.quirinaleYear.findMany({
       where: { snapshotId: snapshot.id },
       orderBy: { year: 'asc' },
-      select: { year: true, summary: true },
+      select: { year: true, summary: true, detail: true },
     });
     return years.map((y) => ({
       referenceYear: y.year,
       importedAt: snapshot.importedAt,
-      payload: y.summary,
+      payload: { ...(y.summary as Prisma.JsonObject), ...getQuirinaleOperatingCash(y.detail) },
     }));
   }
   @Get(':anno')
@@ -74,7 +76,14 @@ export class QuirinaleBudgetController {
       where: { snapshotId_year: { snapshotId: snapshot.id, year } },
     });
     if (!record) throw new NotFoundException('Esercizio non disponibile');
-    return { referenceYear: year, importedAt: snapshot.importedAt, payload: record.detail };
+    return {
+      referenceYear: year,
+      importedAt: snapshot.importedAt,
+      payload: {
+        ...(record.detail as Prisma.JsonObject),
+        ...getQuirinaleOperatingCash(record.detail),
+      },
+    };
   }
 }
 @Module({
