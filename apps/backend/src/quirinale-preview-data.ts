@@ -231,10 +231,29 @@ export function prepareQuirinale(raw: Buffer) {
     const finalSurplusSource = surplus
       ? source(surplus.url, null, 'Avanzo definitivo citato')
       : null;
+    const outsideChapterItems =
+      year === 2026
+        ? ['entrate', 'spese'].flatMap((direction) =>
+            array(object(p[direction]).altre_poste).map((value) => {
+              const entry = object(value);
+              const provenance = object(entry.provenienza);
+              const amounts = object(entry.preventivo_centesimi);
+              return {
+                direction,
+                title: text(entry.nome),
+                amountCents: amount(amounts.competenza),
+                plannedCashCents: optionalAmount(amounts.cassa),
+                plannedResidualCents: optionalAmount(amounts.residui),
+                source: source(provenance.url, provenance.pagina_pdf, 'Bilancio di previsione'),
+              };
+            }),
+          )
+        : [];
     const detail = {
       ...sum,
       sources,
       chapters: rows,
+      outsideChapterItems,
       evidence: text(p.nota ?? p.stato ?? root.stato),
       finalSurplusSource,
       consuntivoCents: null,
