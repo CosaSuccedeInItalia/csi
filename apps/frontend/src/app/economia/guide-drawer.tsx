@@ -68,6 +68,7 @@ export function GuideDrawer({
   title = 'Come leggere i dati',
   description = 'Bilancio interno della Camera dei deputati',
   closeLabel = 'Chiudi guida e fonti',
+  showComparisonGuide = true,
 }: {
   children: ReactNode;
   collectedAt: string;
@@ -75,6 +76,7 @@ export function GuideDrawer({
   title?: string;
   description?: string;
   closeLabel?: string;
+  showComparisonGuide?: boolean;
 }) {
   return (
     <Dialog.Root>
@@ -118,7 +120,7 @@ export function GuideDrawer({
             <div className="mb-4">
               <CollectionDate collectedAt={collectedAt} label={dateLabel} />
             </div>
-            <BudgetComparisonGuide />
+            {showComparisonGuide && <BudgetComparisonGuide />}
             {children}
           </div>
         </Dialog.Popup>
