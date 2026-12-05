@@ -40,22 +40,32 @@ function OverviewGuide({ latest }: { latest: QuirinaleHistoryEntry }) {
 function QuirinalePeopleSection({
   snapshot,
   year,
+  overview = false,
 }: {
   snapshot: QuirinaleYearDetail | null;
   year: number;
+  overview?: boolean;
 }) {
   const { personnel, pensions } = quirinaleStaffSpending(snapshot);
   return (
     <section aria-labelledby="quirinale-people-title" className="grid gap-3">
-      <h2 id="quirinale-people-title" className="text-base font-semibold">
+      <h2 id="quirinale-people-title" className={overview ? 'text-base font-semibold' : 'sr-only'}>
         Spese per il personale e trattamenti di quiescenza
       </h2>
       <div className="grid gap-3 md:grid-cols-2">
         <BudgetPeopleCard title="Personale">
-          <BudgetPeopleSpending label={`Stanziamenti di competenza · ${year}`} rows={personnel} />
+          <BudgetPeopleSpending
+            label={`Stanziamenti di competenza · ${year}`}
+            rows={personnel}
+            separated={false}
+          />
         </BudgetPeopleCard>
         <BudgetPeopleCard title="Trattamenti di quiescenza">
-          <BudgetPeopleSpending label={`Stanziamento di competenza · ${year}`} rows={pensions} />
+          <BudgetPeopleSpending
+            label={`Stanziamento di competenza · ${year}`}
+            rows={pensions}
+            separated={false}
+          />
         </BudgetPeopleCard>
       </div>
     </section>
@@ -162,7 +172,7 @@ export function QuirinaleOverview({
         description="Preventivi ufficiali, fonti e dettaglio annuale disponibile."
         guide={<OverviewGuide latest={latest} />}
       />
-      <QuirinalePeopleSection snapshot={latestDetail} year={latest.referenceYear} />
+      <QuirinalePeopleSection snapshot={latestDetail} year={latest.referenceYear} overview />
       {history.length > 1 && (
         <details className="border-t border-border pt-3 text-sm">
           <summary className="cursor-pointer font-semibold">Storico delle rilevazioni</summary>
