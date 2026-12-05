@@ -6,14 +6,17 @@
       "titolo": "III",
       "nome": "",
       "competenza": 99614934200,
-      "cassa": 108955246401
+      "cassa": 108955246401,
+      "fondoCassaIniziale": 45594888696,
+      "paginaFondoCassaIniziale": 16
     },
     "consuntivo": {
       "pagina": 47,
       "titolo": "III",
       "nome": "",
       "impegni": 96830271454,
-      "pagato": 95547894025
+      "pagato": 95547894025,
+      "impegniDaPagare": 3372629317
     },
     "fontePreventivo": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/008/INTERO.pdf",
     "fonteConsuntivo": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
@@ -962,6 +965,461 @@
           "pagato": 1579648922
         }
       }
+    },
+    "entrate": {
+      "preventivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 16,
+          "partiteDiGiro": false,
+          "competenza": 94316000000,
+          "cassa": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 16,
+          "partiteDiGiro": false,
+          "competenza": 64684200,
+          "cassa": 64684200
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 16,
+          "partiteDiGiro": false,
+          "competenza": 40000000,
+          "cassa": 40000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 16,
+          "partiteDiGiro": false,
+          "competenza": 2500000,
+          "cassa": 2500000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "partiteDiGiro": false,
+          "competenza": 8500000,
+          "cassa": 8500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 17,
+          "partiteDiGiro": false,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 17,
+          "partiteDiGiro": false,
+          "competenza": 32000000,
+          "cassa": 119870270
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 17,
+          "partiteDiGiro": false,
+          "competenza": 50000000,
+          "cassa": 124644482
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 17,
+          "partiteDiGiro": false,
+          "competenza": 724500000,
+          "cassa": 724500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 18,
+          "partiteDiGiro": false,
+          "competenza": 1626500000,
+          "cassa": 1626500000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 18,
+          "partiteDiGiro": false,
+          "competenza": 524000000,
+          "cassa": 524000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 18,
+          "partiteDiGiro": true,
+          "competenza": 799400000,
+          "cassa": 799400000
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, art. 19)",
+          "titolo": "IV",
+          "pagina": 18,
+          "partiteDiGiro": true,
+          "competenza": 300000000,
+          "cassa": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 18,
+          "partiteDiGiro": true,
+          "competenza": 3225000000,
+          "cassa": 3225000000
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 19,
+          "partiteDiGiro": true,
+          "competenza": 24095000000,
+          "cassa": 24095000000
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 19,
+          "partiteDiGiro": true,
+          "competenza": 1786500000,
+          "cassa": 1786500000
+        }
+      },
+      "consuntivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 94316000000,
+          "incassatoCompetenza": 94316000000,
+          "incassatoResidui": 0,
+          "incassato": 94316000000,
+          "previsioneDefinitiva": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 64614200,
+          "incassatoCompetenza": 64614200,
+          "incassatoResidui": 0,
+          "incassato": 64614200,
+          "previsioneDefinitiva": 64684200
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 48809037,
+          "incassatoCompetenza": 48809037,
+          "incassatoResidui": 0,
+          "incassato": 48809037,
+          "previsioneDefinitiva": 40000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 1559832,
+          "incassatoCompetenza": 1559832,
+          "incassatoResidui": 0,
+          "incassato": 1559832,
+          "previsioneDefinitiva": 2500000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 9859430,
+          "incassatoCompetenza": 9859430,
+          "incassatoResidui": 0,
+          "incassato": 9859430,
+          "previsioneDefinitiva": 8500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 0,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 0
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 87662044,
+          "incassatoCompetenza": 35375808,
+          "incassatoResidui": 263540,
+          "incassato": 35639348,
+          "previsioneDefinitiva": 32000000
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 67474381,
+          "incassatoCompetenza": 67474381,
+          "incassatoResidui": 0,
+          "incassato": 67474381,
+          "previsioneDefinitiva": 50000000
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 697804198,
+          "incassatoCompetenza": 697804198,
+          "incassatoResidui": 0,
+          "incassato": 697804198,
+          "previsioneDefinitiva": 724500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 1750535424,
+          "incassatoCompetenza": 1750535424,
+          "incassatoResidui": 0,
+          "incassato": 1750535424,
+          "previsioneDefinitiva": 1626500000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 528073755,
+          "incassatoCompetenza": 26000172,
+          "incassatoResidui": 0,
+          "incassato": 26000172,
+          "previsioneDefinitiva": 524000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 799420757,
+          "incassatoCompetenza": 799420757,
+          "incassatoResidui": 0,
+          "incassato": 799420757,
+          "previsioneDefinitiva": 799420757
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, articolo 19)",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 300000000,
+          "incassatoCompetenza": 300000000,
+          "incassatoResidui": 0,
+          "incassato": 300000000,
+          "previsioneDefinitiva": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 3408444551,
+          "incassatoCompetenza": 3408444551,
+          "incassatoResidui": 0,
+          "incassato": 3408444551,
+          "previsioneDefinitiva": 3408444551
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 24299295677,
+          "incassatoCompetenza": 24299295677,
+          "incassatoResidui": 0,
+          "incassato": 24299295677,
+          "previsioneDefinitiva": 24299295677
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 1601537602,
+          "incassatoCompetenza": 1601537602,
+          "incassatoResidui": 0,
+          "incassato": 1601537602,
+          "previsioneDefinitiva": 1601537602
+        }
+      }
+    },
+    "chiusura": {
+      "avanzoAmministrazioneIniziale": 35583725992,
+      "avanzoAmministrazioneFinale": 38544591772,
+      "risultatoCompetenza": 742120847,
+      "residuiAttiviPregressiCancellati": 0,
+      "residuiPassiviPregressiCancellati": 2218744933,
+      "economieStanziamenti": 2784662746,
+      "residuiAttiviNuovi": 554359819,
+      "residuiPassiviNuovi": 3555158044,
+      "residuiAttiviFinali": 716611031,
+      "residuiPassiviFinali": 8786697829,
+      "fondoCassaFinale": 46614678570,
+      "fonti": {
+        "avanzoAmministrazioneIniziale": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 12
+        },
+        "avanzoAmministrazioneFinale": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 49,
+          "pagine": [49, 21, 12]
+        },
+        "risultatoCompetenza": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 49,
+          "pagine": [49, 21]
+        },
+        "residuiAttiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 49
+        },
+        "economieStanziamenti": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 47
+        },
+        "residuiAttiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 49
+        },
+        "residuiAttiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 49
+        },
+        "fondoCassaFinale": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 12,
+          "pagine": [12, 21, 49]
+        },
+        "pagamentiComplessivi": {
+          "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 49
+        }
+      },
+      "pagamentiComplessivi": 126407204735
+    },
+    "riclassificazioneFunzionale": {
+      "fonte": {
+        "url": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+        "pagina": 54
+      },
+      "righe": [
+        {
+          "attivita": "Organi della Camera dei deputati",
+          "stanziamenti": 275029500,
+          "impegni": 273556550
+        },
+        {
+          "attivita": "Attività internazionale",
+          "stanziamenti": 8671000,
+          "impegni": 8373240
+        },
+        {
+          "attivita": "Attività per le relazioni esterne",
+          "stanziamenti": 18223000,
+          "impegni": 17599693
+        },
+        {
+          "attivita": "Attività di documentazione",
+          "stanziamenti": 32149842,
+          "impegni": 31759754
+        },
+        {
+          "attivita": "Attività amministrativa",
+          "stanziamenti": 97238000,
+          "impegni": 97817418
+        },
+        {
+          "attivita": "Custodia, mantenimento e valorizzazione delle sedi",
+          "stanziamenti": 49673000,
+          "impegni": 47492943
+        },
+        {
+          "attivita": "Spese generali",
+          "stanziamenti": 66520000,
+          "impegni": 65616380
+        },
+        {
+          "attivita": "Attività previdenziale",
+          "stanziamenti": 403345000,
+          "impegni": 395786737
+        },
+        {
+          "attivita": "Poste finanziarie",
+          "stanziamenti": 45300000,
+          "impegni": 30300000
+        }
+      ],
+      "totali": {
+        "stanziamenti": 996149342,
+        "impegni": 968302715
+      },
+      "unita": "euro_arrotondati",
+      "scostamentiArrotondamento": {
+        "stanziamenti": 0,
+        "impegni": 0
+      }
     }
   },
   {
@@ -971,14 +1429,17 @@
       "titolo": "III",
       "nome": "",
       "competenza": 103049457100,
-      "cassa": 111453401799
+      "cassa": 111453401799,
+      "fondoCassaIniziale": 46614678570,
+      "paginaFondoCassaIniziale": 16
     },
     "consuntivo": {
       "pagina": 47,
       "titolo": "III",
       "nome": "",
       "impegni": 100242355110,
-      "pagato": 97681949629
+      "pagato": 97681949629,
+      "impegniDaPagare": 4538638437
     },
     "fontePreventivo": "https://documenti.camera.it/_dati/leg17/lavori/documentiparlamentari/IndiceETesti/008/010/INTERO.pdf",
     "fonteConsuntivo": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
@@ -1927,6 +2388,462 @@
           "pagato": 1461420835
         }
       }
+    },
+    "entrate": {
+      "preventivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 16,
+          "partiteDiGiro": false,
+          "competenza": 94316000000,
+          "cassa": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 16,
+          "partiteDiGiro": false,
+          "competenza": 64657100,
+          "cassa": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 16,
+          "partiteDiGiro": false,
+          "competenza": 20000000,
+          "cassa": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 16,
+          "partiteDiGiro": false,
+          "competenza": 1500000,
+          "cassa": 1500000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "partiteDiGiro": false,
+          "competenza": 8500000,
+          "cassa": 8500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 17,
+          "partiteDiGiro": false,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 17,
+          "partiteDiGiro": false,
+          "competenza": 51000000,
+          "cassa": 190892966
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 17,
+          "partiteDiGiro": false,
+          "competenza": 50000000,
+          "cassa": 124644482
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 17,
+          "partiteDiGiro": false,
+          "competenza": 697000000,
+          "cassa": 697000000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 18,
+          "partiteDiGiro": false,
+          "competenza": 1572500000,
+          "cassa": 1572500000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 18,
+          "partiteDiGiro": false,
+          "competenza": 520000000,
+          "cassa": 1022073583
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 18,
+          "partiteDiGiro": true,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, art. 19)",
+          "titolo": "IV",
+          "pagina": 18,
+          "partiteDiGiro": true,
+          "competenza": 300000000,
+          "cassa": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 18,
+          "partiteDiGiro": true,
+          "competenza": 3283000000,
+          "cassa": 3283000000
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 19,
+          "partiteDiGiro": true,
+          "competenza": 24877000000,
+          "cassa": 24877000000
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 19,
+          "partiteDiGiro": true,
+          "competenza": 1559000000,
+          "cassa": 1559000000
+        }
+      },
+      "consuntivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 94316000000,
+          "incassatoCompetenza": 94316000000,
+          "incassatoResidui": 0,
+          "incassato": 94316000000,
+          "previsioneDefinitiva": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 64657100,
+          "incassatoCompetenza": 64657100,
+          "incassatoResidui": 0,
+          "incassato": 64657100,
+          "previsioneDefinitiva": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 33330327,
+          "incassatoCompetenza": 33330327,
+          "incassatoResidui": 0,
+          "incassato": 33330327,
+          "previsioneDefinitiva": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 1103995,
+          "incassatoCompetenza": 1103995,
+          "incassatoResidui": 0,
+          "incassato": 1103995,
+          "previsioneDefinitiva": 1500000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 9623286,
+          "incassatoCompetenza": 9623286,
+          "incassatoResidui": 0,
+          "incassato": 9623286,
+          "previsioneDefinitiva": 8500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 0,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 0
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 93263935,
+          "incassatoCompetenza": 40628693,
+          "incassatoResidui": 45817613,
+          "incassato": 86446306,
+          "previsioneDefinitiva": 51000000
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 90476404,
+          "incassatoCompetenza": 90476404,
+          "incassatoResidui": 0,
+          "incassato": 90476404,
+          "previsioneDefinitiva": 50000000
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 700629936,
+          "incassatoCompetenza": 700629936,
+          "incassatoResidui": 0,
+          "incassato": 700629936,
+          "previsioneDefinitiva": 697000000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 1589404831,
+          "incassatoCompetenza": 1589404831,
+          "incassatoResidui": 0,
+          "incassato": 1589404831,
+          "previsioneDefinitiva": 1572500000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 517779880,
+          "incassatoCompetenza": 25000631,
+          "incassatoResidui": 502073583,
+          "incassato": 527074214,
+          "previsioneDefinitiva": 520000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 61432,
+          "incassatoCompetenza": 61432,
+          "incassatoResidui": 0,
+          "incassato": 61432,
+          "previsioneDefinitiva": 61432
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, articolo 19)",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 300000000,
+          "incassatoCompetenza": 300000000,
+          "incassatoResidui": 0,
+          "incassato": 300000000,
+          "previsioneDefinitiva": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 3361062041,
+          "incassatoCompetenza": 3361062041,
+          "incassatoResidui": 0,
+          "incassato": 3361062041,
+          "previsioneDefinitiva": 3361062041
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 24317536166,
+          "incassatoCompetenza": 24317536166,
+          "incassatoResidui": 0,
+          "incassato": 24317536166,
+          "previsioneDefinitiva": 24317536166
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 1497770360,
+          "incassatoCompetenza": 1497770360,
+          "incassatoResidui": 0,
+          "incassato": 1497770360,
+          "previsioneDefinitiva": 1497770360,
+          "incassatoPubblicato": 1497770260
+        }
+      }
+    },
+    "chiusura": {
+      "avanzoAmministrazioneIniziale": 38544591772,
+      "avanzoAmministrazioneFinale": 37131890593,
+      "risultatoCompetenza": -2826085416,
+      "residuiAttiviPregressiCancellati": 0,
+      "residuiPassiviPregressiCancellati": 1413384237,
+      "economieStanziamenti": 2807101990,
+      "residuiAttiviNuovi": 545414491,
+      "residuiPassiviNuovi": 4598848342,
+      "residuiAttiviFinali": 714134326,
+      "residuiPassiviFinali": 9919442093,
+      "fondoCassaFinale": 46337198360,
+      "fonti": {
+        "avanzoAmministrazioneIniziale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 12
+        },
+        "avanzoAmministrazioneFinale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 49,
+          "pagine": [49, 21, 12]
+        },
+        "risultatoCompetenza": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 49,
+          "pagine": [49, 21]
+        },
+        "residuiAttiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 49
+        },
+        "economieStanziamenti": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 47
+        },
+        "residuiAttiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 49
+        },
+        "residuiAttiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 49
+        },
+        "fondoCassaFinale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 12,
+          "pagine": [12, 21, 49]
+        },
+        "pagamentiComplessivi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 49
+        }
+      },
+      "pagamentiComplessivi": 127172656608
+    },
+    "riclassificazioneFunzionale": {
+      "fonte": {
+        "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+        "pagina": 54
+      },
+      "righe": [
+        {
+          "attivita": "Organi della Camera dei deputati",
+          "stanziamenti": 271018000,
+          "impegni": 271007692
+        },
+        {
+          "attivita": "Attività internazionale",
+          "stanziamenti": 8947000,
+          "impegni": 8715121
+        },
+        {
+          "attivita": "Attività per le relazioni esterne",
+          "stanziamenti": 17563000,
+          "impegni": 15905000
+        },
+        {
+          "attivita": "Attività di documentazione",
+          "stanziamenti": 30295571,
+          "impegni": 30357017
+        },
+        {
+          "attivita": "Attività amministrativa",
+          "stanziamenti": 92390000,
+          "impegni": 88160617
+        },
+        {
+          "attivita": "Custodia, mantenimento e valorizzazione delle sedi",
+          "stanziamenti": 50440000,
+          "impegni": 48555308
+        },
+        {
+          "attivita": "Spese generali",
+          "stanziamenti": 66831000,
+          "impegni": 65210953
+        },
+        {
+          "attivita": "Attività previdenziale",
+          "stanziamenti": 399010000,
+          "impegni": 394511844
+        },
+        {
+          "attivita": "Poste finanziarie",
+          "stanziamenti": 94000000,
+          "impegni": 80000000
+        }
+      ],
+      "totali": {
+        "stanziamenti": 1030494571,
+        "impegni": 1002423551
+      },
+      "unita": "euro_arrotondati",
+      "scostamentiArrotondamento": {
+        "stanziamenti": 0,
+        "impegni": 1
+      }
     }
   },
   {
@@ -1936,14 +2853,17 @@
       "titolo": "III",
       "nome": "",
       "competenza": 105429457100,
-      "cassa": 114980423043
+      "cassa": 114980423043,
+      "fondoCassaIniziale": 46337198360,
+      "paginaFondoCassaIniziale": 20
     },
     "consuntivo": {
       "pagina": 47,
       "titolo": "III",
       "nome": "",
       "impegni": 102138634015,
-      "pagato": 100008592647
+      "pagato": 100008592647,
+      "impegniDaPagare": 5484158941
     },
     "fontePreventivo": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/002/INTERO.pdf",
     "fonteConsuntivo": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
@@ -2892,6 +3812,461 @@
           "pagato": 1403195007
         }
       }
+    },
+    "entrate": {
+      "preventivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 94316000000,
+          "cassa": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 64657100,
+          "cassa": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 20000000,
+          "cassa": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 1000000,
+          "cassa": 1000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 8500000,
+          "cassa": 8500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 50000000,
+          "cassa": 196710595
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 50000000,
+          "cassa": 124644482
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 697000000,
+          "cassa": 697000000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 22,
+          "partiteDiGiro": false,
+          "competenza": 1597000000,
+          "cassa": 1597000000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 22,
+          "partiteDiGiro": false,
+          "competenza": 520000000,
+          "cassa": 1012779249
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, art. 19)",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 300000000,
+          "cassa": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 3319500000,
+          "cassa": 3319500000
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 25824000000,
+          "cassa": 25824000000
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 1311000000,
+          "cassa": 1311000000
+        }
+      },
+      "consuntivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 94316000000,
+          "incassatoCompetenza": 94316000000,
+          "incassatoResidui": 0,
+          "incassato": 94316000000,
+          "previsioneDefinitiva": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 64657100,
+          "incassatoCompetenza": 64657100,
+          "incassatoResidui": 0,
+          "incassato": 64657100,
+          "previsioneDefinitiva": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 59846398,
+          "incassatoCompetenza": 59846398,
+          "incassatoResidui": 0,
+          "incassato": 59846398,
+          "previsioneDefinitiva": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 2318779,
+          "incassatoCompetenza": 2318779,
+          "incassatoResidui": 0,
+          "incassato": 2318779,
+          "previsioneDefinitiva": 1000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 10235561,
+          "incassatoCompetenza": 10235561,
+          "incassatoResidui": 0,
+          "incassato": 10235561,
+          "previsioneDefinitiva": 8500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 0,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 0
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 68106313,
+          "incassatoCompetenza": 42657573,
+          "incassatoResidui": 50141411,
+          "incassato": 92798984,
+          "previsioneDefinitiva": 50000000
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 80025923,
+          "incassatoCompetenza": 80025923,
+          "incassatoResidui": 0,
+          "incassato": 80025923,
+          "previsioneDefinitiva": 50000000
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 711192931,
+          "incassatoCompetenza": 711192931,
+          "incassatoResidui": 0,
+          "incassato": 711192931,
+          "previsioneDefinitiva": 697000000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 1642896499,
+          "incassatoCompetenza": 1642896499,
+          "incassatoResidui": 0,
+          "incassato": 1642896499,
+          "previsioneDefinitiva": 1597000000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 547604335,
+          "incassatoCompetenza": 31408936,
+          "incassatoResidui": 492779249,
+          "incassato": 524188185,
+          "previsioneDefinitiva": 520000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 234164,
+          "incassatoCompetenza": 234164,
+          "incassatoResidui": 0,
+          "incassato": 234164,
+          "previsioneDefinitiva": 234164
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, articolo 19)",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 300000000,
+          "incassatoCompetenza": 300000000,
+          "incassatoResidui": 0,
+          "incassato": 300000000,
+          "previsioneDefinitiva": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 3354480905,
+          "incassatoCompetenza": 3354480905,
+          "incassatoResidui": 0,
+          "incassato": 3354480905,
+          "previsioneDefinitiva": 3354480905
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 24843127258,
+          "incassatoCompetenza": 24843127258,
+          "incassatoResidui": 0,
+          "incassato": 24843127258,
+          "previsioneDefinitiva": 24843127258
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 1390569864,
+          "incassatoCompetenza": 1390569864,
+          "incassatoResidui": 0,
+          "incassato": 1390569864,
+          "previsioneDefinitiva": 1390569864
+        }
+      }
+    },
+    "chiusura": {
+      "avanzoAmministrazioneIniziale": 37131890593,
+      "avanzoAmministrazioneFinale": 34263638676,
+      "risultatoCompetenza": -4635750176,
+      "residuiAttiviPregressiCancellati": 0,
+      "residuiPassiviPregressiCancellati": 1767498259,
+      "economieStanziamenti": 3290823085,
+      "residuiAttiviNuovi": 541644139,
+      "residuiPassiviNuovi": 5531907736,
+      "residuiAttiviFinali": 712857805,
+      "residuiPassiviFinali": 10253596268,
+      "fondoCassaFinale": 43804377139,
+      "fonti": {
+        "avanzoAmministrazioneIniziale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 12
+        },
+        "avanzoAmministrazioneFinale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 49,
+          "pagine": [49, 21, 12]
+        },
+        "risultatoCompetenza": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 49,
+          "pagine": [49, 21]
+        },
+        "residuiAttiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 49
+        },
+        "economieStanziamenti": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 47
+        },
+        "residuiAttiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 49
+        },
+        "residuiAttiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 49
+        },
+        "fondoCassaFinale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 12,
+          "pagine": [12, 21, 49]
+        },
+        "pagamentiComplessivi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 49
+        }
+      },
+      "pagamentiComplessivi": 129925393772
+    },
+    "riclassificazioneFunzionale": {
+      "fonte": {
+        "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+        "pagina": 54
+      },
+      "righe": [
+        {
+          "attivita": "Organi della Camera dei deputati",
+          "stanziamenti": 278459000,
+          "impegni": 272088455
+        },
+        {
+          "attivita": "Attività internazionale",
+          "stanziamenti": 9301000,
+          "impegni": 7339408
+        },
+        {
+          "attivita": "Attività per le relazioni esterne",
+          "stanziamenti": 16304000,
+          "impegni": 16551367
+        },
+        {
+          "attivita": "Attività di documentazione",
+          "stanziamenti": 31633571,
+          "impegni": 32490566
+        },
+        {
+          "attivita": "Attività amministrativa",
+          "stanziamenti": 92683000,
+          "impegni": 90265408
+        },
+        {
+          "attivita": "Custodia, mantenimento e valorizzazione delle sedi",
+          "stanziamenti": 51476000,
+          "impegni": 47308320
+        },
+        {
+          "attivita": "Spese generali",
+          "stanziamenti": 67693000,
+          "impegni": 64689919
+        },
+        {
+          "attivita": "Attività previdenziale",
+          "stanziamenti": 410820000,
+          "impegni": 405652897
+        },
+        {
+          "attivita": "Poste finanziarie",
+          "stanziamenti": 95925000,
+          "impegni": 85000000
+        }
+      ],
+      "totali": {
+        "stanziamenti": 1054294571,
+        "impegni": 1021386340
+      },
+      "unita": "euro_arrotondati",
+      "scostamentiArrotondamento": {
+        "stanziamenti": 0,
+        "impegni": 0
+      }
     }
   },
   {
@@ -2901,14 +4276,17 @@
       "titolo": "III",
       "nome": "",
       "competenza": 105955657100,
-      "cassa": 115869166152
+      "cassa": 115869166152,
+      "fondoCassaIniziale": 43804377139,
+      "paginaFondoCassaIniziale": 20
     },
     "consuntivo": {
       "pagina": 47,
       "titolo": "III",
       "nome": "",
       "impegni": 102962706331,
-      "pagato": 94972737707
+      "pagato": 94972737707,
+      "impegniDaPagare": 11311494015
     },
     "fontePreventivo": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/004/INTERO.pdf",
     "fonteConsuntivo": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
@@ -3873,6 +5251,481 @@
           "pagato": 4670892
         }
       }
+    },
+    "entrate": {
+      "preventivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 94316000000,
+          "cassa": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 64657100,
+          "cassa": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 20000000,
+          "cassa": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 1000000,
+          "cassa": 1000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 7500000,
+          "cassa": 7500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 49000000,
+          "cassa": 171017924
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 50000000,
+          "cassa": 124644482
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 696500000,
+          "cassa": 696500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 22,
+          "partiteDiGiro": false,
+          "competenza": 1536500000,
+          "cassa": 1536500000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 22,
+          "partiteDiGiro": false,
+          "competenza": 347000000,
+          "cassa": 863195399
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, art. 19)",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 300000000,
+          "cassa": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 2866500000,
+          "cassa": 2866500000
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 23545000000,
+          "cassa": 23545000000
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 1211000000,
+          "cassa": 1211000000
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 7500000,
+          "cassa": 7500000
+        }
+      },
+      "consuntivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 94316000000,
+          "incassatoCompetenza": 94316000000,
+          "incassatoResidui": 0,
+          "incassato": 94316000000,
+          "previsioneDefinitiva": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 64657100,
+          "incassatoCompetenza": 64657100,
+          "incassatoResidui": 0,
+          "incassato": 64657100,
+          "previsioneDefinitiva": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 13,
+          "paginaDenominazione": 12,
+          "partiteDiGiro": false,
+          "accertato": 48236858,
+          "incassatoCompetenza": 48236858,
+          "incassatoResidui": 0,
+          "incassato": 48236858,
+          "previsioneDefinitiva": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 881010,
+          "incassatoCompetenza": 881010,
+          "incassatoResidui": 0,
+          "incassato": 881010,
+          "previsioneDefinitiva": 1000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 10775876,
+          "incassatoCompetenza": 10775876,
+          "incassatoResidui": 0,
+          "incassato": 10775876,
+          "previsioneDefinitiva": 7500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 34968083,
+          "incassatoCompetenza": 34968083,
+          "incassatoResidui": 0,
+          "incassato": 34968083,
+          "previsioneDefinitiva": 0
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 74955201,
+          "incassatoCompetenza": 46321751,
+          "incassatoResidui": 51198830,
+          "incassato": 97520581,
+          "previsioneDefinitiva": 49000000
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 52048551,
+          "incassatoCompetenza": 52048551,
+          "incassatoResidui": 0,
+          "incassato": 52048551,
+          "previsioneDefinitiva": 50000000
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 690469606,
+          "incassatoCompetenza": 690469606,
+          "incassatoResidui": 0,
+          "incassato": 690469606,
+          "previsioneDefinitiva": 696500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 1621724524,
+          "incassatoCompetenza": 1621724524,
+          "incassatoResidui": 0,
+          "incassato": 1621724524,
+          "previsioneDefinitiva": 1536500000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 415882184,
+          "incassatoCompetenza": 25882184,
+          "incassatoResidui": 516195399,
+          "incassato": 542077583,
+          "previsioneDefinitiva": 347000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 189645,
+          "incassatoCompetenza": 189645,
+          "incassatoResidui": 0,
+          "incassato": 189645,
+          "previsioneDefinitiva": 189645
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, articolo 19)",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 300000000,
+          "incassatoCompetenza": 300000000,
+          "incassatoResidui": 0,
+          "incassato": 300000000,
+          "previsioneDefinitiva": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 3198106601,
+          "incassatoCompetenza": 3198106601,
+          "incassatoResidui": 0,
+          "incassato": 3198106601,
+          "previsioneDefinitiva": 3198106601
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 22399255714,
+          "incassatoCompetenza": 22399255714,
+          "incassatoResidui": 0,
+          "incassato": 22399255714,
+          "previsioneDefinitiva": 22399255714
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 1415381562,
+          "incassatoCompetenza": 1415381562,
+          "incassatoResidui": 0,
+          "incassato": 1415381562,
+          "previsioneDefinitiva": 1415381562
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 6227856,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 6227856
+        }
+      }
+    },
+    "chiusura": {
+      "avanzoAmministrazioneIniziale": 34263638676,
+      "avanzoAmministrazioneFinale": 30602364618,
+      "risultatoCompetenza": -5632107338,
+      "residuiAttiviPregressiCancellati": 0,
+      "residuiPassiviPregressiCancellati": 1970833280,
+      "economieStanziamenti": 2992950769,
+      "residuiAttiviNuovi": 424861306,
+      "residuiPassiviNuovi": 11334056299,
+      "residuiAttiviFinali": 570324882,
+      "residuiPassiviFinali": 16248657473,
+      "fondoCassaFinale": 46280697209,
+      "fonti": {
+        "avanzoAmministrazioneIniziale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 12
+        },
+        "avanzoAmministrazioneFinale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 49,
+          "pagine": [49, 21, 12]
+        },
+        "risultatoCompetenza": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 49,
+          "pagine": [49, 21]
+        },
+        "residuiAttiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 49
+        },
+        "economieStanziamenti": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 47
+        },
+        "residuiAttiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 49
+        },
+        "residuiAttiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 21
+        },
+        "residuiPassiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 49
+        },
+        "fondoCassaFinale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 12,
+          "pagine": [12, 21, 49]
+        },
+        "pagamentiComplessivi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 49
+        }
+      },
+      "pagamentiComplessivi": 122315973224
+    },
+    "riclassificazioneFunzionale": {
+      "fonte": {
+        "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+        "pagina": 54
+      },
+      "righe": [
+        {
+          "attivita": "Organi della Camera dei deputati",
+          "stanziamenti": 274679000,
+          "impegni": 268415514
+        },
+        {
+          "attivita": "Attività internazionale",
+          "stanziamenti": 8060000,
+          "impegni": 7241508
+        },
+        {
+          "attivita": "Attività per le relazioni esterne",
+          "stanziamenti": 17203000,
+          "impegni": 16047593
+        },
+        {
+          "attivita": "Attività di documentazione",
+          "stanziamenti": 32124571,
+          "impegni": 31856749
+        },
+        {
+          "attivita": "Attività amministrativa",
+          "stanziamenti": 88961000,
+          "impegni": 89545242
+        },
+        {
+          "attivita": "Custodia, mantenimento e valorizzazione delle sedi",
+          "stanziamenti": 49800000,
+          "impegni": 47022268
+        },
+        {
+          "attivita": "Spese generali",
+          "stanziamenti": 65904000,
+          "impegni": 62901617
+        },
+        {
+          "attivita": "Attività previdenziale",
+          "stanziamenti": 410325000,
+          "impegni": 406596571
+        },
+        {
+          "attivita": "Poste finanziarie",
+          "stanziamenti": 112500000,
+          "impegni": 100000000
+        }
+      ],
+      "totali": {
+        "stanziamenti": 1059556571,
+        "impegni": 1029627063
+      },
+      "unita": "euro_arrotondati",
+      "scostamentiArrotondamento": {
+        "stanziamenti": 0,
+        "impegni": -1
+      }
     }
   },
   {
@@ -3882,14 +5735,17 @@
       "titolo": "III",
       "nome": "",
       "competenza": 103832157100,
-      "cassa": 119764801496
+      "cassa": 119764801496,
+      "fondoCassaIniziale": 46280697209,
+      "paginaFondoCassaIniziale": 20
     },
     "consuntivo": {
       "pagina": 49,
       "titolo": "III",
       "nome": "",
       "impegni": 101089350511,
-      "pagato": 90578380034
+      "pagato": 90578380034,
+      "impegniDaPagare": 12187463573
     },
     "fontePreventivo": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/006/INTERO.pdf",
     "fonteConsuntivo": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
@@ -4870,6 +6726,501 @@
           "pagato": 0
         }
       }
+    },
+    "entrate": {
+      "preventivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 94316000000,
+          "cassa": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 64657100,
+          "cassa": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 20000000,
+          "cassa": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 1000000,
+          "cassa": 1000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 7500000,
+          "cassa": 7500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 60000000,
+          "cassa": 60000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 74500000,
+          "cassa": 173952544
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 50000000,
+          "cassa": 124644482
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 694500000,
+          "cassa": 694500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 22,
+          "partiteDiGiro": false,
+          "competenza": 1563000000,
+          "cassa": 1563000000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 22,
+          "partiteDiGiro": false,
+          "competenza": 355000000,
+          "cassa": 745000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, art. 19)",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 300000000,
+          "cassa": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 3133500000,
+          "cassa": 3133500000
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 22197000000,
+          "cassa": 22197000000
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 1020000000,
+          "cassa": 1020000000
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 18000000,
+          "cassa": 24227856
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 1000000,
+          "cassa": 1000000
+        }
+      },
+      "consuntivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 94316000000,
+          "incassatoCompetenza": 94316000000,
+          "incassatoResidui": 0,
+          "incassato": 94316000000,
+          "previsioneDefinitiva": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 64657100,
+          "incassatoCompetenza": 64657100,
+          "incassatoResidui": 0,
+          "incassato": 64657100,
+          "previsioneDefinitiva": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 11987534,
+          "incassatoCompetenza": 11987534,
+          "incassatoResidui": 0,
+          "incassato": 11987534,
+          "previsioneDefinitiva": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 647500,
+          "incassatoCompetenza": 647500,
+          "incassatoResidui": 0,
+          "incassato": 647500,
+          "previsioneDefinitiva": 1000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 4348391,
+          "incassatoCompetenza": 4348391,
+          "incassatoResidui": 0,
+          "incassato": 4348391,
+          "previsioneDefinitiva": 7500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 24641594,
+          "incassatoCompetenza": 24641594,
+          "incassatoResidui": 0,
+          "incassato": 24641594,
+          "previsioneDefinitiva": 60000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 77675197,
+          "incassatoCompetenza": 54401844,
+          "incassatoResidui": 0,
+          "incassato": 54401844,
+          "previsioneDefinitiva": 74500000
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 42338044,
+          "incassatoCompetenza": 42338044,
+          "incassatoResidui": 0,
+          "incassato": 42338044,
+          "previsioneDefinitiva": 50000000
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 697326992,
+          "incassatoCompetenza": 697326992,
+          "incassatoResidui": 0,
+          "incassato": 697326992,
+          "previsioneDefinitiva": 694500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 1589318526,
+          "incassatoCompetenza": 1589318526,
+          "incassatoResidui": 0,
+          "incassato": 1589318526,
+          "previsioneDefinitiva": 1563000000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 407817108,
+          "incassatoCompetenza": 27817108,
+          "incassatoResidui": 0,
+          "incassato": 27817108,
+          "previsioneDefinitiva": 355000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 45219,
+          "incassatoCompetenza": 45219,
+          "incassatoResidui": 0,
+          "incassato": 45219,
+          "previsioneDefinitiva": 45219
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, articolo 19)",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 300000000,
+          "incassatoCompetenza": 300000000,
+          "incassatoResidui": 0,
+          "incassato": 300000000,
+          "previsioneDefinitiva": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 3184878024,
+          "incassatoCompetenza": 3184878024,
+          "incassatoResidui": 0,
+          "incassato": 3184878024,
+          "previsioneDefinitiva": 3184878024
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 21905053002,
+          "incassatoCompetenza": 21905053002,
+          "incassatoResidui": 0,
+          "incassato": 21905053002,
+          "previsioneDefinitiva": 21905053002
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 1156326767,
+          "incassatoCompetenza": 1156326767,
+          "incassatoResidui": 0,
+          "incassato": 1156326767,
+          "previsioneDefinitiva": 1156326767
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 17493838,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 17493838
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 0,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 0
+        }
+      }
+    },
+    "chiusura": {
+      "avanzoAmministrazioneIniziale": 30602364618,
+      "avanzoAmministrazioneFinale": 27551374284,
+      "risultatoCompetenza": -3852592525,
+      "residuiAttiviPregressiCancellati": 0,
+      "residuiPassiviPregressiCancellati": 801602191,
+      "economieStanziamenti": 2742806589,
+      "residuiAttiviNuovi": 420767191,
+      "residuiPassiviNuovi": 12224924042,
+      "residuiAttiviFinali": 991092073,
+      "residuiPassiviFinali": 25968657428,
+      "fondoCassaFinale": 52528939639,
+      "fonti": {
+        "avanzoAmministrazioneIniziale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 14
+        },
+        "avanzoAmministrazioneFinale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 51,
+          "pagine": [51, 23, 14]
+        },
+        "risultatoCompetenza": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 51,
+          "pagine": [51, 23]
+        },
+        "residuiAttiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 51
+        },
+        "economieStanziamenti": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 49
+        },
+        "residuiAttiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 51
+        },
+        "residuiAttiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 51
+        },
+        "fondoCassaFinale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 14,
+          "pagine": [14, 23, 51]
+        },
+        "pagamentiComplessivi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 51
+        }
+      },
+      "pagamentiComplessivi": 117131545215
+    },
+    "riclassificazioneFunzionale": {
+      "fonte": {
+        "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+        "pagina": 56
+      },
+      "righe": [
+        {
+          "attivita": "Organi della Camera dei deputati",
+          "stanziamenti": 275685000,
+          "impegni": 269388996
+        },
+        {
+          "attivita": "Attività internazionale",
+          "stanziamenti": 7947000,
+          "impegni": 7000256
+        },
+        {
+          "attivita": "Attività per le relazioni esterne",
+          "stanziamenti": 16880000,
+          "impegni": 15491248
+        },
+        {
+          "attivita": "Attività di documentazione",
+          "stanziamenti": 32580571,
+          "impegni": 31810068
+        },
+        {
+          "attivita": "Attività amministrativa",
+          "stanziamenti": 90745000,
+          "impegni": 89610159
+        },
+        {
+          "attivita": "Custodia, mantenimento e valorizzazione delle sedi",
+          "stanziamenti": 49193000,
+          "impegni": 46754612
+        },
+        {
+          "attivita": "Spese generali",
+          "stanziamenti": 66851000,
+          "impegni": 63233723
+        },
+        {
+          "attivita": "Attività previdenziale",
+          "stanziamenti": 408435000,
+          "impegni": 407604443
+        },
+        {
+          "attivita": "Poste finanziarie",
+          "stanziamenti": 90005000,
+          "impegni": 80000000
+        }
+      ],
+      "totali": {
+        "stanziamenti": 1038321571,
+        "impegni": 1010893505
+      },
+      "unita": "euro_arrotondati",
+      "scostamentiArrotondamento": {
+        "stanziamenti": 0,
+        "impegni": 0
+      }
     }
   },
   {
@@ -4879,14 +7230,17 @@
       "titolo": "III",
       "nome": "",
       "competenza": 99877657100,
-      "cassa": 125519669782
+      "cassa": 125519669782,
+      "fondoCassaIniziale": 52528939639,
+      "paginaFondoCassaIniziale": 20
     },
     "consuntivo": {
       "pagina": 49,
       "titolo": "III",
       "nome": "",
       "impegni": 97311830487,
-      "pagato": 86887542982
+      "pagato": 86887542982,
+      "impegniDaPagare": 12423970206
     },
     "fontePreventivo": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/008/INTERO.pdf",
     "fonteConsuntivo": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
@@ -5867,6 +8221,502 @@
           "pagato": 0
         }
       }
+    },
+    "entrate": {
+      "preventivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 94316000000,
+          "cassa": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 64657100,
+          "cassa": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 20000000,
+          "cassa": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 1000000,
+          "cassa": 1000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 7500000,
+          "cassa": 7500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 40000000,
+          "cassa": 40000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 71500000,
+          "cassa": 194225897
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 26500000,
+          "cassa": 101144482
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 694500000,
+          "cassa": 694500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 22,
+          "partiteDiGiro": false,
+          "competenza": 1586000000,
+          "cassa": 1586000000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 22,
+          "partiteDiGiro": false,
+          "competenza": 416000000,
+          "cassa": 1186000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, art. 19)",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 300000000,
+          "cassa": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 3243500000,
+          "cassa": 3243500000
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 22493000000,
+          "cassa": 22493000000
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 966000000,
+          "cassa": 966000000
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 8000000,
+          "cassa": 31721694
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 1000000,
+          "cassa": 1000000
+        }
+      },
+      "consuntivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 94316000000,
+          "incassatoCompetenza": 94316000000,
+          "incassatoResidui": 0,
+          "incassato": 94316000000,
+          "previsioneDefinitiva": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 64657100,
+          "incassatoCompetenza": 64657100,
+          "incassatoResidui": 0,
+          "incassato": 64657100,
+          "previsioneDefinitiva": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 64261,
+          "incassatoCompetenza": 64261,
+          "incassatoResidui": 0,
+          "incassato": 64261,
+          "previsioneDefinitiva": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 1058220,
+          "incassatoCompetenza": 1058220,
+          "incassatoResidui": 0,
+          "incassato": 1058220,
+          "previsioneDefinitiva": 1000000,
+          "incassatoPubblicato": 1058200
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 3762707,
+          "incassatoCompetenza": 3762707,
+          "incassatoResidui": 0,
+          "incassato": 3762707,
+          "previsioneDefinitiva": 7500000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 17738000,
+          "incassatoCompetenza": 17738000,
+          "incassatoResidui": 0,
+          "incassato": 17738000,
+          "previsioneDefinitiva": 40000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 80420169,
+          "incassatoCompetenza": 56928781,
+          "incassatoResidui": 25448740,
+          "incassato": 82377521,
+          "previsioneDefinitiva": 71500000
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 44477638,
+          "incassatoCompetenza": 44477638,
+          "incassatoResidui": 0,
+          "incassato": 44477638,
+          "previsioneDefinitiva": 26500000
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 716522620,
+          "incassatoCompetenza": 716522620,
+          "incassatoResidui": 0,
+          "incassato": 716522620,
+          "previsioneDefinitiva": 694500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 1569239193,
+          "incassatoCompetenza": 1569239193,
+          "incassatoResidui": 0,
+          "incassato": 1569239193,
+          "previsioneDefinitiva": 1586000000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 418531652,
+          "incassatoCompetenza": 28531652,
+          "incassatoResidui": 0,
+          "incassato": 28531652,
+          "previsioneDefinitiva": 416000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 718,
+          "incassatoCompetenza": 718,
+          "incassatoResidui": 0,
+          "incassato": 718,
+          "previsioneDefinitiva": 718
+        },
+        "4005": {
+          "nome": "Ufficio parlamentare di bilancio per l’analisi e la verifica degli andamenti di finanza pubblica e per la valutazione dell’osservanza delle regole di bilancio (legge 24 dicembre 2012, n. 243, articolo 19)",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 300000000,
+          "incassatoCompetenza": 300000000,
+          "incassatoResidui": 0,
+          "incassato": 300000000,
+          "previsioneDefinitiva": 300000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 3175083916,
+          "incassatoCompetenza": 3175083916,
+          "incassatoResidui": 0,
+          "incassato": 3175083916,
+          "previsioneDefinitiva": 3175083916
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 22207548495,
+          "incassatoCompetenza": 22207548495,
+          "incassatoResidui": 0,
+          "incassato": 22207548495,
+          "previsioneDefinitiva": 22207548495
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 1105605229,
+          "incassatoCompetenza": 1105605229,
+          "incassatoResidui": 0,
+          "incassato": 1105605229,
+          "previsioneDefinitiva": 1105605229
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 6660608,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 17639182,
+          "incassato": 17639182,
+          "previsioneDefinitiva": 6660608
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 0,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 0
+        }
+      }
+    },
+    "chiusura": {
+      "avanzoAmministrazioneIniziale": 27551374284,
+      "avanzoAmministrazioneFinale": 28397569941,
+      "risultatoCompetenza": -79358927,
+      "residuiAttiviPregressiCancellati": 0,
+      "residuiPassiviPregressiCancellati": 925554584,
+      "economieStanziamenti": 2565826613,
+      "residuiAttiviNuovi": 420151996,
+      "residuiPassiviNuovi": 12487078025,
+      "residuiAttiviFinali": 1368156147,
+      "residuiPassiviFinali": 35509138331,
+      "fondoCassaFinale": 62538552125,
+      "fonti": {
+        "avanzoAmministrazioneIniziale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 14
+        },
+        "avanzoAmministrazioneFinale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 51,
+          "pagine": [51, 23, 14]
+        },
+        "risultatoCompetenza": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 51,
+          "pagine": [51, 23]
+        },
+        "residuiAttiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 51
+        },
+        "economieStanziamenti": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 49
+        },
+        "residuiAttiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 51
+        },
+        "residuiAttiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 51
+        },
+        "fondoCassaFinale": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 14,
+          "pagine": [14, 23, 51]
+        },
+        "pagamentiComplessivi": {
+          "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+          "pagina": 51
+        }
+      },
+      "pagamentiComplessivi": 113640693966
+    },
+    "riclassificazioneFunzionale": {
+      "fonte": {
+        "url": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/009/INTERO.pdf",
+        "pagina": 56
+      },
+      "righe": [
+        {
+          "attivita": "Organi della Camera dei deputati",
+          "stanziamenti": 276745000,
+          "impegni": 270800383
+        },
+        {
+          "attivita": "Attività internazionale",
+          "stanziamenti": 8548000,
+          "impegni": 6888885
+        },
+        {
+          "attivita": "Attività per le relazioni esterne",
+          "stanziamenti": 16507000,
+          "impegni": 16071227
+        },
+        {
+          "attivita": "Attività di documentazione",
+          "stanziamenti": 32615571,
+          "impegni": 33199577
+        },
+        {
+          "attivita": "Attività amministrativa",
+          "stanziamenti": 92261000,
+          "impegni": 91700440
+        },
+        {
+          "attivita": "Custodia, mantenimento e valorizzazione delle sedi",
+          "stanziamenti": 50565000,
+          "impegni": 47221606
+        },
+        {
+          "attivita": "Spese generali",
+          "stanziamenti": 66540000,
+          "impegni": 64169506
+        },
+        {
+          "attivita": "Attività previdenziale",
+          "stanziamenti": 407815000,
+          "impegni": 408066681
+        },
+        {
+          "attivita": "Poste finanziarie",
+          "stanziamenti": 47180000,
+          "impegni": 35000000
+        }
+      ],
+      "totali": {
+        "stanziamenti": 998776571,
+        "impegni": 973118305
+      },
+      "unita": "euro_arrotondati",
+      "scostamentiArrotondamento": {
+        "stanziamenti": 0,
+        "impegni": 0
+      }
     }
   },
   {
@@ -5876,14 +8726,17 @@
       "titolo": "III",
       "nome": "",
       "competenza": 99164657100,
-      "cassa": 134305402703
+      "cassa": 134305402703,
+      "fondoCassaIniziale": 62538552125,
+      "paginaFondoCassaIniziale": 20
     },
     "consuntivo": {
       "pagina": 49,
       "titolo": "III",
       "nome": "",
       "impegni": 96034201081,
-      "pagato": 101191455065
+      "pagato": 101191455065,
+      "impegniDaPagare": 8194464293
     },
     "fontePreventivo": "https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/IndiceETesti/008/010/INTERO.pdf",
     "fonteConsuntivo": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
@@ -6765,7 +9618,7 @@
           "titolo": "IV",
           "nome": "Contributi pubblici ai partiti e movimenti poli-",
           "impegni": 2630601,
-          "pagato": 0
+          "pagato": 594
         }
       },
       "4005": {
@@ -6864,6 +9717,501 @@
           "pagato": 0
         }
       }
+    },
+    "entrate": {
+      "preventivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 94316000000,
+          "cassa": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 64657100,
+          "cassa": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 20000000,
+          "cassa": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 20,
+          "partiteDiGiro": false,
+          "competenza": 1000000,
+          "cassa": 1000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 4000000,
+          "cassa": 4000000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 21000000,
+          "cassa": 21000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 76000000,
+          "cassa": 196768545
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 26500000,
+          "cassa": 101144482
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 21,
+          "partiteDiGiro": false,
+          "competenza": 698500000,
+          "cassa": 698500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 22,
+          "partiteDiGiro": false,
+          "competenza": 1562500000,
+          "cassa": 1562500000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 22,
+          "partiteDiGiro": false,
+          "competenza": 470000000,
+          "cassa": 1630000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "4005": {
+          "nome": "Contributi dal Bilancio dello Stato per altri enti e organi",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 303000000,
+          "cassa": 303000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 22,
+          "partiteDiGiro": true,
+          "competenza": 3288000000,
+          "cassa": 3288000000
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 22027000000,
+          "cassa": 22027000000
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 898000000,
+          "cassa": 898000000
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 8000000,
+          "cassa": 20743120
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 23,
+          "partiteDiGiro": true,
+          "competenza": 1000000,
+          "cassa": 1000000
+        }
+      },
+      "consuntivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 94316000000,
+          "incassatoCompetenza": 94316000000,
+          "incassatoResidui": 0,
+          "incassato": 94316000000,
+          "previsioneDefinitiva": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 64657100,
+          "incassatoCompetenza": 64657100,
+          "incassatoResidui": 0,
+          "incassato": 64657100,
+          "previsioneDefinitiva": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 218558705,
+          "incassatoCompetenza": 218558705,
+          "incassatoResidui": 0,
+          "incassato": 218558705,
+          "previsioneDefinitiva": 20000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 1997368,
+          "incassatoCompetenza": 1997368,
+          "incassatoResidui": 0,
+          "incassato": 1997368,
+          "previsioneDefinitiva": 1000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 4914815,
+          "incassatoCompetenza": 4914815,
+          "incassatoResidui": 0,
+          "incassato": 4914815,
+          "previsioneDefinitiva": 4000000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 9928000,
+          "incassatoCompetenza": 9928000,
+          "incassatoResidui": 0,
+          "incassato": 9928000,
+          "previsioneDefinitiva": 21000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 118601683,
+          "incassatoCompetenza": 58171394,
+          "incassatoResidui": 28445091,
+          "incassato": 86616485,
+          "previsioneDefinitiva": 76000000
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 164891377,
+          "incassatoCompetenza": 132696483,
+          "incassatoResidui": 0,
+          "incassato": 132696483,
+          "previsioneDefinitiva": 26500000
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 790411347,
+          "incassatoCompetenza": 790411347,
+          "incassatoResidui": 0,
+          "incassato": 790411347,
+          "previsioneDefinitiva": 698500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 1569029945,
+          "incassatoCompetenza": 1569029945,
+          "incassatoResidui": 0,
+          "incassato": 1569029945,
+          "previsioneDefinitiva": 1562500000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 603580945,
+          "incassatoCompetenza": 103580945,
+          "incassatoResidui": 770000000,
+          "incassato": 873580945,
+          "previsioneDefinitiva": 470000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 2630601,
+          "incassatoCompetenza": 2630601,
+          "incassatoResidui": 0,
+          "incassato": 2630601,
+          "previsioneDefinitiva": 2630601
+        },
+        "4005": {
+          "nome": "Contributi dal Bilancio dello Stato per altri enti e organi",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 303000000,
+          "incassatoCompetenza": 303000000,
+          "incassatoResidui": 0,
+          "incassato": 303000000,
+          "previsioneDefinitiva": 303000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 3418855712,
+          "incassatoCompetenza": 3418855712,
+          "incassatoResidui": 0,
+          "incassato": 3418855712,
+          "previsioneDefinitiva": 3418855712
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 25841318466,
+          "incassatoCompetenza": 25841318466,
+          "incassatoResidui": 0,
+          "incassato": 25841318466,
+          "previsioneDefinitiva": 25841318466
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 1180511348,
+          "incassatoCompetenza": 1180511348,
+          "incassatoResidui": 0,
+          "incassato": 1180511348,
+          "previsioneDefinitiva": 1180511348
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 7468200,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 7468200
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 0,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 0
+        }
+      }
+    },
+    "chiusura": {
+      "avanzoAmministrazioneIniziale": 28397569941,
+      "avanzoAmministrazioneFinale": 31722579069,
+      "risultatoCompetenza": 1828370204,
+      "residuiAttiviPregressiCancellati": 74055022,
+      "residuiPassiviPregressiCancellati": 1570693946,
+      "economieStanziamenti": 3130456019,
+      "residuiAttiviNuovi": 600093383,
+      "residuiPassiviNuovi": 8256285673,
+      "residuiAttiviFinali": 1095749417,
+      "residuiPassiviFinali": 28752947525,
+      "fondoCassaFinale": 59379777177,
+      "fonti": {
+        "avanzoAmministrazioneIniziale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 14
+        },
+        "avanzoAmministrazioneFinale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 51,
+          "pagine": [51, 23, 14]
+        },
+        "risultatoCompetenza": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 51,
+          "pagine": [51, 23]
+        },
+        "residuiAttiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 51
+        },
+        "economieStanziamenti": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 49
+        },
+        "residuiAttiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 51
+        },
+        "residuiAttiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 51
+        },
+        "fondoCassaFinale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 14,
+          "pagine": [14, 23, 51]
+        },
+        "pagamentiComplessivi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+          "pagina": 51
+        }
+      },
+      "pagamentiComplessivi": 131973482268
+    },
+    "riclassificazioneFunzionale": {
+      "fonte": {
+        "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/001/INTERO.pdf",
+        "pagina": 56
+      },
+      "righe": [
+        {
+          "attivita": "Organi della Camera dei deputati",
+          "stanziamenti": 277145000,
+          "impegni": 261580368
+        },
+        {
+          "attivita": "Attività internazionale",
+          "stanziamenti": 8401000,
+          "impegni": 7025493
+        },
+        {
+          "attivita": "Attività per le relazioni esterne",
+          "stanziamenti": 16567000,
+          "impegni": 16351518
+        },
+        {
+          "attivita": "Attività di documentazione",
+          "stanziamenti": 32338571,
+          "impegni": 32638853
+        },
+        {
+          "attivita": "Attività amministrativa",
+          "stanziamenti": 91294000,
+          "impegni": 89831938
+        },
+        {
+          "attivita": "Custodia, mantenimento e valorizzazione delle sedi",
+          "stanziamenti": 70885000,
+          "impegni": 68893073
+        },
+        {
+          "attivita": "Spese generali",
+          "stanziamenti": 66126000,
+          "impegni": 67538306
+        },
+        {
+          "attivita": "Attività previdenziale",
+          "stanziamenti": 416495000,
+          "impegni": 416482463
+        },
+        {
+          "attivita": "Poste finanziarie",
+          "stanziamenti": 12395000,
+          "impegni": 0
+        }
+      ],
+      "totali": {
+        "stanziamenti": 991646571,
+        "impegni": 960342011
+      },
+      "unita": "euro_arrotondati",
+      "scostamentiArrotondamento": {
+        "stanziamenti": 0,
+        "impegni": 1
+      }
     }
   },
   {
@@ -6873,14 +10221,17 @@
       "titolo": "III",
       "nome": "",
       "competenza": 97089657100,
-      "cassa": 125502482082
+      "cassa": 125502482082,
+      "fondoCassaIniziale": 59379777177,
+      "paginaFondoCassaIniziale": 14
     },
     "consuntivo": {
       "pagina": 49,
       "titolo": "III",
       "nome": "",
       "impegni": 94382855863,
-      "pagato": 88086848212
+      "pagato": 88086848212,
+      "impegniDaPagare": 11398160562
     },
     "fontePreventivo": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/002/INTERO.pdf",
     "fonteConsuntivo": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
@@ -7861,6 +11212,502 @@
           "pagato": 0
         }
       }
+    },
+    "entrate": {
+      "preventivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 14,
+          "partiteDiGiro": false,
+          "competenza": 94316000000,
+          "cassa": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 14,
+          "partiteDiGiro": false,
+          "competenza": 64657100,
+          "cassa": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 14,
+          "partiteDiGiro": false,
+          "competenza": 50000000,
+          "cassa": 50000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 14,
+          "partiteDiGiro": false,
+          "competenza": 1000000,
+          "cassa": 1000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 15,
+          "partiteDiGiro": false,
+          "competenza": 4000000,
+          "cassa": 4000000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 15,
+          "partiteDiGiro": false,
+          "competenza": 20000000,
+          "cassa": 20000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 15,
+          "partiteDiGiro": false,
+          "competenza": 45000000,
+          "cassa": 194951124
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 15,
+          "partiteDiGiro": false,
+          "competenza": 26500000,
+          "cassa": 62086973
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 15,
+          "partiteDiGiro": false,
+          "competenza": 444500000,
+          "cassa": 444500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 16,
+          "partiteDiGiro": false,
+          "competenza": 1494000000,
+          "cassa": 1494000000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 16,
+          "partiteDiGiro": false,
+          "competenza": 527000000,
+          "cassa": 1417000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 16,
+          "partiteDiGiro": true,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "4005": {
+          "nome": "Contributi dal Bilancio dello Stato per altri enti e organi",
+          "titolo": "IV",
+          "pagina": 16,
+          "partiteDiGiro": true,
+          "competenza": 303000000,
+          "cassa": 303000000
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 16,
+          "partiteDiGiro": true,
+          "competenza": 3205000000,
+          "cassa": 3205000000
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 17,
+          "partiteDiGiro": true,
+          "competenza": 24269000000,
+          "cassa": 24269000000
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 17,
+          "partiteDiGiro": true,
+          "competenza": 913000000,
+          "cassa": 913000000
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 17,
+          "partiteDiGiro": true,
+          "competenza": 9500000,
+          "cassa": 29711320
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 17,
+          "partiteDiGiro": true,
+          "competenza": 1000000,
+          "cassa": 1000000
+        }
+      },
+      "consuntivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 94316000000,
+          "incassatoCompetenza": 94316000000,
+          "incassatoResidui": 0,
+          "incassato": 94316000000,
+          "previsioneDefinitiva": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 64657100,
+          "incassatoCompetenza": 64657100,
+          "incassatoResidui": 0,
+          "incassato": 64657100,
+          "previsioneDefinitiva": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 1974950240,
+          "incassatoCompetenza": 1974946334,
+          "incassatoResidui": 0,
+          "incassato": 1974946334,
+          "previsioneDefinitiva": 50000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 7017254,
+          "incassatoCompetenza": 7017254,
+          "incassatoResidui": 0,
+          "incassato": 7017254,
+          "previsioneDefinitiva": 1000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 6707050,
+          "incassatoCompetenza": 6707050,
+          "incassatoResidui": 0,
+          "incassato": 6707050,
+          "previsioneDefinitiva": 4000000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 202664587,
+          "incassatoCompetenza": 202664587,
+          "incassatoResidui": 0,
+          "incassato": 202664587,
+          "previsioneDefinitiva": 170000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 62643725,
+          "incassatoCompetenza": 39005185,
+          "incassatoResidui": 169664,
+          "incassato": 39174849,
+          "previsioneDefinitiva": 80000000
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 107186418,
+          "incassatoCompetenza": 80097924,
+          "incassatoResidui": 0,
+          "incassato": 80097924,
+          "previsioneDefinitiva": 26500000
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 462330445,
+          "incassatoCompetenza": 462314241,
+          "incassatoResidui": 0,
+          "incassato": 462314241,
+          "previsioneDefinitiva": 444500000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 1579709562,
+          "incassatoCompetenza": 1579709562,
+          "incassatoResidui": 0,
+          "incassato": 1579709562,
+          "previsioneDefinitiva": 1494000000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 573967975,
+          "incassatoCompetenza": 73967975,
+          "incassatoResidui": 390000000,
+          "incassato": 463967975,
+          "previsioneDefinitiva": 527000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 5624756,
+          "incassatoCompetenza": 5624756,
+          "incassatoResidui": 0,
+          "incassato": 5624756,
+          "previsioneDefinitiva": 5624756
+        },
+        "4005": {
+          "nome": "Contributi dal Bilancio dello Stato per altri enti e organi",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 303297923,
+          "incassatoCompetenza": 303293650,
+          "incassatoResidui": 0,
+          "incassato": 303293650,
+          "previsioneDefinitiva": 303297923
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 2949371598,
+          "incassatoCompetenza": 2949371598,
+          "incassatoResidui": 0,
+          "incassato": 2949371598,
+          "previsioneDefinitiva": 2949371598
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 24715948547,
+          "incassatoCompetenza": 24715948547,
+          "incassatoResidui": 0,
+          "incassato": 24715948547,
+          "previsioneDefinitiva": 24715948547
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 1097905308,
+          "incassatoCompetenza": 1095658362,
+          "incassatoResidui": 0,
+          "incassato": 1095658362,
+          "previsioneDefinitiva": 1097905308
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 9226032,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 13666153,
+          "incassato": 13666153,
+          "previsioneDefinitiva": 9226032
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 0,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 0
+        }
+      }
+    },
+    "chiusura": {
+      "avanzoAmministrazioneIniziale": 31722579069,
+      "avanzoAmministrazioneFinale": 37641083451,
+      "risultatoCompetenza": 4974978493,
+      "residuiAttiviPregressiCancellati": 27513933,
+      "residuiPassiviPregressiCancellati": 971039822,
+      "economieStanziamenti": 2891801237,
+      "residuiAttiviNuovi": 562224395,
+      "residuiPassiviNuovi": 11443911924,
+      "residuiAttiviFinali": 1226624062,
+      "residuiPassiviFinali": 34078633308,
+      "fondoCassaFinale": 70493092697,
+      "fonti": {
+        "avanzoAmministrazioneIniziale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 10,
+          "pagine": [10, 14]
+        },
+        "avanzoAmministrazioneFinale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 10,
+          "pagine": [10, 53, 23, 14]
+        },
+        "risultatoCompetenza": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 10,
+          "pagine": [10, 53, 23]
+        },
+        "residuiAttiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 53
+        },
+        "economieStanziamenti": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 49
+        },
+        "residuiAttiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 53
+        },
+        "residuiAttiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 53
+        },
+        "fondoCassaFinale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 14,
+          "pagine": [14, 23, 53]
+        },
+        "pagamentiComplessivi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+          "pagina": 53
+        }
+      },
+      "pagamentiComplessivi": 117167504422
+    },
+    "riclassificazioneFunzionale": {
+      "fonte": {
+        "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/003/INTERO.pdf",
+        "pagina": 58
+      },
+      "righe": [
+        {
+          "attivita": "Organi della Camera dei deputati",
+          "stanziamenti": 232572000,
+          "impegni": 218828242
+        },
+        {
+          "attivita": "Attività internazionale",
+          "stanziamenti": 7528000,
+          "impegni": 7996989
+        },
+        {
+          "attivita": "Attività per le relazioni esterne",
+          "stanziamenti": 17560000,
+          "impegni": 17345713
+        },
+        {
+          "attivita": "Attività di documentazione",
+          "stanziamenti": 32605571,
+          "impegni": 30405929
+        },
+        {
+          "attivita": "Attività amministrativa",
+          "stanziamenti": 88677000,
+          "impegni": 87176708
+        },
+        {
+          "attivita": "Custodia, mantenimento e valorizzazione delle sedi",
+          "stanziamenti": 65514000,
+          "impegni": 64864662
+        },
+        {
+          "attivita": "Spese generali",
+          "stanziamenti": 68005000,
+          "impegni": 71185315
+        },
+        {
+          "attivita": "Attività previdenziale",
+          "stanziamenti": 446025000,
+          "impegni": 446025000
+        },
+        {
+          "attivita": "Poste finanziarie",
+          "stanziamenti": 12410000,
+          "impegni": 0
+        }
+      ],
+      "totali": {
+        "stanziamenti": 970896571,
+        "impegni": 943828559
+      },
+      "unita": "euro_arrotondati",
+      "scostamentiArrotondamento": {
+        "stanziamenti": 0,
+        "impegni": -1
+      }
     }
   },
   {
@@ -7870,14 +11717,17 @@
       "titolo": "III",
       "nome": "",
       "competenza": 98246657100,
-      "cassa": 131984449939
+      "cassa": 131984449939,
+      "fondoCassaIniziale": 70493092697,
+      "paginaFondoCassaIniziale": 12
     },
     "consuntivo": {
       "pagina": 51,
       "titolo": "III",
       "nome": "",
       "impegni": 96739051813,
-      "pagato": 89377707117
+      "pagato": 89377707117,
+      "impegniDaPagare": 12416238695
     },
     "fontePreventivo": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/004/INTERO.pdf",
     "fonteConsuntivo": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
@@ -8874,6 +12724,503 @@
           "pagato": 200000
         }
       }
+    },
+    "entrate": {
+      "preventivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 94316000000,
+          "cassa": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 64657100,
+          "cassa": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 500000000,
+          "cassa": 500003906
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 4000000,
+          "cassa": 4000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 5000000,
+          "cassa": 5000000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 20000000,
+          "cassa": 20000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 100000000,
+          "cassa": 245906067
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 26500000,
+          "cassa": 89175467
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 443600000,
+          "cassa": 443616204
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 1490300000,
+          "cassa": 1490300000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 542000000,
+          "cassa": 1542000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 0,
+          "cassa": 0
+        },
+        "4005": {
+          "nome": "Contributi dal Bilancio dello Stato per altri enti e organi",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 303000000,
+          "cassa": 303004273
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 3042500000,
+          "cassa": 3042500000
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 25057000000,
+          "cassa": 25057000000
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 15,
+          "partiteDiGiro": true,
+          "competenza": 963000000,
+          "cassa": 965246946
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 15,
+          "partiteDiGiro": true,
+          "competenza": 21300000,
+          "cassa": 37071199
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 15,
+          "partiteDiGiro": true,
+          "competenza": 1000000,
+          "cassa": 1000000
+        }
+      },
+      "consuntivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 94316000000,
+          "incassatoCompetenza": 94316000000,
+          "incassatoResidui": 0,
+          "incassato": 94316000000,
+          "previsioneDefinitiva": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 64196050,
+          "incassatoCompetenza": 64196050,
+          "incassatoResidui": 0,
+          "incassato": 64196050,
+          "previsioneDefinitiva": 64657100
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 3668508499,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 3906,
+          "incassato": 3906,
+          "previsioneDefinitiva": 500000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 12768447,
+          "incassatoCompetenza": 12761157,
+          "incassatoResidui": 0,
+          "incassato": 12761157,
+          "previsioneDefinitiva": 4000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 7364650,
+          "incassatoCompetenza": 7048950,
+          "incassatoResidui": 0,
+          "incassato": 7048950,
+          "previsioneDefinitiva": 5000000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 154603708,
+          "incassatoCompetenza": 154603708,
+          "incassatoResidui": 0,
+          "incassato": 154603708,
+          "previsioneDefinitiva": 20000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 91266061,
+          "incassatoCompetenza": 32229251,
+          "incassatoResidui": 81234695,
+          "incassato": 113463946,
+          "previsioneDefinitiva": 85000000
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 38471997,
+          "incassatoCompetenza": 28663357,
+          "incassatoResidui": 20522345,
+          "incassato": 49185702,
+          "previsioneDefinitiva": 26500000
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 446480366,
+          "incassatoCompetenza": 446480366,
+          "incassatoResidui": 0,
+          "incassato": 446480366,
+          "previsioneDefinitiva": 443600000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 1632477240,
+          "incassatoCompetenza": 1632477240,
+          "incassatoResidui": 0,
+          "incassato": 1632477240,
+          "previsioneDefinitiva": 1490300000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 839086870,
+          "incassatoCompetenza": 339086870,
+          "incassatoResidui": 500000000,
+          "incassato": 839086870,
+          "previsioneDefinitiva": 542000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": true,
+          "accertato": 9553386,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 9553386
+        },
+        "4005": {
+          "nome": "Contributi dal Bilancio dello Stato per altri enti e organi",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 304082627,
+          "incassatoCompetenza": 303000000,
+          "incassatoResidui": 4273,
+          "incassato": 303004273,
+          "previsioneDefinitiva": 304082627
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 3007414928,
+          "incassatoCompetenza": 3007394396,
+          "incassatoResidui": 0,
+          "incassato": 3007394396,
+          "previsioneDefinitiva": 3007414928
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 25138716928,
+          "incassatoCompetenza": 25138716928,
+          "incassatoResidui": 0,
+          "incassato": 25138716928,
+          "previsioneDefinitiva": 25138716928
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 1168097470,
+          "incassatoCompetenza": 1150554353,
+          "incassatoResidui": 2246946,
+          "incassato": 1152801299,
+          "previsioneDefinitiva": 1168097470
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 20541621,
+          "incassatoCompetenza": 2155349,
+          "incassatoResidui": 8355657,
+          "incassato": 10511006,
+          "previsioneDefinitiva": 20541621
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 200000,
+          "incassatoCompetenza": 200000,
+          "incassatoResidui": 0,
+          "incassato": 200000,
+          "previsioneDefinitiva": 200000
+        }
+      }
+    },
+    "chiusura": {
+      "avanzoAmministrazioneIniziale": 37641083451,
+      "avanzoAmministrazioneFinale": 42859904929,
+      "risultatoCompetenza": 4532172075,
+      "residuiAttiviPregressiCancellati": 6535208,
+      "residuiPassiviPregressiCancellati": 693184611,
+      "economieStanziamenti": 1492605287,
+      "residuiAttiviNuovi": 4284262873,
+      "residuiPassiviNuovi": 12512492722,
+      "residuiAttiviFinali": 4891983905,
+      "residuiPassiviFinali": 40814325674,
+      "fondoCassaFinale": 78782246698,
+      "fonti": {
+        "avanzoAmministrazioneIniziale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 10,
+          "pagine": [10, 14]
+        },
+        "avanzoAmministrazioneFinale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 10,
+          "pagine": [10, 55, 23, 14]
+        },
+        "risultatoCompetenza": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 10,
+          "pagine": [10, 55, 23]
+        },
+        "residuiAttiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 55
+        },
+        "economieStanziamenti": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 51
+        },
+        "residuiAttiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 55
+        },
+        "residuiAttiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 23
+        },
+        "residuiPassiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 55
+        },
+        "fondoCassaFinale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 14,
+          "pagine": [14, 23, 55]
+        },
+        "pagamentiComplessivi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+          "pagina": 55,
+          "pagine": [53, 55]
+        }
+      },
+      "pagamentiComplessivi": 118958781796
+    },
+    "riclassificazioneFunzionale": {
+      "fonte": {
+        "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/005/INTERO.pdf",
+        "pagina": 60
+      },
+      "righe": [
+        {
+          "attivita": "Organi della Camera dei deputati",
+          "stanziamenti": 235615920,
+          "impegni": 235728281
+        },
+        {
+          "attivita": "Attività internazionale",
+          "stanziamenti": 8531140,
+          "impegni": 9399424
+        },
+        {
+          "attivita": "Attività per le relazioni esterne",
+          "stanziamenti": 18045260,
+          "impegni": 17124795
+        },
+        {
+          "attivita": "Attività di documentazione",
+          "stanziamenti": 30517751,
+          "impegni": 30281605
+        },
+        {
+          "attivita": "Attività amministrativa",
+          "stanziamenti": 87084220,
+          "impegni": 84734017
+        },
+        {
+          "attivita": "Custodia, mantenimento e valorizzazione delle sedi",
+          "stanziamenti": 55785310,
+          "impegni": 55636162
+        },
+        {
+          "attivita": "Spese generali",
+          "stanziamenti": 68308970,
+          "impegni": 70333235
+        },
+        {
+          "attivita": "Attività previdenziale",
+          "stanziamenti": 466093000,
+          "impegni": 463153000
+        },
+        {
+          "attivita": "Poste finanziarie",
+          "stanziamenti": 12485000,
+          "impegni": 1000000
+        }
+      ],
+      "totali": {
+        "stanziamenti": 982466571,
+        "impegni": 967390518
+      },
+      "unita": "euro_arrotondati",
+      "scostamentiArrotondamento": {
+        "stanziamenti": 0,
+        "impegni": 1
+      }
     }
   },
   {
@@ -8883,14 +13230,17 @@
       "titolo": "III",
       "nome": "",
       "competenza": 98005658000,
-      "cassa": 138411610924
+      "cassa": 138411610924,
+      "fondoCassaIniziale": 78782246698,
+      "paginaFondoCassaIniziale": 12
     },
     "consuntivo": {
       "pagina": 51,
       "titolo": "III",
       "nome": "",
       "impegni": 96058358672,
-      "pagato": 91363910088
+      "pagato": 91363910088,
+      "impegniDaPagare": 9861481777
     },
     "fontePreventivo": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/006/INTERO.pdf",
     "fonteConsuntivo": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
@@ -9881,6 +14231,502 @@
           "pagato": 0
         }
       }
+    },
+    "entrate": {
+      "preventivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 94316000000,
+          "cassa": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 63758000,
+          "cassa": 63758000
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 500000000,
+          "cassa": 4168508499
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 9000000,
+          "cassa": 9007290
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 5000000,
+          "cassa": 5315700
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 130000000,
+          "cassa": 130000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 90000000,
+          "cassa": 213708182
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 11500000,
+          "cassa": 56942758
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 443000000,
+          "cassa": 443000000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 1508100000,
+          "cassa": 1508100000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 542000000,
+          "cassa": 1542000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 0,
+          "cassa": 9553386
+        },
+        "4005": {
+          "nome": "Contributi dal Bilancio dello Stato per altri enti e organi",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 353000000,
+          "cassa": 354082627
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 3179200000,
+          "cassa": 3179220532
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 25880000000,
+          "cassa": 25880000000
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 15,
+          "partiteDiGiro": true,
+          "competenza": 1035900000,
+          "cassa": 1053443117
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 15,
+          "partiteDiGiro": true,
+          "competenza": 18000000,
+          "cassa": 43801814
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 15,
+          "partiteDiGiro": true,
+          "competenza": 1000000,
+          "cassa": 1000000
+        }
+      },
+      "consuntivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 94316000000,
+          "incassatoCompetenza": 94316000000,
+          "incassatoResidui": 0,
+          "incassato": 94316000000,
+          "previsioneDefinitiva": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 63758050,
+          "incassatoCompetenza": 63758050,
+          "incassatoResidui": 0,
+          "incassato": 63758050,
+          "previsioneDefinitiva": 63758000
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 15,
+          "paginaDenominazione": 14,
+          "partiteDiGiro": false,
+          "accertato": 3489030535,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 3668508499,
+          "incassato": 3668508499,
+          "previsioneDefinitiva": 500000000
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 13313616,
+          "incassatoCompetenza": 9025816,
+          "incassatoResidui": 7290,
+          "incassato": 9033106,
+          "previsioneDefinitiva": 9000000
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 7401493,
+          "incassatoCompetenza": 7399493,
+          "incassatoResidui": 0,
+          "incassato": 7399493,
+          "previsioneDefinitiva": 5000000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 671249877,
+          "incassatoCompetenza": 668149877,
+          "incassatoResidui": 0,
+          "incassato": 668149877,
+          "previsioneDefinitiva": 300000000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 17,
+          "paginaDenominazione": 16,
+          "partiteDiGiro": false,
+          "accertato": 116727398,
+          "incassatoCompetenza": 30543226,
+          "incassatoResidui": 24192,
+          "incassato": 30567418,
+          "previsioneDefinitiva": 90000000
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 31854039,
+          "incassatoCompetenza": 31450607,
+          "incassatoResidui": 845897,
+          "incassato": 32296504,
+          "previsioneDefinitiva": 11500000
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 445592818,
+          "incassatoCompetenza": 445592818,
+          "incassatoResidui": 0,
+          "incassato": 445592818,
+          "previsioneDefinitiva": 443000000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 1669259307,
+          "incassatoCompetenza": 1669259307,
+          "incassatoResidui": 0,
+          "incassato": 1669259307,
+          "previsioneDefinitiva": 1508100000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 19,
+          "paginaDenominazione": 18,
+          "partiteDiGiro": false,
+          "accertato": 540317996,
+          "incassatoCompetenza": 40317996,
+          "incassatoResidui": 0,
+          "incassato": 40317996,
+          "previsioneDefinitiva": 542000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 8504245,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 9553386,
+          "incassato": 9553386,
+          "previsioneDefinitiva": 8504245
+        },
+        "4005": {
+          "nome": "Contributi dal Bilancio dello Stato per altri enti e organi",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 368524725,
+          "incassatoCompetenza": 367500000,
+          "incassatoResidui": 1082627,
+          "incassato": 368582627,
+          "previsioneDefinitiva": 368524725
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 21,
+          "paginaDenominazione": 20,
+          "partiteDiGiro": true,
+          "accertato": 3062373106,
+          "incassatoCompetenza": 3062373106,
+          "incassatoResidui": 20532,
+          "incassato": 3062393638,
+          "previsioneDefinitiva": 3062373106
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 25422928220,
+          "incassatoCompetenza": 25422928220,
+          "incassatoResidui": 0,
+          "incassato": 25422928220,
+          "previsioneDefinitiva": 25422928220
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 1220384289,
+          "incassatoCompetenza": 1204984739,
+          "incassatoResidui": 14596385,
+          "incassato": 1219581124,
+          "previsioneDefinitiva": 1220384289
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 23,
+          "paginaDenominazione": 22,
+          "partiteDiGiro": true,
+          "accertato": 20744854,
+          "incassatoCompetenza": 5103429,
+          "incassatoResidui": 904340,
+          "incassato": 6007769,
+          "previsioneDefinitiva": 20744854
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 25,
+          "paginaDenominazione": 24,
+          "partiteDiGiro": true,
+          "accertato": 0,
+          "incassatoCompetenza": 0,
+          "incassatoResidui": 0,
+          "incassato": 0,
+          "previsioneDefinitiva": 0
+        }
+      }
+    },
+    "chiusura": {
+      "avanzoAmministrazioneIniziale": 42859904929,
+      "avanzoAmministrazioneFinale": 49670013972,
+      "risultatoCompetenza": 5306146457,
+      "residuiAttiviPregressiCancellati": 4119372,
+      "residuiPassiviPregressiCancellati": 1508081958,
+      "economieStanziamenti": 2117299328,
+      "residuiAttiviNuovi": 4123577884,
+      "residuiPassiviNuovi": 9921768642,
+      "residuiAttiviFinali": 5315899269,
+      "residuiPassiviFinali": 43996179843,
+      "fondoCassaFinale": 88350294546,
+      "fonti": {
+        "avanzoAmministrazioneIniziale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 10,
+          "pagine": [10, 14]
+        },
+        "avanzoAmministrazioneFinale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 10,
+          "pagine": [10, 55, 25, 14]
+        },
+        "risultatoCompetenza": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 10,
+          "pagine": [10, 55, 25]
+        },
+        "residuiAttiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 25
+        },
+        "residuiPassiviPregressiCancellati": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 55
+        },
+        "economieStanziamenti": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 51
+        },
+        "residuiAttiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 25
+        },
+        "residuiPassiviNuovi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 55
+        },
+        "residuiAttiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 25
+        },
+        "residuiPassiviFinali": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 55
+        },
+        "fondoCassaFinale": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 14,
+          "pagine": [14, 25, 55]
+        },
+        "pagamentiComplessivi": {
+          "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+          "pagina": 55
+        }
+      },
+      "pagamentiComplessivi": 121471881984
+    },
+    "riclassificazioneFunzionale": {
+      "fonte": {
+        "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/007/INTERO.pdf",
+        "pagina": 60
+      },
+      "righe": [
+        {
+          "attivita": "Organi della Camera dei deputati",
+          "stanziamenti": 235929000,
+          "impegni": 234795826
+        },
+        {
+          "attivita": "Attività internazionale",
+          "stanziamenti": 9547000,
+          "impegni": 9569989
+        },
+        {
+          "attivita": "Attività per le relazioni esterne",
+          "stanziamenti": 17472000,
+          "impegni": 17221404
+        },
+        {
+          "attivita": "Attività di documentazione",
+          "stanziamenti": 31289580,
+          "impegni": 30421954
+        },
+        {
+          "attivita": "Attività amministrativa",
+          "stanziamenti": 83314000,
+          "impegni": 84270354
+        },
+        {
+          "attivita": "Custodia, mantenimento e valorizzazione delle sedi",
+          "stanziamenti": 61609000,
+          "impegni": 57176614
+        },
+        {
+          "attivita": "Spese generali",
+          "stanziamenti": 71015000,
+          "impegni": 72306446
+        },
+        {
+          "attivita": "Attività previdenziale",
+          "stanziamenti": 459139000,
+          "impegni": 454821000
+        },
+        {
+          "attivita": "Poste finanziarie",
+          "stanziamenti": 10742000,
+          "impegni": 0
+        }
+      ],
+      "totali": {
+        "stanziamenti": 980056580,
+        "impegni": 960583587
+      },
+      "unita": "euro_arrotondati",
+      "scostamentiArrotondamento": {
+        "stanziamenti": 0,
+        "impegni": 0
+      }
     }
   },
   {
@@ -9890,7 +14736,9 @@
       "titolo": "III",
       "nome": "",
       "competenza": 99672341900,
-      "cassa": 143267972832
+      "cassa": 143267972832,
+      "fondoCassaIniziale": 88350294546,
+      "paginaFondoCassaIniziale": 12
     },
     "consuntivo": null,
     "fontePreventivo": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/008/008/INTERO.pdf",
@@ -10505,6 +15353,154 @@
           "cassa": 1000000
         },
         "consuntivo": null
+      }
+    },
+    "entrate": {
+      "preventivo": {
+        "1000": {
+          "nome": "Dotazione annuale",
+          "titolo": "I",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 94316000000,
+          "cassa": 94316000000
+        },
+        "1005": {
+          "nome": "Altre entrate",
+          "titolo": "I",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 63341900,
+          "cassa": 63341900
+        },
+        "2000": {
+          "nome": "Interessi attivi",
+          "titolo": "II",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 500000000,
+          "cassa": 3989030535
+        },
+        "2005": {
+          "nome": "Cessione di beni dell’Amministrazione",
+          "titolo": "II",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 13000000,
+          "cassa": 17287800
+        },
+        "2010": {
+          "nome": "Servizi resi dall’Amministrazione",
+          "titolo": "II",
+          "pagina": 12,
+          "partiteDiGiro": false,
+          "competenza": 14000000,
+          "cassa": 14002000
+        },
+        "2015": {
+          "nome": "Entrate varie",
+          "titolo": "II",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 9000000,
+          "cassa": 12100000
+        },
+        "2020": {
+          "nome": "Rimborsi a compensazione della spesa",
+          "titolo": "II",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 85000000,
+          "cassa": 294011222
+        },
+        "2025": {
+          "nome": "Recuperi vari",
+          "titolo": "II",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 6500000,
+          "cassa": 51500293
+        },
+        "3000": {
+          "nome": "Ritenute e contributi per il trattamento previdenziale dei deputati",
+          "titolo": "III",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 443000000,
+          "cassa": 443000000
+        },
+        "3005": {
+          "nome": "Ritenute e contributi per il trattamento pensionistico dei dipendenti",
+          "titolo": "III",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 1534200000,
+          "cassa": 1534200000
+        },
+        "3010": {
+          "nome": "Rimborsi per assegni vitalizi erogati per altre istituzioni",
+          "titolo": "III",
+          "pagina": 13,
+          "partiteDiGiro": false,
+          "competenza": 542000000,
+          "cassa": 2042000000
+        },
+        "4000": {
+          "nome": "Contributi pubblici ai partiti e movimenti politici e ai comitati promotori di referendum",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 0,
+          "cassa": 8504245
+        },
+        "4005": {
+          "nome": "Contributi dal Bilancio dello Stato per altri enti e organi",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 367500000,
+          "cassa": 368524725
+        },
+        "4010": {
+          "nome": "Ritenute previdenziali ed assistenziali",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 3218500000,
+          "cassa": 3218500000
+        },
+        "4015": {
+          "nome": "Ritenute fiscali",
+          "titolo": "IV",
+          "pagina": 14,
+          "partiteDiGiro": true,
+          "competenza": 25732500000,
+          "cassa": 25732500000
+        },
+        "4020": {
+          "nome": "Ritenute varie da versare a soggetti diversi",
+          "titolo": "IV",
+          "pagina": 15,
+          "partiteDiGiro": true,
+          "competenza": 1075900000,
+          "cassa": 1091299550
+        },
+        "4025": {
+          "nome": "Beni e servizi per conto terzi",
+          "titolo": "IV",
+          "pagina": 15,
+          "partiteDiGiro": true,
+          "competenza": 35700000,
+          "cassa": 76238899
+        },
+        "4030": {
+          "nome": "Incassi e pagamenti di somme non dovute",
+          "titolo": "IV",
+          "pagina": 15,
+          "partiteDiGiro": true,
+          "competenza": 1000000,
+          "cassa": 1000000
+        }
       }
     }
   }

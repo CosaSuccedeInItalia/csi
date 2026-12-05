@@ -3,13 +3,29 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { Difference, money } from '../amounts';
+import { money } from '../amounts';
+import { CameraClosing } from '../camera-closing';
 import { BudgetGuide } from '../budget-guide';
-import { AnnualSummary } from '../annual-summary';
-import { loadCameraSnapshot, type BudgetYear, type CameraSnapshot } from '../camera-data';
+import {
+  BudgetDocumentLinks,
+  BudgetPageHeader,
+  ForecastBudgetSummary,
+  ForecastChapterHighlights,
+} from '../budget-comparison';
+import { AnnualBudgetOverview, AnnualSummary } from '../annual-summary';
+import { BudgetFlowCard } from '../budget-flow-card';
+import {
+  getCameraIncomeTotal,
+  getCameraStateFunding,
+  loadCameraSnapshot,
+  type BudgetYear,
+  type CameraSnapshot,
+} from '../camera-data';
+import { CameraFunctionalSpendingTable } from '../camera-functional-spending';
+import { CameraIncome } from '../camera-income';
 import explanations from '../camera-spiegazioni.json';
 import { ChapterDisclosure, ChapterGrid } from '../chapter-grid';
-import { Consuntivo2025, Consuntivo2025Summary } from '../consuntivo-2025';
+import { CameraClosedBudget } from '../consuntivo-2025';
 import { ExplanationTooltip } from '../explanation-tooltip';
 import { SpendingChart, type SpendingItem } from '../spending-chart';
 
@@ -28,22 +44,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Sources({ entry, previous }: { entry: BudgetYear; previous?: BudgetYear }) {
   const actual = previous ?? entry;
   return (
-    <div className="flex flex-wrap gap-4 text-sm">
-      <a
-        className="underline underline-offset-4"
-        href={`${entry.fontePreventivo}#page=${entry.preventivo.pagina}`}
-      >
-        Preventivo {entry.anno} (PDF)
-      </a>
-      {actual.fonteConsuntivo && actual.consuntivo && (
-        <a
-          className="underline underline-offset-4"
-          href={`${actual.fonteConsuntivo}#page=${actual.consuntivo.pagina}`}
-        >
-          Consuntivo {actual.anno} (PDF)
-        </a>
-      )}
-    </div>
+    <BudgetDocumentLinks
+      sources={[
+        {
+          label: `Preventivo ${entry.anno} (PDF)`,
+          href: `${entry.fontePreventivo}#page=${entry.preventivo.pagina}`,
+        },
+        {
+          label: `Consuntivo ${actual.anno} (PDF)`,
+          href:
+            actual.fonteConsuntivo && actual.consuntivo
+              ? `${actual.fonteConsuntivo}#page=${actual.consuntivo.pagina}`
+              : null,
+        },
+      ]}
+    />
   );
 }
 
@@ -78,28 +93,6 @@ function Chapters({
       };
     })
     .filter((chapter) => chapter !== null);
-  const ranked = chapters
-    .filter(
-      ({ record, before, after }) => record.titolo !== 'IV' && before != null && after != null,
-    )
-    .map((chapter) => ({ ...chapter, delta: chapter.after! - chapter.before! }));
-  const highlights = [
-    {
-      label: 'Maggiori aumenti previsti',
-      items: ranked
-        .filter(({ delta }) => delta > 0)
-        .sort((a, b) => b.delta - a.delta)
-        .slice(0, 3),
-    },
-    {
-      label: 'Maggiori cali previsti',
-      items: ranked
-        .filter(({ delta }) => delta < 0)
-        .sort((a, b) => a.delta - b.delta)
-        .slice(0, 3),
-    },
-  ];
-
   return (
     <section aria-labelledby="annual-chapters" className="grid gap-4">
       <div>
@@ -111,7 +104,7 @@ function Chapters({
         <p className="text-sm text-muted-foreground">
           {previous
             ? `La differenza indica quanto il preventivo ${entry.anno} si discosta dagli impegni ${previous.anno}.`
-            : 'Il confronto usa la previsione di cassa e i pagamenti del consuntivo dello stesso anno. I totali del riepilogo coprono i titoli I–III.'}
+            : 'Il confronto usa la previsione iniziale di cassa e i pagamenti dello stesso anno. La parte rimasta sotto la previsione può comprendere importi ancora da pagare.'}
         </p>
         <p className="mt-1 text-sm text-muted-foreground">
           Il preventivo indica quanto si prevede di spendere. Un impegno registra un obbligo di
@@ -119,28 +112,23 @@ function Chapters({
         </p>
       </div>
       {previous && (
-        <div className="grid gap-3 md:grid-cols-2">
-          {highlights.map(({ label, items }) => (
-            <article key={label} className="camera-budget-panel">
-              <h3 className="text-sm font-semibold">{label}</h3>
-              <ul className="mt-2 divide-y divide-border">
-                {items.map(({ code, record, before, after }) => (
-                  <li key={code} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                    <a className="text-sm underline underline-offset-4" href={`#capitolo-${code}`}>
-                      {knownChapters.get(code)?.nome ?? record.nome}
-                    </a>
-                    <Difference before={before} after={after} />
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+        <ForecastChapterHighlights
+          chapters={chapters
+            .filter(({ record }) => record.titolo !== 'IV')
+            .map(({ code, record, before, after }) => ({
+              anchor: `capitolo-${code}`,
+              label: knownChapters.get(code)?.nome ?? record.nome,
+              before,
+              after,
+            }))}
+        />
       )}
       <ChapterGrid
         year={entry.anno}
-        beforeLabel={previous ? `Impegni ${previous.anno}` : 'Preventivo in cassa'}
+        beforeLabel={previous ? `Impegni ${previous.anno}` : 'Previsione iniziale di cassa'}
         afterLabel={previous ? `Stanziamento ${entry.anno}` : 'Pagato'}
+        requireCompleteGroup
+        showComparableSubtotal
         groups={titles.map((title) => ({
           id: title,
           label: data.titoli[title],
@@ -285,14 +273,14 @@ export default async function AnnualBudgetPage({ params }: Props) {
   const entry = storico.find((item) => String(item.anno) === anno);
   if (!entry) notFound();
 
-  const previous =
-    entry.consuntivo === null
-      ? storico.find(({ anno: year }) => year === entry.anno - 1)
-      : undefined;
+  const priorYear = storico.find((item) => item.anno === entry.anno - 1);
+  const previous = entry.consuntivo === null ? priorYear : undefined;
   const before = inEuros(previous?.consuntivo?.impegni);
   const after = inEuros(entry.preventivo.competenza);
   const forecast = entry.consuntivo === null;
-  const priorYear = storico.find((item) => item.anno === entry.anno - 1);
+  const unpaid = entry.consuntivo?.impegniDaPagare;
+  const funding = getCameraStateFunding(entry);
+  const incomeDocument = forecast ? entry.fontePreventivo : entry.fonteConsuntivo;
   const priorItems = Object.entries(priorYear?.capitoli ?? {}).flatMap(
     ([code, chapter]): SpendingItem[] => {
       const record = chapter?.consuntivo;
@@ -325,95 +313,152 @@ export default async function AnnualBudgetPage({ params }: Props) {
   return (
     <div className="camera-budget">
       <div className="grid gap-2">
-        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-          <div className="camera-budget-heading">
-            <Link href="/economia" className="text-sm underline underline-offset-4">
-              ← Tutti gli anni
-            </Link>
-            <h1 className="mt-2">Bilancio {entry.anno} della Camera dei deputati</h1>
-            {previous ? (
-              <p>
-                Preventivo {entry.anno} · Spese previste. Il consuntivo {entry.anno} non è ancora
-                disponibile.
-              </p>
-            ) : (
-              <p>
-                Preventivo e consuntivo {entry.anno} · Funzionamento, investimenti e previdenza nei
-                totali.
-              </p>
-            )}
-            <p>
-              Spese dirette per il mandato parlamentare e per il personale dell’Amministrazione. Le
-              pensioni, i vitalizi e il personale esterno sono contabilizzati separatamente.
-            </p>
-          </div>
-          <BudgetGuide snapshot={snapshot} year={entry.anno} />
-        </header>
+        <BudgetPageHeader
+          backHref="/economia"
+          title={`Bilancio ${entry.anno} della Camera dei deputati`}
+          description={
+            previous
+              ? `Preventivo ${entry.anno} · Spese previste. Il consuntivo ${entry.anno} non è ancora disponibile.`
+              : `Preventivo e consuntivo ${entry.anno} · Funzionamento, investimenti e previdenza nei totali.`
+          }
+          context="Spese dirette per il mandato parlamentare e per il personale dell’Amministrazione. Le pensioni, i vitalizi e il personale esterno sono contabilizzati separatamente."
+          guide={<BudgetGuide snapshot={snapshot} year={entry.anno} />}
+        />
 
         <CameraStaff entry={entry} />
       </div>
 
-      <div className="grid gap-3 xl:grid-cols-[minmax(14rem,1fr)_minmax(0,4fr)]">
-        {previous ? (
-          <section className="camera-budget-panel grid gap-2">
-            <h2 className="text-base font-semibold">Spese previste per il {entry.anno}</h2>
-            <p className="text-2xl font-semibold tabular-nums">{money(after)}</p>
-            <p className="text-sm text-muted-foreground">
-              Impegni registrati nel consuntivo {previous.anno} {money(before)}. Entrambi i totali
-              coprono i titoli I–III.
+      <BudgetFlowCard
+        description={`${forecast ? 'Preventivo di cassa' : 'Consuntivo di cassa'} · funzionamento, investimenti e previdenza (titoli I–III). Flussi per conto di terzi esclusi.`}
+        balanceLabel={forecast ? 'Saldo di cassa previsto' : 'Saldo di cassa'}
+        income={{
+          label: forecast ? 'Incassi previsti' : 'Entrate incassate',
+          cents: getCameraIncomeTotal(entry),
+          source: forecast ? entry.fontePreventivo : entry.fonteConsuntivo,
+        }}
+        spending={{
+          label: forecast ? 'Pagamenti previsti' : 'Spese pagate',
+          cents: forecast ? entry.preventivo.cassa : (entry.consuntivo?.pagato ?? null),
+          source: forecast
+            ? `${entry.fontePreventivo}#page=${entry.preventivo.pagina}`
+            : entry.consuntivo && entry.fonteConsuntivo
+              ? `${entry.fonteConsuntivo}#page=${entry.consuntivo.pagina}`
+              : null,
+        }}
+        note={
+          <>
+            {funding && (
+              <p>
+                <strong className="text-foreground">{money(funding.cents / 100)}</strong>{' '}
+                {forecast
+                  ? 'di finanziamento ordinario previsto dallo Stato.'
+                  : 'di finanziamento ordinario incassato dallo Stato.'}{' '}
+                {incomeDocument && (
+                  <a
+                    className="underline underline-offset-4"
+                    href={`${incomeDocument}#page=${funding.page}`}
+                  >
+                    Fonte PDF
+                  </a>
+                )}
+              </p>
+            )}
+            <p>
+              {forecast
+                ? 'Il saldo confronta i flussi previsti dell’anno. La liquidità già disponibile a inizio anno è esposta a parte.'
+                : 'Il saldo di cassa misura i movimenti dell’anno. Per capire quanto resta disponibile contano anche le spese già impegnate e le altre poste di chiusura.'}{' '}
+              <a className="underline underline-offset-4" href="#chiusura-anno">
+                {forecast ? 'Risorse di partenza' : 'Vedi come si è chiuso l’anno'}
+              </a>
             </p>
-            <div>
-              <Difference before={before} after={after} />
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Lo stanziamento indica quanto la Camera prevede di destinare a spese dell’anno. Gli
-              impegni sono gli obblighi di spesa registrati nel {previous.anno}.
-            </p>
-          </section>
-        ) : (
-          <AnnualSummary entry={entry} history={storico} />
-        )}
+            {unpaid != null && (
+              <p>
+                <strong className="text-foreground">
+                  {money(unpaid / 100)} di impegni dell’anno ancora da pagare a fine {entry.anno}.
+                </strong>{' '}
+                Comprende funzionamento, investimenti e previdenza. Il totale che include le partite
+                di giro è nel quadro di chiusura.
+              </p>
+            )}
+          </>
+        }
+      />
 
-        <SpendingChart
-          items={spendingItems}
-          priorItems={priorItems}
-          forecast={forecast}
-          year={entry.anno}
-        />
-      </div>
-
+      <AnnualBudgetOverview
+        summary={
+          previous ? (
+            <ForecastBudgetSummary
+              year={entry.anno}
+              before={before}
+              after={after}
+              reference={`Impegni registrati nel consuntivo ${previous.anno} ${money(before)}. Entrambi i totali coprono i titoli I–III.`}
+              description={`Lo stanziamento indica quanto la Camera prevede di destinare a spese dell’anno. Gli impegni sono gli obblighi di spesa registrati nel ${previous.anno}.`}
+            />
+          ) : (
+            <AnnualSummary entry={entry} history={storico} />
+          )
+        }
+        chart={
+          <SpendingChart
+            items={spendingItems}
+            priorItems={priorItems}
+            officialTotal={forecast ? entry.preventivo.competenza : entry.consuntivo?.pagato}
+            forecast={forecast}
+            year={entry.anno}
+            measureLabel={forecast ? 'Stanziamenti per le spese dell’anno' : undefined}
+            amountLabel={forecast ? 'Stanziamento di competenza' : undefined}
+            comparisonNote={
+              forecast
+                ? 'Confronto con gli impegni del consuntivo precedente, limitato alle spese di competenza.'
+                : undefined
+            }
+          />
+        }
+        closing={<CameraClosing entry={entry} />}
+      />
       <Sources entry={entry} previous={previous} />
-      {entry.anno === 2024 && (
-        <Link
-          className="text-sm underline underline-offset-4"
-          href="/economia/2025#confronto-consuntivi"
-        >
-          Confronto 2024–2025 per sottovoce
-        </Link>
+      {(entry.entrate || entry.riclassificazioneFunzionale) && (
+        <nav aria-label="Altri prospetti" className="flex flex-wrap gap-4 text-sm">
+          {entry.entrate && (
+            <a className="underline underline-offset-4" href="#camera-entrate">
+              Entrate per capitolo
+            </a>
+          )}
+          {entry.riclassificazioneFunzionale && (
+            <a className="underline underline-offset-4" href="#camera-attivita">
+              Spesa per attività
+            </a>
+          )}
+        </nav>
       )}
-      {entry.anno === 2025 && (
-        <div className="flex flex-wrap gap-4 text-sm">
-          <a className="underline underline-offset-4" href="#confronto-consuntivi">
-            Confronto 2024–2025 per sottovoce
-          </a>
-          <Link className="underline underline-offset-4" href="/economia/2026">
-            Confronto con il preventivo 2026
-          </Link>
-        </div>
+      {forecast ? (
+        <Chapters entry={entry} previous={previous} data={comparison} />
+      ) : (
+        <>
+          <div className="flex flex-wrap gap-4 text-sm">
+            <a className="underline underline-offset-4" href="#confronto-consuntivi">
+              {priorYear
+                ? `Confronto ${priorYear.anno}–${entry.anno} per capitolo`
+                : 'Impegni per capitolo'}
+            </a>
+            {storico.some(({ anno, consuntivo }) => anno === entry.anno + 1 && !consuntivo) && (
+              <Link className="underline underline-offset-4" href={`/economia/${entry.anno + 1}`}>
+                Confronto con il preventivo {entry.anno + 1}
+              </Link>
+            )}
+          </div>
+          <CameraClosedBudget
+            entry={entry}
+            previous={priorYear}
+            data={comparison}
+            annual={<Chapters entry={entry} data={comparison} />}
+          />
+        </>
       )}
-      {entry.anno === 2025 && (
-        <section className="grid gap-4">
-          <h2 className="text-lg font-semibold">Consuntivo 2025 e confronto con il 2024</h2>
-          <Consuntivo2025Summary data={comparison} />
-        </section>
+      {entry.riclassificazioneFunzionale && (
+        <CameraFunctionalSpendingTable data={entry.riclassificazioneFunzionale} />
       )}
-      <Chapters entry={entry} previous={previous} data={comparison} />
-      {entry.anno === 2025 && (
-        <section id="confronto-consuntivi" className="grid scroll-mt-24 gap-4">
-          <h2 className="text-lg font-semibold">Impegni dei consuntivi 2024 e 2025</h2>
-          <Consuntivo2025 data={comparison} />
-        </section>
-      )}
+      <CameraIncome entry={entry} previous={priorYear} />
     </div>
   );
 }

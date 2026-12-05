@@ -8,6 +8,10 @@ from urllib.request import urlopen
 
 import pymupdf
 
+from functional_spend import parse_functional_spend
+from income import parse_income
+from settlement import parse_opening_cash, parse_settlement
+
 TRANSPARENCY = "https://trasparenza.camera.it/bilancio-della-camera"
 INDEX = "https://documenti.camera.it/_dati/leg{}/lavori/documentiparlamentari/indiceetesti/008/elenco.htm"
 HOST = "documenti.camera.it"
@@ -178,7 +182,8 @@ def parse_pdf(body, year, actual, shifted=False):
                         value = cell(aligned, 170, 260) if shifted else cell(aligned, 140, 237)
                         current["impegni"] = cents(value or "-")
                     else:
-                        current["pagato"] = cents(cell(aligned, 242, 341) or "-")
+                        value = cell(aligned, 290, 389) if shifted else cell(aligned, 242, 341)
+                        current["pagato"] = cents(value or "-")
                         current["pagina"] = i + 2
                         current = None
     fields = ("impegni", "pagato") if actual else ("competenza", "cassa")
@@ -192,28 +197,124 @@ def parse_pdf(body, year, actual, shifted=False):
     return chapters, total
 
 
+def unpaid_commitments(body, total):
+    with pymupdf.open(stream=body, filetype="pdf") as doc:
+        page = total["pagina"]
+        left, right = doc[page - 2], doc[page - 1]
+        rows = row_words(left)
+        heading = re.compile(r"^TOTALE TITOLI I\s*,\s*II\s*,?\s*E\s+III(?:\s+RS\b|$)", re.I)
+        positions = [y for y, words in rows if heading.match(" ".join(word[4] for word in words))]
+        if len(positions) != 1:
+            raise ValueError("Totale titoli I–III delle spese non individuato")
+        markers = [
+            y for y, words in rows
+            if 0 < y - positions[0] < 25 and any(word[4] == "CP" for word in words)
+        ]
+        if len(markers) != 1:
+            raise ValueError("Riga di competenza del totale spese non individuata")
+        y, figures = min(row_words(right), key=lambda row: abs(row[0] - markers[0]))
+        if abs(y - markers[0]) > 4:
+            raise ValueError("Importi del totale di competenza non allineati")
+        values = [cents(word[4]) for word in figures]
+        if len(values) != 5 or values[1] != total["impegni"] or values[1] - values[2] != values[4]:
+            raise ValueError("Residui di competenza e impegni del totale I–III non riconciliati")
+        return values[4]
+
+
 def collect(history, documents):
     rows = {entry["anno"]: entry for entry in history}
+    documents = dict(documents)
+    for year, row in rows.items():
+        for actual, source in ((False, "fontePreventivo"), (True, "fonteConsuntivo")):
+            url = row.get(source)
+            if url:
+                parsed = urlsplit(url)
+                if parsed.scheme == "https" and parsed.hostname == HOST and PDF_PATH.fullmatch(parsed.path):
+                    documents.setdefault((year, actual), url)
     imported = []
+    detail_errors = []
     for (year, actual), url in sorted(documents.items()):
         source = "fonteConsuntivo" if actual else "fontePreventivo"
         kind = "consuntivo" if actual else "preventivo"
         row = rows.get(year)
-        if row and row[source] and pdf_key(row[source]) == pdf_key(url):
+        same_document = bool(row and row.get(source) and pdf_key(row[source]) == pdf_key(url))
+        needs_income = not same_document or not row.get("entrate", {}).get(kind)
+        needs_unpaid = actual and (not same_document or row[kind].get("impegniDaPagare") is None)
+        needs_settlement = actual and (not same_document or (row.get("chiusura") or {}).get("pagamentiComplessivi") is None)
+        needs_functional_spend = actual and (not same_document or not row.get("riclassificazioneFunzionale"))
+        needs_opening_cash = not actual and (not same_document or row[kind].get("fondoCassaIniziale") is None)
+        if not (needs_income or needs_unpaid or needs_settlement or needs_functional_spend or needs_opening_cash):
             continue
         if actual and not row:
             raise ValueError(f"Consuntivo {year} senza preventivo")
-        body, _ = download(url, 90_000_000)
-        chapters, total = parse_pdf(body, year, actual, shifted=pdf_key(url).endswith("/leg19/lavori/documentiparlamentari/indiceetesti/008/001/intero.pdf"))
-        row = rows.setdefault(year, {"anno": year, "consuntivo": None, "fonteConsuntivo": None, "capitoli": {}})
-        row[source], row[kind] = url, total
-        for code in sorted(set(row["capitoli"]) | set(chapters)):
-            pair = row["capitoli"].setdefault(code, {"preventivo": None, "consuntivo": None})
-            pair[kind] = chapters.get(code)
-            if not pair["preventivo"] and not pair["consuntivo"]:
-                del row["capitoli"][code]
-        imported.append(url)
-    return {"history": [rows[year] for year in sorted(rows)], "imported": imported}
+        try:
+            body, _ = download(url, 90_000_000)
+        except (OSError, ValueError) as exc:
+            if not same_document:
+                raise
+            detail_errors.append(f"{year} {kind}: {exc}")
+            continue
+
+        changed = not same_document
+        if changed:
+            chapters, total = parse_pdf(body, year, actual, shifted=pdf_key(url).endswith("/leg19/lavori/documentiparlamentari/indiceetesti/008/001/intero.pdf"))
+            row = rows.setdefault(year, {"anno": year, "consuntivo": None, "fonteConsuntivo": None, "capitoli": {}})
+            row[source], row[kind] = url, total
+            if row.get("entrate"):
+                row["entrate"].pop(kind, None)
+            if actual:
+                row.pop("chiusura", None)
+                row.pop("riclassificazioneFunzionale", None)
+            for code in sorted(set(row["capitoli"]) | set(chapters)):
+                pair = row["capitoli"].setdefault(code, {"preventivo": None, "consuntivo": None})
+                pair[kind] = chapters.get(code)
+                if not pair["preventivo"] and not pair["consuntivo"]:
+                    del row["capitoli"][code]
+
+        if needs_income:
+            try:
+                row.setdefault("entrate", {})[kind] = parse_income(body, year, actual)
+                changed = True
+            except (ValueError, pymupdf.FileDataError) as exc:
+                detail_errors.append(f"{year} {kind}, entrate: {exc}")
+        if needs_unpaid:
+            try:
+                row[kind]["impegniDaPagare"] = unpaid_commitments(body, row[kind])
+                changed = True
+            except (ValueError, pymupdf.FileDataError) as exc:
+                detail_errors.append(f"{year} {kind}, residui di competenza: {exc}")
+        if needs_settlement:
+            try:
+                verified = parse_settlement(body, year, row[source], row[kind]["impegni"], row[kind]["pagato"])
+                if row.get("chiusura"):
+                    row["chiusura"]["pagamentiComplessivi"] = verified["pagamentiComplessivi"]
+                    row["chiusura"].setdefault("fonti", {})["pagamentiComplessivi"] = verified["fonti"]["pagamentiComplessivi"]
+                else:
+                    row["chiusura"] = verified
+                changed = True
+            except (ValueError, pymupdf.FileDataError) as exc:
+                detail_errors.append(f"{year} {kind}, chiusura dell'esercizio: {exc}")
+        if needs_functional_spend:
+            try:
+                row["riclassificazioneFunzionale"] = parse_functional_spend(
+                    body, year, row[source], (row.get("preventivo") or {}).get("competenza"), row[kind]["impegni"]
+                )
+                changed = True
+            except (ValueError, pymupdf.FileDataError) as exc:
+                detail_errors.append(f"{year} {kind}, riclassificazione funzionale: {exc}")
+        if needs_opening_cash:
+            try:
+                row[kind].update(parse_opening_cash(body))
+                changed = True
+            except (ValueError, pymupdf.FileDataError) as exc:
+                detail_errors.append(f"{year} {kind}, fondo cassa iniziale: {exc}")
+        if changed:
+            imported.append(url)
+    return {
+        "history": [rows[year] for year in sorted(rows)],
+        "imported": imported,
+        "detailErrors": detail_errors,
+    }
 
 
 if __name__ == "__main__":

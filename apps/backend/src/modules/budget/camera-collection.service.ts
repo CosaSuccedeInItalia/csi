@@ -7,7 +7,33 @@ import { errorMessage } from '../../common/sanitize';
 const daily = 24 * 60 * 60 * 1000;
 const retry = 60 * 60 * 1000;
 
-type Collection = { history: Prisma.InputJsonArray; imported: string[] };
+type Collection = { history: Prisma.InputJsonArray; imported: string[]; detailErrors: string[] };
+
+function updateComparisonPayments(comparison: Prisma.JsonValue, history: Prisma.InputJsonArray) {
+  const data = comparison as {
+    fonti?: Record<string, { url: string }>;
+    totali_verificati?: Record<string, { pagamenti_totali: number }>;
+  } | null;
+  if (!data?.fonti || !data.totali_verificati) return false;
+
+  let changed = false;
+  for (const entry of history) {
+    if (!entry || typeof entry !== 'object') continue;
+    const { anno, fonteConsuntivo, chiusura } = entry as {
+      anno: number;
+      fonteConsuntivo?: string;
+      chiusura?: { pagamentiComplessivi?: number };
+    };
+    const paid = chiusura?.pagamentiComplessivi;
+    const totals = data.totali_verificati[anno];
+    if (!totals || paid === undefined || !Number.isSafeInteger(paid)) continue;
+    if (!fonteConsuntivo || data.fonti[anno]?.url !== fonteConsuntivo) continue;
+    if (totals.pagamenti_totali === paid / 100) continue;
+    totals.pagamenti_totali = paid / 100;
+    changed = true;
+  }
+  return changed;
+}
 
 @Injectable()
 export class CameraCollectionService implements OnModuleInit, OnModuleDestroy {
@@ -41,7 +67,15 @@ export class CameraCollectionService implements OnModuleInit, OnModuleDestroy {
       }
 
       const result = await this.collect(current.history);
-      if (result.imported.length === 0) {
+      if (result.detailErrors.length > 0) {
+        delay = retry;
+        const examples = result.detailErrors.slice(0, 3).join(' | ');
+        this.logger.warn(
+          `Dettagli dei bilanci da riprovare (${result.detailErrors.length}): ${examples}`,
+        );
+      }
+      const comparisonUpdated = updateComparisonPayments(current.comparison, result.history);
+      if (result.imported.length === 0 && !comparisonUpdated) {
         this.logger.log('Indice Camera verificato: nessun nuovo documento');
         return;
       }
@@ -63,8 +97,10 @@ export class CameraCollectionService implements OnModuleInit, OnModuleDestroy {
         return true;
       });
 
-      if (imported) {
+      if (imported && result.imported.length > 0) {
         this.logger.log(`Nuova raccolta Camera importata (${result.imported.length} documenti)`);
+      } else if (imported) {
+        this.logger.log('Totali dei pagamenti del confronto Camera aggiornati');
       } else {
         delay = retry;
       }

@@ -6,16 +6,64 @@ import comparison from './camera-consuntivo.json';
 import history from './camera-storico.json';
 
 type Amounts = { nome: string; titolo: string; pagina: number };
-type Forecast = Amounts & { competenza: number; cassa: number };
+type Forecast = Amounts & {
+  competenza: number;
+  cassa: number;
+  fondoCassaIniziale?: number;
+  paginaFondoCassaIniziale?: number;
+};
 type Actual = Amounts & { impegni: number; pagato: number };
+
+type IncomeForecast = Forecast & { partiteDiGiro: boolean };
+type IncomeActual = Amounts & {
+  partiteDiGiro: boolean;
+  accertato: number;
+  incassatoCompetenza: number;
+  incassatoResidui: number;
+  incassato: number;
+  incassatoPubblicato?: number;
+  previsioneDefinitiva?: number;
+};
+
+export type CameraClosingMetric =
+  | 'avanzoAmministrazioneIniziale'
+  | 'avanzoAmministrazioneFinale'
+  | 'fondoCassaFinale'
+  | 'pagamentiComplessivi'
+  | 'risultatoCompetenza'
+  | 'residuiAttiviPregressiCancellati'
+  | 'residuiPassiviPregressiCancellati'
+  | 'economieStanziamenti'
+  | 'residuiAttiviNuovi'
+  | 'residuiPassiviNuovi'
+  | 'residuiAttiviFinali'
+  | 'residuiPassiviFinali'
+  | 'impiegoAvanzo';
+
+type CameraClosing = Partial<Record<CameraClosingMetric, number>> & {
+  fonti?: Partial<Record<CameraClosingMetric, { url: string; pagina: number; pagine?: number[] }>>;
+};
+
+export type CameraFunctionalSpending = {
+  fonte: { url: string; pagina: number };
+  righe: { attivita: string; stanziamenti: number; impegni: number }[];
+  totali: { stanziamenti: number; impegni: number };
+  scostamentiArrotondamento?: { stanziamenti: number; impegni: number };
+};
 
 export type BudgetYear = {
   anno: number;
   preventivo: Forecast;
-  consuntivo: Actual | null;
+  consuntivo: (Actual & { impegniDaPagare?: number }) | null;
   fontePreventivo: string;
   fonteConsuntivo: string | null;
+  chiusura?: CameraClosing;
+  riclassificazioneFunzionale?: CameraFunctionalSpending;
   capitoli: Partial<Record<string, { preventivo: Forecast | null; consuntivo: Actual | null }>>;
+  entrate?: {
+    preventivo?: Partial<Record<string, IncomeForecast>>;
+    consuntivo?: Partial<Record<string, IncomeActual>>;
+  };
 };
 
 export type CameraSnapshot = {
@@ -24,8 +72,32 @@ export type CameraSnapshot = {
   comparison: typeof comparison;
 };
 
+export function getCameraStateFunding(entry: BudgetYear) {
+  const scheme = entry.consuntivo ? entry.entrate?.consuntivo : entry.entrate?.preventivo;
+  const funding = scheme?.['1000'];
+  return (
+    funding && {
+      cents: 'incassato' in funding ? funding.incassato : funding.cassa,
+      page: funding.pagina,
+    }
+  );
+}
+
+export function getCameraIncomeTotal(entry: BudgetYear) {
+  const income = entry.consuntivo ? entry.entrate?.consuntivo : entry.entrate?.preventivo;
+  const chapters = Object.values(income ?? {}).flatMap((chapter) =>
+    chapter && !chapter.partiteDiGiro ? [chapter] : [],
+  );
+  return chapters.length
+    ? chapters.reduce(
+        (total, chapter) => total + ('incassato' in chapter ? chapter.incassato : chapter.cassa),
+        0,
+      )
+    : null;
+}
+
 const bundled: CameraSnapshot = {
-  collectedAt: '2026-11-30T22:25:42+01:00',
+  collectedAt: '2026-12-04T23:46:53.459Z',
   history,
   comparison,
 };

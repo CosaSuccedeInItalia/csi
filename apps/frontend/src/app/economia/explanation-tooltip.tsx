@@ -1,8 +1,9 @@
 'use client';
 
 import { Popover } from '@base-ui/react/popover';
+import type { ReactNode } from 'react';
 
-export function ExplanationTooltip({ label, text }: { label: string; text: string }) {
+export function ExplanationTooltip({ label, text }: { label: string; text: ReactNode }) {
   return (
     <Popover.Root>
       <Popover.Trigger

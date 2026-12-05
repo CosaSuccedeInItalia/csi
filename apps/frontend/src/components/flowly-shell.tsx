@@ -94,17 +94,23 @@ export function FlowlyShell({
   const destinations = [
     { href: '/', label: 'Home', icon: 'home' },
     ...(showBudget
-      ? [{ href: '/economia', label: 'Bilancio della Camera', icon: 'wallet' } as const]
+      ? [{ href: '/economia', label: 'Bilanci di Camera e Senato', icon: 'wallet' } as const]
       : []),
     { href: '/stato', label: 'Stato dei servizi', icon: 'pulse' },
     { href: '/changelog', label: 'Changelog', icon: 'log' },
   ] as const;
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + '/');
+  const senateHref = '/economia/senato';
+  const senateActive = isActive(senateHref);
   const activeSection = destinations.find(({ href }) => isActive(href));
   const activeTitle =
     activeSection?.href === '/'
       ? 'CosaSuccedeInItalia'
-      : (activeSection?.label ?? 'CosaSuccedeInItalia');
+      : activeSection?.href === '/economia'
+        ? senateActive
+          ? 'Bilancio del Senato'
+          : 'Bilancio della Camera'
+        : (activeSection?.label ?? 'CosaSuccedeInItalia');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -128,7 +134,8 @@ export function FlowlyShell({
               href={href}
               className="flowly-rail-link"
               aria-label={label}
-              aria-current={isActive(href) ? 'page' : undefined}
+              aria-current={pathname === href && href !== '/economia' ? 'page' : undefined}
+              data-active={isActive(href) ? 'true' : undefined}
               data-tooltip={label}
             >
               <Icon name={icon} />
@@ -150,15 +157,31 @@ export function FlowlyShell({
 
         {activeSection && (
           <nav className="flowly-page-tabs" aria-label={`Sezione ${activeSection.label}`}>
-            <Link
-              href={activeSection.href}
-              aria-current={pathname === activeSection.href ? 'page' : undefined}
-            >
-              {activeSection.href === '/changelog' ? 'Versioni' : 'Panoramica'}
-            </Link>
-            {activeSection.href === '/economia' && pathname !== '/economia' && (
-              <Link href={pathname} aria-current="page">
-                {pathname.split('/').at(-1)}
+            {activeSection.href === '/economia' ? (
+              <>
+                <Link
+                  href="/economia"
+                  aria-current={
+                    senateActive ? undefined : pathname === '/economia' ? 'page' : 'location'
+                  }
+                >
+                  Camera
+                </Link>
+                <Link
+                  href={senateHref}
+                  aria-current={
+                    senateActive ? (pathname === senateHref ? 'page' : 'location') : undefined
+                  }
+                >
+                  Senato
+                </Link>
+              </>
+            ) : (
+              <Link
+                href={activeSection.href}
+                aria-current={pathname === activeSection.href ? 'page' : undefined}
+              >
+                {activeSection.href === '/changelog' ? 'Versioni' : 'Panoramica'}
               </Link>
             )}
           </nav>

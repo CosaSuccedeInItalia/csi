@@ -17,7 +17,27 @@ const icons = {
   change: 'M3 17h18M5 13l4-4 4 3 6-7m-4 0h4v4',
 };
 
-function MetricCard({
+export function AnnualBudgetOverview({
+  summary,
+  chart,
+  closing,
+}: {
+  summary: ReactNode;
+  chart: ReactNode;
+  closing: ReactNode;
+}) {
+  return (
+    <>
+      <div className="grid gap-3 xl:grid-cols-[minmax(14rem,1fr)_minmax(0,4fr)]">
+        {summary}
+        {chart}
+      </div>
+      {closing}
+    </>
+  );
+}
+
+export function BudgetMetricCard({
   label,
   value,
   tone,
@@ -113,18 +133,20 @@ export function AnnualSummary({
       aria-label="Riepilogo dell’anno"
       className="grid gap-3 md:grid-cols-3 xl:grid-cols-1 xl:auto-rows-fr"
     >
-      <MetricCard
-        label="Preventivato in cassa"
+      <BudgetMetricCard
+        label="Previsione iniziale di cassa"
         value={money(planned / 100)}
         tone="violet"
         icon="budget"
         trend={years.map((year) => ({ year: year.anno, value: year.preventivo.cassa }))}
         ratio={ratio == null ? null : Math.max(0, 1 - ratio)}
         caption={
-          ratio == null ? 'Previsione di cassa dell’anno' : 'del preventivo rimasto disponibile'
+          ratio == null
+            ? 'Pagamenti previsti, anche per impegni di anni precedenti'
+            : 'della previsione di cassa non utilizzata nell’anno'
         }
       />
-      <MetricCard
+      <BudgetMetricCard
         label="Effettivamente pagato"
         value={money(paid == null ? null : paid / 100)}
         tone="blue"
@@ -133,7 +155,7 @@ export function AnnualSummary({
         ratio={ratio}
         caption={ratio == null ? 'Pagamenti del consuntivo' : 'del preventivo di cassa pagato'}
       />
-      <MetricCard
+      <BudgetMetricCard
         label="Differenza dal preventivo"
         value={change(diff == null ? null : diff / 100)}
         tone={diff != null && diff > 0 ? 'red' : 'green'}
@@ -146,7 +168,7 @@ export function AnnualSummary({
             : diff > 0
               ? 'oltre la previsione di cassa'
               : diff < 0
-                ? 'al di sotto della previsione di cassa'
+                ? 'sotto la previsione di cassa. Può includere spese ancora da pagare.'
                 : 'scostamento dalla previsione di cassa'
         }
       >
@@ -158,7 +180,7 @@ export function AnnualSummary({
           previousLabel={`Preventivo ${entry.anno}`}
           currentLabel={`Pagamenti ${entry.anno}`}
         />
-      </MetricCard>
+      </BudgetMetricCard>
     </section>
   );
 }

@@ -5,13 +5,14 @@ import { useState } from 'react';
 import { AnnualVariation } from './annual-variation';
 import { money } from './amounts';
 
-const groups = [
+const cameraGroups = [
   { id: 'I', name: 'Funzionamento', color: '#09b8a6' },
   { id: 'II', name: 'Investimenti', color: '#efac13' },
   { id: 'III', name: 'Previdenza', color: '#8581ff' },
 ] as const;
 
 export type SpendingItem = { code: string; name: string; title: string; amount: number };
+export type SpendingGroup = { id: string; name: string; color: string };
 type Target = { group: string; code?: string };
 
 const share = new Intl.NumberFormat('it-IT', { style: 'percent', maximumFractionDigits: 2 });
@@ -32,20 +33,46 @@ const point = (angle: number, radius: number) => ({
 export function SpendingChart({
   items,
   priorItems,
+  comparableGroups,
+  officialTotal,
   forecast,
   year,
+  groups = cameraGroups,
+  title = 'Ripartizione delle spese',
+  measureLabel,
+  amountLabel,
+  comparisonNote,
+  perimeterNote,
+  titleId = 'annual-spending-chart',
+  note,
 }: {
   items: SpendingItem[];
   priorItems: SpendingItem[];
+  comparableGroups?: string[];
+  officialTotal?: number | null;
   forecast: boolean;
   year: number;
+  groups?: readonly SpendingGroup[];
+  title?: string;
+  measureLabel?: string;
+  amountLabel?: string;
+  comparisonNote?: string;
+  perimeterNote?: string;
+  titleId?: string;
+  note?: string;
 }) {
   const [hovered, setHovered] = useState<Target | null>(null);
   const [focused, setFocused] = useState<Target | null>(null);
   const [selected, setSelected] = useState<Target | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const active = hovered ?? focused ?? selected;
-  const total = items.reduce((sum, item) => sum + item.amount, 0);
+  const represented = items.reduce(
+    (sum, item) => (groups.some(({ id }) => id === item.title) ? sum + item.amount : sum),
+    0,
+  );
+  const total = officialTotal ?? represented;
+  const discrepancy = total - represented;
+  const shareBase = Math.max(total, represented);
   const maxAmount = Math.max(1, ...items.map(({ amount }) => amount));
   const slices = groups
     .map((group) => {
@@ -53,9 +80,10 @@ export function SpendingChart({
         .filter(({ title }) => title === group.id)
         .sort((a, b) => b.amount - a.amount);
       const priorChapters = priorItems.filter(({ title }) => title === group.id);
-      const previous = priorChapters.length
-        ? priorChapters.reduce((sum, item) => sum + item.amount, 0)
-        : null;
+      const previous =
+        priorChapters.length && (comparableGroups == null || comparableGroups.includes(group.id))
+          ? priorChapters.reduce((sum, item) => sum + item.amount, 0)
+          : null;
       return {
         ...group,
         chapters,
@@ -67,9 +95,9 @@ export function SpendingChart({
   const activeGroup = slices.find(({ id }) => id === active?.group);
   const activeItem = activeGroup?.chapters.find(({ code }) => code === active?.code);
   const amount = activeItem?.amount ?? activeGroup?.amount ?? total;
-  const basis = forecast ? 'Spesa prevista' : 'Spesa pagata';
+  const basis = measureLabel ?? (forecast ? 'Spesa prevista' : 'Spesa pagata');
   const label = activeItem?.name ?? activeGroup?.name ?? basis;
-  const ratio = (value: number) => share.format(total === 0 ? 0 : value / total);
+  const ratio = (value: number) => share.format(shareBase === 0 ? 0 : value / shareBase);
 
   function selectGroup(group: string) {
     const isOpen = expanded === group;
@@ -79,16 +107,17 @@ export function SpendingChart({
 
   return (
     <section
-      aria-labelledby="annual-spending-chart"
+      aria-labelledby={titleId}
       className="overflow-hidden rounded-xl border border-border bg-card"
     >
       <header className="border-b border-border px-4 py-3">
-        <h2 id="annual-spending-chart" className="text-base font-semibold">
-          Ripartizione delle spese
+        <h2 id={titleId} className="text-base font-semibold">
+          {title}
         </h2>
         <p className="text-sm text-muted-foreground">
           {basis} nel {year} per categoria e capitolo
         </p>
+        {note && <p className="text-xs text-muted-foreground">{note}</p>}
       </header>
       <div className="grid items-start gap-5 p-4 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
         <div
@@ -116,7 +145,7 @@ export function SpendingChart({
               />
             ))}
             {slices.map(({ id, color, chapters, amount: groupAmount }, index) => {
-              const radiansPerEuro = total === 0 ? 0 : (Math.PI * 2) / total;
+              const radiansPerEuro = shareBase === 0 ? 0 : (Math.PI * 2) / shareBase;
               const precedingAmount = slices
                 .slice(0, index)
                 .reduce((sum, slice) => sum + slice.amount, 0);
@@ -215,7 +244,9 @@ export function SpendingChart({
         <div className="min-w-0">
           <div className="flex items-center justify-between gap-3 border-b border-border pb-2 text-xs font-medium text-muted-foreground">
             <span>Voci di spesa</span>
-            <span className="ms-auto">{forecast ? 'Importo previsto' : 'Importo pagato'}</span>
+            <span className="ms-auto">
+              {amountLabel ?? (forecast ? 'Importo previsto' : 'Importo pagato')}
+            </span>
             <span className="w-24 shrink-0 text-right">Var. vs {year - 1}</span>
           </div>
           {slices.map(({ id, name, color, amount: groupAmount, chapters, previous }) => (
@@ -257,7 +288,7 @@ export function SpendingChart({
                   <AnnualVariation
                     year={year}
                     label={name}
-                    current={groupAmount}
+                    current={discrepancy === 0 ? groupAmount : null}
                     previous={previous}
                   />
                 </div>
@@ -303,18 +334,32 @@ export function SpendingChart({
               )}
             </div>
           ))}
+          {discrepancy > 0 && (
+            <div className="flex justify-between gap-3 border-b border-border px-2 py-3 text-sm text-muted-foreground">
+              <span>Quota senza dettaglio verificato · {ratio(discrepancy)} del totale</span>
+              <span className="shrink-0 tabular-nums">{money(discrepancy / 100)}</span>
+            </div>
+          )}
+          {discrepancy !== 0 && (
+            <p className="px-2 pt-2 text-xs text-muted-foreground">
+              {discrepancy > 0
+                ? `Il dettaglio del grafico copre il ${ratio(represented)} del totale ufficiale.`
+                : `Il dettaglio disponibile somma ${money(represented / 100)}. Le quote si riferiscono a questa somma, in attesa di riconciliazione con il totale ufficiale.`}
+            </p>
+          )}
           <div className="flex items-center justify-between gap-3 px-2 py-3 text-sm font-semibold">
-            <span>Totale</span>
+            <span>{officialTotal == null ? 'Totale' : 'Totale ufficiale'}</span>
             <span className="tabular-nums">{money(total / 100)}</span>
           </div>
           <p className="px-2 text-xs text-muted-foreground">
-            {forecast
-              ? 'Variazione rispetto agli impegni del consuntivo precedente.'
-              : 'Variazione rispetto ai pagamenti del consuntivo precedente.'}
+            {comparisonNote ??
+              (forecast
+                ? 'Variazione rispetto agli impegni del consuntivo precedente.'
+                : 'Variazione rispetto ai pagamenti del consuntivo precedente.')}
           </p>
           <p className="px-2 text-xs text-muted-foreground">
-            Perimetro dei titoli I–III. Gli archi mostrano le quote per categoria e le barre i
-            singoli capitoli con importi sopra zero.
+            {perimeterNote ??
+              'Perimetro dei titoli I–III. Gli archi mostrano le quote per categoria e le barre i singoli capitoli con importi sopra zero.'}
           </p>
         </div>
       </div>

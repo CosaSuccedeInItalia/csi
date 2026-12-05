@@ -142,11 +142,13 @@ Il worker cerca nuovi documenti dopo che in PostgreSQL è presente il primo snap
 ```bash
 docker compose cp apps/frontend/src/app/economia/camera-storico.json csi-backend:/tmp/camera-storico.json
 docker compose cp apps/frontend/src/app/economia/camera-consuntivo.json csi-backend:/tmp/camera-consuntivo.json
-docker compose exec -T csi-backend node prisma/import-camera-budget.mjs /tmp/camera-storico.json /tmp/camera-consuntivo.json 2026-11-30T22:25:42+01:00
+docker compose exec -T csi-backend node prisma/import-camera-budget.mjs /tmp/camera-storico.json /tmp/camera-consuntivo.json 2026-12-04T23:46:53.459Z
 curl -fsS http://localhost:3001/api/v1/bilanci/camera
 ```
 
-Per questi file usa la data di raccolta indicata nel comando. L’API deve restituire lo snapshot con `collectedAt` pari a `2026-11-30T21:25:42.000Z`, lo storico e il confronto per capitolo con le fonti. Un secondo import con lo stesso timestamp aggiorna la stessa riga. Il worker ritenta la raccolta automaticamente dopo l’import iniziale.
+Per questi file usa la data di raccolta indicata nel comando. L’API deve restituire lo snapshot con `collectedAt` pari a `2026-12-04T23:46:53.459Z`, lo storico e il confronto per capitolo con le fonti. Un secondo import con lo stesso timestamp aggiorna la stessa riga. Il worker ritenta la raccolta automaticamente dopo l’import iniziale.
+
+Lo storico include le entrate per capitolo, i fondi di cassa iniziali dei preventivi e gli impegni dell’anno ancora da pagare per i titoli I–III. La chiusura del consuntivo contiene avanzo, risultato di competenza, economie, cassa finale, residui e relative pagine dei PDF ufficiali. Le economie sugli stanziamenti riguardano i titoli I–III. La cassa finale e i residui generali includono le partite di giro. Il prospetto «Spesa per attività» conserva la riclassificazione funzionale, gli stanziamenti iniziali e gli impegni dei titoli I–III, in euro interi come nel PDF. Le fonti conservano la pagina del prospetto. Il worker verifica le quadrature, incluse le differenze di arrotondamento del prospetto funzionale, prima di riportare i valori in un nuovo snapshot. Eventuali prospetti da riprovare sono segnalati nei log.
 
 ## Changelog e tag
 

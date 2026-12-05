@@ -17,6 +17,8 @@ export function AnnualVariation({
   previous,
   previousLabel = String(year - 1),
   currentLabel = String(year),
+  positiveIsGreen = false,
+  neutral = false,
 }: {
   year: number;
   label: string;
@@ -24,25 +26,37 @@ export function AnnualVariation({
   previous: number | null;
   previousLabel?: string;
   currentLabel?: string;
+  positiveIsGreen?: boolean;
+  neutral?: boolean;
 }) {
-  if (current == null || previous == null) return <span aria-label="Dato non disponibile">—</span>;
+  if (current == null || previous == null) {
+    return (
+      <span
+        className="text-xs text-muted-foreground"
+        aria-label="Dato non disponibile"
+        title="Dato non disponibile"
+      >
+        N/D
+      </span>
+    );
+  }
 
   const delta = current - previous;
-  const rate = previous === 0 ? '—' : percent.format(delta / Math.abs(previous));
+  const rate = previous === 0 ? 'n.c.' : percent.format(delta / Math.abs(previous));
   const tone =
-    previous === 0 || delta === 0
+    neutral || previous === 0 || delta === 0
       ? 'border-border text-muted-foreground'
-      : delta < 0
+      : delta > 0 === positiveIsGreen
         ? 'border-green-500/30 bg-green-50 text-green-900 dark:bg-green-950/60 dark:text-emerald-300'
         : 'border-red-500/30 bg-red-50 text-red-900 dark:bg-red-950/60 dark:text-red-300';
   return (
     <Tooltip.Root>
       <Tooltip.Trigger
         type="button"
-        aria-label={`${label}, variazione rispetto ${previousLabel === String(year - 1) ? 'al' : 'a'} ${previousLabel}: ${rate}`}
+        aria-label={`${label}, variazione rispetto ${previousLabel === String(year - 1) ? 'al' : 'a'} ${previousLabel}: ${previous === 0 ? 'percentuale non calcolabile su base zero' : rate}`}
         className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-0.5 text-xs leading-none font-semibold tabular-nums hover:brightness-110 focus-visible:outline-2 focus-visible:outline-ring ${tone}`}
       >
-        {previous !== 0 && delta !== 0 && (
+        {!neutral && previous !== 0 && delta !== 0 && (
           <svg
             aria-hidden="true"
             width="12"
@@ -75,5 +89,40 @@ export function AnnualVariation({
         </Tooltip.Positioner>
       </Tooltip.Portal>
     </Tooltip.Root>
+  );
+}
+
+export function BudgetGapVariation({
+  year,
+  current,
+  previous,
+}: {
+  year: number;
+  current: number | null;
+  previous: number | null;
+}) {
+  const size = current == null ? null : Math.abs(current);
+  const priorSize = previous == null ? null : Math.abs(previous);
+  return (
+    <div>
+      <AnnualVariation
+        year={year}
+        label="Distanza dal preventivo"
+        current={size}
+        previous={priorSize}
+        previousLabel={`Divario ${year - 1}`}
+        currentLabel={`Divario ${year}`}
+        neutral
+      />
+      {size != null && priorSize != null && (
+        <span className="block text-xs text-muted-foreground">
+          {size === priorSize
+            ? 'Divario invariato'
+            : size > priorSize
+              ? 'Divario più ampio'
+              : 'Divario più stretto'}
+        </span>
+      )}
+    </div>
   );
 }

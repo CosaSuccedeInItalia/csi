@@ -49,6 +49,21 @@ const employees = [
   ['1020', 'Oneri accessori'],
 ] as const;
 
+export function BudgetPeopleCard({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <article className="camera-budget-panel">
+      <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
+      {children}
+    </article>
+  );
+}
+
 function Spending({
   entry,
   chapters,
@@ -68,24 +83,40 @@ function Spending({
       page: record?.pagina,
     };
   });
+  return (
+    <BudgetPeopleSpending
+      label={`${actual ? 'Spesa pagata' : 'Spesa prevista'} · ${entry.anno}`}
+      rows={rows.map(({ page, ...row }) => ({
+        ...row,
+        href: source && page ? `${source}#page=${page}` : undefined,
+      }))}
+    />
+  );
+}
+
+export function BudgetPeopleSpending({
+  label,
+  rows,
+}: {
+  label: string;
+  rows: { code: string; label: string; amount: number | null; href?: string | null }[];
+}) {
   const total = rows.every(({ amount }) => amount !== null)
     ? rows.reduce((sum, { amount }) => sum + (amount ?? 0), 0)
     : null;
 
   return (
     <div className="mt-4 border-t border-border pt-3">
-      <p className="text-xs text-muted-foreground">
-        {actual ? 'Spesa pagata' : 'Spesa prevista'} · {entry.anno}
-      </p>
+      <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-1 text-lg font-semibold tabular-nums">
         {money(total == null ? null : total / 100)}
       </p>
       <dl className="mt-2 grid gap-1 text-sm">
-        {rows.map(({ code, label, amount, page }) => (
+        {rows.map(({ code, label, amount, href }) => (
           <div key={code} className="flex items-baseline justify-between gap-3">
             <dt className="text-muted-foreground">
-              {source && page ? (
-                <a href={`${source}#page=${page}`} className="underline underline-offset-2">
+              {href ? (
+                <a href={href} className="underline underline-offset-2">
                   {label}
                 </a>
               ) : (
@@ -124,8 +155,7 @@ export async function CameraStaff({
         Deputati e dipendenti della Camera
       </h2>
       <div className="grid gap-3 md:grid-cols-2">
-        <article className="camera-budget-panel">
-          <h3 className="text-sm font-medium text-muted-foreground">Deputati</h3>
+        <BudgetPeopleCard title="Deputati">
           <div className={inOffice ? 'grid grid-cols-2 gap-3' : undefined}>
             <div className="min-w-0">
               <p className="mt-1 text-xl font-semibold tabular-nums">{seats}</p>
@@ -159,11 +189,8 @@ export async function CameraStaff({
             )}
           </div>
           {!overview && <Spending entry={entry} chapters={deputies} />}
-        </article>
-        <article className="camera-budget-panel">
-          <h3 className="text-sm font-medium text-muted-foreground">
-            Dipendenti dell’Amministrazione
-          </h3>
+        </BudgetPeopleCard>
+        <BudgetPeopleCard title="Dipendenti dell’Amministrazione">
           {latest ? (
             <>
               <p className="mt-1 text-xl font-semibold tabular-nums">
@@ -185,7 +212,7 @@ export async function CameraStaff({
             </p>
           )}
           {!overview && <Spending entry={entry} chapters={employees} />}
-        </article>
+        </BudgetPeopleCard>
       </div>
       {observations.length > 1 && (
         <details className="border-t border-border pt-3 text-sm">
